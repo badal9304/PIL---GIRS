@@ -115,35 +115,32 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .lay:hover{color:var(--ink)}
 .lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
 .lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .kv2{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
-.kv2 .l,.kvs .l{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.kv2 .l{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
 .kv2 .v{display:block;font-size:14px;line-height:20px}
-.kvs{display:flex;flex-direction:column;gap:10px}
-.kvs .v{display:block;font-size:13px;line-height:18px}
+.kv2 .full{grid-column:1 / -1}
+.mini{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.mini:first-child{border-top:0;padding-top:0}
 .tl{position:relative;padding-inline-start:20px;padding-bottom:14px}
 .tl:before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .tl:after{content:"";position:absolute;inset-inline-start:7.5px;top:18px;bottom:0;width:1px;background:var(--line)}
 .tl:last-child:after{display:none}
 .tl:last-child{padding-bottom:0}
-.rt{width:100%}
-.rt th,.rt td{padding-inline:0 12px}
-.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
-.lnk:hover{text-decoration:underline}
-.navr{cursor:pointer}
-.navr:hover td{background:var(--hover2)}
-.navr[aria-selected=true] td{background:var(--tint)}
-.navr[aria-selected=true] td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-table td,table th{padding-inline:12px}
-.seg{all:unset;box-sizing:border-box;cursor:pointer;white-space:nowrap;display:flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500}
-.seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.acc{border-bottom:1px solid var(--line2)}
-.acc-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:14px 24px}
-.acc-h:hover{background:var(--hover2)}
-.acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.acc-t{font-size:14px;font-weight:600;color:var(--ink)}
-.acc-s{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.acc-h[aria-expanded=true] .acc-s{display:none}
-.acc-b{padding:0 24px 18px}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.ph{color:var(--muted4)}
+.citem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px}
+.citem:hover{background:#F6F8FA}
+.citem:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:600}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px 0 34px;border-radius:6px;font-size:13px}
+.gbtn:hover,.cbtn:hover{background:var(--hover)}
+.gbtn:focus-visible,.cbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.fact{display:flex;flex-direction:column;gap:4px;padding:0 24px;border-inline-start:1px solid var(--line2)}
+.fact:first-child{padding-inline-start:0;border:0}
+.fact .l{font-size:12px;color:var(--muted)}
+.fact .v{font-size:14px;font-weight:500}
+.sech{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
 .kbar .btn{gap:6px}
 .kmore{position:relative;display:inline-flex}
 .kmorebtn[aria-expanded=true]{background:var(--hover);border-color:var(--bdh)}
@@ -189,6 +186,187 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
 .kbtn-danger:hover:not(:disabled){background:#8A1F23;border-color:#8A1F23;color:var(--onaccent)}
 .kbtn-danger:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+
+/* ---- Charge Master (revamp) ---- */
+/* shared components, same rules as Invoice List: tabs, table, docked pagination, links, checkbox */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabb[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.lnk:focus-visible,.tabb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.lnk:hover{text-decoration:underline}
+.mu{color:var(--muted)}
+.cbx{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.cbx:disabled{cursor:not-allowed}
+.pager{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 4px 0;font-size:13px;color:var(--muted2)}
+.card:has(+ .pager){border-end-start-radius:0;border-end-end-radius:0}
+.card + .pager{margin-top:-17px;min-height:48px;padding:6px 8px 6px 16px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-top-color:var(--line2);border-radius:0 0 8px 8px}
+.pbtn{min-width:32px;justify-content:center;font-size:15px}
+.lst{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.lst th,.lst td{white-space:nowrap}
+.lst thead th{position:sticky;top:0;z-index:2}
+.lst .c-no{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface);box-shadow:inset -1px 0 0 var(--line2)}
+.lst .c-act{position:sticky;inset-inline-end:0;z-index:1;width:1%;padding-inline:16px;text-align:center;background:var(--surface);box-shadow:inset 1px 0 0 var(--line2)}
+.lst thead .c-no,.lst thead .c-act{z-index:3;background:var(--sub)}
+.lst tbody tr:hover td,.lst tbody tr:hover .c-no,.lst tbody tr:hover .c-act{background:var(--hover2)}
+.lst tr.on td,.lst tr.on .c-no,.lst tr.on .c-act{background:var(--tint2)}
+.cm2-acts{display:inline-flex;align-items:center;gap:0;padding:0 4px}
+.cm2-acts .cm2-bar{width:1px;height:14px;padding:0;margin:0 10px;background:var(--line)}
+/* Search tab fits the window like the Invoice List: the results table scrolls inside its card, pagination stays in view */
+.gmain:has(#cm2-p1){flex:1 1 0 !important;min-height:0 !important}
+/* non-editable fields are grey; editable fields are white */
+.input[readonly]{background:var(--sub);color:var(--ink);cursor:default}
+.input[readonly]:hover{border-color:var(--bd)}
+.input[readonly]:focus{border-color:var(--bd);box-shadow:none}
+/* screen layout */
+.card-meta{font-size:12px;color:var(--muted)}
+.cm2-grid{display:grid;gap:16px;align-items:start}
+.cm2-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cm2-f{min-width:0;display:flex;flex-direction:column}
+.cm2-f .input{width:100%}
+.cm2-f .lbl{margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm2-f > .lbl{margin-bottom:6px}
+.cm2-lr{display:flex;align-items:center;gap:6px;min-height:16px;margin-bottom:6px}
+.cm2-i{display:inline-flex;color:var(--muted4);cursor:help;border-radius:50%}
+.cm2-i:hover,.cm2-i:focus-visible{color:var(--accent)}
+.cm2-i:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cm2-sel{position:relative}
+.cm2-sel .select{width:100%}
+.cm2-sel svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.cm2-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line2)}
+.cm2-bar{color:var(--line);padding:0 8px}
+.cm2-detail{flex:1 0 auto;display:flex;flex-direction:column;gap:16px}
+/* action bar: pinned to the bottom of the screen, actions on the right */
+.cm2-bottom{position:sticky;bottom:0;z-index:5;margin:auto -20px -20px;display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:64px;padding:0 20px;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(22,26,33,.06)}
+.cm2-bottom .btn{min-width:96px}
+.cm2-rec{display:flex;align-items:center;gap:12px}
+.cm2-rec h2{margin:0;font-size:16px;font-weight:600;line-height:22px}
+.cm2-code{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;background:var(--tint);color:var(--accent2);font-size:13px;font-weight:600}
+.cm2-secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.cm2-sec{padding:16px 16px 20px;box-sizing:border-box;min-width:0}
+.cm2-sh{margin-bottom:16px}
+.cm2-sh h3{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.cm2-sh p{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--muted)}
+.cm2-yn{display:inline-flex;align-self:flex-start;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}
+.cm2-yn button{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:32px;padding:0 12px;border-radius:4px;text-align:center;font-size:13px;font-weight:600;line-height:32px;color:var(--muted)}
+.cm2-yn button:hover{color:var(--ink)}
+.cm2-yn button[aria-checked=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cm2-yn button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cm2-checks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:36px}
+.cm2-ck{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.cm2-ck:has(input:disabled){cursor:default}
+.cm2-alias{margin-top:20px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cm2-ah{padding:10px 12px;font-size:13px;font-weight:600;background:var(--surface);border-bottom:1px solid var(--line)}
+.cm2-atw{overflow-x:auto}
+.cm2-atw td{height:48px}
+.cm2-atw tbody tr:last-child td{border-bottom:0}
+.cm2-atw .input{height:32px}
+.cm2-ci{width:72px!important}
+.cm2-pi{width:96px!important}
+.cm2-ac{width:1%;text-align:end}
+.cm2-del{color:var(--bad)}
+.cm2-man{margin-top:16px}
+
+/* ---- Layout C ---- */
+.cmc-crit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;padding:12px 16px 16px}
+.cmc-crit .lbl{margin-bottom:4px}
+.cmc-crit .input,.cmc-crit .select{height:32px}
+.cmc-crit .select{line-height:30px}
+.cmc-act{grid-column:span 2;display:flex;justify-content:flex-end;gap:8px}
+.cmc-act .btn{min-width:88px}
+.cmc-row{cursor:pointer}
+.cmc-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cmc-row4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.cmc-row4 .cm2-sec,.cmc-stack > .cm2-sec{padding:14px 16px 16px}
+.cmc-stack .cm2-sh{margin-bottom:12px}
+.cmc-stack .cm2-grid{gap:12px}
+.cmc-alias{padding:0;overflow:hidden}
+.cmc-alias .cmc-at{margin:0;border:0;border-radius:0}
+.cmc-alias .cm2-ah{padding:14px 16px;font-size:14px}
+.cmc-alias .cm2-man{margin:0;padding:12px 16px;border-top:1px solid var(--line2);display:flex}
+
+/* View/Update popup */
+
+.dlg.full .dh{align-items:center;min-height:60px;padding:0 12px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.dlg.full .db{flex:1 1 auto;min-height:0;background:var(--bg);padding:16px 20px}
+.dlg.full .df .btn{min-width:96px}
+.dh .x{margin-inline-start:auto}
+.dlg.bm-pm{width:min(640px,calc(100vw - 48px))}
+.dlg.dim{z-index:201}
+.scrim{z-index:200}
+.bm1-sh .search .input{height:36px}
+
+.mback{position:fixed;inset:0;z-index:80;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.er-ms{position:relative}
+.er-msb{width:100%;display:flex;align-items:center;gap:6px;text-align:start;cursor:pointer;padding-inline-end:32px;position:relative;box-sizing:border-box}
+.er-msb svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}
+.er-msb[aria-expanded=true]{border-color:var(--accent)}
+.er-msb .count{margin-inline-start:auto}
+.er-mst{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp{position:absolute;z-index:81;top:calc(100% + 4px);left:0;min-width:100%;width:240px;max-height:360px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.er-msp>.er-mso:first-child,.er-msp>.cols-s:first-child{margin-top:8px}
+.er-msl{flex:1 1 auto;overflow:auto}
+.er-mso{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer;flex:none}
+.er-mso:hover{background:var(--hover2)}
+.er-mso input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.er-msf{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2)}
+.fq{position:relative}
+.cols-b{gap:6px}.cols-b svg{color:var(--muted)}.cols-b[aria-expanded="true"]{border-color:var(--accent)}
+.cols-s{position:relative;padding:4px 12px 8px}.cols-s>svg{position:absolute;inset-inline-start:22px;top:50%;margin-top:-10px;color:var(--muted);pointer-events:none}.cols-q{width:100%;padding-inline:32px 30px;box-sizing:border-box}.cols-x{position:absolute;inset-inline-end:16px;top:50%;margin-top:-14px;width:24px;height:24px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:4px}.cols-x:hover{background:var(--hover2);color:var(--ink)}
+.fq .msel-p{position:absolute;z-index:81;top:calc(100% + 4px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.cols-p{inset-inline-end:0;width:280px;max-height:480px}.cols-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;font-weight:600;font-size:14px}.cols-h .mu{font-weight:400;font-size:12px}.cols-l{flex:1 1 auto;overflow:auto;border-top:1px solid var(--line2);padding-top:4px}
+.fq .msel-o{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;font-size:13px;cursor:pointer;flex:none}
+.fq .msel-o:hover{background:var(--hover2)}
+.fq .msel-o input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.fq .msel-o input:disabled+span{color:var(--muted)}
+.fq .msel-f{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2);background:var(--surface)}
+/* Charge Master: actions, highlights, labels */
+.card-head .btn{gap:6px}
+.er-mo{display:flex;flex-direction:column;min-width:0;line-height:16px;padding-block:4px}
+.er-mo b{font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-mo small{font-size:11px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp.wide{width:340px}
+.cm-acts{display:inline-flex;align-items:center;gap:2px}
+.cm-ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.cm-ib:hover{background:var(--hover);color:var(--accent)}
+.cm-ib.d:hover{background:var(--badbg);color:var(--bad)}
+.cm-ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lst td.c-act{padding-block:4px;padding-inline:10px}
+.lst td.c-no .lnk{font-weight:600}
+.cm-tr{display:block;max-width:280px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lst td.nm{font-weight:500;color:var(--ink)}
+.lst td.gl .cm-tr{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.cm-yn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600}
+.cm-yn.y{background:var(--okbg);color:var(--ok)}
+.cm-yn.n{background:var(--neutral);color:var(--muted2)}
+.cm2-f .lbl{white-space:normal;overflow:visible}
+.cm2-grid{align-items:end}
+/* Tax Set-up E (same patterns as Charge Master) */
+.dlg .cm2-grid{align-items:start}
+.cmc-crit .cmc-act{grid-column:-3 / -1}
+.tx-req{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.lst td.tx-sys{color:var(--muted2)}
+.lay.rec{gap:5px}.recst{color:#C77700;font-size:12px;line-height:1}
+.tx-err{font-size:12px;color:var(--bad);font-weight:500}
+.tx-ah{display:flex;align-items:center;gap:10px}.tx-ah small{font-size:12px;font-weight:400;color:var(--muted)}
+.tx-pc{display:inline-flex;align-items:center;gap:6px}.tx-pc .input{width:90px;text-align:end}.tx-pc i{font-style:normal;color:var(--muted)}
+.tx-num{width:110px;text-align:end}.tx-dt{width:150px}
+.lst td.tx-chg{white-space:normal;min-width:170px;max-width:220px}
+.lst th.num,.lst td.num{text-align:end}
+.cm-off td{color:var(--muted4)}
+.tx-cc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.tx-mode{margin:8px 0 6px}.tx-mode button{padding:0 14px;min-width:0}
+.tx-hint{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.tx-cg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.tx-g{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tx-gh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.tx-gh .mono{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.tx-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 8px;padding:6px 10px}
+.tx-ci{min-height:30px;font-size:12px;min-width:0}.tx-ci .mono{font-weight:500;flex:none}
+.tx-cn{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-rf{width:min(1040px,calc(100vw - 48px))}
+.tx-rf .db{padding:16px 20px}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn-danger:hover{filter:brightness(.92)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -315,7 +493,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           </sc-if>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <button class="nav-grp" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
             <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
             <span class="ng-l" style="{{shell.hide}}">{{shell.l.g4}}</span>
             <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g4}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
@@ -341,7 +519,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           </sc-if>
         </div>
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
             <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
             <span class="ng-l" style="{{shell.hide}}">{{shell.l.g5}}</span>
             <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g5}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
@@ -490,131 +668,195 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
           <div style="min-width: 0">
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Tax Set-up</h1>
-            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Tax codes, rates, ledgers and GFS mapping (ref. 2.2 Tax Set-Up)</p>
           </div>
-          <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
-          <nav aria-label="Layout options" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Layout</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)">
-            <a class="lay" href="tax-setup.html" aria-current="page">A · Table</a><a class="lay" href="tax-setup-b.html" >B · List + detail</a><a class="lay rec" href="tax-setup-c.html"  title="Recommended · present to client first"><span class="recst" aria-hidden="true">★</span>C · Tabs</a><a class="lay rec" href="tax-setup-d.html" title="Recommended · present to client first"><span class="recst" aria-hidden="true">★</span>D · Overview</a><a class="lay" href="tax-setup-e.html" title="New · Tax Config. sheet + rule criteria">E · Rules</a>
-          </div></nav>
-          <span class="chip" style="background: var(--warnbg); color: var(--warn); height: 32px; border-radius: 6px">Sample values</span>
-          <button class="btn btn-primary" onClick="{{shell.kit.create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New tax code</button>
-          <div style="position: relative">
-            <label for="gexp" class="sr">Export</label>
-            <select id="gexp" class="select" value="" onChange="{{shell.exp}}" style="width: 112px">
-              <option value="">Export</option>
-              <option value="xlsx">Excel</option>
-              <option value="csv">CSV</option>
-              <option value="pdf">PDF</option>
-            </select>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg>
-          </div>
+          <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
+            <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Tax</button>
           </div>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
-        <div style="display: flex; align-items: center; gap: 12px">
-          <input class="input r-w" style="width: 320px" placeholder="Search tax code, description, ledger or GFS code" value="{{q}}" onInput="{{onQ}}" aria-label="Search">
-          <sc-for list="{{fsel}}" as="x" hint-placeholder-count="2"><div style="position: relative"><select class="select r-w" value="{{x.val}}" onChange="{{x.on}}" aria-label="{{x.aria}}" style="width: 210px"><option value="">{{x.label}}</option><sc-for list="{{x.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></sc-for>
-          <sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{clear}}">Clear</button></sc-if>
-          <span style="margin-inline-start: auto; font-size: 13px; color: var(--muted)">{{countText}}</span>
+        <div class="tabs" role="tablist" aria-label="Tax Set-up">
+          <button class="tabb" role="tab" id="tx-t1" aria-controls="tx-p1" aria-selected="true">Search Tax</button>
         </div>
-        <div class="r-wrap" style="flex: 1 1 auto; min-height: 0; display: flex; gap: 16px; align-items: stretch">
-          <section class="card" style="flex: 1 1 auto; min-width: 0; overflow: auto">
-            <table><thead style="position: sticky; top: 0; z-index: 2"><tr><sc-for list="{{heads}}" as="h" hint-placeholder-count="7"><th>{{h}}</th></sc-for></tr></thead><tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="10"><tr class="navr" aria-selected="{{r.on}}" onClick="{{r.pick}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="7"><td class="{{c.cls}}" style="{{c.st}}"><sc-if value="{{c.isSt}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{c.dot}}"></span>{{c.v}}</span></sc-if><sc-if value="{{c.notSt}}" hint-placeholder-val="{{ true }}">{{c.v}}</sc-if></td></sc-for></tr></sc-for></tbody></table>
-            <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--muted)">No records match these filters</div></sc-if>
-          </section>
-          <aside class="card r-col" aria-label="Details" style="flex: 0 0 500px; min-width: 0; overflow: hidden; display: flex; flex-direction: column">
-            <div style="padding: 18px 24px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px">
-              <div style="display: flex; align-items: center; gap: 10px"><span class="mono" style="display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 6px; background: var(--tint); color: var(--accent2); font-size: 12px; font-weight: 600">{{h.code}}</span><h2 style="margin: 0; flex: 1 1 auto; min-width: 0; font-size: 18px; font-weight: 600; line-height: 26px">{{h.title}}</h2><span class="chip" style="{{h.chip}}">{{h.st}}</span><span class="kbar" role="group" aria-label="Record actions"><sc-if value="{{shell.kit.canEdit}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm btn-primary" onClick="{{shell.kit.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit</button></sc-if><sc-if value="{{shell.kit.hasMore}}" hint-placeholder-val="{{ true }}"><span class="kmore"><button class="btn btn-sm kmorebtn" aria-haspopup="menu" aria-expanded="{{shell.kit.menuOpen}}" onClick="{{shell.kit.toggleMenu}}">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{shell.kit.menuOpen}}" hint-placeholder-val="{{ false }}"><button class="kmback" tabindex="-1" aria-label="Close menu" onClick="{{shell.kit.close}}"></button><div class="kmenu" role="menu" aria-label="More actions"><sc-if value="{{shell.kit.canCopy}}" hint-placeholder-val="{{ true }}"><button class="kmi" role="menuitem" onClick="{{shell.kit.copy}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span class="kmt"><span>{{shell.kit.copyLabel}}</span></span></button></sc-if><sc-if value="{{shell.kit.hasHist}}" hint-placeholder-val="{{ true }}"><button class="kmi" role="menuitem" onClick="{{shell.kit.openHist}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg><span class="kmt"><span>{{shell.kit.histLabel}}</span><small>View and download · PDF, Excel, CSV</small></span></button></sc-if><sc-if value="{{shell.kit.hasDanger}}" hint-placeholder-val="{{ true }}"><div class="ksep" role="separator"></div></sc-if><sc-if value="{{shell.kit.hasDanger}}" hint-placeholder-val="{{ true }}"><button class="kmi kmi-d" role="menuitem" onClick="{{shell.kit.danger}}" disabled="{{shell.kit.dangerDis}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"></path><path d="M6.4 6.4a8 8 0 1 0 11.2 0"></path></svg><span class="kmt"><span>{{shell.kit.dangerMenu}}</span><sc-if value="{{shell.kit.dangerDis}}" hint-placeholder-val="{{ false }}"><small>{{shell.kit.dangerNote}}</small></sc-if></span></button></sc-if></div></sc-if></span></sc-if><sc-if value="{{shell.kit.onlyHist}}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm" onClick="{{shell.kit.openHist}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg>{{shell.kit.histLabel}}</button></sc-if></span></div>
-              <div class="r-wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><span style="font-size: 13px; color: var(--muted)">{{h.sub}}</span><button class="lnk" onClick="{{allT}}" style="font-size: 12px">{{allL}}</button></div>
-            </div>
-            <div style="flex: 1 1 auto; overflow: auto">
-              <sc-for list="{{secs}}" as="x" hint-placeholder-count="4">
-                <div class="acc">
-                  <h3 style="margin: 0"><button class="acc-h" aria-expanded="{{x.ax}}" onClick="{{x.tg}}"><span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="acc-t">{{x.title}}</span><span class="acc-s">{{x.sum}}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{x.rot}}); transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg></button></h3>
-                  <sc-if value="{{x.open}}" hint-placeholder-val="{{ false }}">
-                    <div class="acc-b">
-                      <sc-if value="{{x.isKv}}" hint-placeholder-val="{{ true }}"><div class="kv2"><sc-for list="{{x.kv}}" as="k" hint-placeholder-count="4"><div><span class="l">{{k.l}}</span><span class="v" style="{{k.st}}">{{k.v}}</span></div></sc-for></div></sc-if>
-                      <sc-if value="{{x.isTbl}}" hint-placeholder-val="{{ false }}"><table class="rt"><thead><tr><th>{{tblH1}}</th><th>{{tblH2}}</th></tr></thead><tbody><sc-for list="{{x.tl}}" as="i" hint-placeholder-count="3"><tr><td>{{i.a}}</td><td>{{i.b}}</td></tr></sc-for></tbody></table><sc-if value="{{x.te}}" hint-placeholder-val="{{ false }}"><div style="color: var(--muted4); font-size: 13px; padding-top: 8px">None</div></sc-if></sc-if>
-                      <sc-if value="{{x.isAud}}" hint-placeholder-val="{{ false }}"><sc-for list="{{x.al}}" as="i" hint-placeholder-count="2"><div class="tl"><div style="font-weight: 500; font-size: 13px">{{i.a}}</div><div style="font-size: 12px; color: var(--muted)">{{i.b}} · {{i.c}}</div></div></sc-for></sc-if>
+        <section id="tx-p1" role="tabpanel" aria-labelledby="tx-t1" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 16px">
+          <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="tx-sc">
+            <div class="card-head"><h2 class="card-title" id="tx-sc">Search Criteria</h2></div>
+            <div class="cmc-crit">
+              <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="9">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
                     </div>
-                  </sc-if>
-                </div>
               </sc-for>
+              <div class="cmc-act">
+              <button type="button" class="btn btn-sm" onClick="{{crit.clear}}">Clear</button>
+              <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
+              </div>
             </div>
-          </aside>
-        </div>
+          </form>
+
+          <section class="card" aria-labelledby="tx-sr" style="flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; overflow: hidden">
+            <div class="card-head">
+              <h2 class="card-title" id="tx-sr">Search Results</h2>
+              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">Records found <b style="color: var(--ink); font-weight: 600">{{res.found}}</b></span><div class="fq"><button class="btn btn-sm cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o" title="{{c.tip}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span>{{c.label}}</span></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.exportXl}}" disabled="{{res.empty}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Export to Excel</button></span>
+            </div>
+            <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
+            <table class="lst">
+              <thead><tr><sc-for list="{{res.cols}}" as="c" hint-placeholder-count="10"><th scope="col" class="{{c.cls}}">{{c.l}}</th></sc-for></tr></thead>
+              <tbody>
+                <sc-for list="{{res.rows}}" as="r" hint-placeholder-count="8">
+                  <tr class="{{r.cls}} cmc-row" onClick="{{r.view}}">
+                    <td class="c-no"><button class="lnk mono" onClick="{{r.view}}" title="View tax {{r.code}}">{{r.code}}</button></td>
+                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="9"><td class="{{x.c}}"><sc-if value="{{x.chip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chipC}}">{{x.v}}</span></sc-if><sc-if value="{{x.plain}}" hint-placeholder-val="{{ true }}"><span class="cm-tr" title="{{x.v}}">{{x.v}}</span></sc-if></td></sc-for>
+                    <td class="c-act"><span class="cm-acts"><button class="cm-ib" onClick="{{r.view}}" aria-label="View tax {{r.code}}" title="View"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="cm-ib" onClick="{{r.upd}}" aria-label="Update tax {{r.code}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib d" onClick="{{r.del}}" aria-label="Delete tax {{r.code}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{res.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--muted)">No tax matches these criteria</div></sc-if>
+            </div>
+          </section>
+          <div class="pager" role="navigation" aria-label="Pages"><span>{{res.p.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{res.p.size}}" onChange="{{res.p.onSize}}"><sc-for list="{{res.p.sizes}}" as="z" hint-placeholder-count="3"><option value="{{z}}">{{z}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{res.p.firstDis}}" onClick="{{res.p.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{res.p.prevDis}}" onClick="{{res.p.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{res.p.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{res.p.nextDis}}" onClick="{{res.p.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{res.p.lastDis}}" onClick="{{res.p.last}}">»</button></span></div>
+        </section>
       </main>
     </div>
   </div>
 
-  <sc-if value="{{shell.kit.isHist}}" hint-placeholder-val="{{ false }}">
-    <button class="ov" aria-label="Close" onClick="{{shell.kit.close}}"></button>
-    <div class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="khist-t">
+
+  <sc-if value="{{det.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{det.cancel}}"></button>
+    <div class="dlg full dim" role="dialog" aria-modal="true" aria-labelledby="tx-mt">
       <div class="dh">
-        <div style="flex: 1 1 auto; min-width: 0"><h2 id="khist-t">{{shell.kit.hist.title}}</h2><p>{{shell.kit.hist.sub}}</p></div>
-        <button class="btn btn-sm kib" onClick="{{shell.kit.close}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <sc-if value="{{det.hasCode}}" hint-placeholder-val="{{ true }}"><span class="cm2-code">{{det.code}}</span></sc-if>
+        <h2 id="tx-mt">{{det.name}}</h2>
+        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><span class="{{det.stC}}" style="margin-inline-start: 4px">{{det.st}}</span></sc-if>
+        <button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{det.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
-      <div class="ktool">
-        <span style="flex: 1 1 auto">{{shell.kit.hist.count}}</span>
-        <span>Download</span>
-        <button class="btn btn-sm" onClick="{{shell.kit.hist.pdf}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M4 20h16"></path></svg>PDF</button>
-        <button class="btn btn-sm" onClick="{{shell.kit.hist.xls}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M4 20h16"></path></svg>Excel</button>
-        <button class="btn btn-sm" onClick="{{shell.kit.hist.csv}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M4 20h16"></path></svg>CSV</button>
-        <button class="btn btn-sm" onClick="{{shell.kit.hist.print}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>Print</button>
+      <div class="db">
+        <div class="cmc-stack">
+          <sc-if value="{{det.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{det.errText}}</div></sc-if>
+          <section class="card cm2-sec" aria-labelledby="tx-s1">
+            <div class="cm2-sh"><h3 id="tx-s1">Tax Summary</h3><p>What is the tax and how does it map to GFS? Fields marked <b class="tx-req">*</b> are mandatory.</p></div>
+            <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+              <sc-for list="{{det.fields}}" as="f" hint-placeholder-count="11">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
+                    </div>
+              </sc-for>
+            </div>
+          </section>
+          <section class="card cmc-alias" aria-labelledby="tx-s2">
+            <div class="cm2-alias cmc-at">
+              <div class="cm2-ah tx-ah"><span id="tx-s2">Tax Applicability</span><small>Which rate applies, and from when?</small></div>
+              <div class="cm2-atw">
+                <table class="lst">
+                  <thead><tr><th scope="col">Tax Percentage<b class="tx-req" aria-hidden="true">*</b></th><th scope="col">Tax Amount</th><th scope="col">Effective From<b class="tx-req" aria-hidden="true">*</b></th><th scope="col">Effective To</th><th scope="col">Active</th><th scope="col">GFS Tax Code (For Interface)</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{det.rates}}" as="a" hint-placeholder-count="2">
+                      <tr>
+                        <td><span class="tx-pc"><input class="input input-sm" inputmode="decimal" aria-label="Tax percentage, row {{a.n}}" value="{{a.pct}}" readonly="{{det.ro}}" onInput="{{a.onPct}}"><i>%</i></span></td>
+                        <td><input class="input input-sm tx-num" inputmode="decimal" aria-label="Tax amount, row {{a.n}}" value="{{a.amt}}" readonly="{{det.ro}}" onInput="{{a.onAmt}}"></td>
+                        <td><input type="date" class="input input-sm tx-dt" aria-label="Effective from, row {{a.n}}" value="{{a.from}}" readonly="{{det.ro}}" onInput="{{a.onFrom}}"></td>
+                        <td><input type="date" class="input input-sm tx-dt" aria-label="Effective to, row {{a.n}}" value="{{a.to}}" readonly="{{det.ro}}" onInput="{{a.onTo}}"></td>
+                        <td><label class="cm2-ck"><input type="checkbox" class="cbx" aria-label="Active, row {{a.n}}" checked="{{a.act}}" disabled="{{det.ro}}" onChange="{{a.onAct}}"></label></td>
+                        <td class="mono tx-sys" title="Filled from GFS Tax Code">{{a.gfs}}</td>
+                        <td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy rate row {{a.n}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib" onClick="{{a.add}}" aria-label="Add rate below row {{a.n}}" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="cm-ib d" onClick="{{a.del}}" aria-label="Delete rate row {{a.n}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></sc-if></td>
+                      </tr>
+                    </sc-for>
+                    <sc-if value="{{det.noRates}}" hint-placeholder-val="{{ false }}">
+                      <tr><td colspan="6" class="empty" style="text-align: start">—</td><td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{det.addRate}}" aria-label="Add rate" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if></td></tr>
+                    </sc-if>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+          <section class="card cmc-alias" aria-labelledby="tx-s3">
+            <div class="cm2-alias cmc-at">
+              <div class="cm2-ah tx-ah"><span id="tx-s3">Charge Mapping</span><small>When does the tax apply? FORALL means any value.</small>
+                <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" style="margin-inline-start: auto" onClick="{{det.addRule}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add rule</button></sc-if></div>
+              <div class="cm2-atw">
+                <table class="lst">
+                  <thead><tr><th scope="col">Country</th><th scope="col">Port</th><th scope="col">POL</th><th scope="col">POD</th><th scope="col">Domestic / International</th><th scope="col">Customer Category</th><th scope="col">Customer Tax Category</th><th scope="col">Customer Code / Name</th><th scope="col">Charge Code</th><th scope="col">Currency</th><th scope="col" class="num">Rate</th><th scope="col">Valid From</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{det.rules}}" as="r" hint-placeholder-count="2">
+                      <tr><td>{{r.cty}}</td><td>{{r.port}}</td><td class="mono">{{r.pol}}</td><td class="mono">{{r.pod}}</td><td>{{r.dom}}</td><td>{{r.ccat}}</td><td>{{r.ctax}}</td><td>{{r.cust}}</td><td class="tx-chg">{{r.chg}}</td><td class="mono">{{r.cur}}</td><td class="num mono">{{r.rate}}</td><td>{{r.from}}</td>
+                        <td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><span class="cm-acts"><button class="cm-ib" onClick="{{r.copy}}" aria-label="Copy rule {{r.n}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib" onClick="{{r.upd}}" aria-label="Update rule {{r.n}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib d" onClick="{{r.del}}" aria-label="Delete rule {{r.n}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></sc-if></td></tr>
+                    </sc-for>
+                    <sc-if value="{{det.noRules}}" hint-placeholder-val="{{ false }}"><tr><td colspan="13" class="empty" style="text-align: start">No rule yet. Select Add rule to say when this tax applies.</td></tr></sc-if>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
-      <div class="db" style="padding: 0">
-        <table class="ktbl"><thead><tr><sc-for list="{{shell.kit.hist.cols}}" as="c" hint-placeholder-count="3"><th>{{c}}</th></sc-for></tr></thead>
-          <tbody><sc-for list="{{shell.kit.hist.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r}}" as="c" hint-placeholder-count="3"><td>{{c}}</td></sc-for></tr></sc-for></tbody></table>
+      <div class="df">
+        <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.clear}}">Clear</button><span style="flex: 1 1 auto"></span></sc-if>
+        <button class="btn" onClick="{{det.cancel}}">Cancel</button>
+        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.toEdit}}">Update</button></sc-if>
+        <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.applyRule}}">Apply Business Rule</button><button class="btn btn-primary" onClick="{{det.save}}">Save</button></sc-if>
       </div>
     </div>
   </sc-if>
-  <sc-if value="{{shell.kit.isForm}}" hint-placeholder-val="{{ false }}">
-    <button class="ov" aria-label="Close" onClick="{{shell.kit.close}}"></button>
-    <aside class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="kform-t">
+  <sc-if value="{{rf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{rf.cancel}}" style="z-index: 205"></button>
+    <div class="dlg wide dim tx-rf" role="dialog" aria-modal="true" aria-labelledby="tx-rt" style="z-index: 210">
       <div class="dh">
-        <div style="flex: 1 1 auto; min-width: 0"><h2 id="kform-t">{{shell.kit.form.title}}</h2><p>{{shell.kit.form.sub}}</p></div>
-        <button class="btn btn-sm kib" onClick="{{shell.kit.close}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-rt">{{rf.title}}</h2><p>{{rf.sub}}</p></div>
+        <button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{rf.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
       <div class="db">
-        <sc-if value="{{shell.kit.form.hasNote}}" hint-placeholder-val="{{ true }}"><div class="banner b-info">{{shell.kit.form.note}}</div></sc-if>
-        <sc-if value="{{shell.kit.form.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{shell.kit.form.errText}}</div></sc-if>
-        <sc-for list="{{shell.kit.form.secs}}" as="g" hint-placeholder-count="3">
-          <fieldset class="kfs"><legend>{{g.title}}</legend><div class="kgrid">
-            <sc-for list="{{g.fields}}" as="f" hint-placeholder-count="4">
-              <label class="{{f.cls}}"><span class="kl">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b aria-hidden="true">*</b></sc-if></span>
-                <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" type="{{f.type}}" value="{{f.v}}" onInput="{{f.on}}" placeholder="{{f.ph}}" aria-required="{{f.reqA}}" aria-invalid="{{f.bad}}"></sc-if>
-                <sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}"><textarea class="input" rows="3" value="{{f.v}}" onInput="{{f.on}}" placeholder="{{f.ph}}" aria-required="{{f.reqA}}" aria-invalid="{{f.bad}}"></textarea></sc-if>
-                <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: block"><select class="select" value="{{f.v}}" onChange="{{f.on}}" aria-required="{{f.reqA}}" aria-invalid="{{f.bad}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></span></sc-if>
-                <sc-if value="{{f.isRO}}" hint-placeholder-val="{{ false }}"><span class="kro">{{f.v}}</span></sc-if>
-                <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{f.err}}</span></sc-if>
-                <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><span class="kh">{{f.hint}}</span></sc-if>
-              </label>
+        <sc-if value="{{rf.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert" style="margin-bottom: 14px">{{rf.errText}}</div></sc-if>
+        <div class="cm2-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+          <sc-for list="{{rf.fields}}" as="f" hint-placeholder-count="11">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
+                    </div>
+          </sc-for>
+        </div>
+        <div class="tx-cc">
+          <div class="cm2-lr"><span class="lbl">Charge Code</span></div>
+          <div class="cm2-yn tx-mode" role="radiogroup" aria-label="Charge code selection"><sc-for list="{{rf.modes}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+          <p class="tx-hint">{{rf.modeHint}}</p>
+          <div class="tx-cg">
+            <sc-for list="{{rf.groups}}" as="g" hint-placeholder-count="3">
+              <div class="tx-g"><label class="tx-gh"><input type="checkbox" class="cbx" checked="{{g.all}}" onChange="{{g.toggle}}"><b>{{g.name}}</b><span class="mono">{{g.n}}</span></label>
+                <div class="tx-gl"><sc-for list="{{g.items}}" as="c" hint-placeholder-count="6"><label class="cm2-ck tx-ci" title="{{c.name}}"><input type="checkbox" class="cbx" checked="{{c.on}}" onChange="{{c.toggle}}"><span class="mono">{{c.code}}</span><span class="tx-cn">{{c.name}}</span></label></sc-for></div>
+              </div>
             </sc-for>
-          </div></fieldset>
-        </sc-for>
+          </div>
+        </div>
       </div>
       <div class="df">
-        <span style="flex: 1 1 auto; font-size: 12px; color: var(--muted)">{{shell.kit.form.foot}}</span>
-        <button class="btn" onClick="{{shell.kit.close}}">Cancel</button>
-        <button class="btn btn-primary" onClick="{{shell.kit.form.submit}}">{{shell.kit.form.cta}}</button>
+        <span style="flex: 1 1 auto; font-size: 12px; color: var(--muted)">{{rf.summary}}</span>
+        <button class="btn" onClick="{{rf.cancel}}">Cancel</button>
+        <button class="btn btn-primary" onClick="{{rf.save}}">Save</button>
       </div>
-    </aside>
+    </div>
   </sc-if>
-  <sc-if value="{{shell.kit.isConfirm}}" hint-placeholder-val="{{ false }}">
-    <button class="ov" aria-label="Close" onClick="{{shell.kit.close}}"></button>
-    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="kconf-t">
-      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="kconf-t">{{shell.kit.conf.title}}</h2><p>{{shell.kit.conf.sub}}</p></div></div>
-      <div class="db">
-        <p style="margin: 0 0 14px; font-size: 13px; line-height: 20px">{{shell.kit.conf.text}}</p>
-        <label class="kf"><span class="kl">Reason<b aria-hidden="true">*</b></span>
-          <textarea class="input" rows="3" value="{{shell.kit.conf.reason}}" onInput="{{shell.kit.conf.onReason}}" placeholder="Why is this needed?" aria-required="true"></textarea>
-          <sc-if value="{{shell.kit.conf.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">Enter a reason</span></sc-if>
-        </label>
-      </div>
+  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{conf.cancel}}" style="z-index: 215"></button>
+    <div class="dlg dim" role="alertdialog" aria-modal="true" aria-labelledby="tx-ct" style="z-index: 220">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-ct">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
       <div class="df">
-        <button class="btn" onClick="{{shell.kit.close}}">Cancel</button>
-        <button class="btn kbtn-danger" onClick="{{shell.kit.conf.ok}}">{{shell.kit.conf.cta}}</button>
+        <button class="btn" onClick="{{conf.cancel}}">Cancel</button>
+        <button class="btn btn-danger" onClick="{{conf.ok}}">Delete</button>
       </div>
     </div>
   </sc-if>
@@ -624,246 +866,217 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 </div>
 </script>
 <script type="text/x-dc" id="logic">
+// Tax Set-up — from the client sheet "Tax Config." (2. PIL GIRS Function List): Search Tax, Create / Edit Tax, Charge Mapping.
+// Rule criteria added on request: Country, Port, Customer Category (B2B / B2NB), Customer Code, Charge Code, POL / POD, Domestic / International, Currency.
+const TX_KEY = 'girs.tax.e.v1';
+const CTY = [['SG', 'Singapore'], ['MY', 'Malaysia'], ['IN', 'India'], ['TH', 'Thailand']];
+const CITY = { SG: ['Singapore'], MY: ['Port Klang', 'Penang'], IN: ['Mumbai', 'Chennai'], TH: ['Laem Chabang', 'Bangkok'] };
+const PORTS = { SG: ['Tanjong Pagar', 'Keppel', 'Brani', 'Pasir Panjang', 'Tuas Port'], MY: ['Port Klang', 'Penang'], IN: ['Nhava Sheva', 'Chennai'], TH: ['Laem Chabang', 'Bangkok'] };
+const LOCODE = ['SGSIN', 'MYPKG', 'MYPEN', 'INNSA', 'INMAA', 'THLCH', 'THBKK', 'CNSHA', 'HKHKG', 'AEJEA', 'NLRTM'];
+const TCAT = ['Standard (Percentage)', 'Zero Rated (Percentage)', 'Exempt', 'Withholding (Percentage)', 'Fixed Amount'];
+const TTYPE = ['GST', 'IGST', 'CGST + SGST', 'SST', 'VAT', 'WHT'];
+const CCAT = ['FORALL', 'B2B · Business-to-Business', 'B2NB · Business-to-non Business'];
+const CTAX = ['FORALL', 'Registered', 'Unregistered', 'SEZ', 'Exempt'];
+const CUST = ['FORALL', 'SG0001 - SG Exports', 'IN0098 - IN Imports', 'AU00355 - Australia Sea Freight Pty Ltd', 'HK00288 - Hongkong Yu Fa International', 'LK09287 - Salota International (Pvt) Ltd'];
+const DOM = ['FORALL', 'Domestic', 'International'];
+const CURS = ['FORALL', 'SGD', 'USD', 'MYR', 'INR', 'THB'];
+// Charge codes and groups from Charge Master (Charge Group: Freight, D&D, Others)
+const CHG = [['Freight', [['OFT', 'Basic Ocean Freight'], ['BAF', 'Bunker Adjustment Factor'], ['LSS', 'Low Sulphur Surcharge'], ['CAF', 'Currency Adjustment Factor'], ['PSS', 'Peak Season Surcharge'], ['EBS', 'Emergency Bunker Surcharge'], ['WRS', 'War Risk Surcharge'], ['THO', 'Origin Terminal Handling'], ['THD', 'Destination Terminal Handling'], ['SEA', 'Seal Fee'], ['ISP', 'ISPS Security Charge'], ['DOC', 'Documentation Fee']]],
+  ['D&D', [['DEM', 'Demurrage'], ['DET', 'Detention'], ['PLG', 'Reefer Plug-in Charge']]],
+  ['Others', [['BLF', 'B/L Amendment Fee'], ['ENS', 'ENS Filing Fee'], ['AMS', 'AMS Filing Fee'], ['MSC', 'Miscellaneous Charge']]]];
+const ALLC = CHG.reduce((a, g) => a.concat(g[1].map((c) => c[0])), []);
+const R = (o) => Object.assign({ cc: 'SG', port: 'FORALL', pol: 'FORALL', pod: 'FORALL', dom: 'FORALL', ccat: 'FORALL', ctax: 'FORALL', cust: 'FORALL', mode: 'forall', sel: [], exc: [], cur: 'FORALL', rate: '0', from: '2026-01-01' }, o);
+const TX_SEED = [
+  { id: 't1', cc: 'SG', city: 'Singapore', port: 'Tanjong Pagar', cat: 'Standard (Percentage)', type: 'GST', code: 'SG-GST9', name: '9 % Singapore Tax', gfs: 'SG_GST_9', gfsName: '9% Singapore Tax', acct: '220150', active: true,
+    rates: [{ pct: '9', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'SG_GST_9' }, { pct: '5', amt: '0', from: '2025-01-01', to: '2025-12-31', act: false, gfs: 'SG_GST_9' }],
+    rules: [R({ cc: 'SG', ccat: 'B2B · Business-to-Business', ctax: 'Registered', cust: 'SG0001 - SG Exports', dom: 'Domestic', mode: 'forall', exc: ['THO', 'DOC'], rate: '9' }),
+      R({ cc: 'SG', port: 'Tanjong Pagar', pol: 'SGSIN', ccat: 'B2NB · Business-to-non Business', ctax: 'Unregistered', dom: 'Domestic', mode: 'choose', sel: ['THO', 'SEA', 'ISP', 'DOC'], cur: 'SGD', rate: '9' })] },
+  { id: 't2', cc: 'SG', city: 'Singapore', port: 'Tuas Port', cat: 'Standard (Percentage)', type: 'GST', code: 'SG-GST5', name: '5 % Singapore Tax', gfs: 'SG_GST_9', gfsName: '9% Singapore Tax', acct: '220150', active: false,
+    rates: [{ pct: '5', amt: '0', from: '2025-01-01', to: '2025-12-31', act: false, gfs: 'SG_GST_9' }], rules: [] },
+  { id: 't3', cc: 'SG', city: 'Singapore', port: 'FORALL', cat: 'Zero Rated (Percentage)', type: 'GST', code: 'SG-GST0', name: '0 % Zero-rated (International)', gfs: 'SG_GST_0', gfsName: '0% Singapore Zero-rated', acct: '220150', active: true,
+    rates: [{ pct: '0', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'SG_GST_0' }],
+    rules: [R({ cc: 'SG', dom: 'International', mode: 'choose', sel: ['OFT', 'BAF', 'LSS', 'CAF', 'PSS', 'EBS', 'WRS', 'THD'], rate: '0' })] },
+  { id: 't4', cc: 'MY', city: 'Port Klang', port: 'Port Klang', cat: 'Standard (Percentage)', type: 'SST', code: 'MY-SST6', name: '6 % Service Tax', gfs: 'MY_SST_6', gfsName: '6% Malaysia Service Tax', acct: '220210', active: true,
+    rates: [{ pct: '6', amt: '0', from: '2024-03-01', to: '', act: true, gfs: 'MY_SST_6' }],
+    rules: [R({ cc: 'MY', port: 'Port Klang', pol: 'MYPKG', dom: 'Domestic', ccat: 'B2B · Business-to-Business', mode: 'choose', sel: ['THO', 'DOC', 'DEM', 'DET'], cur: 'MYR', rate: '6' })] },
+  { id: 't5', cc: 'IN', city: 'Mumbai', port: 'Nhava Sheva', cat: 'Standard (Percentage)', type: 'IGST', code: 'IN-IGST18', name: '18 % IGST (inter-state)', gfs: 'IN_IGST_18', gfsName: '18% India IGST', acct: '220310', active: true,
+    rates: [{ pct: '18', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'IN_IGST_18' }],
+    rules: [R({ cc: 'IN', port: 'Nhava Sheva', ccat: 'B2B · Business-to-Business', ctax: 'Registered', dom: 'International', mode: 'forall', exc: ['DEM', 'DET'], cur: 'FORALL', rate: '18' })] },
+  { id: 't6', cc: 'IN', city: 'Mumbai', port: 'Nhava Sheva', cat: 'Zero Rated (Percentage)', type: 'GST', code: 'IN-GST0', name: '0 % GST (SEZ)', gfs: 'IN_GST_0', gfsName: '0% India GST SEZ', acct: '220310', active: true,
+    rates: [{ pct: '0', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'IN_GST_0' }],
+    rules: [R({ cc: 'IN', ccat: 'B2B · Business-to-Business', ctax: 'SEZ', cust: 'IN0098 - IN Imports', mode: 'choose', sel: ['OFT', 'THD', 'DOC'], rate: '0' })] },
+  { id: 't7', cc: 'TH', city: 'Laem Chabang', port: 'Laem Chabang', cat: 'Standard (Percentage)', type: 'VAT', code: 'TH-VAT7', name: '7 % Thailand VAT', gfs: 'TH_VAT_7', gfsName: '7% Thailand VAT', acct: '220410', active: true,
+    rates: [{ pct: '7', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'TH_VAT_7' }],
+    rules: [R({ cc: 'TH', port: 'Laem Chabang', pol: 'THLCH', dom: 'Domestic', mode: 'forall', exc: ['OFT'], cur: 'THB', rate: '7' })] },
+  { id: 't8', cc: 'TH', city: 'Bangkok', port: 'Bangkok', cat: 'Withholding (Percentage)', type: 'WHT', code: 'TH-WHT1', name: '1 % Withholding Tax (transport)', gfs: 'TH_WHT_1', gfsName: '1% Thailand WHT', acct: '220420', active: true,
+    rates: [{ pct: '1', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'TH_WHT_1' }],
+    rules: [R({ cc: 'TH', ccat: 'B2B · Business-to-Business', ctax: 'Registered', mode: 'choose', sel: ['OFT', 'BAF', 'LSS'], cur: 'FORALL', rate: '1' })] }
+];
+const ctyT = (cc) => { if (cc === 'FORALL') return 'FORALL'; const c = CTY.find((x) => x[0] === cc); return c ? c[0] + ' | ' + c[1] : cc; };
+const dmy = (d) => { if (!d) return '—'; const p = String(d).split('-'); if (p.length !== 3) return d; return p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; };
+const curFrom = (t) => { const r = (t.rates || []).filter((x) => x.act).sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0] || (t.rates || [])[0]; return r ? r.from : ''; };
+const chgText = (r) => r.mode === 'forall' ? 'FORALL' + (r.exc.length ? ' except ' + r.exc.join(', ') : '') : (r.sel.length ? r.sel.join(', ') : '—');
+const EMPTY_Q = { cc: '', city: '', port: '', cat: '', type: '', code: '', on: '', gfs: '', gfsName: '' };
+const SIZES = ['10', '25', '50'];
+const COLS = [['cty', 'Country Code | Country Name'], ['city', 'City'], ['port', 'Port'], ['cat', 'Tax Category'], ['type', 'Tax Type'], ['from', 'Effective From'], ['gfs', 'GFS Tax Code'], ['gfsName', 'GFS Tax Name'], ['st', 'Status']];
+
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { q: '', f: {}, fs: '', sel: 'G1', op: { s0: true, s1: true } };
+    let D = null; try { D = JSON.parse(localStorage.getItem(TX_KEY) || 'null'); } catch (e) {}
+    this.state = { D: D || TX_SEED, q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]), colsDraft: null, colsQ: '', det: null, rf: null, conf: null };
   }
   renderVals() {
-    const s = this.state;
-    const D = {"recs": [{"id": "G1", "title": "GST PAYABLE", "v": {"code": "G1", "sd": "GST PAYABLE", "ld": "GST PAYABLE", "cur": "AUD-AUD DOLLARS", "pct": "10.00", "type": "Zero", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/06/2022", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "30300008", "outL": "30300008", "miscL": "30300008", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "G1", "chg": "OFT · Inbound tax 2, Outbound tax 2", "st": "Active"}, "t": [], "audit": [["Created", "AUAT", "30/01/2023 16:02:30"], ["Updated", "AMSADMIN", "27/03/2023 14:17:52"]]}, {"id": "G2", "title": "GST FREE FOR EXPORT", "v": {"code": "G2", "sd": "GST FREE FOR EXPORT", "ld": "GST FREE FOR EXPORT", "cur": "AUD-AUD DOLLARS", "pct": "0.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/06/2022", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "—", "chg": "OFT · Outbound tax 1", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "G3", "title": "GST FREE FOR IMPORT", "v": {"code": "G3", "sd": "GST FREE FOR IMPORT", "ld": "GST FREE FOR IMPORT", "cur": "AUD-AUD DOLLARS", "pct": "0.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/06/2022", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "—", "chg": "OFT · Inbound tax 1", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "SG-SR-9", "title": "GST STANDARD-RATED 9%", "v": {"code": "SG-SR-9", "sd": "GST 9%", "ld": "GST STANDARD-RATED 9%", "cur": "SGD-SINGAPORE DOLLARS", "pct": "9.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/01/2024", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-SG-SR9", "chg": "THC-O · —, DOC · —, DEM · —", "st": "Active"}, "t": [["SGSIN", "Singapore"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"], ["Updated · Tax Percentage 8.00 → 9.00", "Wei Ling Tan", "15/12/2023 10:00:00"]]}, {"id": "SG-SR-8", "title": "GST STANDARD-RATED 8%", "v": {"code": "SG-SR-8", "sd": "GST 8%", "ld": "GST STANDARD-RATED 8%", "cur": "SGD-SINGAPORE DOLLARS", "pct": "8.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/01/2023", "exp": "31/12/2023", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-SG-SR8", "chg": "None", "st": "Expired"}, "t": [["SGSIN", "Singapore"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"], ["Updated · Expiry Date set to 31/12/2023", "Wei Ling Tan", "15/12/2023 10:02:00"]]}, {"id": "ZR-INTL", "title": "GST ZERO-RATED INTERNATIONAL", "v": {"code": "ZR-INTL", "sd": "GST 0% INTL", "ld": "GST ZERO-RATED INTERNATIONAL", "cur": "SGD-SINGAPORE DOLLARS", "pct": "0.00", "type": "Zero", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/01/2020", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-SG-ZR", "chg": "OFT · —, BAF · —", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "MY-SST-8", "title": "SALES AND SERVICE TAX 8%", "v": {"code": "MY-SST-8", "sd": "SST 8%", "ld": "SALES AND SERVICE TAX 8%", "cur": "MYR-MALAYSIAN RINGGIT", "pct": "8.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/03/2024", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-MY-ST8", "chg": "THC-O · —, DOC · —, DET · —", "st": "Active"}, "t": [["MYPKG", "Port Klang"], ["MYPEN", "Penang"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"], ["Updated · Tax Percentage 6.00 → 8.00", "Aisyah Rahman", "20/02/2024 09:30:00"]]}, {"id": "MY-SST-EX", "title": "SALES AND SERVICE TAX EXEMPT", "v": {"code": "MY-SST-EX", "sd": "SST EXEMPT", "ld": "SALES AND SERVICE TAX EXEMPT", "cur": "MYR-MALAYSIAN RINGGIT", "pct": "0.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/03/2024", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-MY-STX", "chg": "None", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "IN-GST-18", "title": "INTEGRATED GST 18%", "v": {"code": "IN-GST-18", "sd": "IGST 18%", "ld": "INTEGRATED GST 18%", "cur": "INR-INDIAN RUPEE", "pct": "18.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/07/2017", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-IN-G18", "chg": "THC-D · —, DET · —, DOC · —", "st": "Active"}, "t": [["INNSA", "Nhava Sheva"], ["INMUN", "Mundra"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "IN-WHT-2", "title": "WITHHOLDING TAX 2%", "v": {"code": "IN-WHT-2", "sd": "TDS 2%", "ld": "WITHHOLDING TAX 2%", "cur": "INR-INDIAN RUPEE", "pct": "2.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/04/2024", "exp": "—", "wh": "Yes", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-IN-W2", "chg": "OFT · —", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "CN-VAT-6", "title": "VALUE ADDED TAX 6%", "v": {"code": "CN-VAT-6", "sd": "VAT 6%", "ld": "VALUE ADDED TAX 6%", "cur": "CNY-CHINESE YUAN", "pct": "6.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/04/2019", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-CN-V6", "chg": "None", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "TH-VAT-7", "title": "VALUE ADDED TAX 7%", "v": {"code": "TH-VAT-7", "sd": "VAT 7%", "ld": "VALUE ADDED TAX 7%", "cur": "THB-THAI BAHT", "pct": "7.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/10/2024", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-TH-V7", "chg": "THC-O · —, SEAL · —", "st": "Active"}, "t": [["THLCH", "Laem Chabang"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "TH-WHT-1", "title": "WITHHOLDING TAX 1%", "v": {"code": "TH-WHT-1", "sd": "WHT 1%", "ld": "WITHHOLDING TAX 1%", "cur": "THB-THAI BAHT", "pct": "1.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/01/2023", "exp": "—", "wh": "Yes", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-TH-W1", "chg": "None", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "AE-VAT-5", "title": "VALUE ADDED TAX 5%", "v": {"code": "AE-VAT-5", "sd": "VAT 5%", "ld": "VALUE ADDED TAX 5%", "cur": "AED-UAE DIRHAM", "pct": "5.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/01/2018", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-AE-V5", "chg": "None", "st": "Active"}, "t": [["AEJEA", "Jebel Ali"]], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, {"id": "KE-VAT-16", "title": "VALUE ADDED TAX 16%", "v": {"code": "KE-VAT-16", "sd": "VAT 16%", "ld": "VALUE ADDED TAX 16%", "cur": "KES-KENYAN SHILLING", "pct": "16.00", "type": "—", "lvl": "Detail", "ord": "—", "tot": "—", "min": "0.000", "max": "1000000.000", "rnd": "2", "eff": "01/07/2023", "exp": "—", "wh": "No", "taxable": "No", "base": "No", "coastal": "No", "ischg": "No", "inL": "—", "outL": "—", "miscL": "—", "inGL": "—", "outGL": "—", "miscGL": "—", "gfs": "GFS-KE-V16", "chg": "None", "st": "Active"}, "t": [], "audit": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}], "labels": {"code": "Tax Code", "sd": "Tax Short Description", "ld": "Tax Long Description", "cur": "Tax Currency", "pct": "Tax Percentage", "type": "Tax Type", "lvl": "Tax Level", "ord": "Tax Order", "tot": "Tax on Tax", "min": "Minimum Tax", "max": "Maximum Tax", "rnd": "Tax Rounding Decimal", "eff": "Effective Date", "exp": "Expiry Date", "wh": "With Hold", "taxable": "This Tax is Taxable", "base": "Tax Base", "coastal": "Coastal", "ischg": "IsCharge", "inL": "Inbound Ledger", "outL": "Outbound Ledger", "miscL": "Misc Ledger", "inGL": "Inbound GL", "outGL": "Outbound GL", "miscGL": "Misc GL", "gfs": "GFS Tax Code", "chg": "Attracted by charge codes", "st": "Status"}, "mono": ["code", "pct", "min", "max", "rnd", "ord", "inL", "outL", "miscL", "inGL", "outGL", "miscGL", "gfs", "eff", "exp"], "status": "st", "smap": {"Active": ["background:var(--okbg);color:var(--ok)", "var(--okbar)"], "Expired": ["background:var(--neutral);color:var(--muted2)", "var(--muted4)"]}, "group": "cur", "groupLabel": "Tax Currency", "groupNames": {"AUD-AUD DOLLARS": "AUD-AUD DOLLARS", "SGD-SINGAPORE DOLLARS": "SGD-SINGAPORE DOLLARS", "MYR-MALAYSIAN RINGGIT": "MYR-MALAYSIAN RINGGIT", "INR-INDIAN RUPEE": "INR-INDIAN RUPEE", "CNY-CHINESE YUAN": "CNY-CHINESE YUAN", "THB-THAI BAHT": "THB-THAI BAHT", "AED-UAE DIRHAM": "AED-UAE DIRHAM", "KES-KENYAN SHILLING": "KES-KENYAN SHILLING", "USD-US DOLLARS": "USD-US DOLLARS"}, "filters": ["cur", "type", "wh"], "colsA": ["code", "sd", "pct", "cur", "type", "eff", "exp", "gfs", "st"], "colsB": ["code", "sd", "ld", "pct", "cur", "type", "lvl", "wh", "eff", "exp", "inL", "gfs"], "facts": ["pct", "cur", "type", "eff", "gfs"], "sections": [["Tax code", ["code", "sd", "ld", "cur", "pct", "type", "lvl"]], ["Calculation", ["ord", "tot", "min", "max", "rnd", "wh", "taxable", "base", "coastal", "ischg"]], ["Validity", ["eff", "exp"]], ["Ledgers, GL & GFS", ["inL", "outL", "miscL", "inGL", "outGL", "miscGL", "gfs"]], ["Charge codes", ["chg"]]], "table": ["Applies to only these Ports", ["Port code", "Port name"]], "noun": "tax code", "nouns": "tax codes"};
-    const lab = (k) => D.labels[k] || k;
-    const isMono = (k) => D.mono.indexOf(k) >= 0;
-    const gName = (g) => D.groupNames[g] || g;
-    const stOf = (r) => { const x = D.smap[r.v[D.status]] || ['background:var(--neutral);color:var(--muted2)', 'var(--muted4)']; return { t: r.v[D.status], chip: x[0], dot: x[1] }; };
-    const q = (s.q || '').trim().toLowerCase();
-    const list = D.recs.filter((r) => (!q || (r.title + ' ' + Object.values(r.v).join(' ')).toLowerCase().indexOf(q) >= 0) && D.filters.every((k) => !s.f[k] || r.v[k] === s.f[k]) && (!s.fs || r.v[D.status] === s.fs));
-    const opts = (k) => D.recs.map((r) => r.v[k]).filter((v, i, a) => a.indexOf(v) === i).sort();
-    const fsel = D.filters.map((k) => ({ k, label: lab(k) + ': All', aria: lab(k), val: s.f[k] || '', opts: opts(k).map((o) => ({ v: o, t: D.groupNames[o] && k === D.group ? D.groupNames[o] : o })), on: (e) => this.setState({ f: Object.assign({}, s.f, { [k]: e.target.value }) }) }));
-    const filtered = !!(s.q || s.fs || D.filters.some((k) => s.f[k]));
-    const cell = (r, k) => { if (k === D.status) { const st = stOf(r); return { v: st.t, cls: '', st: '', dot: st.dot, isSt: true }; }
-      return { v: r.v[k], cls: isMono(k) ? 'mono' : '', st: k === 'code' ? 'color:var(--accent);font-weight:500' : (r.v[k] === 'Not mapped' || r.v[k] === 'None' || r.v[k] === 'Not applicable' ? 'color:var(--muted4)' : ''), dot: '', isSt: false }; };
-    const kvOf = (r, keys) => keys.map((k) => ({ l: lab(k), v: r.v[k], st: isMono(k) ? 'font-family:var(--mono,ui-monospace,monospace)' : '' }));
-    const auditOf = (r) => r.audit.slice().reverse().map((a) => ({ a: a[0], b: a[1], c: a[2] }));
-    const tblOf = (r) => r.t.map((x) => ({ a: x[0], b: x[1] }));
-    const base = { q: s.q, onQ: (e) => this.setState({ q: e.target.value }), fsel, filtered, clear: () => this.setState({ q: '', f: {}, fs: '' }), empty: list.length === 0,
-      countText: list.length + ' of ' + D.recs.length + ' ' + D.nouns, hasTbl: !!D.table, tblTitle: D.table ? D.table[0] : '', tblH1: D.table ? D.table[1][0] : '', tblH2: D.table ? D.table[1][1] : '' };
-    const r = list.find((x) => x.id === s.sel) || list[0] || D.recs[0];
-    const rst = stOf(r);
-    const head = { code: r.v.code, title: r.title, st: rst.t, chip: rst.chip, sub: D.groupLabel + ': ' + gName(r.v[D.group]) };
-    const segs = [['', 'All']].concat(Object.keys(D.smap).map((k) => [k, k.replace('Pending approval', 'Pending')])).map(([k, label]) => { const on = (s.fs || '') === k; return { label, on: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', fg: on ? 'var(--accent)' : 'var(--muted)', sh: on ? '0 1px 2px rgba(22,26,33,.12)' : 'none', pick: () => this.setState({ fs: k }) }; });
-    const COLS = D.colsA;
-    const rows = list.map((x) => ({ on: x.id === r.id ? 'true' : 'false', pick: () => this.setState({ sel: x.id }), cells: COLS.map((k) => Object.assign(cell(x, k), {})).map((c) => Object.assign(c, { notSt: !c.isSt })) }));
-    const heads = COLS.map(lab);
-    const SEC = D.sections.map((x, i) => ['s' + i, x[0], x[1].map((k) => r.v[k]).slice(0, 3).join(' · '), { isKv: true, kv: kvOf(r, x[1]) }]);
-    if (D.table) SEC.push(['tb', D.table[0], r.t.length + ' ' + (r.t.length === 1 ? 'entry' : 'entries'), { isTbl: true, tl: tblOf(r), te: r.t.length === 0 }]);
-    const KS = SEC.map((x) => x[0]);
-    const op = s.op || { s0: true, s1: true };
-    const allOpen = KS.every((k) => op[k]);
-    const secs = SEC.map(([k, title, sum, b]) => Object.assign({ title, sum, open: !!op[k], ax: op[k] ? 'true' : 'false', rot: op[k] ? '180deg' : '0deg', isKv: false, isTbl: false, isAud: false, kv: [], tl: [], te: false, al: [],
-      tg: () => this.setState({ op: Object.assign({}, op, { [k]: !op[k] }) }) }, b));
-    return Object.assign(base, { rows, heads, h: head, secs, allL: allOpen ? 'Collapse all' : 'Expand all', allT: () => { const n = {}; KS.forEach((k) => { n[k] = !allOpen; }); this.setState({ op: n }); } });
-  }
-}
-const KIT_M = {"key": "TaxSetup", "noun": "tax code", "newLabel": "New tax code", "copyLabel": "Copy as new tax code", "danger": "delete", "readonly": false, "def_": "G1", "opts": {"Tax Currency": ["AUD-AUD DOLLARS", "SGD-SINGAPORE DOLLARS", "MYR-MALAYSIAN RINGGIT", "INR-INDIAN RUPEE", "CNY-CHINESE YUAN", "THB-THAI BAHT", "AED-UAE DIRHAM", "KES-KENYAN SHILLING"], "With Hold": ["No", "Yes"], "This Tax is Taxable": ["No", "Yes"], "Tax Base": ["No", "Yes"], "Coastal": ["No", "Yes"], "IsCharge": ["No", "Yes"], "Tax Rounding Decimal": ["0", "1", "2", "3"], "Tax Level": ["Detail"]}, "recs": [{"id": "G1", "code": "G1", "title": "GST PAYABLE", "st": "Active", "secs": [["Tax code", [["Tax Code", "G1"], ["Tax Short Description", "GST PAYABLE"], ["Tax Long Description", "GST PAYABLE"], ["Tax Currency", "AUD-AUD DOLLARS"], ["Tax Percentage", "10.00"], ["Tax Type", "Zero"], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/06/2022"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", "30300008"], ["Outbound Ledger", "30300008"], ["Misc Ledger", "30300008"], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "G1"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Updated", "AMSADMIN", "27/03/2023 14:17:52"], ["Created", "AUAT", "30/01/2023 16:02:30"]]}, "nContracts": 0}, {"id": "G2", "code": "G2", "title": "GST FREE FOR EXPORT", "st": "Active", "secs": [["Tax code", [["Tax Code", "G2"], ["Tax Short Description", "GST FREE FOR EXPORT"], ["Tax Long Description", "GST FREE FOR EXPORT"], ["Tax Currency", "AUD-AUD DOLLARS"], ["Tax Percentage", "0.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/06/2022"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", ""]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "G3", "code": "G3", "title": "GST FREE FOR IMPORT", "st": "Active", "secs": [["Tax code", [["Tax Code", "G3"], ["Tax Short Description", "GST FREE FOR IMPORT"], ["Tax Long Description", "GST FREE FOR IMPORT"], ["Tax Currency", "AUD-AUD DOLLARS"], ["Tax Percentage", "0.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/06/2022"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", ""]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "SG-SR-9", "code": "SG-SR-9", "title": "GST STANDARD-RATED 9%", "st": "Active", "secs": [["Tax code", [["Tax Code", "SG-SR-9"], ["Tax Short Description", "GST 9%"], ["Tax Long Description", "GST STANDARD-RATED 9%"], ["Tax Currency", "SGD-SINGAPORE DOLLARS"], ["Tax Percentage", "9.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/01/2024"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-SG-SR9"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Updated · Tax Percentage 8.00 → 9.00", "Wei Ling Tan", "15/12/2023 10:00:00"], ["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "SG-SR-8", "code": "SG-SR-8", "title": "GST STANDARD-RATED 8%", "st": "Expired", "secs": [["Tax code", [["Tax Code", "SG-SR-8"], ["Tax Short Description", "GST 8%"], ["Tax Long Description", "GST STANDARD-RATED 8%"], ["Tax Currency", "SGD-SINGAPORE DOLLARS"], ["Tax Percentage", "8.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/01/2023"], ["Expiry Date", "31/12/2023"]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-SG-SR8"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Updated · Expiry Date set to 31/12/2023", "Wei Ling Tan", "15/12/2023 10:02:00"], ["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "ZR-INTL", "code": "ZR-INTL", "title": "GST ZERO-RATED INTERNATIONAL", "st": "Active", "secs": [["Tax code", [["Tax Code", "ZR-INTL"], ["Tax Short Description", "GST 0% INTL"], ["Tax Long Description", "GST ZERO-RATED INTERNATIONAL"], ["Tax Currency", "SGD-SINGAPORE DOLLARS"], ["Tax Percentage", "0.00"], ["Tax Type", "Zero"], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/01/2020"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-SG-ZR"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "MY-SST-8", "code": "MY-SST-8", "title": "SALES AND SERVICE TAX 8%", "st": "Active", "secs": [["Tax code", [["Tax Code", "MY-SST-8"], ["Tax Short Description", "SST 8%"], ["Tax Long Description", "SALES AND SERVICE TAX 8%"], ["Tax Currency", "MYR-MALAYSIAN RINGGIT"], ["Tax Percentage", "8.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/03/2024"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-MY-ST8"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Updated · Tax Percentage 6.00 → 8.00", "Aisyah Rahman", "20/02/2024 09:30:00"], ["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "MY-SST-EX", "code": "MY-SST-EX", "title": "SALES AND SERVICE TAX EXEMPT", "st": "Active", "secs": [["Tax code", [["Tax Code", "MY-SST-EX"], ["Tax Short Description", "SST EXEMPT"], ["Tax Long Description", "SALES AND SERVICE TAX EXEMPT"], ["Tax Currency", "MYR-MALAYSIAN RINGGIT"], ["Tax Percentage", "0.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/03/2024"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-MY-STX"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "IN-GST-18", "code": "IN-GST-18", "title": "INTEGRATED GST 18%", "st": "Active", "secs": [["Tax code", [["Tax Code", "IN-GST-18"], ["Tax Short Description", "IGST 18%"], ["Tax Long Description", "INTEGRATED GST 18%"], ["Tax Currency", "INR-INDIAN RUPEE"], ["Tax Percentage", "18.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/07/2017"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-IN-G18"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "IN-WHT-2", "code": "IN-WHT-2", "title": "WITHHOLDING TAX 2%", "st": "Active", "secs": [["Tax code", [["Tax Code", "IN-WHT-2"], ["Tax Short Description", "TDS 2%"], ["Tax Long Description", "WITHHOLDING TAX 2%"], ["Tax Currency", "INR-INDIAN RUPEE"], ["Tax Percentage", "2.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "Yes"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/04/2024"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-IN-W2"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "CN-VAT-6", "code": "CN-VAT-6", "title": "VALUE ADDED TAX 6%", "st": "Active", "secs": [["Tax code", [["Tax Code", "CN-VAT-6"], ["Tax Short Description", "VAT 6%"], ["Tax Long Description", "VALUE ADDED TAX 6%"], ["Tax Currency", "CNY-CHINESE YUAN"], ["Tax Percentage", "6.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/04/2019"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-CN-V6"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "TH-VAT-7", "code": "TH-VAT-7", "title": "VALUE ADDED TAX 7%", "st": "Active", "secs": [["Tax code", [["Tax Code", "TH-VAT-7"], ["Tax Short Description", "VAT 7%"], ["Tax Long Description", "VALUE ADDED TAX 7%"], ["Tax Currency", "THB-THAI BAHT"], ["Tax Percentage", "7.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/10/2024"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-TH-V7"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "TH-WHT-1", "code": "TH-WHT-1", "title": "WITHHOLDING TAX 1%", "st": "Active", "secs": [["Tax code", [["Tax Code", "TH-WHT-1"], ["Tax Short Description", "WHT 1%"], ["Tax Long Description", "WITHHOLDING TAX 1%"], ["Tax Currency", "THB-THAI BAHT"], ["Tax Percentage", "1.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "Yes"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/01/2023"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-TH-W1"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "AE-VAT-5", "code": "AE-VAT-5", "title": "VALUE ADDED TAX 5%", "st": "Active", "secs": [["Tax code", [["Tax Code", "AE-VAT-5"], ["Tax Short Description", "VAT 5%"], ["Tax Long Description", "VALUE ADDED TAX 5%"], ["Tax Currency", "AED-UAE DIRHAM"], ["Tax Percentage", "5.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/01/2018"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-AE-V5"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}, {"id": "KE-VAT-16", "code": "KE-VAT-16", "title": "VALUE ADDED TAX 16%", "st": "Active", "secs": [["Tax code", [["Tax Code", "KE-VAT-16"], ["Tax Short Description", "VAT 16%"], ["Tax Long Description", "VALUE ADDED TAX 16%"], ["Tax Currency", "KES-KENYAN SHILLING"], ["Tax Percentage", "16.00"], ["Tax Type", ""], ["Tax Level", "Detail"]]], ["Calculation", [["Tax Order", ""], ["Tax on Tax", ""], ["Minimum Tax", "0.000"], ["Maximum Tax", "1000000.000"], ["Tax Rounding Decimal", "2"], ["With Hold", "No"], ["This Tax is Taxable", "No"], ["Tax Base", "No"], ["Coastal", "No"], ["IsCharge", "No"]]], ["Validity", [["Effective Date", "01/07/2023"], ["Expiry Date", ""]]], ["Ledgers, GL & GFS", [["Inbound Ledger", ""], ["Outbound Ledger", ""], ["Misc Ledger", ""], ["Inbound GL", ""], ["Outbound GL", ""], ["Misc GL", ""], ["GFS Tax Code", "GFS-KE-V16"]]]], "hist": {"title": "Audit trail", "cols": ["Change", "By", "Date & time"], "rows": [["Created from master-data migration", "System · Migration", "02/01/2026 06:00:00"]]}, "nContracts": 0}], "contracts": {}};
+    const s = this.state, D = s.D, set = (o) => this.setState(o);
+    const save = (d, extra) => { try { localStorage.setItem(TX_KEY, JSON.stringify(d)); } catch (e) {} set(Object.assign({ D: d }, extra || {})); };
+    const opt = (arr, blank) => (blank ? [{ v: '', l: blank }] : []).concat(arr.map((x) => Array.isArray(x) ? { v: x[0], l: x[1] } : { v: x, l: x }));
+    let fid = 0;
+    const F = (label, val, on, o) => Object.assign({ id: 'txf' + (++fid), label, val: val == null ? '' : val, on: on || (() => {}), span: '', req: false, isText: false, isDate: false, isSel: false, isYN: false, ro: false, hasErr: false, err: '', bad: 'false', bst: '', opts: [] }, o || {});
+    const T = (l, v, on, o) => F(l, v, on, Object.assign({ isText: true }, o));
+    const S = (l, v, on, opts, o) => F(l, v, on, Object.assign({ isSel: true, opts }, o));
+    const Dt = (l, v, on, o) => F(l, v, on, Object.assign({ isDate: true }, o));
+    const bad = (f, msg) => Object.assign(f, { hasErr: true, err: msg, bad: 'true', bst: 'border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)' });
 
-function KIT_VALS(self, s, v) {
-  const M = KIT_M, k = s.__k || null;
-  const set = (o) => self.setState(o);
-  const close = () => set({ __k: null });
-  try { window.__kitClose = close; if (!window.__kitEsc) { window.__kitEsc = 1; window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && window.__kitClose) window.__kitClose(); }); } } catch (e) {}
-  const isCust = M.key === 'CustomerMaster';
-  const LS = 'girs.cust.v1';
-  const load = () => { let x = {}; try { x = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {} ['add', 'del'].forEach((n) => { x[n] = x[n] || []; }); ['groups', 'gedit', 'edit'].forEach((n) => { x[n] = x[n] || {}; }); return x; };
-  const store = (x) => { try { localStorage.setItem(LS, JSON.stringify(x)); } catch (e) {} };
-  const toast = (t) => set({ __toast: t });
-  const reqNo = () => 'REQ-' + String(Date.now()).slice(-6);
-  const CM = isCust ? KIT_CM() : null;
+    // ---- Search Criteria (sheet: Tax Config. › Search Tax)
+    const q = s.q, qa = s.qa, setQ = (k) => (e) => set({ q: Object.assign({}, q, { [k]: e.target.value }, k === 'cc' ? { city: '', port: '' } : {}) });
+    const crit = { fields: [
+      S('Country Code | Country Name', q.cc, setQ('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'All')),
+      S('City', q.city, setQ('city'), opt(q.cc ? CITY[q.cc] : [].concat(...Object.values(CITY)), 'All')),
+      S('Port', q.port, setQ('port'), opt(q.cc ? PORTS[q.cc] : [].concat(...Object.values(PORTS)), 'All')),
+      S('Tax Category', q.cat, setQ('cat'), opt(TCAT, 'All')),
+      S('Tax Type', q.type, setQ('type'), opt(TTYPE, 'All')),
+      T('Tax Code', q.code, setQ('code')),
+      Dt('Effective On', q.on, setQ('on')),
+      T('GFS Tax Code', q.gfs, setQ('gfs')),
+      T('GFS Tax Name', q.gfsName, setQ('gfsName'))],
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ qa: Object.assign({}, q), pg: 0 }); },
+      clear: () => set({ q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0 }) };
+    const has = (a, b) => !b || String(a || '').toLowerCase().indexOf(String(b).toLowerCase()) >= 0;
+    const effOn = (t, d) => !d || (t.rates || []).some((r) => r.act && (!r.from || r.from <= d) && (!r.to || r.to >= d));
+    const list = D.filter((t) => (!qa.cc || t.cc === qa.cc) && (!qa.city || t.city === qa.city) && (!qa.port || t.port === qa.port || t.port === 'FORALL') && (!qa.cat || t.cat === qa.cat) && (!qa.type || t.type === qa.type)
+      && has(t.code, qa.code) && has(t.gfs, qa.gfs) && has(t.gfsName, qa.gfsName) && effOn(t, qa.on));
 
-  // ---------------------------------------------------------------- current record
-  let cur = null, cc = null;
-  if (isCust) {
-    cc = CM.C.find((x) => x.id === s.sel) || CM.C.find((x) => x.id === M.def_) || CM.C[0] || null;
-    if (cc) cur = { id: cc.id, code: cc.code, title: cc.name, st: CM.ST[cc.st].t, hist: null, nContracts: M.contracts[cc.code] || 0 };
-  } else {
-    cur = M.recs.find((x) => x.id === s.sel) || M.recs.find((x) => x.id === M.def_) || M.recs[0] || null;
-  }
-  const noun = M.noun, Noun = noun.charAt(0).toUpperCase() + noun.slice(1);
+    // ---- Search Results
+    const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1);
+    const shown = COLS.filter((c) => s.cols.indexOf(c[0]) >= 0);
+    const openDet = (t, ro) => set({ det: { v: JSON.parse(JSON.stringify(t)), ro, tried: false, isNew: false } });
+    const delTax = (t) => set({ conf: { title: 'Delete tax ' + t.code + '?', sub: ctyT(t.cc) + ' · ' + t.port, text: 'The tax, its ' + t.rates.length + ' rate row(s) and ' + t.rules.length + ' charge mapping rule(s) will be removed. Invoices already issued keep the tax they were raised with.',
+      ok: () => save(D.filter((x) => x.id !== t.id), { conf: null, det: null, __toast: 'Tax ' + t.code + ' deleted.' }) } });
+    const cellOf = (t, k) => k === 'st' ? { v: t.active ? 'Active' : 'In-Active', chip: true, plain: false, chipC: 'cm-yn ' + (t.active ? 'y' : 'n'), c: '' }
+      : { v: ({ cty: ctyT(t.cc), city: t.city, port: t.port, cat: t.cat, type: t.type, from: dmy(curFrom(t)), gfs: t.gfs, gfsName: t.gfsName })[k] || '—', chip: false, plain: true, chipC: '', c: k === 'gfs' ? 'mono' : '' };
+    const res = { found: list.length + ' Records', empty: !list.length,
+      cols: [{ l: 'Tax Code', cls: 'c-no' }].concat(shown.map((c) => ({ l: c[1], cls: '' }))).concat([{ l: 'Action', cls: 'c-act' }]),
+      rows: list.slice(pg * size, pg * size + size).map((t) => ({ code: t.code, cls: t.active ? '' : 'cm-off', cells: shown.map((c) => cellOf(t, c[0])),
+        view: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, true); }, upd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, false); },
+        del: (e) => { if (e && e.stopPropagation) e.stopPropagation(); delTax(t); } })),
+      exportXl: () => set({ __toast: 'Export to Excel prepared: ' + list.length + ' tax record(s) with the current criteria.' }),
+      p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: SIZES, onSize: (e) => set({ size: e.target.value, pg: 0 }),
+        pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
+        first: () => set({ pg: 0 }), prev: () => set({ pg: Math.max(0, pg - 1) }), next: () => set({ pg: Math.min(pages - 1, pg + 1) }), last: () => set({ pg: pages - 1 }) } };
 
-  // ---------------------------------------------------------------- history popup + downloads
-  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const H = cur && cur.hist;
-  const hTitle = H ? H.title + ' · ' + cur.code : '';
-  const hFile = H ? (M.key + '-' + cur.code + '-' + H.title).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase() : '';
-  const hDoc = () => '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(hTitle) + '</title><style>body{font-family:"IBM Plex Sans",Arial,sans-serif;font-size:12px;color:var(--ink);margin:28px}h1{font-size:16px;margin:0 0 4px}p{color:var(--muted);margin:0 0 16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--sub)}</style></head><body><h1>' + esc(hTitle) + '</h1><p>' + esc(cur.title) + ' · exported ' + esc(new Date().toLocaleString()) + '</p><table><thead><tr>' + H.cols.map((c) => '<th>' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' + H.rows.map((r) => '<tr>' + r.map((c) => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></body></html>';
-  const dl = (ext, mime, data, label) => { try { const b = new Blob([data], { type: mime }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = hFile + '.' + ext; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast(H.title + ' for ' + cur.code + ' downloaded as ' + label + '.'); } catch (e) { toast('Download is not available in this preview.'); } };
-  const printDoc = (label) => { let w = null; try { w = window.open('', '_blank'); } catch (e) {} if (!w) { toast('Allow pop-ups for this site to ' + label + '.'); return; } w.document.write(hDoc()); w.document.close(); w.focus(); setTimeout(() => { try { w.print(); } catch (e) {} }, 300); };
-  const hist = H ? { title: hTitle, sub: cur.title, cols: H.cols, rows: H.rows, count: H.rows.length + (H.rows.length === 1 ? ' entry' : ' entries') + ' · newest first',
-    csv: () => dl('csv', 'text/csv;charset=utf-8', '﻿' + [H.cols].concat(H.rows).map((r) => r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\r\n'), 'CSV'),
-    xls: () => dl('xls', 'application/vnd.ms-excel', hDoc(), 'Excel'),
-    pdf: () => printDoc('save as PDF'), print: () => printDoc('print') } : null;
+    // ---- Columns menu (same behaviour as Charge Master)
+    const draft = s.colsDraft || s.cols, cq = (s.colsQ || '').toLowerCase();
+    const cl = COLS.filter((c) => !cq || c[1].toLowerCase().indexOf(cq) >= 0);
+    const cols = { open: !!s.colsDraft, openA: s.colsDraft ? 'true' : 'false', n: (s.cols.length + 1) + ' of ' + (COLS.length + 1), dn: (draft.length + 1) + ' of ' + (COLS.length + 1) + ' shown',
+      toggle: () => set({ colsDraft: s.colsDraft ? null : s.cols.slice(), colsQ: '' }), cancel: () => set({ colsDraft: null }), done: () => set({ cols: draft.length ? draft : s.cols, colsDraft: null }),
+      q: s.colsQ, onQ: (e) => set({ colsQ: e.target.value }), hasQ: !!cq, clrQ: () => set({ colsQ: '' }), noQ: !cq, none: !cl.length,
+      all: draft.length === COLS.length, allFlip: (e) => set({ colsDraft: e.target.checked ? COLS.map((c) => c[0]) : [] }),
+      isDef: draft.length === COLS.length, reset: () => set({ colsDraft: COLS.map((c) => c[0]) }),
+      list: [{ label: 'Tax Code', tip: 'Always shown', on: true, lock: true, flip: () => {} }].filter(() => !cq).concat(cl.map((c) => ({ label: c[1], tip: c[1], on: draft.indexOf(c[0]) >= 0, lock: false,
+        flip: (e) => set({ colsDraft: COLS.map((x) => x[0]).filter((k) => k === c[0] ? e.target.checked : draft.indexOf(k) >= 0) }) }))) };
 
-  // ---------------------------------------------------------------- forms
-  const SYS = /status|^Version$|^Approval|^LMS CMD reference$/i;
-  const genSecs = (rec) => { const seen = {}; return rec.secs.map(([t, kv]) => [t, kv.filter(([l, val]) => { if (seen[l] || /^\[/.test(val) || SYS.test(l)) return false; seen[l] = 1; return true; })]).filter((x) => x[1].length); };
-  const allCodes = isCust ? CM.C.map((x) => x.code.toUpperCase()) : M.recs.map((x) => x.code.toUpperCase());
-  const PFX = { SG: 'SG-1', MY: 'MY-2', IN: 'IN-3', CN: 'CN-4', TH: 'TH-5' };
-  const suggest = (ctry) => { if (!ctry) return ''; const p = ctry + '-'; const nums = CM.C.filter((x) => x.code.indexOf(p) === 0).map((x) => +x.code.slice(3)).filter((n) => !isNaN(n));
-    const base = nums.length ? Math.max.apply(null, nums) + 1 : +(PFX[ctry] ? PFX[ctry].slice(3) + '00001' : '100001'); return p + String(base).padStart(6, '0'); };
-  const nextRef = () => { const n = CM.C.map((x) => +String(x.ref).replace(/\D/g, '')).filter((x) => !isNaN(x)); return 'CMD-' + String((n.length ? Math.max.apply(null, n) : 70000) + 137).padStart(7, '0'); };
-  const gOf = (gid) => CM.G[gid] || {};
-
-  const custVals = (c, mode) => { const g = c ? gOf(c.g) : {};
-    if (!c) return { ctry: '', code: '', auto: true, name: '', g: '', gname: '', legal: '', tax: '', terms: '', arr: 'Default', json: 'PDF, JSON', email: '', addr: '', st: 'ok' };
-    const base = { g: c.g, gname: '', legal: g.legal, tax: g.tax, terms: g.terms, arr: g.arr, json: (g.json != null ? g.json : c.g !== 'gC') ? 'PDF, JSON' : 'PDF', st: c.st };
-    if (mode === 'copy') return Object.assign(base, { ctry: '', code: '', auto: true, name: c.name.replace(/ \([A-Z]{2}\)$/, ''), email: '', addr: '' });
-    return Object.assign(base, { ctry: c.ctry, code: c.code, auto: false, name: c.name, email: c.email, addr: c.addr }); };
-
-  const open = (mode) => {
-    if (isCust) set({ __k: { m: 'form', mode, vals: custVals(mode === 'new' ? null : cc, mode), tried: false } });
-    else { const vals = {}; if (mode !== 'new') genSecs(cur).forEach(([, kv]) => kv.forEach(([l, val]) => { vals[l] = val; }));
-      if (mode === 'copy') { const f = genSecs(cur)[0][1][0][0]; vals[f] = ''; }
-      set({ __k: { m: 'form', mode, vals, tried: false, orig: Object.assign({}, vals) } }); }
-  };
-
-  const custValidate = (V, mode) => { const e = {};
-    const req = (key, msg) => { if (!String(V[key] || '').trim()) e[key] = msg || 'Required'; };
-    if (mode !== 'edit') {
-      req('ctry', 'Select a country'); req('code');
-      const code = String(V.code || '').trim().toUpperCase();
-      if (code && !/^[A-Z]{2}-\d{6}$/.test(code)) e.code = 'Use the format CC-000000, e.g. SG-100232';
-      else if (code && V.ctry && code.slice(0, 2) !== V.ctry) e.code = 'Code must start with the country code ' + V.ctry;
-      else if (code && allCodes.indexOf(code) >= 0) e.code = 'Customer code ' + code + ' already exists';
-      req('g', 'Select a parent customer group');
-      if (V.g === '__new') { req('gname'); const gn = String(V.gname || '').trim().toLowerCase(); if (gn && Object.keys(CM.G).some((x) => CM.G[x].name.toLowerCase() === gn)) e.gname = 'A parent group with this name already exists — select it instead'; }
+    // ---- Create / Edit Tax (full dialog, as Charge Master)
+    let det = { on: false };
+    const dd = s.det;
+    if (dd) {
+      const ed = dd.v, ro = dd.ro, setD = (o) => set({ det: Object.assign({}, dd, o) }), setE = (o) => setD({ v: Object.assign({}, ed, o) });
+      const on = (k) => (e) => setE(Object.assign({ [k]: e.target.value }, k === 'cc' ? { city: '', port: '' } : {}));
+      const errs = {};
+      // Mandatory per the sheet (yellow cells): Country, Tax Category, Tax Code, GFS Tax Code, Tax Percentage, Effective From
+      if (!ed.cc) errs.cc = 'Select the country'; if (!ed.cat) errs.cat = 'Select the tax category';
+      if (!String(ed.code || '').trim()) errs.code = 'Enter the tax code'; else if (D.some((t) => t.id !== ed.id && t.code.toLowerCase() === ed.code.trim().toLowerCase())) errs.code = 'Tax code already exists';
+      if (!String(ed.gfs || '').trim()) errs.gfs = 'Enter the GFS tax code';
+      if (!ed.rates.length) errs.rates = 'Add at least one tax rate.';
+      ed.rates.forEach((r, i) => { if (r.pct === '' || isNaN(+r.pct)) errs.rates = 'Tax Applicability row ' + (i + 1) + ': enter the tax percentage.'; else if (!r.from) errs.rates = 'Tax Applicability row ' + (i + 1) + ': enter Effective From.'; else if (r.to && r.to < r.from) errs.rates = 'Tax Applicability row ' + (i + 1) + ': Effective To is before Effective From.'; });
+      const nErr = Object.keys(errs).length, E = (f, k) => (dd.tried && errs[k] ? bad(f, errs[k]) : f);
+      const RO = { ro }, RQ = { ro, req: !ro };
+      const fields = [
+        E(S('Country Code | Country Name', ed.cc, on('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'Select'), RQ), 'cc'),
+        S('City', ed.city, on('city'), opt(ed.cc ? CITY[ed.cc] : [], 'Select'), RO),
+        S('Port', ed.port, on('port'), opt(['FORALL'].concat(ed.cc ? PORTS[ed.cc] : []), 'Select'), RO),
+        E(S('Tax Category', ed.cat, on('cat'), opt(TCAT, 'Select'), RQ), 'cat'),
+        S('Tax Type', ed.type, on('type'), opt(TTYPE, 'Select'), RO),
+        E(T('Tax Code', ed.code, on('code'), RQ), 'code'),
+        T('Tax Name', ed.name, on('name'), RO),
+        E(T('GFS Tax Code', ed.gfs, on('gfs'), RQ), 'gfs'),
+        T('GFS Tax Name', ed.gfsName, on('gfsName'), RO),
+        T('GFS Tax Account', ed.acct, on('acct'), RO),
+        F('Active', '', null, { isYN: true, ro, opts: [['Y', true], ['N', false]].map(([l, v]) => ({ l, on: ed.active === v ? 'true' : 'false', pick: () => setE({ active: v }) })) })];
+      const setR = (i, k, chk) => (e) => setE({ rates: ed.rates.map((r, j) => j === i ? Object.assign({}, r, { [k]: chk ? e.target.checked : e.target.value }) : r) });
+      const newRate = () => ({ pct: '', amt: '0', from: '', to: '', act: true, gfs: ed.gfs || '' });
+      const putRate = (i, r) => setE({ rates: ed.rates.slice(0, i + 1).concat([r]).concat(ed.rates.slice(i + 1)) });
+      const openRule = (i, copy) => { const a = ed.rates.find((x) => x.act) || ed.rates[0] || { pct: '0', from: '' };
+        const r = i == null ? R({ cc: ed.cc || 'FORALL', rate: a.pct || '0', from: a.from || '2026-01-01' }) : JSON.parse(JSON.stringify(ed.rules[i]));
+        set({ rf: { i: copy ? null : i, v: r, tried: false, copy: !!copy } }); };
+      const commit = (extra) => { if (nErr) return setD({ tried: true });
+        const rec = Object.assign({}, ed, { code: ed.code.trim(), rates: ed.rates.map((r) => Object.assign({}, r, { gfs: ed.gfs.trim() })) }), d = dd.isNew ? D.concat([rec]) : D.map((t) => t.id === rec.id ? rec : t);
+        save(d, Object.assign({ det: null, __toast: 'Tax ' + rec.code + (dd.isNew ? ' created.' : ' saved.') }, extra || {})); };
+      det = { on: true, ro, rw: !ro, hasCode: !dd.isNew, code: ed.code, name: dd.isNew ? 'Create Tax' : (ed.name || ed.code), st: ed.active ? 'Active' : 'In-Active', stC: 'cm-yn ' + (ed.active ? 'y' : 'n'),
+        hasErr: dd.tried && nErr > 0, errText: nErr === 1 && errs.rates ? errs.rates : 'Fix the highlighted fields before saving.' + (errs.rates ? ' ' + errs.rates : ''),
+        fields, noRates: !ed.rates.length, noRules: !ed.rules.length,
+        rates: ed.rates.map((r, i) => ({ n: String(i + 1), pct: r.pct, amt: r.amt, from: r.from, to: r.to, act: !!r.act, gfs: ed.gfs || '—',
+          onPct: setR(i, 'pct'), onAmt: setR(i, 'amt'), onFrom: setR(i, 'from'), onTo: setR(i, 'to'), onAct: setR(i, 'act', true), onGfs: setR(i, 'gfs'),
+          copy: () => putRate(i, Object.assign({}, r)), add: () => putRate(i, newRate()), del: () => setE({ rates: ed.rates.filter((x, j) => j !== i) }) })),
+        addRate: () => setE({ rates: [newRate()] }),
+        rules: ed.rules.map((r, i) => ({ n: String(i + 1), cty: ctyT(r.cc), port: r.port, pol: r.pol, pod: r.pod, dom: r.dom, ccat: r.ccat.split(' · ')[0], ctax: r.ctax, cust: r.cust, chg: chgText(r), cur: r.cur, rate: (+r.rate || 0).toFixed(2) + ' %', from: dmy(r.from),
+          upd: () => openRule(i), copy: () => openRule(i, true),
+          del: () => set({ conf: { title: 'Delete rule ' + (i + 1) + '?', sub: ed.code, text: (ed.code || 'This tax') + ' will no longer apply to: ' + [ctyT(r.cc), r.port, r.ccat.split(' · ')[0], r.cust, chgText(r)].join(' · ') + '. The change is kept when you save the tax.',
+            ok: () => set({ conf: null, det: Object.assign({}, dd, { v: Object.assign({}, ed, { rules: ed.rules.filter((x, j) => j !== i) }) }) }) } }) })),
+        addRule: () => openRule(null), applyRule: () => openRule(null),
+        toEdit: () => setD({ ro: false }), cancel: () => set({ det: null, rf: null }),
+        clear: () => setD({ tried: false, v: dd.isNew ? Object.assign({}, ed, { cc: '', city: '', port: '', type: '', code: '', name: '', gfs: '', gfsName: '', acct: '', rates: [newRate()], rules: [] }) : JSON.parse(JSON.stringify(D.find((t) => t.id === ed.id) || ed)) }),
+        save: () => commit() };
     }
-    req('name');
-    req('legal'); req('tax');
-    const tax = String(V.tax || '').trim().toLowerCase();
-    if (tax && (mode !== 'edit' ? V.g === '__new' : true)) { const other = Object.keys(CM.G).find((x) => x !== V.g && String(CM.G[x].tax).toLowerCase() === tax); if (other) e.tax = 'Tax ID belongs to parent group ' + CM.G[other].name + ' — select that group'; }
-    req('terms', 'Select credit terms'); req('arr'); req('json');
-    req('email'); if (V.email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(V.email).trim())) e.email = 'Enter a valid email address';
-    req('addr'); if (V.addr && String(V.addr).trim().length < 10) e.addr = 'Enter the full address';
-    return e; };
 
-  let form = null;
-  if (k && k.m === 'form') {
-    const V = k.vals, mode = k.mode, tried = k.tried;
-    const setV = (key, val, extra) => set({ __k: Object.assign({}, k, { vals: Object.assign({}, V, { [key]: val }, extra || {}) }) });
-    let secs = [], errs = {}, note = '', foot = '', cta = 'Save', title = '', sub = '', submit = null;
-    const F = (key, label, o) => { o = o || {}; const err = tried ? (errs[key] || '') : '';
-      const type = o.ro ? 'ro' : (o.opts ? 'sel' : (o.area ? 'area' : 'text'));
-      return { label, req: !!o.req && !o.ro, reqA: o.req ? 'true' : 'false', cls: 'kf' + (o.wide ? ' w' : '') + (err ? ' bad' : ''), bad: err ? 'true' : 'false',
-        isText: type === 'text', isArea: type === 'area', isSel: type === 'sel', isRO: type === 'ro', type: o.type || 'text',
-        v: o.ro ? (o.show != null ? o.show : (V[key] || '—')) : (V[key] == null ? '' : V[key]), ph: o.ph || '',
-        opts: o.opts ? [{ v: '', t: o.ph || 'Select…' }].concat(o.opts.map((x) => (typeof x === 'string' ? { v: x, t: x } : x))) : [],
-        on: o.on || ((e) => setV(key, e.target.value)), err, hasErr: !!err, hint: o.hint || '', hasHint: !!o.hint && !err }; };
-    if (isCust) {
-      errs = custValidate(V, mode);
-      const isNewG = V.g === '__new', exG = V.g && !isNewG ? gOf(V.g) : null;
-      const members = V.g ? CM.C.filter((x) => x.g === V.g).length : 0;
-      const gro = mode !== 'edit' && !!exG;                    // group-level fields come from the selected group
-      const gHint = mode === 'edit' ? 'Applies to all ' + members + ' customer code' + (members === 1 ? '' : 's') + ' in ' + (exG ? exG.name : 'this group') : (gro ? 'From parent customer group ' + exG.name : '');
-      const groups = Object.keys(CM.G).map((x) => ({ v: x, t: CM.G[x].name })).concat([{ v: '__new', t: '+ Create new parent group' }]);
-      const ctrys = Object.keys(CM.CN).map((x) => ({ v: x, t: CM.CN[x] + ' (' + x + ')' }));
-      const pickC = (e) => { const c = e.target.value; setV('ctry', c, V.auto || !V.code ? { code: suggest(c), auto: true } : {}); };
-      const pickG = (e) => { const g = e.target.value; const G0 = CM.G[g];
-        setV('g', g, G0 ? { legal: G0.legal, tax: G0.tax, terms: G0.terms, arr: G0.arr, json: (G0.json != null ? G0.json : g !== 'gC') ? 'PDF, JSON' : 'PDF', gname: '' } : { legal: '', tax: '', terms: '', arr: 'Default', json: 'PDF, JSON' }); };
-      const terms = Object.keys(CM.G).map((x) => CM.G[x].terms).filter((x, i, a) => x && a.indexOf(x) === i);
-      const ST = [{ v: 'ok', t: 'Not listed' }, { v: 'sanc', t: 'Sanctioned' }, { v: 'black', t: 'Blacklisted' }];
-      const idF = mode === 'edit'
-        ? [F('code', 'Customer code', { ro: true }), F('ctry', 'Country', { ro: true, show: CM.CN[V.ctry] }), F('name', 'Customer name', { req: true, wide: true }), F('g', 'Parent customer group', { ro: true, show: exG ? exG.name : '—', wide: true })]
-        : [F('ctry', 'Country', { req: true, opts: ctrys, on: pickC, ph: 'Select country' }), F('code', 'Customer code', { req: true, ph: 'e.g. SG-100232', on: (e) => setV('code', e.target.value.toUpperCase(), { auto: false }), hint: V.auto && V.code ? 'Next free code for ' + CM.CN[V.ctry] + ' — you can change it' : 'Format CC-000000' }),
-           F('name', 'Customer name', { req: true, wide: true, ph: 'e.g. Straits Harbour Logistics (VN)' }),
-           F('g', 'Parent customer group', { req: true, wide: true, opts: groups, on: pickG, ph: 'Select parent group', hint: 'Customer codes of one legal entity share a parent group' })]
-          .concat(isNewG ? [F('gname', 'Parent group name', { req: true, wide: true })] : []);
-      idF.push(F('legal', 'Legal entity name', { req: true, wide: true, ro: gro, hint: gro ? gHint : '' }), F('tax', 'Registration / Tax ID', { req: true, ro: gro, hint: gro ? gHint : '' }),
-        F('ref', 'LMS CMD reference', { ro: true, show: mode === 'edit' ? cc.ref : 'Assigned when the customer is created' }));
-      secs = [['Identity', idF],
-        ['Contact', [F('email', 'Email', { req: true, wide: true, type: 'email', ph: 'name@company.com' }), F('addr', 'Address details', { req: true, wide: true, area: true })]],
-        ['Terms & compliance', [F('terms', 'Credit terms', { req: true, opts: terms, ro: gro, hint: gro || mode === 'edit' ? gHint : '' }), F('st', 'Sanction / Blacklist', { req: true, opts: ST })]],
-        ['Billing configuration & distribution', [F('arr', 'Invoicing arrangement', { req: true, opts: ['Default', 'Split'], ro: gro, hint: gro || mode === 'edit' ? gHint : '' }),
-          F('json', 'Document / data delivery', { req: true, opts: ['PDF, JSON', 'PDF'], ro: gro }), F('dto', 'Delivery to', { ro: true, show: V.email || 'Same as email', wide: true })]]];
-      title = mode === 'edit' ? 'Edit customer · ' + cc.code : (mode === 'copy' ? 'Copy as new customer code' : 'Create new Customer');
-      sub = mode === 'edit' ? cc.name : (mode === 'copy' ? 'From ' + cc.code + ' · ' + cc.name : 'Add a customer code to Customer Master');
-      cta = mode === 'edit' ? 'Save changes' : 'Create customer';
-      foot = '* Required';
-      submit = () => {
-        if (Object.keys(errs).length) { set({ __k: Object.assign({}, k, { tried: true }) }); return; }
-        const x = load(); const t = (f) => String(V[f] || '').trim();
-        const gfields = { legal: t('legal'), tax: t('tax'), terms: V.terms, arr: V.arr, json: V.json === 'PDF, JSON' };
-        if (mode === 'edit') {
-          const ce = { name: t('name'), email: t('email'), addr: t('addr'), st: V.st };
-          const ai = x.add.findIndex((a) => a.id === cc.id);
-          if (ai >= 0) x.add[ai] = Object.assign({}, x.add[ai], ce); else x.edit[cc.id] = Object.assign({}, x.edit[cc.id] || {}, ce);
-          if (x.groups[cc.g]) x.groups[cc.g] = Object.assign({}, x.groups[cc.g], gfields); else x.gedit[cc.g] = Object.assign({}, x.gedit[cc.g] || {}, gfields);
-          store(x); set({ __k: null, __toast: 'Customer ' + cc.code + ' · ' + t('name') + ' updated.' }); return;
-        }
-        let gid = V.g, gname = '';
-        if (gid === '__new') { gid = 'ug' + Date.now().toString(36); gname = t('gname'); x.groups[gid] = Object.assign({ name: gname }, gfields); } else gname = gOf(gid).name;
-        const id = 'uc' + Date.now().toString(36), code = t('code').toUpperCase();
-        x.add.push({ id, code, name: t('name'), g: gid, ctry: V.ctry, st: V.st, ref: nextRef(), addr: t('addr'), email: t('email') });
-        store(x);
-        set({ __k: null, sel: id, selCode: '', q: '', fs: '', fc: '', show: 'all', open: Object.assign({}, s.open || {}, { [gid]: true, [gname]: true }), __toast: 'Customer ' + code + ' · ' + t('name') + ' created.' });
-      };
-    } else {
-      const base = genSecs(cur); const first = base[0][1][0][0];
-      base.forEach(([, kv]) => kv.forEach(([l], i) => { if ((i < 2 && kv === base[0][1]) || M.opts[l]) { if (!String(V[l] || '').trim()) errs[l] = 'Required'; } }));
-      if (mode !== 'edit') { const code = String(V[first] || '').trim().toUpperCase(); if (code && allCodes.indexOf(code) >= 0) errs[first] = first + ' ' + code + ' already exists'; }
-      secs = base.map(([t, kv]) => [t, kv.map(([l], i) => F(l, l, { req: (kv === base[0][1] && i < 2) || !!M.opts[l], opts: M.opts[l], ro: mode === 'edit' && l === first, wide: String(V[l] || '').length > 46 }))]);
-      const changed = mode === 'edit' ? Object.keys(V).filter((l) => V[l] !== k.orig[l]) : [];
-      title = mode === 'edit' ? 'Edit ' + noun + ' · ' + cur.code : (mode === 'copy' ? (M.copyLabel || 'Copy') : (M.newLabel || 'New ' + noun));
-      sub = mode === 'new' ? 'New record in ' + M.key.replace(/([a-z])([A-Z])/g, '$1 $2') : cur.title;
-      note = M.key === 'ContractMaster' && mode === 'edit' ? 'Saving creates a new contract version. It applies after approval.' : 'Changes to master data go to the approvals inbox before they apply.';
-      cta = 'Submit for approval'; foot = '* Required';
-      submit = () => {
-        if (Object.keys(errs).length) { set({ __k: Object.assign({}, k, { tried: true }) }); return; }
-        if (mode === 'edit' && !changed.length) { set({ __k: Object.assign({}, k, { tried: true, noChange: true }) }); return; }
-        const r = reqNo(), code = String(V[first] || '').trim();
-        set({ __k: null, __toast: (mode === 'edit' ? Noun + ' ' + cur.code + ': ' + changed.length + ' change' + (changed.length === 1 ? '' : 's') : 'New ' + noun + ' ' + code) + ' submitted for approval · ' + r + '.' });
-      };
+    // ---- Add / Update rule (Charge Mapping)
+    let rf = { on: false };
+    if (s.rf && dd) {
+      const ed = dd.v, v = s.rf.v, setV = (o) => set({ rf: Object.assign({}, s.rf, { v: Object.assign({}, v, o) }) }), on = (k) => (e) => setV(Object.assign({ [k]: e.target.value }, k === 'cc' ? { port: 'FORALL' } : {}));
+      const rerr = {}; if (v.rate === '' || isNaN(+v.rate)) rerr.rate = 'Enter the rate'; if (!v.from) rerr.from = 'Enter Valid From'; if (v.mode === 'choose' && !v.sel.length) rerr.chg = 'Choose at least one charge code.';
+      const RE = (f, k) => (s.rf.tried && rerr[k] ? bad(f, rerr[k]) : f);
+      const pick = v.mode === 'forall' ? v.exc : v.sel, key = v.mode === 'forall' ? 'exc' : 'sel';
+      const tog = (codes, onOff) => { const set2 = pick.filter((c) => codes.indexOf(c) < 0).concat(onOff ? codes : []); setV({ [key]: ALLC.filter((c) => set2.indexOf(c) >= 0) }); };
+      rf = { on: true, title: (s.rf.i == null ? (s.rf.copy ? 'Copy rule' : 'Add rule') : 'Update rule ' + (s.rf.i + 1)) + (ed.code ? ' · ' + ed.code : ''), sub: 'The tax applies when every criterion below matches. FORALL means any value.',
+        hasErr: s.rf.tried && Object.keys(rerr).length > 0, errText: rerr.chg || 'Fix the highlighted fields before saving.',
+        fields: [
+          S('Country', v.cc, on('cc'), opt([['FORALL', 'FORALL']].concat(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]])))),
+          S('Port', v.port, on('port'), opt(['FORALL'].concat(v.cc && v.cc !== 'FORALL' ? PORTS[v.cc] : []))),
+          S('Domestic / International', v.dom, on('dom'), opt(DOM)),
+          S('POL', v.pol, on('pol'), opt(['FORALL'].concat(LOCODE))),
+          S('POD', v.pod, on('pod'), opt(['FORALL'].concat(LOCODE))),
+          S('Currency', v.cur, on('cur'), opt(CURS)),
+          S('Customer Category', v.ccat, on('ccat'), opt(CCAT)),
+          S('Customer Tax Category', v.ctax, on('ctax'), opt(CTAX)),
+          S('Customer Code / Name', v.cust, on('cust'), opt(CUST)),
+          RE(T('Rate (%)', v.rate, on('rate')), 'rate'),
+          RE(Dt('Valid From', v.from, on('from')), 'from')],
+        modes: [['choose', 'Choose'], ['forall', 'FORALL with exceptions']].map(([k, t]) => ({ t, on: v.mode === k ? 'true' : 'false', pick: () => setV({ mode: k }) })),
+        modeHint: v.mode === 'forall' ? 'The tax applies to every charge code. Tick the codes it must not apply to.' : 'The tax applies only to the charge codes you tick.',
+        groups: CHG.map(([g, items]) => { const codes = items.map((c) => c[0]), n = codes.filter((c) => pick.indexOf(c) >= 0).length;
+          return { name: g, n: n + ' / ' + codes.length, all: n === codes.length, toggle: (e) => tog(codes, e.target.checked),
+            items: items.map(([code, name]) => ({ code, name, on: pick.indexOf(code) >= 0, toggle: (e) => tog([code], e.target.checked) })) }; }),
+        summary: 'Charge Code: ' + chgText(v), cancel: () => set({ rf: null }),
+        save: () => {
+          if (Object.keys(rerr).length) return set({ rf: Object.assign({}, s.rf, { tried: true }) });
+          const i = s.rf.i, rules = i == null ? ed.rules.concat([v]) : ed.rules.map((x, j) => j === i ? v : x);
+          set({ rf: null, det: Object.assign({}, dd, { v: Object.assign({}, ed, { rules }) }), __toast: (i == null ? 'Rule added' : 'Rule ' + (i + 1) + ' updated') + '. Save the tax to keep it.' });
+        } };
     }
-    const nErr = Object.keys(errs).length;
-    form = { title, sub, secs: secs.map(([t, f]) => ({ title: t, fields: f })), note, hasNote: !!note, cta, foot, submit,
-      hasErr: tried && (nErr > 0 || !!k.noChange), errText: k.noChange && !nErr ? 'Nothing has changed yet.' : 'Fix ' + nErr + ' field' + (nErr === 1 ? '' : 's') + ' marked below.' };
-  }
 
-  // ---------------------------------------------------------------- delete / deactivate
-  let dangerLabel = '', dangerDis = false, dangerTip = '', dangerNote = '';
-  if (cur && M.danger === 'delete') {
-    dangerLabel = 'Delete';
-    dangerTip = 'Delete ' + noun + ' ' + cur.code;
-  } else if (cur && M.danger === 'toggle') { dangerLabel = cur.st === 'Inactive' ? 'Activate' : 'Deactivate'; dangerTip = dangerLabel + ' ' + noun + ' ' + cur.code; }
-  let conf = null;
-  if (k && k.m === 'confirm' && cur) {
-    const isDel = M.danger === 'delete';
-    const act = isDel ? 'Delete' : dangerLabel;
-    conf = { title: act + ' ' + noun + ' ' + cur.code + '?', sub: cur.title, reason: k.reason || '', hasErr: !!k.tried && !String(k.reason || '').trim(),
-      onReason: (e) => set({ __k: Object.assign({}, k, { reason: e.target.value }) }),
-      text: isCust ? 'The customer code is removed from Customer Master.' + (cur.nContracts ? ' It has ' + cur.nContracts + ' contract' + (cur.nContracts === 1 ? '' : 's') + '.' : '')
-        : (isDel ? 'The contract is removed. This request goes to the approvals inbox.' : (act === 'Deactivate' ? 'The ' + noun + ' can no longer be used on new invoices. Existing invoices are not changed. This request goes to the approvals inbox.' : 'The ' + noun + ' becomes available again. This request goes to the approvals inbox.')),
-      cta: isCust ? 'Delete customer' : 'Submit ' + act.toLowerCase(),
-      ok: () => {
-        if (!String(k.reason || '').trim()) { set({ __k: Object.assign({}, k, { tried: true }) }); return; }
-        if (isCust) { const x = load(); const ai = x.add.findIndex((a) => a.id === cur.id); if (ai >= 0) x.add.splice(ai, 1); else if (x.del.indexOf(cur.id) < 0) x.del.push(cur.id); store(x);
-          const nxt = CM.C.find((c) => c.id !== cur.id); set({ __k: null, sel: nxt ? nxt.id : '', __toast: 'Customer ' + cur.code + ' · ' + cur.title + ' deleted.' }); return; }
-        set({ __k: null, __toast: act + ' request for ' + noun + ' ' + cur.code + ' submitted for approval · ' + reqNo() + '.' });
-      } };
+    return { crit, res, cols, det, rf,
+      conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', ok: () => {}, cancel: () => {} },
+      create: () => set({ det: { isNew: true, ro: false, tried: false, v: { id: 't' + Date.now(), cc: '', city: '', port: '', cat: 'Standard (Percentage)', type: '', code: '', name: '', gfs: '', gfsName: '', acct: '', active: true, rates: [{ pct: '', amt: '0', from: '', to: '', act: true, gfs: '' }], rules: [] } } }) };
   }
-
-  const ro = M.readonly;
-  return {
-    isHist: !!(k && k.m === 'hist' && hist), isForm: !!form, isConfirm: !!conf, close,
-    hist: hist || {}, form: form || {}, conf: conf || {},
-    hasHist: !!hist, histLabel: H ? H.title : '', openHist: () => set({ __k: { m: 'hist' } }),
-    canEdit: !ro && !!cur, edit: () => open('edit'),
-    hasMore: !ro && !!cur && (!!M.copyLabel || !!hist || !!M.danger), onlyHist: ro && !!hist,
-    menuOpen: !!(k && k.m === 'menu'), toggleMenu: () => set({ __k: k && k.m === 'menu' ? null : { m: 'menu' } }),
-    dangerMenu: dangerLabel + ' ' + noun, dangerNote,
-    canCopy: !ro && !!cur && !!M.copyLabel, copy: () => open('copy'), copyShort: 'Copy', copyLabel: M.copyLabel || '',
-    hasDanger: !ro && !!cur && !!M.danger, danger: () => set({ __k: { m: 'confirm', reason: '' } }), dangerLabel, dangerDis, dangerTip,
-    create: () => open('new')
-  };
 }
 
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
