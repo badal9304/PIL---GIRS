@@ -712,6 +712,18 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .vl .r{text-align:right}.vl .num{font-variant-numeric:tabular-nums}.vl-r .pq-qb{margin:0}
 .vl-more{display:flex;gap:6px;align-items:baseline;padding:8px;font-size:13px;color:var(--accent);text-decoration:none}.vl-more b{font-weight:600}
 .vl .pq-none{padding:12px 8px;font-size:13px;color:var(--muted)}
+.pv{position:absolute;bottom:calc(100% - 4px);inset-inline-start:0;z-index:30;width:252px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 12px 32px rgba(22,26,33,.16);font-size:12px;line-height:17px;color:var(--muted);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .12s,transform .12s,visibility 0s .12s}
+.vl-r:hover .pv,.vl-r:focus-visible .pv{opacity:1;visibility:visible;transform:none;transition:opacity .12s,transform .12s}
+.pv > b{font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
+.pv-st{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px;padding-top:8px;border-top:1px solid var(--line2)}
+.pv-st span{display:flex;align-items:center;gap:8px;color:var(--muted2)}
+.pv-st b{margin-inline-start:auto;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pv-st i{width:8px;height:8px;border-radius:2px}
+.pv-st i.inv{background:var(--ok)}.pv-st i.rdy{background:var(--accent)}.pv-st i.blk{background:var(--warn)}
+.pv small{color:var(--accent2);font-weight:500}
+
+.vl-r{position:relative}.vl-r .pv{inset-inline-start:12px}
+.pq,.vl,.vc-g,.ve,.ve-g{overflow:visible!important}
 .pq-sea{position:relative;display:flex;align-items:flex-start;gap:16px;min-width:0}
 .pq-sea::before{content:"";position:absolute;inset-inline:0;top:56px;height:28px;border-radius:6px;background:var(--tint2);box-shadow:inset 0 2px 0 var(--tintbd)}
 .sh{position:relative;z-index:1;flex:1 1 0;min-width:0;max-width:210px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;outline:none;animation:sh-in .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl,0ms)}
@@ -1146,7 +1158,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <div class="vl-s"><span class="pq-qn"><strong>{{q.bls}}</strong> B/Ls</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{q.bI}}"></i><i class="rdy" style="{{q.bR}}"></i><i class="blk" style="{{q.bB}}"></i></span><span class="vl-p">{{q.pct}}</span></div>
               <div class="vl-hd" aria-hidden="true"><span>Vessel</span><span class="r">B/Ls</span><span>Status</span><span class="r">Invoiced</span></div>
               <sc-for list="{{q.ships}}" as="sh" hint-placeholder-count="5">
-                <a class="vl-r" href="{{sh.href}}" aria-label="{{sh.aria}}"><span class="vl-v"><b>{{sh.vessel}}</b><span class="mono">{{sh.no}}</span></span><span class="r num">{{sh.bls}}</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{sh.bI}}"></i><i class="rdy" style="{{sh.bR}}"></i><i class="blk" style="{{sh.bB}}"></i></span><span class="r num">{{sh.pct}}</span></a>
+                <a class="vl-r" href="{{sh.href}}" aria-label="{{sh.aria}}"><span class="vl-v"><b>{{sh.vessel}}</b><span class="mono">{{sh.no}}</span></span><span class="r num">{{sh.bls}}</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{sh.bI}}"></i><i class="rdy" style="{{sh.bR}}"></i><i class="blk" style="{{sh.bB}}"></i></span><span class="r num">{{sh.pct}}</span><span class="pv" role="tooltip"><b>{{sh.vessel}} · {{sh.no}}</b><span>{{sh.route}}</span><span>{{sh.when}}</span><span class="pv-st"><sc-for list="{{sh.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span><small>Open voyage details</small></span></a>
               </sc-for>
               <sc-if value="{{q.hasMore}}" hint-placeholder-val="{{ true }}"><a class="vl-more" href="{{q.href}}"><b>+{{q.more}}</b><span>{{q.moreL}}</span></a></sc-if>
               <sc-if value="{{q.none}}" hint-placeholder-val="{{ false }}"><span class="pq-none">{{q.noneL}}</span></sc-if>
