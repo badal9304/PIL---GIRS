@@ -1123,16 +1123,17 @@ const hmDay = (port, date) => {
   const age = hmDiff(date, HM_TODAY);
   const list = [];
   const make = (base, dir, other, bls, avg, fixed, vsl) => {
-    const r = hmRnd(base + dir + date);
+    const r = hmRnd(base + dir + date), first = !list.length;
     let st;
     if (fixed) st = fixed.slice();
     else if (age > 7) {
-      // older than a week: fully invoiced, except the odd voyage with a few invoices stuck on data or a hold
-      const left = age <= 90 && r() < 0.008 ? 1 + Math.round(r() * 3) : 0, hold = left ? Math.round(left * r()) : 0;
+      // 8–14 days old: a few voyages still have invoices stuck on data or a hold (so every day shows something);
+      // older than that: fully invoiced, except the odd voyage
+      const left = age <= 14 ? (first || r() < 0.4 ? 1 + Math.round(bls * (0.002 + r() * 0.01)) : 0) : age <= 90 && r() < 0.008 ? 1 + Math.round(r() * 3) : 0, hold = left ? Math.round(left * r() * 0.5) : 0;
       st = [bls - left, 0, 0, left - hold, hold];
     } else if (age > 0) {
       // last 7 days: most voyages done, a few stragglers (well under 2% of B/Ls)
-      const left = r() < 0.75 ? 0 : Math.max(1, Math.round(bls * (0.002 + r() * 0.012)));
+      const left = !first && r() < 0.55 ? 0 : Math.max(1, Math.round(bls * (0.002 + r() * 0.012)));
       const roe = Math.round(left * r() * 0.6), hold = r() < 0.15 ? Math.min(left - roe, 1 + Math.round(r() * 2)) : 0, ready = Math.round((left - roe - hold) * r() * 0.4);
       st = [bls - left, ready, roe, left - roe - hold - ready, hold];
     } else if (age === 0) {
