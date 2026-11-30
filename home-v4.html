@@ -816,6 +816,11 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .pt-bar .blk,.pq-qb .blk,.pt.blk .pt-l i,.vc-s i.blk,.pv-st i.blk{background:var(--bar-blk)!important}
 .sh-svg rect.inv{fill:var(--ok)}.sh-svg rect.rdy{fill:var(--bar-rdy)}.sh-svg rect.blk{fill:var(--bar-blk)}
 .pt-bar,.pq-qb{border-radius:4px}.pt-bar i:first-child,.pq-qb i:first-child{border-radius:4px 0 0 4px}.pt-bar i:last-child,.pq-qb i:last-child{border-radius:0 4px 4px 0}
+/* summary boxes: each has a left edge in its bar colour; Invoiced is calm (done), Ready is tinted (to act on) */
+.pt.inv,.pt.rdy,.pt.blk{border-left-width:4px!important}
+.pt.inv{background:var(--okbg)!important;border-color:var(--okbd)!important;border-left-color:var(--ok)!important}.pt.inv b{color:var(--ok)!important}
+.pt.rdy{background:var(--tint2)!important;border-color:color-mix(in srgb,var(--accent) 35%,var(--surface))!important;border-left-color:var(--accent)!important}.pt.rdy b{color:var(--accent2)!important}.pt.rdy .pt-l{color:var(--ink)!important}.pt.rdy small{color:var(--muted2)!important}.pt.rdy .pt-l i{background:var(--bar-rdy)!important}
+.pt.blk{border-left-color:var(--bar-blk)!important}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
