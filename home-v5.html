@@ -819,10 +819,10 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .theme{--bar-rdy:#9CC7E6}.theme[data-theme=dark]{--bar-rdy:#2F5F86}.hm-dot.inv,.hm-stk .inv{background:var(--accent)!important}.hm-dot.rdy,.hm-stk .rdy{background:var(--bar-rdy)!important}.hm-dot.blk,.hm-stk .blk{background:var(--bar-blk)!important}
 
 /* progress bars: same colours as Voyage Invoicing (invoiced, ready, blocked) */
-.pt-bar .inv,.pq-qb .inv,.pt.inv .pt-l i,.vc-s i.inv,.pv-st i.inv{background:var(--accent)!important}
+.pt-bar .inv,.pq-qb .inv,.pt.inv .pt-l i,.vc-s i.inv,.pv-st i.inv{background:var(--ok)!important}
 .pt-bar .rdy,.pq-qb .rdy,.pt.rdy .pt-l i,.vc-s i.rdy,.pv-st i.rdy{background:var(--bar-rdy)!important}
 .pt-bar .blk,.pq-qb .blk,.pt.blk .pt-l i,.vc-s i.blk,.pv-st i.blk{background:var(--bar-blk)!important}
-.sh-svg rect.inv{fill:var(--accent)}.sh-svg rect.rdy{fill:var(--bar-rdy)}.sh-svg rect.blk{fill:var(--bar-blk)}
+.sh-svg rect.inv{fill:var(--ok)}.sh-svg rect.rdy{fill:var(--bar-rdy)}.sh-svg rect.blk{fill:var(--bar-blk)}
 .pt-bar,.pq-qb{border-radius:4px}.pt-bar i:first-child,.pq-qb i:first-child{border-radius:4px 0 0 4px}.pt-bar i:last-child,.pq-qb i:last-child{border-radius:0 4px 4px 0}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
@@ -1377,6 +1377,27 @@ class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
     this.state = {};
+    // Actions such as Request ROE, Send follow-up and Generate open their popup over Home (in a frame),
+    // so the page does not change. When the popup closes, Home re-reads what was saved.
+    try {
+      document.addEventListener('click', (e) => {
+        const a = e.target && e.target.closest ? e.target.closest('a[href*="voyage-invoicing.html?act="], a[href^="voyage-invoicing.html?"][href*="&v="]') : null;
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        if (document.getElementById('girs-pop')) return;
+        const fr = document.createElement('iframe');
+        fr.id = 'girs-pop'; fr.title = 'Action';
+        fr.src = a.getAttribute('href') + '&embed=1';
+        fr.setAttribute('allowtransparency', 'true');
+        fr.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:9999;background:transparent;color-scheme:normal';
+        document.body.appendChild(fr);
+      }, true);
+      window.addEventListener('message', (e) => {
+        if (!e.data || e.data.girs !== 'popup-closed') return;
+        const fr = document.getElementById('girs-pop'); if (fr) fr.remove();
+        this.setState({ __pop: Date.now() });
+      });
+    } catch (e) {}
   }
   renderVals() {
     const s = this.state;

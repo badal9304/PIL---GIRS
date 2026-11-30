@@ -1487,6 +1487,14 @@ class GirsPage extends DCLogic {
       if (['nod', 'roe', 'hold', 'gen'].includes(q.get('act'))) this._act = q.get('act');
       const back = q.get('back');
       if (back && /^[a-z0-9-]+\.html$/.test(back)) this._back = back;
+      // &embed=1: opened inside a popup frame on another page (e.g. Home). Show only the dialog;
+      // when it closes, tell the page underneath instead of navigating.
+      if (q.get('embed') === '1' && window.parent !== window) {
+        this._embed = true;
+        const st = document.createElement('style');
+        st.textContent = 'html,body{background:transparent!important}body{visibility:hidden}.scrim,.dlg,.panel,.gtoast{visibility:visible}';
+        document.head.appendChild(st);
+      }
     } catch (e) {}
     try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (this.state.mail) return this.setState({ mail: null }); if (this.state.riCu || this.state.riSug) return this.setState({ riCu: null, riSug: null }); if (this.state.ri) return this.setState({ ri: null, decl: false }); this.setState({ drw: '', confirm: null, rateFor: '', cal: false }); } }); } catch (e) {}
   }
@@ -1692,11 +1700,19 @@ class GirsPage extends DCLogic {
           const vs = W.filter((v) => v[a]);
           if (vs.length) openMail(a, vs, { scope, keys: [['fu', a + ':' + port + ':' + scope]] });
         }
+        // nothing to open: close the popup frame right away
+        setTimeout(() => { const t = self.state; if (self._embed && !(t.mail || t.rateFor || t.confirm)) { try { window.parent.postMessage({ girs: 'popup-closed' }, '*'); } catch (e) {} } }, 400);
       }, 0);
+    }
+    if (this._embed) {
+      // popup frame: when the voyage panel or dialog closes, hand back to the page underneath
+      const openE = !!(s.drw || s.mail || s.rateFor || s.confirm || s.ri);
+      if (this._wasOpenE && !openE && !this._back) setTimeout(() => { try { window.parent.postMessage({ girs: 'popup-closed' }, '*'); } catch (e) {} }, 250);
+      this._wasOpenE = openE;
     }
     if (this._back) {
       const open = !!(s.mail || s.rateFor || s.confirm);
-      if (this._wasOpen && !open) { const to = this._back; this._back = null; setTimeout(() => { try { location.href = to; } catch (e) {} }, 700); }
+      if (this._wasOpen && !open) { const to = this._back; this._back = null; setTimeout(() => { try { if (this._embed) window.parent.postMessage({ girs: 'popup-closed' }, '*'); else location.href = to; } catch (e) {} }, 700); }
       this._wasOpen = open;
     }
 
