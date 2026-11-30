@@ -704,7 +704,10 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .vl-h b{display:block;font-size:14px;line-height:20px;font-weight:600}.vl-h span{font-size:12px;line-height:16px;color:var(--muted)}.vl-h .lnk{font-size:13px;font-weight:500;white-space:nowrap}
 .vl-s{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:10px 0 8px}
 .vl-s .pq-qn{margin:0}.vl-s .pq-qb{margin:0}.vl-p{font-size:12px;color:var(--muted2);white-space:nowrap}
-.vl-hd,.vl-r{display:grid;grid-template-columns:minmax(0,1.3fr) 64px minmax(0,1fr) 64px;align-items:center;gap:12px}
+.vl-hd,.vl-r{display:grid;grid-template-columns:minmax(0,1.4fr) 56px minmax(80px,1fr) 56px 52px 56px;align-items:center;gap:10px}
+.vl-rd{color:var(--accent2);font-weight:600}.vl-bk{color:var(--warn);font-weight:500}.vl-z{color:var(--muted)}
+.vl-go{justify-self:end;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:12px;font-weight:500}
+.vl-r:hover .vl-go{border-color:var(--accent);background:var(--accent);color:#fff}.vl-go.done{border:0;background:none;color:var(--accent);padding:0}
 .vl-hd{padding:6px 8px;border-bottom:1px solid var(--line2);font-size:12px;font-weight:500;color:var(--muted)}
 .vl-r{padding:7px 8px;border-bottom:1px solid var(--line2);color:inherit;text-decoration:none;font-size:13px}
 .vl-r:hover{background:var(--sub)}.vl-r:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
@@ -1156,9 +1159,9 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <div class="vl">
               <div class="vl-h"><div><b>{{q.l}}</b><span>{{q.s}}</span></div><a class="lnk" href="{{q.href}}">{{q.open}}</a></div>
               <div class="vl-s"><span class="pq-qn"><strong>{{q.bls}}</strong> B/Ls</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{q.bI}}"></i><i class="rdy" style="{{q.bR}}"></i><i class="blk" style="{{q.bB}}"></i></span><span class="vl-p">{{q.pct}}</span></div>
-              <div class="vl-hd" aria-hidden="true"><span>Vessel</span><span class="r">B/Ls</span><span>Status</span><span class="r">Invoiced</span></div>
+              <div class="vl-hd" aria-hidden="true"><span>Vessel</span><span class="r">B/Ls</span><span>Status</span><span class="r">Invoiced</span><span class="r">Ready</span><span class="r">Blocked</span></div>
               <sc-for list="{{q.ships}}" as="sh" hint-placeholder-count="5">
-                <a class="vl-r" href="{{sh.href}}" aria-label="{{sh.aria}}"><span class="vl-v"><b>{{sh.vessel}}</b><span class="mono">{{sh.no}}</span></span><span class="r num">{{sh.bls}}</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{sh.bI}}"></i><i class="rdy" style="{{sh.bR}}"></i><i class="blk" style="{{sh.bB}}"></i></span><span class="r num">{{sh.pct}}</span><span class="pv" role="tooltip"><b>{{sh.vessel}} · {{sh.no}}</b><span>{{sh.route}}</span><span>{{sh.when}}</span><span class="pv-st"><sc-for list="{{sh.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span><small>Open voyage details</small></span></a>
+                <a class="vl-r" href="{{sh.href}}" aria-label="{{sh.aria}}"><span class="vl-v"><b>{{sh.vessel}}</b><span class="mono">{{sh.no}}</span></span><span class="r num">{{sh.bls}}</span><span class="pq-qb" aria-hidden="true"><i class="inv" style="{{sh.bI}}"></i><i class="rdy" style="{{sh.bR}}"></i><i class="blk" style="{{sh.bB}}"></i></span><span class="r num">{{sh.pct}}</span><span class="r num vl-rd">{{sh.rdy}}</span><span class="{{sh.bkC}}">{{sh.blk}}</span><span class="pv" role="tooltip"><b>{{sh.vessel}} · {{sh.no}}</b><span>{{sh.route}}</span><span>{{sh.when}}</span><span class="pv-st"><sc-for list="{{sh.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span><small>Open voyage details</small></span></a>
               </sc-for>
               <sc-if value="{{q.hasMore}}" hint-placeholder-val="{{ true }}"><a class="vl-more" href="{{q.href}}"><b>+{{q.more}}</b><span>{{q.moreL}}</span></a></sc-if>
               <sc-if value="{{q.none}}" hint-placeholder-val="{{ false }}"><span class="pq-none">{{q.noneL}}</span></sc-if>
@@ -1452,7 +1455,7 @@ class GirsPage extends DCLogic {
       const pct = pctOf(v.inv, v.bls);
       return {
         no: v.no, vessel: v.vessel, boxes, st: '--dl:' + i * 140 + 'ms',
-        bls: hmN(v.bls), rdy: hmN(v.ready), blk: hmN(v.blocked), pct: pct + '%', ports: E ? 'to ' + v.pod : 'from ' + v.pol,
+        bls: hmN(v.bls), rdy: hmN(v.ready), blk: hmN(v.blocked), bkC: 'r num ' + (v.blocked ? 'vl-bk' : 'vl-z'), goC: v.ready ? 'vl-go' : 'vl-go done', goL: v.ready ? 'Generate' : v.blocked ? 'Review' : 'Done', pct: pct + '%', ports: E ? 'to ' + v.pod : 'from ' + v.pol,
         bI: W(v.inv, v.bls), bR: W(v.ready, v.bls), bB: W(v.blocked, v.bls), ring: '--a:' + pct + '%;--b:' + pctOf(v.inv + v.ready, v.bls) + '%',
         meta: pct + '% invoiced', pc: 'sh-m ' + (pct >= 67 ? 'hi' : pct > 0 ? 'mid' : 'lo'),
         route: v.pol + ' → ' + v.pod + ' · service ' + v.svc, when: (E ? 'Departs' : 'Arrives') + ' today · ' + hmN(v.bls) + ' B/Ls · manifest received',
@@ -1462,7 +1465,7 @@ class GirsPage extends DCLogic {
       };
     };
     const quay = (dir) => {
-      const E = dir === 'E', vs = today.filter((v) => v.dir === dir).sort((a, b) => b.bls - a.bls);
+      const E = dir === 'E', vs = today.filter((v) => v.dir === dir).sort((a, b) => (b.ready + b.blocked) - (a.ready + a.blocked) || b.bls - a.bls); // what needs attention first
       const b = tally(vs, 'bls'), i = tally(vs, 'inv'), r = tally(vs, 'ready'), k = tally(vs, 'blocked');
       const show = vs.length === SHOW + 1 ? SHOW + 1 : SHOW;
       return { cls: 'pq-q ' + (E ? 'ex' : 'im'), l: E ? 'Departing today' : 'Arriving today', s: (E ? 'Export manifest · ' : 'Import manifest · ') + pl(vs.length, 'vessel', 'vessels'),
