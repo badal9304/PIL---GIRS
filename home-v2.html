@@ -783,7 +783,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .od-b{display:flex;align-items:flex-end;height:100%}
 .od-b i{display:block;width:100%;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--badbar) 70%,var(--surface));animation:od-up .6s cubic-bezier(.2,.7,.2,1) both .3s;transform-origin:bottom}
 .od-b.z i{height:2px !important;border-radius:1px;background:var(--line)}
-.od-b:hover i{background:var(--badbar)}
+.od-b:hover > i{background:var(--badbar)}
+.od-b .oc-l i{display:inline-block;width:8px;height:8px;border-radius:2px;animation:none}.od-b .oc-l i.oc-rdy{background:var(--bar-rdy)!important}.od-b .oc-l i.oc-roe,.od-b .oc-l i.oc-nod,.od-b .oc-l i.oc-hold{background:var(--bar-blk)!important}
 @keyframes od-up{from{transform:scaleY(0)}}
 .od-ax{display:flex;justify-content:space-between;margin:6px 20px 16px;font-size:11px;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){.sh,.sh-svg rect,.pk-ring circle,.od-b i,.pt-bar i,.pq-qb i{animation:none}.sh-svg,.pv{transition:none}}
@@ -807,6 +808,40 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .pt.inv{background:var(--okbg)!important;border-color:var(--okbd)!important;border-left-color:var(--ok)!important}.pt.inv b{color:var(--ok)!important}
 .pt.rdy{background:var(--tint2)!important;border-color:color-mix(in srgb,var(--accent) 35%,var(--surface))!important;border-left-color:var(--accent)!important}.pt.rdy b{color:var(--accent2)!important}.pt.rdy .pt-l{color:var(--ink)!important}.pt.rdy small{color:var(--muted2)!important}.pt.rdy .pt-l i{background:var(--bar-rdy)!important}
 .pt.blk{border-left-color:var(--bar-blk)!important}
+
+/* hover chip on the "Still open from earlier" bars */
+.od-b{position:relative;cursor:default;outline:none}
+.od-b:focus-visible i{outline:2px solid var(--accent);outline-offset:2px}
+.oc{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);z-index:30;width:236px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 12px 32px rgba(22,26,33,.16);font-size:12px;line-height:17px;color:var(--muted2);opacity:0;visibility:hidden;pointer-events:none;text-align:left}
+.od-b.lt .oc{left:0;transform:translateY(4px)}.od-b.rt .oc{left:auto;right:0;transform:translateY(4px)}
+.od-b:hover .oc,.od-b:focus-visible .oc{opacity:1;visibility:visible;transform:translateX(-50%);transition:opacity .12s,transform .12s}
+.od-b.lt:hover .oc,.od-b.lt:focus-visible .oc,.od-b.rt:hover .oc,.od-b.rt:focus-visible .oc{transform:none}
+.oc > b{font-size:13px;color:var(--ink);font-weight:600}.oc-a{color:var(--muted)}
+.oc-n{margin-top:6px;color:var(--ink)}.oc-n strong{font-size:16px;color:var(--bad);font-weight:600;font-variant-numeric:tabular-nums}
+.oc-l{display:flex;flex-direction:column;gap:3px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line2)}
+.oc-l span{display:flex;align-items:center;gap:8px}.oc-l b{margin-inline-start:auto;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.oc-l i{width:8px;height:8px;border-radius:2px}.oc-l i.oc-rdy{background:var(--bar-rdy)}.oc-l i.oc-roe,.oc-l i.oc-nod,.oc-l i.oc-hold{background:var(--bar-blk)}
+.od-b:hover > i{background:var(--badbar)}
+.od-b .oc-l i{display:inline-block;width:8px;height:8px;border-radius:2px;animation:none}.od-b .oc-l i.oc-rdy{background:var(--bar-rdy)!important}.od-b .oc-l i.oc-roe,.od-b .oc-l i.oc-nod,.od-b .oc-l i.oc-hold{background:var(--bar-blk)!important}
+
+/* day panel opened from a "Still open from earlier" bar */
+.dp-s{position:fixed;inset:0;z-index:200;border:0;padding:0;background:rgba(22,26,33,.32);cursor:default}
+.dp{position:fixed;top:0;right:0;bottom:0;z-index:201;width:560px;max-width:100vw;display:flex;flex-direction:column;background:var(--surface);box-shadow:-12px 0 32px rgba(22,26,33,.18);animation:dp-in .2s ease-out}
+@keyframes dp-in{from{transform:translateX(24px);opacity:0}}
+.dp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 24px 16px;border-bottom:1px solid var(--line2)}
+.dp-h h2{margin:0;font-size:17px;line-height:24px;font-weight:600}.dp-h p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.dp-x{all:unset;box-sizing:border-box;cursor:pointer;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;color:var(--muted2)}.dp-x:hover{color:var(--ink);border-color:var(--muted3)}
+.dp-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 24px}
+.dp-k div{display:flex;flex-direction:column;padding:10px 12px;border:1px solid var(--line);border-radius:8px}.dp-k span{font-size:12px;color:var(--muted)}.dp-k b{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.dp-k .bad b{color:var(--bad)}
+.dp-l{flex:1;overflow:auto;border-top:1px solid var(--line2)}
+.dp-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 24px;border-bottom:1px solid var(--line2);color:var(--ink);text-decoration:none}
+.dp-r:hover{background:var(--sub)}.dp-r:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dp-v{display:flex;align-items:baseline;gap:8px;min-width:0;font-size:13px}.dp-v b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dp-v .mono{font-size:12px;color:var(--accent)}
+.dp-n{font-size:13px;font-weight:600;color:var(--bad);text-align:right;font-variant-numeric:tabular-nums}
+.dp-d{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dp-t{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font-size:11px;font-weight:500}.dp-t.rdy{background:var(--tint2);color:var(--accent2)}.dp-t.blk{background:var(--warnbg);color:var(--warn)}
+.dp-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.od-b{cursor:pointer}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1216,11 +1251,25 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <section class="card pk-c" aria-labelledby="pk-ot">
             <div class="pk-h"><div><h2 id="pk-ot">Still open from earlier</h2><p>Voyages from the last 14 days</p></div><span class="pk-tot bad">{{od.tot}}</span></div>
             <div class="od-n"><b>{{od.n}}</b><span>{{od.l}}</span></div>
-            <div class="od-bars" role="img" aria-label="{{od.aria}}"><sc-for list="{{od.days}}" as="d" hint-placeholder-count="14"><span class="{{d.c}}" title="{{d.tip}}"><i style="{{d.h}}"></i></span></sc-for></div>
+            <div class="od-bars" role="img" aria-label="{{od.aria}}"><sc-for list="{{od.days}}" as="d" hint-placeholder-count="14"><span class="{{d.c}}" tabindex="0" role="button" onClick="{{d.pick}}"><i style="{{d.h}}"></i><span class="oc" role="tooltip"><b>{{d.dl}}</b><span class="oc-a">{{d.ago}}</span><sc-if value="{{d.has}}" hint-placeholder-val="{{ true }}"><span class="oc-n"><strong>{{d.n}}</strong> {{d.nl}}</span><span class="oc-s">{{d.sub}}</span><span class="oc-l"><sc-for list="{{d.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span></sc-if><sc-if value="{{d.none}}" hint-placeholder-val="{{ false }}"><span class="oc-s">Everything from this day is invoiced.</span></sc-if></span></span></sc-for></div>
             <div class="od-ax"><span>{{od.from}}</span><span>Yesterday</span></div>
             <div class="pk-f"><span>{{od.foot}}</span><a class="lnk" href="voyage-invoicing.html?view=overdue">Review overdue</a></div>
           </section>
         </div>
+
+  <sc-if value="{{dp.show}}" hint-placeholder-val="{{ false }}">
+    <button class="dp-s" tabindex="-1" aria-label="Close" onClick="{{dp.close}}"></button>
+    <aside class="dp" role="dialog" aria-modal="true" aria-labelledby="dp-t">
+      <div class="dp-h"><div><h2 id="dp-t">{{dp.title}}</h2><p>{{dp.sub}}</p></div><button class="dp-x" aria-label="Close" onClick="{{dp.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="dp-k"><sc-for list="{{dp.kpis}}" as="k" hint-placeholder-count="3"><div class="{{k.c}}"><span>{{k.l}}</span><b>{{k.v}}</b></div></sc-for></div>
+      <div class="dp-l">
+        <sc-for list="{{dp.rows}}" as="r" hint-placeholder-count="5">
+          <a class="dp-r" href="{{r.href}}"><span class="dp-v"><b>{{r.vessel}}</b><span class="mono">{{r.no}}</span></span><span class="dp-n">{{r.open}} open</span><span class="dp-d"><span>{{r.route}}</span><sc-for list="{{r.tags}}" as="g" hint-placeholder-count="2"><span class="{{g.c}}">{{g.l}}</span></sc-for></span></a>
+        </sc-for>
+      </div>
+      <div class="dp-f"><span>Click a voyage to see its B/Ls</span><a class="lnk" href="{{dp.href}}">Open this day in Voyage Invoicing</a></div>
+    </aside>
+  </sc-if>
       </main>
     </div>
   </div>
@@ -1517,10 +1566,26 @@ class GirsPage extends DCLogic {
     const oOpen = tally(overdue, 'open');
     const fmt = (d, o) => hmFmt(d, o || { weekday: 'short', day: 'numeric', month: 'short' });
     const od = { tot: pl(overdue.length, 'voyage', 'voyages'), n: hmN(oOpen), l: oOpen === 1 ? 'invoice not yet raised' : 'invoices not yet raised',
-      days: past.map((d, i) => ({ c: 'od-b' + (opens[i] ? '' : ' z'), h: 'height:' + Math.max(2, (opens[i] / omax) * 100) + '%', tip: fmt(d) + ' · ' + (opens[i] ? hmN(opens[i]) + ' invoices open' : 'all invoiced') })),
+      days: past.map((d, i) => { const vs = lateBy[i], ago = hmDiff(d, HM_TODAY);
+        return { c: 'od-b' + (opens[i] ? '' : ' z') + (i > 9 ? ' rt' : i < 4 ? ' lt' : ''), h: 'height:' + Math.max(2, (opens[i] / omax) * 100) + '%', tip: '',
+          dl: fmt(d, { weekday: 'long', day: 'numeric', month: 'short' }), ago: ago === 1 ? 'Yesterday' : ago + ' days ago',
+          pick: () => { if (opens[i]) this.setState({ __odDay: d }); }, n: hmN(opens[i]), nl: opens[i] === 1 ? 'invoice not yet raised' : 'invoices not yet raised', has: opens[i] > 0, none: !opens[i],
+          sub: pl(vs.length, 'voyage', 'voyages') + ' · ' + hmUsd(usd(vs, 'open')),
+          rows: [['rdy', 'Ready to generate', tally(vs, 'ready')], ['roe', 'ROE not received', tally(vs, 'roe')], ['nod', 'Data not received', tally(vs, 'nod')]].filter((r) => r[2] > 0).map(([k, l, n]) => ({ k: 'oc-' + k, l, n: hmN(n) })) }; }),
       aria: 'Open invoices by sailing day over the last 14 days', from: fmt(past[0], { day: 'numeric', month: 'short' }),
       foot: overdue.length ? hmUsd(usd(overdue, 'open')) + ' · oldest ' + pl(oldest, 'day', 'days') + ' ago' : 'Everything from the last 14 days is invoiced' };
 
+
+    // ---------- day panel (click a bar in "Still open from earlier")
+    const dpD = s.__odDay, dpI = dpD ? past.indexOf(dpD) : -1, dpV = dpI >= 0 ? lateBy[dpI] : [];
+    const dp = { show: dpI >= 0, close: () => this.setState({ __odDay: '' }),
+      title: dpD ? fmt(dpD, { weekday: 'long', day: 'numeric', month: 'long' }) : '',
+      sub: dpD ? pl(dpV.length, 'voyage', 'voyages') + ' with invoices still open · ' + (hmDiff(dpD, HM_TODAY) === 1 ? 'yesterday' : hmDiff(dpD, HM_TODAY) + ' days ago') : '',
+      kpis: [['Not yet raised', hmN(tally(dpV, 'open')), 'bad'], ['Ready to generate', hmN(tally(dpV, 'ready')), ''], ['Amount', hmUsd(usd(dpV, 'open')), '']].map(([l, v, c]) => ({ l, v, c })),
+      rows: dpV.slice().sort((a, b) => b.open - a.open).map((v) => ({ vessel: v.vessel, no: v.no, open: hmN(v.open), route: (v.dir === 'E' ? 'Export · ' : 'Import · ') + v.pol + ' → ' + v.pod,
+        tags: [['rdy', v.ready, 'ready'], ['blk', v.roe, 'ROE not received'], ['blk', v.nod, 'data not received']].filter((g) => g[1] > 0).map(([c, n, l]) => ({ c: 'dp-t ' + c, l: hmN(n) + ' ' + l })),
+        href: VI + '?d=' + v.date + '&v=' + encodeURIComponent(v.id) })),
+      href: VI + '?d=' + (dpD || HM_TODAY) };
     // ---------- system health (names, states and details as in the Integration Monitor)
     const roeOk = !!roeSet[pair];
     const SY = [
@@ -1539,7 +1604,7 @@ class GirsPage extends DCLogic {
       okN: pl(okS.length, 'system', 'systems') + ' running normally', okL: okS.map((y) => y[0]).join(', '), upd: 'Checked 2 min ago'
     };
 
-    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', pq, bk, ct, od, hl };
+    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', pq, bk, ct, od, hl, dp };
   }
 }
 
