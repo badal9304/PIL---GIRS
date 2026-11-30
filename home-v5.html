@@ -638,6 +638,35 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .panel-b .hm-stk.lg{margin:0 0 4px}
 
 
+/* Home · version 6 — version 5 with system health in the page */
+.ghl{display:none}
+.hb{flex:none;display:grid;grid-template-columns:200px minmax(0,1fr);align-items:stretch;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.hb-k{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:14px 20px;border-inline-end:1px solid var(--line2)}
+.hb-k h2{margin:0;font-size:15px;line-height:22px;font-weight:600}
+.hb-k .lnk{font-size:13px;font-weight:500}
+.hb-sum{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:11px;font-size:12px;font-weight:500;background:var(--okbg);color:var(--ok)}
+.hb-sum::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hb-sum.warn{background:var(--warnbg);color:var(--warn)}.hb-sum.bad{background:var(--badbg);color:var(--bad)}
+.hb-l{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.hb-c{display:flex;flex-direction:column;gap:3px;min-width:0;padding:14px 16px;animation:hb-in .4s ease-out both}
+.hb-c + .hb-c{border-inline-start:1px solid var(--line2)}
+@keyframes hb-in{from{opacity:0}}
+.hb-c.bad{background:color-mix(in srgb,var(--badbg) 60%,var(--surface));box-shadow:inset 0 3px 0 var(--badbar)}
+.hb-c.warn{background:color-mix(in srgb,var(--warnbg) 50%,var(--surface));box-shadow:inset 0 3px 0 var(--warnbar)}
+.hb-c.ok{background:var(--surface)}
+.hb-t{display:flex;align-items:center;gap:8px;min-width:0}
+.hb-t i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--okdot)}
+.hb-c.warn .hb-t i{background:var(--warnbar)}
+.hb-c.bad .hb-t i{background:var(--badbar);box-shadow:0 0 0 3px var(--badbg);animation:hb-pulse 2.4s ease-out infinite}
+@keyframes hb-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--badbar) 40%,transparent)}70%{box-shadow:0 0 0 6px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.hb-t b{font-size:13px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-s{margin-inline-start:auto;flex:none;font-size:12px;font-weight:500;color:var(--muted)}
+.hb-c.bad .hb-s{color:var(--bad)}.hb-c.warn .hb-s{color:var(--warn)}.hb-c.ok .hb-s{color:var(--ok)}
+.hb-d{font-size:12px;line-height:17px;color:var(--muted2)}
+.hb-a{margin-top:auto;padding-top:6px;font-size:13px;font-weight:500;align-self:flex-start}
+.hb-m{font-weight:400;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion: reduce){.hb-c,.hb-c.bad .hb-t i{animation:none}}
+
 /* Home · version 5 — at the quay today */
 .pq{overflow:visible}
 .pq-h{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px 16px}
@@ -669,6 +698,28 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .pq-qb{display:flex;gap:2px;width:100%;height:6px;margin:6px 0 4px;border-radius:3px;background:var(--neutral);overflow:hidden}
 .pq-ql .pq-qp{font-size:12px;color:var(--muted2)}
 .pq-ql .lnk{margin-top:12px;font-size:13px;font-weight:500}
+.qt{display:inline-flex;gap:2px;padding:2px;border-radius:6px;background:var(--neutral)}
+.qt button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:4px;font-size:13px;font-weight:500;color:var(--muted2)}
+.qt button span{font-size:12px;color:var(--muted)}
+.qt button[aria-pressed=true]{background:var(--surface);color:var(--accent2);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.qt button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qd{display:inline-flex;align-items:center;height:20px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:500;flex:none}
+.qd.ex{background:var(--tint2);color:var(--accent2)}.qd.im{background:var(--neutral);color:var(--muted2)}
+.num{font-variant-numeric:tabular-nums}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 24px}
+.kp .pt{flex-direction:row;align-items:baseline;flex-wrap:wrap;column-gap:10px;padding:10px 14px}
+.kp .pt b{font-size:20px;line-height:26px}.kp .pt-l{order:-1}.kp .pt small{flex-basis:100%}
+.ve{margin:0 24px;padding:16px 0 20px}
+.ve-bar{display:flex;align-items:center;gap:16px;margin-bottom:12px}.ve-bar .qt{margin-right:auto}.ve-bar .lnk{font-size:13px;font-weight:500}
+.ve-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.vc{display:flex;flex-direction:column;gap:4px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;text-decoration:none}
+.vc:hover{border-color:var(--accent)}.vc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vc-t{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.vc-v{font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc .sh-m{margin-top:0;flex:none}
+.vc-no{display:flex;align-items:center;gap:6px;font-size:12px;line-height:20px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vc-no .mono{color:var(--accent)}
+.vc .pq-qb{margin:4px 0 2px}
+.vc-n{font-size:12px;line-height:16px;color:var(--muted)}.vc-n b{font-weight:600;color:var(--ink)}
 .pq-sea{position:relative;display:flex;align-items:flex-start;gap:16px;min-width:0}
 .pq-sea::before{content:"";position:absolute;inset-inline:0;top:56px;height:28px;border-radius:6px;background:var(--tint2);box-shadow:inset 0 2px 0 var(--tintbd)}
 .sh{position:relative;z-index:1;flex:1 1 0;min-width:0;max-width:210px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;outline:none;animation:sh-in .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl,0ms)}
@@ -1069,7 +1120,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">{{greet}}</h1>
             <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--muted)">{{ctx}}</p>
           </div>
-          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html" aria-current="page">5</a><a class="lay" href="home-v6.html">6</a><a class="lay" href="home-v6a.html">6A</a><a class="lay" href="home-v6b.html">6B</a><a class="lay" href="home-v6c.html">6C</a></div></nav>
+          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html" aria-current="page">5</a></div></nav>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
@@ -1078,47 +1129,47 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <div class="pq-ht"><h2 id="pq-t">{{pq.title}}</h2><p>{{pq.sub}}</p></div>
             <a class="btn btn-primary pq-cta" href="{{pq.ctaHref}}" style="text-decoration: none">{{pq.cta}}</a>
           </div>
-          <div class="pq-sum">
+          <div class="kp">
             <sc-for list="{{pq.tiles}}" as="t" hint-placeholder-count="3">
               <div class="{{t.cls}}"><span class="pt-l"><i aria-hidden="true"></i>{{t.l}}</span><b>{{t.n}}</b><small>{{t.s}}</small></div>
             </sc-for>
             <div class="pt-bar" role="img" aria-label="{{pq.barL}}"><i class="inv" style="{{pq.bI}}"></i><i class="rdy" style="{{pq.bR}}"></i><i class="blk" style="{{pq.bB}}"></i></div>
           </div>
-          <sc-for list="{{pq.quays}}" as="q" hint-placeholder-count="2">
-            <div class="{{q.cls}}">
-              <div class="pq-ql">
-                <b>{{q.l}}</b>
-                <span>{{q.s}}</span>
-                <span class="pq-qn"><strong>{{q.bls}}</strong> B/Ls</span>
-                <span class="pq-qb" aria-hidden="true"><i class="inv" style="{{q.bI}}"></i><i class="rdy" style="{{q.bR}}"></i><i class="blk" style="{{q.bB}}"></i></span>
-                <span class="pq-qp">{{q.pct}}</span>
-                <a class="lnk" href="{{q.href}}">{{q.open}}</a>
-              </div>
-              <div class="pq-sea">
-                <sc-for list="{{q.ships}}" as="sh" hint-placeholder-count="5">
-                  <a class="sh" href="{{sh.href}}" style="{{sh.st}}" aria-label="{{sh.aria}}">
-                    <svg class="sh-svg" viewBox="0 0 220 104" aria-hidden="true"><g class="sh-g">
-                      <sc-for list="{{sh.boxes}}" as="b" hint-placeholder-count="12"><rect class="{{b.c}}" x="{{b.x}}" y="{{b.y}}" width="17" height="13" rx="1.5" style="{{b.st}}"></rect></sc-for>
-                      <rect class="sh-br" x="182" y="30" width="20" height="40" rx="2"></rect>
-                      <rect class="sh-win" x="186" y="36" width="12" height="4" rx="1"></rect>
-                      <path class="sh-hull" d="M2,58 L16,58 Q18,70 28,70 L214,70 L210,94 Q209,98 204,98 L38,98 Q12,98 2,58 Z"></path>
-                      <path class="sh-af" d="M22,93.5 L210.8,93.5 L210,94 Q209,98 204,98 L38,98 Q29,98 22,93.5 Z"></path></g>
-                    </svg>
-                    <span class="sh-l"><span class="sh-v">{{sh.vessel}}</span><span class="sh-no mono">{{sh.no}}</span><span class="{{sh.pc}}">{{sh.meta}}</span></span>
-                    <span class="pv" role="tooltip">
-                      <b>{{sh.vessel}} · {{sh.no}}</b>
-                      <span>{{sh.route}}</span>
-                      <span>{{sh.when}}</span>
-                      <span class="pv-st"><sc-for list="{{sh.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span>
-                      <small>Open in Voyage Invoicing</small>
-                    </span>
-                  </a>
-                </sc-for>
-                <sc-if value="{{q.hasMore}}" hint-placeholder-val="{{ true }}"><a class="sh-more" href="{{q.href}}"><b>+{{q.more}}</b><span>{{q.moreL}}</span></a></sc-if>
-                <sc-if value="{{q.none}}" hint-placeholder-val="{{ false }}"><span class="pq-none">{{q.noneL}}</span></sc-if>
-              </div>
+          <div class="ve">
+            <div class="ve-bar"><div class="qt" role="group" aria-label="Show vessels"><sc-for list="{{pq.tabs}}" as="t" hint-placeholder-count="3"><button aria-pressed="{{t.cur}}" onClick="{{t.pick}}">{{t.l}}<span>{{t.n}}</span></button></sc-for></div><sc-for list="{{pq.quays}}" as="q" hint-placeholder-count="2"><a class="lnk" href="{{q.href}}">{{q.open}}</a></sc-for></div>
+            <div class="ve-g">
+              <sc-for list="{{pq.rows}}" as="sh" hint-placeholder-count="6">
+                <a class="vc" href="{{sh.href}}" aria-label="{{sh.aria}}">
+                  <span class="vc-t"><span class="vc-v">{{sh.vessel}}</span><span class="{{sh.pc}}">{{sh.pct}}</span></span>
+                  <span class="vc-no"><sc-if value="{{pq.dirAll}}" hint-placeholder-val="{{ false }}"><span class="{{sh.dirC}}">{{sh.dirL}}</span> </sc-if><span class="mono">{{sh.no}}</span> · {{sh.ports}}</span>
+                  <span class="pq-qb" aria-hidden="true"><i class="inv" style="{{sh.bI}}"></i><i class="rdy" style="{{sh.bR}}"></i><i class="blk" style="{{sh.bB}}"></i></span>
+                  <span class="vc-n"><b>{{sh.bls}}</b> B/Ls · {{sh.blk}} blocked</span>
+                </a>
+              </sc-for>
             </div>
-          </sc-for>
+          </div>
+        </section>
+
+        <section class="{{hl.cls}}" aria-labelledby="hb-t">
+          <div class="hb-k">
+            <h2 id="hb-t">System health</h2>
+            <span class="{{hl.sumC}}">{{hl.sum}}</span>
+            <a class="lnk" href="integration-monitor.html">Integration Monitor</a>
+          </div>
+          <ul class="hb-l">
+            <sc-for list="{{hl.issues}}" as="y" hint-placeholder-count="4">
+              <li class="{{y.cls}}">
+                <span class="hb-t"><i aria-hidden="true"></i><b>{{y.name}}</b><span class="hb-s">{{y.state}}</span></span>
+                <span class="hb-d">{{y.d}}</span>
+                <a class="lnk hb-a" href="{{y.href}}">{{y.act}}</a>
+              </li>
+            </sc-for>
+            <li class="hb-c ok">
+              <span class="hb-t"><i aria-hidden="true"></i><b>{{hl.okN}}</b></span>
+              <span class="hb-d">{{hl.okL}}</span>
+              <span class="hb-a hb-m">{{hl.upd}}</span>
+            </li>
+          </ul>
         </section>
 
         <div class="pk">
@@ -1346,7 +1397,7 @@ class GirsPage extends DCLogic {
 
     // ---------- today at the quay
     const B = tally(today, 'bls'), I = tally(today, 'inv'), R = tally(today, 'ready'), K = tally(today, 'blocked');
-    const SHOW = 5;
+    const SHOW = 5, QMAX = Math.max(1, ...today.map((v) => v.bls));
     const ship = (v, i, E) => {
       const n = Math.max(4, Math.min(24, Math.round(v.bls / 45))), t = v.bls || 1;
       const nI = Math.round((v.inv / t) * n), nR = Math.round((v.ready / t) * n);
@@ -1358,6 +1409,8 @@ class GirsPage extends DCLogic {
       const pct = pctOf(v.inv, v.bls);
       return {
         no: v.no, vessel: v.vessel, boxes, st: '--dl:' + i * 140 + 'ms',
+        bls: hmN(v.bls), inv: hmN(v.inv), rdy: hmN(v.ready), blk: hmN(v.blocked), pct: pct + '%', ports: E ? 'to ' + v.pod : 'from ' + v.pol, dirL: E ? 'Departs' : 'Arrives', dirC: 'qd ' + (E ? 'ex' : 'im'),
+        bI: W(v.inv, v.bls), bR: W(v.ready, v.bls), bB: W(v.blocked, v.bls), len: 'width:' + Math.max(6, (v.bls / QMAX) * 100) + '%',
         meta: pct + '% invoiced', pc: 'sh-m ' + (pct >= 67 ? 'hi' : pct > 0 ? 'mid' : 'lo'),
         route: v.pol + ' → ' + v.pod + ' · service ' + v.svc, when: (E ? 'Departs' : 'Arrives') + ' today · ' + hmN(v.bls) + ' B/Ls · manifest received',
         rows: [['inv', 'Invoiced', v.inv], ['rdy', 'Ready to generate', v.ready], ['blk', 'Blocked', v.blocked]].map(([k, l, nn]) => ({ k, l, n: hmN(nn) })),
@@ -1377,7 +1430,7 @@ class GirsPage extends DCLogic {
     };
     const pq = {
       title: 'At the quay in ' + cty + ' today',
-      sub: pl(today.length, 'vessel', 'vessels') + ' and ' + hmN(B) + ' B/Ls due for invoicing. Each ship carries its B/Ls as containers, coloured by status.',
+      sub: pl(today.length, 'vessel', 'vessels') + ' and ' + hmN(B) + ' B/Ls due for invoicing, by vessel.',
       cta: R ? 'Generate ' + hmN(R) + ' ready' : 'Open Voyage Invoicing',
       ctaHref: R ? VI + '?act=gen&back=home-v5.html' : VI,
       tiles: [
@@ -1388,6 +1441,14 @@ class GirsPage extends DCLogic {
       bI: W(I, B), bR: W(R, B), bB: W(K, B), barL: pctOf(I, B) + '% invoiced, ' + pctOf(R, B) + '% ready, ' + pctOf(K, B) + '% blocked',
       quays: [quay('E'), quay('I')]
     };
+
+    // vessel picker (Departing / Arriving / All)
+    const qd = s.__qd || 'E';
+    const qAll = (d) => today.filter((v) => d === 'A' || v.dir === d).sort((a, b) => b.bls - a.bls);
+    pq.tabs = [['E', 'Departing'], ['I', 'Arriving'], ['A', 'All']].map(([k, l]) => ({ l, n: String(qAll(k).length), cur: qd === k ? 'true' : 'false', pick: () => this.setState({ __qd: k }) }));
+    pq.rows = qAll(qd).map((v, n) => ship(v, n, v.dir === 'E'));
+    pq.noRows = !pq.rows.length;
+    pq.dirAll = qd === 'A';
 
     // ---------- what's blocking invoices
     const pair = (today[0] || overdue[0] || {}).pair || 'USD → SGD';
@@ -1432,7 +1493,25 @@ class GirsPage extends DCLogic {
       aria: 'Open invoices by sailing day over the last 14 days', from: fmt(past[0], { day: 'numeric', month: 'short' }),
       foot: overdue.length ? hmUsd(usd(overdue, 'open')) + ' · oldest ' + pl(oldest, 'day', 'days') + ' ago' : 'Everything from the last 14 days is invoiced' };
 
-    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', pq, bk, ct, od };
+    // ---------- system health (names, states and details as in the Integration Monitor)
+    const roeOk = !!roeSet[pair];
+    const SY = [
+      ['Tax portals', 'bad', 'Errors', '4 e-invoices rejected in validation. The customer has not received them.', 'Fix rejections', 'einvoice-exceptions.html'],
+      ['ROE feed', roeOk ? 'ok' : 'warn', roeOk ? 'Received' : 'Not received', roeOk ? pair + ' rate entered manually.' : pair + ' rate for today has not arrived from Treasury.', roeReq[pair] ? 'Enter rate' : 'Request ROE', VI + '?act=roe&back=home-v5.html'],
+      ['GFS (Oracle Fusion)', 'warn', 'Retrying', '1 receipt posting batch is retrying. GIRS retries automatically.', 'View batch', 'integration-monitor.html'],
+      ['Email delivery', 'warn', 'Delayed', '2 invoice emails bounced. Check the billing contact and resend.', 'View bounces', 'integration-monitor.html'],
+      ['LMS', 'ok'], ['Banks', 'ok'], ['ODeX', 'ok'], ['Qwiik', 'ok'], ['FAM', 'ok'], ['PowerBI · data lake', 'ok']
+    ];
+    const iss = SY.filter((y) => y[1] !== 'ok'), okS = SY.filter((y) => y[1] === 'ok'), nBad = iss.filter((y) => y[1] === 'bad').length, nWarn = iss.length - nBad;
+    const hl = {
+      cls: 'hb',
+      sum: iss.length ? [nBad ? pl(nBad, 'error', 'errors') : '', nWarn ? pl(nWarn, 'delay', 'delays') : ''].filter(Boolean).join(' · ') : 'All connected',
+      sumC: 'hb-sum' + (nBad ? ' bad' : nWarn ? ' warn' : ''),
+      issues: iss.map(([name, st, state, d, act, href], i) => ({ cls: 'hb-c ' + st, name, state, d, act, href })),
+      okN: pl(okS.length, 'system', 'systems') + ' running normally', okL: okS.map((y) => y[0]).join(', '), upd: 'Checked 2 min ago'
+    };
+
+    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', pq, bk, ct, od, hl };
   }
 }
 

@@ -638,59 +638,126 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .panel-b .hm-stk.lg{margin:0 0 4px}
 
 
-/* Home (landing) */
-.hx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;padding:20px 24px}
-.hx-l{display:flex;flex-direction:column;gap:2px;min-width:0}
-.hx-k{font-size:12px;font-weight:500;color:var(--muted)}
-.hx-n{margin:0;font-size:22px;line-height:30px;font-weight:600}
-.hx-s{font-size:13px;color:var(--muted)}
-.hx-r{display:flex;flex-direction:column;gap:12px;min-width:0}
-.hx-r .hm-stk.lg{margin:0;height:10px}
-.hx-lg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.hx-lg li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:8px;align-items:center}
-.hx-lg i{width:8px;height:8px;border-radius:2px;grid-row:1}
-.hx-lg i.inv{background:var(--ok)}.hx-lg i.rdy{background:var(--accent)}.hx-lg i.blk{background:var(--warn)}
-.hx-lg span{font-size:12px;color:var(--muted)}
-.hx-lg b{grid-column:1 / -1;font-size:16px;font-weight:600;line-height:22px;font-variant-numeric:tabular-nums}
-.hx-lg small{grid-column:1 / -1;font-size:12px;color:var(--muted)}
-.hx-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
-.hx-side{display:flex;flex-direction:column;gap:16px;min-width:0}
-.db-ht{display:flex;flex-direction:column;gap:1px;margin-inline-end:auto;min-width:0}
-.db-ht span{font-size:12px;color:var(--muted)}
-.card-head:has(.db-ht){min-height:60px}
-.ac-l{list-style:none;margin:0;padding:0}
-.ac{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 150px;align-items:center;gap:16px;padding:16px 20px;border-top:1px solid var(--line2)}
-.ac:first-child{border-top:0}
-.ac-n{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:var(--neutral);color:var(--muted2)}
-.ac.warn .ac-n{background:var(--warnbg);color:var(--warn)}
-.ac.bad .ac-n{background:var(--badbg);color:var(--bad)}
-.ac.info .ac-n{background:var(--tint);color:var(--accent2)}
-.ac-b{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ac-b b{font-size:14px;font-weight:600;line-height:20px}
-.ac-b > span{font-size:13px;color:var(--muted);line-height:18px}
-.ac-b .ac-st{margin-top:4px;font-size:12px;color:var(--accent2)}
-.ac-v{display:flex;flex-direction:column;align-items:flex-end;text-align:end}
-.ac-v b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.ac-v small{font-size:12px;color:var(--muted)}
-.ac .btn{justify-self:end;text-decoration:none;white-space:nowrap}
-.vs-l,.sy-l{list-style:none;margin:0;padding:0}
-.vs-l li + li .vs-r{border-top:1px solid var(--line2)}
-.vs-r{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto 104px;align-items:center;gap:12px;width:100%;padding:10px 16px;cursor:pointer}
-.vs-r:hover{background:var(--hover2)}
-.vs-r:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.vs-a{display:flex;flex-direction:column;min-width:0}
-.vs-a b{font-size:13px;font-weight:500;color:var(--accent)}
-.vs-a small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vs-p{display:flex;flex-direction:column;gap:4px}
-.vs-p small{font-size:11px;color:var(--muted);white-space:nowrap}
-.hx-f{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 16px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
-.sy-l li{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 16px;border-top:1px solid var(--line2)}
-.sy-l li:first-child{border-top:0}
-.sy-d{width:8px;height:8px;border-radius:50%}
-.sy-d.warn{background:var(--warnbar)}.sy-d.bad{background:var(--badbar)}
-.sy-b{display:flex;flex-direction:column;min-width:0}
-.sy-b b{font-size:13px;font-weight:500}
-.sy-b small{font-size:12px;color:var(--muted)}
+/* Home · version 5 — at the quay today */
+.pq{overflow:visible}
+.pq-h{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 24px 16px}
+.pq-ht h2{margin:0;font-size:17px;line-height:24px;font-weight:600}
+.pq-ht p{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.pq-cta{flex:none;text-decoration:none}
+.pq-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 24px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
+.pt{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:8px;border:1px solid transparent}
+.pt.inv{background:var(--okbg);border-color:var(--okbd)}
+.pt.rdy{background:var(--tint2);border-color:var(--tintbd)}
+.pt.blk{background:var(--warnbg);border-color:var(--warnbd)}
+.pt-l{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--muted2)}
+.pt-l i{width:8px;height:8px;border-radius:2px}
+.pt.inv .pt-l i{background:var(--ok)}.pt.rdy .pt-l i{background:var(--accent)}.pt.blk .pt-l i{background:var(--warn)}
+.pt b{font-size:22px;line-height:30px;font-weight:600;font-variant-numeric:tabular-nums}
+.pt.inv b{color:var(--ok)}.pt.rdy b{color:var(--accent2)}.pt.blk b{color:var(--warn)}
+.pt small{font-size:12px;line-height:16px;color:var(--muted)}
+.pt-bar{grid-column:1 / -1;display:flex;gap:2px;height:8px;border-radius:4px;background:var(--neutral);overflow:hidden}
+.pt-bar i,.pq-qb i{display:block;height:100%;animation:bar-in .9s cubic-bezier(.2,.7,.2,1) both .15s;transform-origin:left}
+@keyframes bar-in{from{transform:scaleX(0)}}
+.pt-bar .inv,.pq-qb .inv{background:var(--ok)}.pt-bar .rdy,.pq-qb .rdy{background:var(--accent)}.pt-bar .blk,.pq-qb .blk{background:var(--warn)}
+.pq-q{display:grid;grid-template-columns:176px minmax(0,1fr);gap:24px;margin:0 24px;padding:20px 0}
+.pq-q + .pq-q{border-top:1px solid var(--line2)}
+.pq-ql{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:6px}
+.pq-ql > b{font-size:14px;line-height:20px;font-weight:600}
+.pq-ql > span{font-size:12px;line-height:16px;color:var(--muted)}
+.pq-qn{margin-top:10px;font-size:12px;color:var(--muted)}
+.pq-qn strong{font-size:18px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.pq-qb{display:flex;gap:2px;width:100%;height:6px;margin:6px 0 4px;border-radius:3px;background:var(--neutral);overflow:hidden}
+.pq-ql .pq-qp{font-size:12px;color:var(--muted2)}
+.pq-ql .lnk{margin-top:12px;font-size:13px;font-weight:500}
+.pq-sea{position:relative;display:flex;align-items:flex-start;gap:16px;min-width:0}
+.pq-sea::before{content:"";position:absolute;inset-inline:0;top:56px;height:28px;border-radius:6px;background:var(--tint2);box-shadow:inset 0 2px 0 var(--tintbd)}
+.sh{position:relative;z-index:1;flex:1 1 0;min-width:0;max-width:210px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;outline:none;animation:sh-in .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl,0ms)}
+.pq-q.im .sh{animation-name:sh-in-r}
+@keyframes sh-in{from{opacity:0;transform:translateX(-32px)}}
+@keyframes sh-in-r{from{opacity:0;transform:translateX(32px)}}
+.sh-svg{display:block;width:100%;height:auto;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.sh:hover .sh-svg,.sh:focus-visible .sh-svg{transform:translateY(-3px)}
+.sh:focus-visible .sh-v{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.sh-g{transform-box:view-box;transform-origin:50% 50%}.pq-q.ex .sh-g{transform:scaleX(-1)}
+.sh-hull{fill:color-mix(in srgb,var(--muted3) 82%,var(--surface))}
+.sh-br{fill:color-mix(in srgb,var(--muted3) 70%,var(--surface))}
+.sh-win{fill:var(--tint)}
+.sh-af{fill:var(--brand);opacity:.8}
+.sh-svg rect.inv{fill:var(--ok)}.sh-svg rect.rdy{fill:var(--accent)}.sh-svg rect.blk{fill:var(--warn)}
+.sh-svg rect.inv,.sh-svg rect.rdy,.sh-svg rect.blk{animation:bx-in .35s ease-out both;animation-delay:var(--bd,0ms)}
+@keyframes bx-in{from{opacity:0;transform:translateY(-10px)}}
+.sh-l{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sh-v{font-size:13px;line-height:18px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh:hover .sh-v{color:var(--accent2)}
+.sh-no{font-size:12px;line-height:16px;color:var(--accent)}
+.sh-m{margin-top:4px;align-self:flex-start;display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:10px;font-size:12px;font-weight:500;white-space:nowrap}
+.sh-m.lo{background:var(--tint2);color:var(--accent2)}
+.sh-m.mid{background:var(--neutral);color:var(--muted2)}
+.sh-m.hi{background:var(--okbg);color:var(--ok)}
+.sh-more{all:unset;box-sizing:border-box;cursor:pointer;position:relative;z-index:1;flex:0 0 112px;height:84px;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px dashed var(--bdh);border-radius:8px;background:var(--surface);transition:border-color .15s,background-color .15s}
+.sh-more b{font-size:18px;line-height:24px;font-weight:600;color:var(--accent)}
+.sh-more span{font-size:12px;color:var(--muted)}
+.sh-more:hover{border-color:var(--accent);background:var(--tint2)}
+.sh-more:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pq-none{align-self:center;position:relative;z-index:1;margin-top:28px;font-size:13px;color:var(--muted)}
+.pv{position:absolute;bottom:calc(100% - 4px);inset-inline-start:0;z-index:30;width:252px;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 12px 32px rgba(22,26,33,.16);font-size:12px;line-height:17px;color:var(--muted);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .12s,transform .12s,visibility 0s .12s}
+.sh:hover .pv,.sh:focus-visible .pv{opacity:1;visibility:visible;transform:none;transition:opacity .12s,transform .12s}
+.pv > b{font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
+.pv-st{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px;padding-top:8px;border-top:1px solid var(--line2)}
+.pv-st span{display:flex;align-items:center;gap:8px;color:var(--muted2)}
+.pv-st b{margin-inline-start:auto;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.pv-st i{width:8px;height:8px;border-radius:2px}
+.pv-st i.inv{background:var(--ok)}.pv-st i.rdy{background:var(--accent)}.pv-st i.blk{background:var(--warn)}
+.pv small{color:var(--accent2);font-weight:500}
+.pk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.pk-c{display:flex;flex-direction:column;min-width:0}
+.pk-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:18px 20px 14px}
+.pk-h h2{margin:0;font-size:15px;line-height:22px;font-weight:600}
+.pk-h p{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--muted)}
+.pk-tot{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.pk-tot.bad{background:var(--badbg);color:var(--bad)}
+.pk-f{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 20px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.pk-f .lnk{font-size:13px;font-weight:500;white-space:nowrap}
+.pk-empty{margin:0 20px 20px;font-size:13px;color:var(--muted)}
+.bk-l{list-style:none;margin:0;padding:0 20px 16px;display:flex;flex-direction:column;gap:8px}
+.bk-r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:12px 14px;border:1px solid var(--warnbd);border-radius:8px;background:color-mix(in srgb,var(--warnbg) 55%,var(--surface));box-shadow:inset 3px 0 0 var(--warnbar)}
+.bk-b{display:flex;flex-direction:column;gap:1px;min-width:0}
+.bk-b b{font-size:13px;line-height:18px;font-weight:600}
+.bk-b > span{font-size:12px;line-height:16px;color:var(--muted)}
+.bk-b .bk-st{margin-top:2px;color:var(--accent2);font-weight:500}
+.bk-v{display:flex;flex-direction:column;align-items:flex-end}
+.bk-v b{font-size:15px;line-height:20px;font-weight:600;color:var(--warn);font-variant-numeric:tabular-nums}
+.bk-v small{font-size:12px;color:var(--muted)}
+.bk-r .btn{background:var(--surface);text-decoration:none;white-space:nowrap}
+.ct-b{display:flex;align-items:center;gap:20px;padding:0 20px 16px}
+.pk-ring{position:relative;flex:none;width:112px;height:112px}
+.pk-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pk-ring circle{fill:none;stroke-width:11}
+.pr-t{stroke:var(--neutral)}
+.pk-ring .out{stroke:var(--accent)}.pk-ring .soon{stroke:var(--warnbar)}.pk-ring .rdy{stroke:var(--okbar)}.pk-ring .blk{stroke:var(--badbar)}
+.pk-ring circle:not(.pr-t){animation:pk-fill 1s cubic-bezier(.2,.7,.2,1) both .2s}
+@keyframes pk-fill{from{stroke-dasharray:0 100}}
+.pk-rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pk-rc b{font-size:24px;line-height:30px;font-weight:600;color:var(--ok);font-variant-numeric:tabular-nums}
+.pk-rc span{font-size:12px;color:var(--muted)}
+.pk-l{flex:1;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pk-l li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:10px;font-size:13px;line-height:18px}
+.pk-l i{width:10px;height:10px;border-radius:3px}
+.pk-l i.out{background:var(--accent)}.pk-l i.soon{background:var(--warnbar)}.pk-l i.rdy{background:var(--okbar)}.pk-l i.blk{background:var(--badbar)}
+.pk-l b{font-weight:600;font-variant-numeric:tabular-nums}
+.pk-al{margin:0 20px 16px;padding:10px 12px;border-radius:6px;border:1px solid var(--warnbd);background:var(--warnbg);color:var(--warn);font-size:12px;line-height:17px}
+.pk-al.none{border-color:var(--line2);background:var(--sub);color:var(--muted)}
+.od-n{display:flex;align-items:baseline;gap:10px;padding:0 20px}
+.od-n b{font-size:28px;line-height:36px;font-weight:600;color:var(--bad);font-variant-numeric:tabular-nums}
+.od-n span{font-size:13px;color:var(--muted2)}
+.od-bars{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:88px;align-items:end;margin:12px 20px 0;border-bottom:1px solid var(--line)}
+.od-b{display:flex;align-items:flex-end;height:100%}
+.od-b i{display:block;width:100%;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--badbar) 70%,var(--surface));animation:od-up .6s cubic-bezier(.2,.7,.2,1) both .3s;transform-origin:bottom}
+.od-b.z i{height:2px !important;border-radius:1px;background:var(--line)}
+.od-b:hover i{background:var(--badbar)}
+@keyframes od-up{from{transform:scaleY(0)}}
+.od-ax{display:flex;justify-content:space-between;margin:6px 20px 16px;font-size:11px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.sh,.sh-svg rect,.pk-ring circle,.od-b i,.pt-bar i,.pq-qb i{animation:none}.sh-svg,.pv{transition:none}}
 /* workload bar colours: done recedes (slate), ready = action blue (matches Generate), blocked = amber with hatch so it never relies on colour alone */
 .theme{--bar-done:#A3ADBB;--bar-blk:#C9780E;--bar-blk2:#EBAA48}
 .theme[data-theme=dark]{--bar-done:#5E6773;--bar-blk:#D9A449;--bar-blk2:#9C6F27}
@@ -1002,69 +1069,94 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">{{greet}}</h1>
             <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--muted)">{{ctx}}</p>
           </div>
-          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html" aria-current="page">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html">5</a><a class="lay" href="home-v6.html">6</a><a class="lay" href="home-v6a.html">6A</a><a class="lay" href="home-v6b.html">6B</a><a class="lay" href="home-v6c.html">6C</a></div></nav>
+          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html" aria-current="page">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html">5</a></div></nav>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
-        <section class="card hx" aria-labelledby="hx-t">
-          <div class="hx-l">
-            <span class="hx-k">{{hx.k}}</span>
-            <h2 id="hx-t" class="hx-n">{{hx.n}}</h2>
-            <span class="hx-s">{{hx.s}}</span>
+        <section class="card pq" aria-labelledby="pq-t">
+          <div class="pq-h">
+            <div class="pq-ht"><h2 id="pq-t">{{pq.title}}</h2><p>{{pq.sub}}</p></div>
+            <a class="btn btn-primary pq-cta" href="{{pq.ctaHref}}" style="text-decoration: none">{{pq.cta}}</a>
           </div>
-          <div class="hx-r">
-            <div class="hm-stk lg" aria-hidden="true"><i class="inv" style="{{hx.bI}}"></i><i class="rdy" style="{{hx.bR}}"></i><i class="blk" style="{{hx.bB}}"></i></div>
-            <ul class="hx-lg">
-              <sc-for list="{{hx.lg}}" as="g" hint-placeholder-count="3"><li><i class="{{g.k}}"></i><span>{{g.l}}</span><b>{{g.n}}</b><small>{{g.a}}</small></li></sc-for>
-            </ul>
+          <div class="pq-sum">
+            <sc-for list="{{pq.tiles}}" as="t" hint-placeholder-count="3">
+              <div class="{{t.cls}}"><span class="pt-l"><i aria-hidden="true"></i>{{t.l}}</span><b>{{t.n}}</b><small>{{t.s}}</small></div>
+            </sc-for>
+            <div class="pt-bar" role="img" aria-label="{{pq.barL}}"><i class="inv" style="{{pq.bI}}"></i><i class="rdy" style="{{pq.bR}}"></i><i class="blk" style="{{pq.bB}}"></i></div>
           </div>
+          <sc-for list="{{pq.quays}}" as="q" hint-placeholder-count="2">
+            <div class="{{q.cls}}">
+              <div class="pq-ql">
+                <b>{{q.l}}</b>
+                <span>{{q.s}}</span>
+                <span class="pq-qn"><strong>{{q.bls}}</strong> B/Ls</span>
+                <span class="pq-qb" aria-hidden="true"><i class="inv" style="{{q.bI}}"></i><i class="rdy" style="{{q.bR}}"></i><i class="blk" style="{{q.bB}}"></i></span>
+                <span class="pq-qp">{{q.pct}}</span>
+                <a class="lnk" href="{{q.href}}">{{q.open}}</a>
+              </div>
+              <div class="pq-sea">
+                <sc-for list="{{q.ships}}" as="sh" hint-placeholder-count="5">
+                  <a class="sh" href="{{sh.href}}" style="{{sh.st}}" aria-label="{{sh.aria}}">
+                    <svg class="sh-svg" viewBox="0 0 220 104" aria-hidden="true"><g class="sh-g">
+                      <sc-for list="{{sh.boxes}}" as="b" hint-placeholder-count="12"><rect class="{{b.c}}" x="{{b.x}}" y="{{b.y}}" width="17" height="13" rx="1.5" style="{{b.st}}"></rect></sc-for>
+                      <rect class="sh-br" x="182" y="30" width="20" height="40" rx="2"></rect>
+                      <rect class="sh-win" x="186" y="36" width="12" height="4" rx="1"></rect>
+                      <path class="sh-hull" d="M2,58 L16,58 Q18,70 28,70 L214,70 L210,94 Q209,98 204,98 L38,98 Q12,98 2,58 Z"></path>
+                      <path class="sh-af" d="M22,93.5 L210.8,93.5 L210,94 Q209,98 204,98 L38,98 Q29,98 22,93.5 Z"></path></g>
+                    </svg>
+                    <span class="sh-l"><span class="sh-v">{{sh.vessel}}</span><span class="sh-no mono">{{sh.no}}</span><span class="{{sh.pc}}">{{sh.meta}}</span></span>
+                    <span class="pv" role="tooltip">
+                      <b>{{sh.vessel}} · {{sh.no}}</b>
+                      <span>{{sh.route}}</span>
+                      <span>{{sh.when}}</span>
+                      <span class="pv-st"><sc-for list="{{sh.rows}}" as="r" hint-placeholder-count="3"><span><i class="{{r.k}}"></i>{{r.l}}<b>{{r.n}}</b></span></sc-for></span>
+                      <small>Open in Voyage Invoicing</small>
+                    </span>
+                  </a>
+                </sc-for>
+                <sc-if value="{{q.hasMore}}" hint-placeholder-val="{{ true }}"><a class="sh-more" href="{{q.href}}"><b>+{{q.more}}</b><span>{{q.moreL}}</span></a></sc-if>
+                <sc-if value="{{q.none}}" hint-placeholder-val="{{ false }}"><span class="pq-none">{{q.noneL}}</span></sc-if>
+              </div>
+            </div>
+          </sc-for>
         </section>
 
-        <div class="hx-grid">
-          <section class="card" aria-labelledby="ac-t">
-            <div class="card-head"><div class="db-ht"><h2 class="card-title" id="ac-t">What to do next</h2><span>In order of urgency · amounts waiting to be invoiced</span></div></div>
-            <ol class="ac-l">
-              <sc-for list="{{acts}}" as="a" hint-placeholder-count="5">
-                <li class="{{a.cls}}">
-                  <span class="ac-n" aria-hidden="true">{{a.i}}</span>
-                  <div class="ac-b"><b>{{a.t}}</b><span>{{a.d}}</span><sc-if value="{{a.hasSt}}" hint-placeholder-val="{{ false }}"><span class="ac-st">{{a.st}}</span></sc-if></div>
-                  <div class="ac-v"><b>{{a.v}}</b><small>{{a.vs}}</small></div>
-                  <a class="{{a.bc}}" href="{{a.href}}">{{a.b}}</a>
+        <div class="pk">
+          <section class="card pk-c" aria-labelledby="pk-bt">
+            <div class="pk-h"><div><h2 id="pk-bt">What's blocking invoices</h2><p>Today and overdue voyages</p></div><span class="pk-tot bad">{{bk.tot}}</span></div>
+            <ul class="bk-l">
+              <sc-for list="{{bk.rows}}" as="r" hint-placeholder-count="3">
+                <li class="bk-r">
+                  <div class="bk-b"><b>{{r.l}}</b><span>{{r.d}}</span><sc-if value="{{r.hasSt}}" hint-placeholder-val="{{ false }}"><span class="bk-st">{{r.st}}</span></sc-if></div>
+                  <div class="bk-v"><b>{{r.n}}</b><small>{{r.a}}</small></div>
+                  <a class="btn btn-sm" href="{{r.href}}" style="text-decoration: none">{{r.b}}</a>
                 </li>
               </sc-for>
-            </ol>
-            <sc-if value="{{noActs}}" hint-placeholder-val="{{ false }}"><div class="empty"><b>You're all caught up.</b><span>Nothing is waiting for you at this port.</span></div></sc-if>
+            </ul>
+            <sc-if value="{{bk.none}}" hint-placeholder-val="{{ false }}"><p class="pk-empty">Nothing is blocked. Every due invoice can be generated.</p></sc-if>
+            <div class="pk-f"><span>{{bk.foot}}</span><a class="lnk" href="voyage-invoicing.html">Voyage Invoicing</a></div>
           </section>
 
-          <div class="hx-side">
-            <section class="card" aria-labelledby="vs-t">
-              <div class="card-head">
-                <div class="db-ht"><h2 class="card-title" id="vs-t">Vessels</h2><span>Today and tomorrow</span></div>
-                <div class="seg sm" role="radiogroup" aria-label="Direction"><sc-for list="{{vs.tabs}}" as="t" hint-placeholder-count="2"><button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.l}}<span>{{t.n}}</span></button></sc-for></div>
+          <section class="card pk-c" aria-labelledby="pk-ct">
+            <div class="pk-h"><div><h2 id="pk-ct">Containers</h2><p>Detention and demurrage from LMS gate dates</p></div><span class="pk-tot">{{ct.total}}</span></div>
+            <div class="ct-b">
+              <div class="pk-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="pr-t" cx="60" cy="60" r="50"></circle><sc-for list="{{ct.arcs}}" as="a" hint-placeholder-count="4"><circle class="{{a.c}}" cx="60" cy="60" r="50" pathLength="100" style="{{a.st}}"></circle></sc-for></svg>
+                <div class="pk-rc"><b>{{ct.ready}}</b><span>to bill</span></div>
               </div>
-              <ul class="vs-l">
-                <sc-for list="{{vs.rows}}" as="r" hint-placeholder-count="6">
-                  <li><a class="vs-r" href="{{r.href}}">
-                    <span class="vs-a"><b class="mono">{{r.no}}</b><small>{{r.vessel}} · {{r.when}}</small></span>
-                    <span class="vs-m"><span class="{{r.mfC}}">{{r.mf}}</span></span>
-                    <span class="vs-p"><span class="hm-stk"><i class="inv" style="{{r.sI}}"></i><i class="rdy" style="{{r.sR}}"></i><i class="blk" style="{{r.sB}}"></i></span><small>{{r.pg}}</small></span>
-                  </a></li>
-                </sc-for>
-              </ul>
-              <sc-if value="{{vs.none}}" hint-placeholder-val="{{ false }}"><div class="empty">{{vs.noneL}}</div></sc-if>
-              <div class="hx-f"><span>{{vs.foot}}</span><a class="lnk" href="voyage-invoicing.html">All voyages</a></div>
-            </section>
+              <ul class="pk-l"><sc-for list="{{ct.rows}}" as="r" hint-placeholder-count="4"><li><i class="{{r.k}}"></i><span>{{r.l}}</span><b>{{r.n}}</b></li></sc-for></ul>
+            </div>
+            <p class="{{ct.alertC}}">{{ct.alert}}</p>
+            <div class="pk-f"><span>{{ct.foot}}</span><a class="lnk" href="voyage-invoicing.html?tab=dd">D&amp;D Billing</a></div>
+          </section>
 
-            <section class="card" aria-labelledby="sy-t">
-              <div class="card-head"><div class="db-ht"><h2 class="card-title" id="sy-t">Systems</h2><span>{{sy.sub}}</span></div></div>
-              <ul class="sy-l">
-                <sc-for list="{{sy.issues}}" as="y" hint-placeholder-count="4">
-                  <li><span class="{{y.dot}}" aria-hidden="true"></span><span class="sy-b"><b>{{y.name}}</b><small>{{y.impact}}</small></span><span class="{{y.chip}}">{{y.state}}</span></li>
-                </sc-for>
-              </ul>
-              <div class="hx-f"><span>{{sy.ok}}</span><a class="lnk" href="integration-monitor.html">Integration Monitor</a></div>
-            </section>
-          </div>
+          <section class="card pk-c" aria-labelledby="pk-ot">
+            <div class="pk-h"><div><h2 id="pk-ot">Still open from earlier</h2><p>Voyages from the last 14 days</p></div><span class="pk-tot bad">{{od.tot}}</span></div>
+            <div class="od-n"><b>{{od.n}}</b><span>{{od.l}}</span></div>
+            <div class="od-bars" role="img" aria-label="{{od.aria}}"><sc-for list="{{od.days}}" as="d" hint-placeholder-count="14"><span class="{{d.c}}" title="{{d.tip}}"><i style="{{d.h}}"></i></span></sc-for></div>
+            <div class="od-ax"><span>{{od.from}}</span><span>Yesterday</span></div>
+            <div class="pk-f"><span>{{od.foot}}</span><a class="lnk" href="voyage-invoicing.html?view=overdue">Review overdue</a></div>
+          </section>
         </div>
       </main>
     </div>
@@ -1221,20 +1313,17 @@ const hmSize = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { sched: 'E' };
+    this.state = {};
   }
   renderVals() {
-    const s = this.state, self = this;
-    // Voyage Invoicing keeps what the user generated / sent; Home reads the same record.
+    const s = this.state;
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem('girs.home') || '{}') || {}; } catch (e) {}
-    const gen = saved.gen || {}, blGen = saved.blGen || {}, roeSet = saved.roeSet || {}, fu = saved.fu || {}, roeReq = saved.roeReq || {}, ddGen = saved.ddGen || {};
+    const gen = saved.gen || {}, blGen = saved.blGen || {}, roeSet = saved.roeSet || {}, ddGen = saved.ddGen || {}, fu = saved.fu || {}, roeReq = saved.roeReq || {};
     const hub = s.__hub || 'SIN', [cty, port, cc] = HM_HUB[hub] || HM_HUB.SIN, ent = s.__ent || 'PIL';
     const hr = (() => { try { return new Date().getHours(); } catch (e) { return 9; } })();
     const greet = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', ' + (typeof USER_NAME === 'string' ? USER_NAME.split(' ')[0] : 'Daniel');
     const VI = 'voyage-invoicing.html';
-
-    // same rules as Voyage Invoicing
     const live = (v) => {
       const bulk = gen[v.id] || 0, ind = Object.keys(blGen[v.id] || {}), roeOk = !!roeSet[v.pair];
       let [inv, ready, roe, nod, hold] = v.st;
@@ -1247,88 +1336,103 @@ class GirsPage extends DCLogic {
     const day = (d) => hmDay(port, d).filter((v) => v.ent === ent).map(live);
     const tally = (vs, k) => vs.reduce((a, v) => a + v[k], 0);
     const usd = (vs, k) => vs.reduce((a, v) => a + v[k] * v.avg, 0);
+    const pl = (n, a, b) => hmN(n) + ' ' + (n === 1 ? a : b);
+    const pctOf = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+    const W = (a, b) => 'width:' + (b ? (a / b) * 100 : 0) + '%';
     const today = day(HM_TODAY);
-    const overdue = [];
-    for (let i = 1; i <= 14; i++) day(hmAdd(HM_TODAY, -i)).forEach((v) => { if (v.late) overdue.push(v); });
-    const work = today.concat(overdue);
-    const plural = (n, a, b) => hmN(n) + ' ' + (n === 1 ? a : b);
+    const past = []; for (let i = 14; i >= 1; i--) past.push(hmAdd(HM_TODAY, -i));
+    const lateBy = past.map((d) => day(d).filter((v) => v.late));
+    const overdue = [].concat(...lateBy), work = today.concat(overdue);
 
-    // ---------- today
-    const tB = tally(today, 'bls'), tInv = tally(today, 'inv'), tRdy = tally(today, 'ready'), tBlk = tally(today, 'blocked'), tOpen = tally(today, 'open');
-    const w = (n) => 'width:' + (tB ? (n / tB) * 100 : 0) + '%';
-    const hx = {
-      k: 'Today at ' + port + ' · ' + hmFmt(HM_TODAY, { weekday: 'long', day: 'numeric', month: 'long' }),
-      n: tOpen ? plural(tOpen, 'invoice', 'invoices') + ' to raise on ' + plural(today.length, 'voyage', 'voyages') : 'All of today’s invoices are raised',
-      s: hmN(tInv) + ' of ' + hmN(tB) + ' invoiced so far · ' + (tB ? Math.round((tInv / tB) * 100) : 0) + '% done',
-      bI: w(tInv), bR: w(tRdy), bB: w(tBlk),
-      lg: [['inv', 'Invoiced', tInv, usd(today, 'inv')], ['rdy', 'Ready to generate', tRdy, usd(today, 'ready')], ['blk', 'Blocked', tBlk, usd(today, 'blocked')]].map(([k, l, n, a]) => ({ k, l, n: hmN(n), a: hmUsd(a) }))
+    // ---------- today at the quay
+    const B = tally(today, 'bls'), I = tally(today, 'inv'), R = tally(today, 'ready'), K = tally(today, 'blocked');
+    const SHOW = 5;
+    const ship = (v, i, E) => {
+      const n = Math.max(4, Math.min(24, Math.round(v.bls / 45))), t = v.bls || 1;
+      const nI = Math.round((v.inv / t) * n), nR = Math.round((v.ready / t) * n);
+      const boxes = [];
+      for (let k = 0; k < n; k++) {
+        const c = k < nI ? 'inv' : k < nI + nR ? 'rdy' : 'blk', col = k % 8, row = Math.floor(k / 8);
+        boxes.push({ c, x: String(22 + col * 19.5), y: String(56 - row * 15), st: '--bd:' + (i * 140 + 380 + k * 18) + 'ms' });
+      }
+      const pct = pctOf(v.inv, v.bls);
+      return {
+        no: v.no, vessel: v.vessel, boxes, st: '--dl:' + i * 140 + 'ms',
+        meta: pct + '% invoiced', pc: 'sh-m ' + (pct >= 67 ? 'hi' : pct > 0 ? 'mid' : 'lo'),
+        route: v.pol + ' → ' + v.pod + ' · service ' + v.svc, when: (E ? 'Departs' : 'Arrives') + ' today · ' + hmN(v.bls) + ' B/Ls · manifest received',
+        rows: [['inv', 'Invoiced', v.inv], ['rdy', 'Ready to generate', v.ready], ['blk', 'Blocked', v.blocked]].map(([k, l, nn]) => ({ k, l, n: hmN(nn) })),
+        href: VI + '?d=' + v.date + '&v=' + encodeURIComponent(v.id),
+        aria: v.vessel + ', voyage ' + v.no + ', ' + (E ? 'departs' : 'arrives') + ' today, ' + hmN(v.bls) + ' B/Ls, ' + pct + ' percent invoiced, ' + hmN(v.ready) + ' ready, ' + hmN(v.blocked) + ' blocked'
+      };
+    };
+    const quay = (dir) => {
+      const E = dir === 'E', vs = today.filter((v) => v.dir === dir).sort((a, b) => b.bls - a.bls);
+      const b = tally(vs, 'bls'), i = tally(vs, 'inv'), r = tally(vs, 'ready'), k = tally(vs, 'blocked');
+      const show = vs.length === SHOW + 1 ? SHOW + 1 : SHOW;
+      return { cls: 'pq-q ' + (E ? 'ex' : 'im'), l: E ? 'Departing today' : 'Arriving today', s: (E ? 'Export manifest · ' : 'Import manifest · ') + pl(vs.length, 'vessel', 'vessels'),
+        bls: hmN(b), bI: W(i, b), bR: W(r, b), bB: W(k, b), pct: pctOf(i, b) + '% invoiced',
+        href: VI + '?dir=' + dir, open: E ? 'Open exports' : 'Open imports',
+        ships: vs.slice(0, show).map((v, n) => ship(v, n, E)), hasMore: vs.length > show, more: String(vs.length - show), moreL: vs.length - show === 1 ? 'more vessel' : 'more vessels',
+        none: !vs.length, noneL: E ? 'No departures today.' : 'No arrivals today.' };
+    };
+    const pq = {
+      title: 'At the quay in ' + cty + ' today',
+      sub: pl(today.length, 'vessel', 'vessels') + ' and ' + hmN(B) + ' B/Ls due for invoicing. Each ship carries its B/Ls as containers, coloured by status.',
+      cta: R ? 'Generate ' + hmN(R) + ' ready' : 'Open Voyage Invoicing',
+      ctaHref: R ? VI + '?act=gen&back=home-v1.html' : VI,
+      tiles: [
+        { cls: 'pt inv', l: 'Invoiced', n: hmN(I), s: pctOf(I, B) + '% of today’s B/Ls · ' + hmUsd(usd(today, 'inv')) },
+        { cls: 'pt rdy', l: 'Ready to generate', n: hmN(R), s: hmUsd(usd(today, 'ready')) + ' waiting to be invoiced' },
+        { cls: 'pt blk', l: 'Blocked', n: hmN(K), s: hmUsd(usd(today, 'blocked')) + ' on hold · see below' }
+      ],
+      bI: W(I, B), bR: W(R, B), bB: W(K, B), barL: pctOf(I, B) + '% invoiced, ' + pctOf(R, B) + '% ready, ' + pctOf(K, B) + '% blocked',
+      quays: [quay('E'), quay('I')]
     };
 
-    // ---------- what to do next (in order of urgency)
-    const acts = [];
-    const add = (o) => acts.push(o);
-    const oOpen = tally(overdue, 'open');
-    if (overdue.length) {
-      const oldest = Math.max(...overdue.map((v) => hmDiff(v.date, HM_TODAY)));
-      add({ tone: 'bad', t: 'Clear ' + plural(overdue.length, 'overdue voyage', 'overdue voyages'), d: hmN(oOpen) + ' invoices from earlier sailings are still open · oldest ' + plural(oldest, 'day', 'days') + ' ago', v: hmUsd(usd(overdue, 'open')), vs: 'overdue', b: 'Open overdue', href: VI + '?view=overdue' });
-    }
-    add({ tone: 'bad', t: 'Fix 4 e-invoices rejected by the tax portal', d: 'They failed government validation, so the customer has not received them', v: '4', vs: 'invoices', b: 'Open exceptions', href: 'einvoice-exceptions.html' });
-    const pair = (today[0] || overdue[0] || {}).pair || 'USD → SGD', roeV = work.filter((v) => v.roe > 0);
-    if (roeV.length) {
-      const sent = roeReq[pair];
-      add({ tone: 'warn', t: 'Get today’s rate of exchange for ' + pair, d: hmN(tally(roeV, 'roe')) + ' invoices on ' + plural(roeV.length, 'voyage', 'voyages') + ' are waiting for the rate · Treasury',
-        st: sent ? 'Requested at ' + sent + ' · enter the rate when Treasury replies' : '', v: hmUsd(usd(roeV, 'roe')), vs: 'on hold', b: sent ? 'Enter rate' : 'Request ROE', href: VI });
-    }
-    const rdyV = work.filter((v) => v.ready > 0);
-    if (rdyV.length) add({ tone: 'info', t: 'Generate ' + plural(tally(rdyV, 'ready'), 'ready invoice', 'ready invoices'), d: 'Data and rate are complete on ' + plural(rdyV.length, 'voyage', 'voyages'), v: hmUsd(usd(rdyV, 'ready')), vs: 'ready', b: 'Review and generate', href: VI });
+    // ---------- what's blocking invoices
+    const pair = (today[0] || overdue[0] || {}).pair || 'USD → SGD';
+    const sentKey = (k) => Object.keys(fu).find((x) => x.startsWith(k + ':' + port + ':') || (x.startsWith('v:') && x.endsWith(':' + k)));
+    const bks = [];
+    const roeV = work.filter((v) => v.roe > 0);
+    if (roeV.length) bks.push({ l: 'ROE not received · ' + pair, d: pl(roeV.length, 'voyage', 'voyages') + ' · rate from Treasury', n: tally(roeV, 'roe'), a: usd(roeV, 'roe'), st: roeReq[pair] ? 'Requested at ' + roeReq[pair] : '', b: roeReq[pair] ? 'Enter rate' : 'Request ROE', act: 'roe' });
     const nodV = work.filter((v) => v.nod > 0);
-    if (nodV.length) {
-      const sentK = Object.keys(fu).find((k) => k.startsWith('nod:' + port + ':') || (k.startsWith('v:') && k.endsWith(':nod')));
-      add({ tone: 'warn', t: 'Chase missing B/L data from LMS', d: hmN(tally(nodV, 'nod')) + ' B/Ls on ' + plural(nodV.length, 'voyage', 'voyages') + ' have no charges, billing party or tax ID · Port agency',
-        st: sentK ? 'Follow-up sent at ' + fu[sentK] : '', v: hmUsd(usd(nodV, 'nod')), vs: 'on hold', b: sentK ? 'Remind' : 'Send follow-up', href: VI });
-    }
-    const dd = hmDD(cc).filter((c) => !ddGen[c.cn]).map((c) => { const used = hmDiff(c.out, c.back || HM_TODAY), over = Math.max(0, used - c.free); return Object.assign({}, c, { amt: hmSlab(c.sz, over).amt }); });
-    const ddR = dd.filter((c) => c.st === 'ready'), ddB = dd.filter((c) => ['roe', 'tariff', 'milestone', 'waiver'].includes(c.st));
-    if (ddR.length) add({ tone: 'info', t: 'Bill ' + plural(ddR.length, 'D&D container', 'D&D containers'), d: 'Returned after free time, charges complete' + (ddB.length ? ' · ' + hmN(ddB.length) + ' more blocked' : ''), v: hmUsd(ddR.reduce((a, c) => a + c.amt, 0)), vs: 'ready', b: 'Open D&D Billing', href: VI + '?tab=dd' });
+    if (nodV.length) { const k = sentKey('nod'); bks.push({ l: 'Data not received from LMS', d: pl(nodV.length, 'voyage', 'voyages') + ' · charges, billing party or tax ID missing', n: tally(nodV, 'nod'), a: usd(nodV, 'nod'), st: k ? 'Follow-up sent at ' + fu[k] : '', b: k ? 'Remind' : 'Send follow-up', act: 'nod' }); }
     const holdV = work.filter((v) => v.hold > 0);
-    if (holdV.length) {
-      const sentK = Object.keys(fu).find((k) => k.startsWith('hold:' + port + ':') || (k.startsWith('v:') && k.endsWith(':hold')));
-      add({ tone: 'warn', t: 'Confirm split payers', d: hmN(tally(holdV, 'hold')) + ' B/Ls need the second payer and share · Customer service', st: sentK ? 'Follow-up sent at ' + fu[sentK] : '', v: hmUsd(usd(holdV, 'hold')), vs: 'on hold', b: sentK ? 'Remind' : 'Send follow-up', href: VI });
-    }
-    const actsV = acts.map((a, i) => Object.assign({}, a, { i: String(i + 1), cls: 'ac ' + a.tone, hasSt: !!a.st, st: a.st || '', bc: 'btn btn-sm' + (i === 0 ? ' btn-primary' : '') }));
+    if (holdV.length) { const k = sentKey('hold'); bks.push({ l: 'Split-payer unconfirmed', d: pl(holdV.length, 'voyage', 'voyages') + ' · second payer and share needed', n: tally(holdV, 'hold'), a: usd(holdV, 'hold'), st: k ? 'Follow-up sent at ' + fu[k] : '', b: k ? 'Remind' : 'Send follow-up', act: 'hold' }); }
+    bks.sort((a, b) => b.a - a.a);
+    const bTot = bks.reduce((a, r) => a + r.n, 0), bUsd = bks.reduce((a, r) => a + r.a, 0);
+    const bk = { tot: pl(bTot, 'invoice', 'invoices'), none: !bks.length, foot: hmUsd(bUsd) + ' on hold until these are cleared',
+      rows: bks.map((r) => ({ l: r.l, d: r.d, n: hmN(r.n), a: hmUsd(r.a), b: r.b, hasSt: !!r.st, st: r.st, href: VI + '?act=' + r.act + '&back=home-v1.html' })) };
 
-    // ---------- vessels today and tomorrow
-    const two = today.concat(day(hmAdd(HM_TODAY, 1)));
-    const side = two.filter((v) => v.dir === s.sched);
-    const bar = (v) => { const t = v.bls || 1; return { sI: 'width:' + (v.inv / t) * 100 + '%', sR: 'width:' + (v.ready / t) * 100 + '%', sB: 'width:' + (v.notDue ? 0 : v.blocked / t) * 100 + '%' }; };
-    const E = s.sched === 'E';
-    const vs = {
-      tabs: [['E', 'Departures'], ['I', 'Arrivals']].map(([k, l]) => ({ l, n: String(two.filter((v) => v.dir === k).length), on: s.sched === k ? 'true' : 'false', pick: () => self.setState({ sched: k }) })),
-      rows: side.slice(0, 6).map((v) => Object.assign({ no: v.no, vessel: v.vessel, href: VI + '?d=' + v.date + '&v=' + encodeURIComponent(v.id),
-        when: (E ? 'ETD ' : 'ETA ') + (v.date === HM_TODAY ? 'today' : 'tomorrow'),
-        mf: v.notDue ? 'Awaited' : 'Received', mfC: 'chip ' + (v.notDue ? 't-neutral' : 't-ok'),
-        pg: v.notDue ? hmN(v.bls) + ' B/Ls' : hmN(v.inv) + ' / ' + hmN(v.bls) + ' invoiced' }, bar(v))),
-      none: !side.length, noneL: E ? 'No departures today or tomorrow.' : 'No arrivals today or tomorrow.',
-      foot: side.length > 6 ? '6 of ' + side.length + ' shown' : side.length ? 'Manifests arrive from LMS at cut-off' : ''
+    // ---------- containers (D&D)
+    const dd = hmDD(cc).map((c) => (ddGen[c.cn] ? Object.assign({}, c, { st: 'invoiced' }) : c));
+    const isSoon = (c) => { const left = hmDiff(HM_TODAY, hmAdd(c.out, c.free)); return left >= 0 && left <= 2; };
+    const soonC = dd.filter((c) => c.st === 'out' && isSoon(c));
+    const outC = dd.filter((c) => c.st === 'out').length - soonC.length;
+    const rdyL = dd.filter((c) => c.st === 'ready'), blkC = dd.filter((c) => ['roe', 'tariff', 'milestone', 'waiver'].includes(c.st)).length;
+    const rdyAmt = rdyL.reduce((a, c) => { const used = hmDiff(c.out, c.back || HM_TODAY); return a + hmSlab(c.sz, Math.max(0, used - c.free)).amt; }, 0);
+    const parts = [['rdy', 'Returned · ready to bill', rdyL.length], ['blk', 'Returned · blocked', blkC], ['soon', 'Free time ends within 2 days', soonC.length], ['out', 'With customers', outC]];
+    const tot = parts.reduce((a, p) => a + p[2], 0) || 1;
+    let acc = 0;
+    const ct = {
+      total: pl(tot, 'container', 'containers'), ready: hmN(rdyL.length),
+      arcs: parts.map(([k, , n]) => { const w = (n / tot) * 100, o = acc; acc += w; return { c: k, st: 'stroke-dasharray:' + Math.max(0, w - 1) + ' 100;stroke-dashoffset:' + -o }; }),
+      rows: parts.map(([k, l, n]) => ({ k, l, n: hmN(n) })),
+      alert: soonC.length ? pl(soonC.length, 'container starts', 'containers start') + ' charging within 2 days. Let the customer know before charges begin.' : 'No containers start charging in the next 2 days.',
+      alertC: 'pk-al' + (soonC.length ? '' : ' none'), foot: hmUsd(rdyAmt) + ' ready to bill'
     };
 
-    // ---------- systems: only what needs attention (names and states as in the Integration Monitor)
-    const roeOk = !!roeSet[pair];
-    const Y = [
-      ['Government tax portals', 'bad', '4 e-invoices rejected in validation'],
-      ['Treasury · ROE feed', roeOk ? 'ok' : 'warn', pair + ' not received today'],
-      ['GFS (Oracle Fusion)', 'warn', '1 receipt posting batch retrying'],
-      ['Email delivery', 'warn', '2 invoice emails bounced'],
-      ['LMS', 'ok', ''], ['Banks', 'ok', ''], ['ODeX', 'ok', ''], ['Qwiik', 'ok', '']
-    ];
-    const iss = Y.filter((y) => y[1] !== 'ok');
-    const sy = {
-      sub: iss.length ? plural(iss.length, 'system needs', 'systems need') + ' attention' : 'All systems running normally',
-      issues: iss.map(([name, st, impact]) => ({ name, impact, dot: 'sy-d ' + st, chip: 'chip ' + (st === 'bad' ? 't-bad' : 't-warn'), state: name.startsWith('Treasury') ? 'Not received' : st === 'bad' ? 'Errors' : 'Delayed' })),
-      ok: Y.filter((y) => y[1] === 'ok').map((y) => y[0]).join(', ') + ' running normally'
-    };
+    // ---------- still open from earlier
+    const opens = lateBy.map((vs) => tally(vs, 'open')), omax = Math.max(1, ...opens);
+    const oldest = overdue.length ? Math.max(...overdue.map((v) => hmDiff(v.date, HM_TODAY))) : 0;
+    const oOpen = tally(overdue, 'open');
+    const fmt = (d, o) => hmFmt(d, o || { weekday: 'short', day: 'numeric', month: 'short' });
+    const od = { tot: pl(overdue.length, 'voyage', 'voyages'), n: hmN(oOpen), l: oOpen === 1 ? 'invoice not yet raised' : 'invoices not yet raised',
+      days: past.map((d, i) => ({ c: 'od-b' + (opens[i] ? '' : ' z'), h: 'height:' + Math.max(2, (opens[i] / omax) * 100) + '%', tip: fmt(d) + ' · ' + (opens[i] ? hmN(opens[i]) + ' invoices open' : 'all invoiced') })),
+      aria: 'Open invoices by sailing day over the last 14 days', from: fmt(past[0], { day: 'numeric', month: 'short' }),
+      foot: overdue.length ? hmUsd(usd(overdue, 'open')) + ' · oldest ' + pl(oldest, 'day', 'days') + ' ago' : 'Everything from the last 14 days is invoiced' };
 
-    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', port, hx, acts: actsV, noActs: !actsV.length, vs, sy };
+    return { greet, ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago', pq, bk, ct, od };
   }
 }
 
