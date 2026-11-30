@@ -1344,6 +1344,8 @@ const hmUsd = (v) => 'USD ' + (v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 
 const hmD = (iso) => new Date(iso + 'T00:00:00');
 const hmIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const hmAdd = (iso, n) => { const d = hmD(iso); d.setDate(d.getDate() + n); return hmIso(d); };
+// voyages up to this date are due (B/L data in); later ones show Not due
+const HM_DUE = hmAdd(HM_TODAY, 5);
 const hmDiff = (a, b) => Math.round((hmD(b) - hmD(a)) / 864e5);
 const hmFmt = (iso, o) => hmD(iso).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
 const hmRnd = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
@@ -1373,6 +1375,10 @@ const hmDay = (port, date) => {
       st = [bls - left, ready, roe, left - roe - hold - ready, hold];
     } else if (age === 0) {
       const inv = Math.round(bls * r() * 0.55), roe = Math.round(bls * r() * 0.04), nod = Math.round(bls * r() * 0.06), hold = r() < 0.2 ? Math.round(r() * 6) : 0;
+      st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
+    } else if (date <= HM_DUE) {
+      // next few days: B/L data already in from LMS, some invoices raised early, the rest ready or waiting
+      const k = 1 - (-age - 1) * 0.18, inv = Math.round(bls * r() * 0.3 * k), roe = Math.round(bls * r() * 0.03), nod = Math.round(bls * (0.04 + r() * 0.1)), hold = r() < 0.15 ? Math.round(r() * 4) : 0;
       st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
     } else st = [0, 0, 0, 0, 0];
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;
@@ -1496,7 +1502,7 @@ class GirsPage extends DCLogic {
       if (roeOk && v.date <= HM_TODAY) { ready += roe; roe = 0; }
       const ready0 = ready, inv0 = inv, g = Math.min(ready0, bulk + ind.length);
       ready = ready0 - g; inv += g;
-      const notDue = v.date > HM_TODAY, blocked = roe + nod + hold, open = notDue ? 0 : v.bls - inv;
+      const notDue = v.date > HM_DUE, blocked = roe + nod + hold, open = notDue ? 0 : v.bls - inv;
       const late = v.date < HM_TODAY && open > 0;
       const status = notDue ? 'notdue' : open === 0 ? 'done' : ready ? 'ready' : 'blocked';
       return Object.assign({}, v, { ready0, inv0, bulk, ind, inv, ready, roe, nod, hold, blocked, open, notDue, late, status, overdueBy: late ? hmDiff(v.date, HM_TODAY) : 0 });
@@ -1514,10 +1520,10 @@ class GirsPage extends DCLogic {
     const span = (s.view === 'overdue' || s.view === 'older') ? [] : (() => { const a = []; for (let d = s.from; d <= s.to; d = hmAdd(d, 1)) a.push(d); return a; })();
     const rib = [];
     for (let i = 0; i < 14; i++) rib.push(hmAdd(s.win, i));
-    const ribData = rib.map((d) => { const vs = day(d), E = Math.max(1, tally(vs, 'bls')); return { d, vs, open: d > HM_TODAY ? tally(vs, 'bls') : tally(vs, 'open'), sI: 'width: ' + (tally(vs, 'inv') / E) * 100 + '%', sR: 'width: ' + (d > HM_TODAY ? 0 : tally(vs, 'ready') / E) * 100 + '%', sB: 'width: ' + (d > HM_TODAY ? 0 : tally(vs, 'blocked') / E) * 100 + '%' }; });
+    const ribData = rib.map((d) => { const vs = day(d), E = Math.max(1, tally(vs, 'bls')); return { d, vs, open: d > HM_DUE ? tally(vs, 'bls') : tally(vs, 'open'), sI: 'width: ' + (tally(vs, 'inv') / E) * 100 + '%', sR: 'width: ' + (d > HM_DUE ? 0 : tally(vs, 'ready') / E) * 100 + '%', sB: 'width: ' + (d > HM_DUE ? 0 : tally(vs, 'blocked') / E) * 100 + '%' }; });
     const ribMax = Math.max(1, ...ribData.map((x) => x.open));
     const ribbon = ribData.map(({ d, vs, open, sI, sR, sB }) => {
-      const inR = s.view === 'range' && d >= s.from && d <= s.to, late = vs.some((v) => v.late), fut = d > HM_TODAY, wk = [0, 6].includes(hmD(d).getDay());
+      const inR = s.view === 'range' && d >= s.from && d <= s.to, late = vs.some((v) => v.late), fut = d > HM_DUE, wk = [0, 6].includes(hmD(d).getDay());
       return {
         w: d === HM_TODAY ? 'Today' : hmFmt(d, { weekday: 'short' }), d: hmFmt(d, { day: 'numeric', month: 'short' }), n: vs.length + (vs.length === 1 ? ' voyage' : ' voyages'),
         open: fut ? 'Not due' : open ? hmN(open) + ' open' : 'All invoiced',
@@ -1610,7 +1616,7 @@ class GirsPage extends DCLogic {
     const grouped = groups.map((G) => {
       const vs = sorted.filter((v) => v.date === G.k);
       return { show: multi, l: multi ? (G.k === HM_TODAY ? 'Today · ' : '') + hmFmt(G.k, { weekday: 'long', day: 'numeric', month: 'short' }) : '',
-        m: multi ? vs.length + (vs.length === 1 ? ' voyage' : ' voyages') + (G.k > HM_TODAY ? ' · not due' : ' · ' + hmN(tally(vs, 'open')) + ' open') : '', rows: G.rows };
+        m: multi ? vs.length + (vs.length === 1 ? ' voyage' : ' voyages') + (G.k > HM_DUE ? ' · not due' : ' · ' + hmN(tally(vs, 'open')) + ' open') : '', rows: G.rows };
     });
 
     // ---------- summary (scope after direction / search filter)

@@ -997,6 +997,8 @@ const hmUsd = (v) => 'USD ' + (v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 
 const hmD = (iso) => new Date(iso + 'T00:00:00');
 const hmIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const hmAdd = (iso, n) => { const d = hmD(iso); d.setDate(d.getDate() + n); return hmIso(d); };
+// voyages up to this date are due (B/L data in); later ones show Not due
+const HM_DUE = hmAdd(HM_TODAY, 5);
 const hmDiff = (a, b) => Math.round((hmD(b) - hmD(a)) / 864e5);
 const hmFmt = (iso, o) => hmD(iso).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
 const hmRnd = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
@@ -1026,6 +1028,10 @@ const hmDay = (port, date) => {
       st = [bls - left, ready, roe, left - roe - hold - ready, hold];
     } else if (age === 0) {
       const inv = Math.round(bls * r() * 0.55), roe = Math.round(bls * r() * 0.04), nod = Math.round(bls * r() * 0.06), hold = r() < 0.2 ? Math.round(r() * 6) : 0;
+      st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
+    } else if (date <= HM_DUE) {
+      // next few days: B/L data already in from LMS, some invoices raised early, the rest ready or waiting
+      const k = 1 - (-age - 1) * 0.18, inv = Math.round(bls * r() * 0.3 * k), roe = Math.round(bls * r() * 0.03), nod = Math.round(bls * (0.04 + r() * 0.1)), hold = r() < 0.15 ? Math.round(r() * 4) : 0;
       st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
     } else st = [0, 0, 0, 0, 0];
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;

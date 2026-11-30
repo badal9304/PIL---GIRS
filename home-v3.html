@@ -1036,7 +1036,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">{{greet}}</h1>
             <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--muted)">{{ctx}}</p>
           </div>
-          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html" aria-current="page">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html">5</a><a class="lay" href="home-v6.html">6</a></div></nav>
+          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="home-v1.html">1</a><a class="lay" href="home-v2.html">2</a><a class="lay" href="home-v3.html" aria-current="page">3</a><a class="lay" href="home-v4.html">4</a><a class="lay" href="home-v5.html">5</a><a class="lay" href="home-v6.html">6</a><a class="lay" href="home-v6a.html">6A</a><a class="lay" href="home-v6b.html">6B</a></div></nav>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
@@ -1141,6 +1141,8 @@ const hmUsd = (v) => 'USD ' + (v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e4 
 const hmD = (iso) => new Date(iso + 'T00:00:00');
 const hmIso = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const hmAdd = (iso, n) => { const d = hmD(iso); d.setDate(d.getDate() + n); return hmIso(d); };
+// voyages up to this date are due (B/L data in); later ones show Not due
+const HM_DUE = hmAdd(HM_TODAY, 5);
 const hmDiff = (a, b) => Math.round((hmD(b) - hmD(a)) / 864e5);
 const hmFmt = (iso, o) => hmD(iso).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
 const hmRnd = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
@@ -1170,6 +1172,10 @@ const hmDay = (port, date) => {
       st = [bls - left, ready, roe, left - roe - hold - ready, hold];
     } else if (age === 0) {
       const inv = Math.round(bls * r() * 0.55), roe = Math.round(bls * r() * 0.04), nod = Math.round(bls * r() * 0.06), hold = r() < 0.2 ? Math.round(r() * 6) : 0;
+      st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
+    } else if (date <= HM_DUE) {
+      // next few days: B/L data already in from LMS, some invoices raised early, the rest ready or waiting
+      const k = 1 - (-age - 1) * 0.18, inv = Math.round(bls * r() * 0.3 * k), roe = Math.round(bls * r() * 0.03), nod = Math.round(bls * (0.04 + r() * 0.1)), hold = r() < 0.15 ? Math.round(r() * 4) : 0;
       st = [inv, Math.max(0, bls - inv - roe - nod - hold), roe, nod, hold];
     } else st = [0, 0, 0, 0, 0];
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;
@@ -1268,7 +1274,7 @@ class GirsPage extends DCLogic {
       if (roeOk && v.date <= HM_TODAY) { ready += roe; roe = 0; }
       const g = Math.min(ready, bulk + ind.length);
       ready -= g; inv += g;
-      const notDue = v.date > HM_TODAY, blocked = roe + nod + hold, open = notDue ? 0 : v.bls - inv;
+      const notDue = v.date > HM_DUE, blocked = roe + nod + hold, open = notDue ? 0 : v.bls - inv;
       return Object.assign({}, v, { inv, ready, roe, nod, hold, blocked, open, notDue, late: v.date < HM_TODAY && open > 0 });
     };
     const day = (d) => hmDay(port, d).filter((v) => v.ent === ent).map(live);
@@ -1309,7 +1315,7 @@ class GirsPage extends DCLogic {
         const vs = data[di], open = tally(vs, 'open'), late = d < HM_TODAY && open > 0;
         return { cls: 'wk-day' + (d === HM_TODAY ? ' today' : ''), on: d === sel ? 'true' : 'false', pick: () => self.setState({ sel: d }),
           w: d === HM_TODAY ? 'Today' : fmt(d, { weekday: 'short' }), n: fmt(d, { day: 'numeric', month: 'short' }),
-          open: d > HM_TODAY ? pl(vs.length, 'voyage', 'voyages') : open ? hmN(open) + ' open' : vs.length ? 'All invoiced' : 'No voyages', oc: late ? 'late' : '',
+          open: d > HM_DUE ? pl(vs.length, 'voyage', 'voyages') : open ? hmN(open) + ' open' : vs.length ? 'All invoiced' : 'No voyages', oc: late ? 'late' : '',
           aria: fmt(d, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + pl(vs.length, 'voyage', 'voyages') + (open ? ', ' + hmN(open) + ' invoices open' : '') };
       }),
       lanes: [lane('E'), lane('I')],
@@ -1319,7 +1325,7 @@ class GirsPage extends DCLogic {
 
     // ---------- the selected day, per manifest
     const sv = data[days.indexOf(sel)] || [];
-    const isToday = sel === HM_TODAY, fut = sel > HM_TODAY, dayL = isToday ? 'today' : fmt(sel, { weekday: 'short', day: 'numeric', month: 'short' });
+    const isToday = sel === HM_TODAY, fut = sel > HM_DUE, dayL = isToday ? 'today' : fmt(sel, { weekday: 'short', day: 'numeric', month: 'short' });
     const pair = (sv[0] || {}).pair || 'USD → SGD';
     const dm = ['E', 'I'].map((dir) => {
       const E = dir === 'E', vs = sv.filter((v) => v.dir === dir);
