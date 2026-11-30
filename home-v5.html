@@ -817,6 +817,13 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .hm-dot.blk,.hm-stk .blk{background:repeating-linear-gradient(-45deg,var(--bar-blk) 0 3px,var(--bar-blk2) 3px 5px)}
 .hm-stk i:first-child{border-radius:4px 0 0 4px}.hm-stk i:last-child{border-radius:0 4px 4px 0}
 .theme{--bar-rdy:#9CC7E6}.theme[data-theme=dark]{--bar-rdy:#2F5F86}.hm-dot.inv,.hm-stk .inv{background:var(--accent)!important}.hm-dot.rdy,.hm-stk .rdy{background:var(--bar-rdy)!important}.hm-dot.blk,.hm-stk .blk{background:var(--bar-blk)!important}
+
+/* progress bars: same colours as Voyage Invoicing (invoiced, ready, blocked) */
+.pt-bar .inv,.pq-qb .inv,.pt.inv .pt-l i,.vc-s i.inv,.pv-st i.inv{background:var(--accent)!important}
+.pt-bar .rdy,.pq-qb .rdy,.pt.rdy .pt-l i,.vc-s i.rdy,.pv-st i.rdy{background:var(--bar-rdy)!important}
+.pt-bar .blk,.pq-qb .blk,.pt.blk .pt-l i,.vc-s i.blk,.pv-st i.blk{background:var(--bar-blk)!important}
+.sh-svg rect.inv{fill:var(--accent)}.sh-svg rect.rdy{fill:var(--bar-rdy)}.sh-svg rect.blk{fill:var(--bar-blk)}
+.pt-bar,.pq-qb{border-radius:4px}.pt-bar i:first-child,.pq-qb i:first-child{border-radius:4px 0 0 4px}.pt-bar i:last-child,.pq-qb i:last-child{border-radius:0 4px 4px 0}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1263,7 +1270,7 @@ const hmDay = (port, date) => {
   const n = Math.max(1, Math.round(hub[3] * (dow === 0 || dow === 6 ? 0.55 : 1) * (0.7 + rnd() * 0.6)));
   const age = hmDiff(date, HM_TODAY);
   const list = [];
-  const make = (base, dir, other, bls, avg, fixed, vsl) => {
+  const make = (base, dir, other, bls, avg, fixed, vsl, forceEnt) => {
     const r = hmRnd(base + dir + date), first = !list.length;
     let st;
     if (fixed) st = fixed.slice();
@@ -1288,14 +1295,19 @@ const hmDay = (port, date) => {
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;
     const ccy = HM_CCY[here.slice(0, 2)] || 'USD';
     const ent = r() < 0.86 ? 'PIL' : r() < 0.7 ? 'MELL' : 'MSC';
-    list.push({ id: base + dir + '@' + date, no: base + dir, dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
+    list.push({ id: base + dir + '@' + date, no: base + dir, dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : forceEnt || ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
   };
   if (date === HM_TODAY && HM_FIX[port]) HM_FIX[port].forEach(([b, dir, other, bls, avg, f]) => make(b, dir, other, bls, avg, f, HM_VSL.find((v) => v[1] === b.slice(1, 3)) || HM_VSL[0]));
-  for (let i = 0; i < n; i++) {
-    const v = HM_VSL[Math.floor(rnd() * HM_VSL.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rnd() * (HM_PORTS.length - 1))];
-    const base = String(Math.floor(rnd() * 9)) + v[1] + String(1 + Math.floor(rnd() * 8)) + String.fromCharCode(65 + Math.floor(rnd() * 26)) + String.fromCharCode(65 + Math.floor(rnd() * 26));
-    make(base, rnd() < 0.5 ? 'E' : 'I', other, 120 + Math.round(rnd() * 980), 500 + Math.round(rnd() * 1600), null, v);
-  }
+  const gen = (cnt, rr, forceEnt) => {
+    for (let i = 0; i < cnt; i++) {
+      const v = HM_VSL[Math.floor(rr() * HM_VSL.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rr() * (HM_PORTS.length - 1))];
+      const base = String(Math.floor(rr() * 9)) + v[1] + String(1 + Math.floor(rr() * 8)) + String.fromCharCode(65 + Math.floor(rr() * 26)) + String.fromCharCode(65 + Math.floor(rr() * 26));
+      make(base, rr() < 0.5 ? 'E' : 'I', other, 120 + Math.round(rr() * 980), 500 + Math.round(rr() * 1600), null, v, forceEnt);
+    }
+  };
+  gen(n, rnd);
+  // every entity (PIL, MELL, MSC) has its own voyages on every day
+  [['MELL', 0.6], ['MSC', 0.5]].forEach(([e, k]) => gen(Math.max(2, Math.round(n * k)), hmRnd(key + e), e));
   HM_CACHE[key] = list;
   return list;
 };
