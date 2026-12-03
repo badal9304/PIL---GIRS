@@ -886,7 +886,7 @@ class GirsPage extends DCLogic {
         it('View SOA', close(() => goCtx(r, 'soa-aging.html', 'soa', 'View SOA'))),
         it('Download PDF / Interface file', close(() => { try { window.GirsDocs.creditPdf(docIn(r)); setTimeout(() => { try { window.GirsDocs.json('Credit-note-' + r.no, docIn(r)); } catch (e) {} }, 400); toast(r.no + ' PDF and interface file downloaded'); } catch (e) {} }), !gen, 'Files are created once the credit note is generated'),
         it('e-mail / Post', () => dlgOpen('mail', r.no, { ch: 'email', to: '', pt: [], toErr: false }), !gen, 'Available once the credit note is generated'),
-        it('Create Manual Invoice', close(() => goCtx(r, 'manual-invoice.html', 'manual', 'Create Manual Invoice')), false, '', true),
+        it('Create Manual Invoice', close(() => goCtx(r, 'manual-invoice-v2.html', 'manual', 'Create Manual Invoice')), false, '', true),
         it('View Audit Trail', () => dlgOpen('audit', r.no), false, '', true),
         it('View Distribution', () => dlgOpen('dist', r.no))
       ]; };
