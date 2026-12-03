@@ -806,7 +806,7 @@ class GirsPage extends DCLogic {
       isPaid: v.status === 'Paid' && !block,
       editable: !block && !s.done, isDone: !!s.done, doneNo: s.done ? s.done.no : '',
       doneT: s.done && s.done.ctype === 'Partial' ? 'sent for approval' : 'created',
-      viewPdf: () => { try { if (s.done) window.GirsDocs.credit(Object.assign({}, s.done, { origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port, status: s.done.ctype === 'Partial' ? 'Pending approval' : 'Generated' }), {}); } catch (e) {} },
+      viewPdf: () => { try { if (s.done) window.GirsDocs.credit(Object.assign({}, s.done, { origTotalTxt: grossTxt, origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port, status: s.done.ctype === 'Partial' ? 'Pending approval' : 'Generated' }), {}); } catch (e) {} },
       doneD: s.done && s.done.ctype === 'Partial' ? 'Agency Finance (L1) reviews it first, then the Finance Approver (L2). Once approved it is generated and posted to GFS.' : 'Full credit, so no approval is needed. It is generated and posted to GFS.',
       modes: [['full', 'Full invoice', 'Credit every line in full · no approval needed'], ['part', 'Selected lines', 'Choose lines and amounts · needs approval']].map(([k, t, d]) => ({ t, d, on: (k === 'full') === full ? 'true' : 'false', pick: () => this.setState({ full: k === 'full', tried: false }) })),
       isFull: full, isPart: !full, plines, ptots, noPtots: !ptots.length, errLines, errLinesT,
@@ -896,7 +896,7 @@ class GirsPage extends DCLogic {
       actT: 'Reviewing as ' + ((ap0[pend] || [])[0] || 'approver') + '. ' + (changes.length ? changes.length + ' change' + (changes.length > 1 ? 's' : '') + ' will be saved on the credit note and shown to the requester.' : 'You can change anything before you approve.'),
       doneT: done ? (done.res === 'rej' ? 'rejected' : done.last ? 'approved and generated' : 'approved') : '',
       doneD: done ? (done.res === 'rej' ? 'The requester is notified with your comment.' : (done.last ? 'Generated and posted to GFS.' : 'Sent to ' + done.next + ' for the next approval.') + (done.nCh ? ' Your ' + done.nCh + ' change' + (done.nCh > 1 ? 's are' : ' is') + ' saved on the credit note.' : '')) : '',
-      viewPdf: () => { try { const r2 = window.GirsCN.all().find((x) => x.no === s.rv); if (r2) window.GirsDocs.credit(Object.assign({}, r2, { origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port }), {}); } catch (e) {} }
+      viewPdf: () => { try { const r2 = window.GirsCN.all().find((x) => x.no === s.rv); if (r2) window.GirsDocs.credit(Object.assign({}, r2, { origTotalTxt: grossTxt, origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port }), {}); } catch (e) {} }
     });
   }
 }

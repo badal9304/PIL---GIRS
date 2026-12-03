@@ -782,7 +782,7 @@ class GirsPage extends DCLogic {
       isPaid: v.status === 'Paid' && !block,
       editable: !block && !s.done, isDone: !!s.done, doneNo: s.done ? s.done.no : '',
       doneT: s.done && s.done.ctype === 'Partial' ? 'sent for approval' : 'created',
-      viewPdf: () => { try { if (s.done) window.GirsDocs.credit(Object.assign({}, s.done, { origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port, status: s.done.ctype === 'Partial' ? 'Pending approval' : 'Generated' }), {}); } catch (e) {} },
+      viewPdf: () => { try { if (s.done) window.GirsDocs.credit(Object.assign({}, s.done, { origTotalTxt: grossTxt, origDate: v.date, bl: v.bl, vvd: v.vvd, cntr: v.cntr, port: v.port, status: s.done.ctype === 'Partial' ? 'Pending approval' : 'Generated' }), {}); } catch (e) {} },
       doneD: s.done && s.done.ctype === 'Partial' ? 'Agency Finance (L1) reviews it first, then the Finance Approver (L2). Once approved it is generated and posted to GFS.' : 'Full credit, so no approval is needed. It is generated and posted to GFS.',
       fullCls: full ? 'cf-full' : '', modeHint: full ? 'Every line is credited in full' : 'Tick the lines and enter the amounts', apprT: full ? 'Full credit · no approval needed' : 'Partial credit · needs L1 → L2 approval', apprCls: full ? 'ok' : 'warn',
       reason: s.reason,

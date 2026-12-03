@@ -92,7 +92,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var voyage = vm ? vm[2] + ' ' + dShort(sail) + '  ' + (VESSEL[vm[1]] || 'KOTA LAYANG') : ph(inv.vvd, '—');
     var extBl = String(inv.port || 'SGSIN').slice(2, 5) + 'SL' + String(60000000 + h * 37 % 39999999);
     var bank = BANK[cc] || BANK.SG, digits = String(cust.code || '').replace(/\D/g, '') || String(h);
-    var taxInv = !credit && badge === 'PAID';
+    var taxInv = !credit && !(inv.type === 'Proforma' || /PRF$/.test(String(inv.no || '')));
     var G = { ex: 0, disc: 0, net: 0, tax: 0, incl: 0 };
     var rows = (inv.lines || []).map(function (l, i) {
       var r = rateOf(l.tax), amt = sign * l.amt, tx = r == null ? 0 : Math.round(amt * r) / 100, roe = parseFloat(l.roe), k = l.cur === cur || isNaN(roe) ? 1 : roe;
@@ -343,7 +343,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       banks: [['SGD payments', [['Bank Name', 'DBS Bank Ltd'], ['Account Name', 'Pacific International Lines (Pte) Ltd'], ['Account No.', '003-901234-5'], ['SWIFT Code', 'DBSSSGSG'], ['Branch Address', '12 Marina Boulevard, DBS Asia Central, Singapore 018982']]],
         ['USD payments', [['Bank Name', 'Citibank N.A., Singapore'], ['Account Name', 'Pacific International Lines (Pte) Ltd'], ['Account No.', '0-110293-008'], ['SWIFT Code', 'CITISGSG'], ['Branch Address', '8 Marina View, Asia Square Tower 1, Singapore 018960']]]] },
     IN: { sup: 'PIL (India) Private Limited', addr: '601, 6th Floor, "B" Wing, 58, Dynasty Business Park, Andheri Kurla Road, Andheri East, Mumbai 400059', ids: [['GSTIN', '27AAACP1234F1Z5'], ['PAN', 'AAACP1234F'], ['State / Code', 'Maharashtra / 27']],
-      tax: 'GST', reg: 'GSTN e-Invoice (IRN)', idK: ['IRN', 'Ack No.', 'Ack Date'], local: 'INR', roe: 84.12, law: 'India', court: 'Mumbai', agent: 'Issued in India by PIL (India) Private Limited as agent',
+      tax: 'GST', reg: 'GSTN e-Invoice (IRN)', idK: ['IRN'], local: 'INR', roe: 84.12, law: 'India', court: 'Mumbai', agent: 'Issued in India by PIL (India) Private Limited as agent',
       legal: 'GSTN e-Invoice (IRN) registered with the Invoice Registration Portal. The signed QR code on page 1 can be verified on the GST portal.',
       banks: [['INR payments', [['Bank Name', 'HDFC Bank Ltd'], ['Account Name', 'PIL (India) Private Limited'], ['Virtual Account No.', 'VA'], ['IFSC', 'HDFC0000060'], ['SWIFT Code', 'HDFCINBB'], ['Branch Address', 'Sandoz House, Dr. Annie Besant Road, Worli, Mumbai 400018']]],
         ['USD payments', [['Bank Name', 'Citibank N.A.'], ['Account Name', 'PIL (India) Private Limited'], ['Account No.', '0039 4521 8806'], ['IFSC', 'CITI0100000'], ['SWIFT Code', 'CITIINBX'], ['Branch Address', 'FIFC, C-54 & 55, G Block, Bandra Kurla Complex, Mumbai 400051']]]] },
@@ -373,17 +373,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function creditV2(inv, x) {
     // Credit note wording on top of the invoice layout
     var cust = inv.cust || {}, part = inv.ctype === 'Partial', cur = x.cur;
-    x.meta = [['Credit Note No.', inv.no], ['Credit Note Date', x.meta[1][1]], ['Original Invoice No.', ph(inv.orig, '—')], ['Currency', cur]];
-    x.info = [['Customer Code', ph(cust.code, '—')], ['Original Invoice Date', dShort(inv.origDate) || '—'], ['Reason Code', ph(inv.reason, '—')],
-      ['Credit Type', part ? 'Partial · selected lines' : 'Full · whole invoice'], ['Reference', ph(inv.ref, '—')], ['Replacement Invoice', ph(inv.repl, '—')]];
+    // Review 01-Dec: no Currency box, no Ref. Invoice No., no Original Invoice Date / Total / Credit Type strip, no Credit Details block on page 2
+    x.meta = [['Credit Note No.', inv.no], ['Credit Note Date', x.meta[1][1]], ['Original Invoice No.', ph(inv.orig, '—')]];
+    x.sup = Object.assign({}, x.sup, { title: 'Credit Note Details', rows: (function (rs) { var mp = rs.filter(function (r) { return r[0] === 'Freight Term'; }); return rs.filter(function (r) { return r[0] !== 'Ref. Proforma Invoice No.' && r[0] !== 'Freight Term'; }).concat([['Reason', ph(inv.reason, '—')]]).concat(mp); })(x.sup.rows) });
     x.totals = x.totals.map(function (t) { return [t[0].replace('Total Taxable Value', 'Taxable Value Credited'), t[1]]; });
-    x.grand = x.grand.map(function (g) { return [g[0].replace('Invoice Total', 'Credit Note Total'), g[1]]; });
-    x.roe = [['ROE as per original invoice ' + ph(inv.orig, ''), x.roe[1][1]]];
+    x.grand = x.grand.map(function (g) { return [g[0].replace('Total Amount', 'Credit Note Total'), g[1]]; });
+    x.roe = [];
     if (inv.origDate && x.ship[2]) { var sd = minusDays(inv.origDate, 4 + hsh(inv.no) % 6); if (sd) x.ship[2] = [x.ship[2][0], dShort(sd)]; }
     x.wordsLb = 'Amount Credited in Words';
     x.lbBank = 'Credit Details';
-    x.banks = [['Credit', [['Reason Code', ph(inv.reason, '—')], ['Credit Type', part ? 'Partial · selected lines' : 'Full · whole invoice'], ['Credit Note Total', x.grand[0][1]], ['Remarks', ph(inv.remark, '—')]]],
-      ['Approval & Posting', (part ? [['L1 · Agency Finance', ph(inv.l1, 'Pending')], ['L2 · Finance Approver', ph(inv.l2, 'Pending')]] : [['Approval', 'Not needed · full credit']]).concat([['Raised By', ph(inv.by, '—')], ['GFS Posting', ph(inv.gfs, 'After generation')]])]];
+    var origTot = inv.origTotalTxt ? String(inv.origTotalTxt).split(' + ').map(function (t) { var q = t.split(' '); return q.slice(1).join(' ') + ' ' + q[0]; }).join(' + ') : inv.origTotal != null ? fmtC(inv.origTotal, cur) + ' ' + cur : (part ? '—' : x.grand[0][1]);
+    x.info = [];
+    x.banks = []; x.banksOld = [['Credit', [['Original Invoice No.', ph(inv.orig, '—')], ['Original Invoice Total', origTot], ['Credit Note Total', x.grand[0][1]], ['Reason Code', ph(inv.reason, '—')], ['Credit Type', part ? 'Partial · selected lines' : 'Full · whole invoice'], ['Reference', ph(inv.ref, '—')], ['Remarks', ph(inv.remark, '—')]]]];
     x.lbTax = (x.isIN ? 'GST' : 'Tax') + ' Reversed';
     x.lbLegal = 'Statutory e-Credit Note'; x.lbLate = 'Adjustment';
     x.legal = 'Reported to the tax authority against the e-invoice of ' + ph(inv.orig, 'the original invoice') + '. Tax is reversed at the rate charged on that invoice.';
@@ -393,31 +394,114 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       'Any query must be raised in writing within 7 days of the credit note date, quoting the credit note and invoice number.',
       'All other terms of the original invoice and the PIL Conditions of Carriage remain unchanged.'];
     x.declaration = 'We declare that this credit note shows the actual adjustment to the services described and that all particulars are true and correct.';
-    x.disclaimer = 'This is a computer generated credit note and further authorization is not required.';
+    x.disclaimer = 'This is a computer-generated credit note and is digitally signed.';
     x.signed = 'Digitally signed · ' + x.meta[1][1];
     if (inv.status && inv.status !== 'Generated') { x.signed = ''; x.ids = null; x.qr = ''; x.disclaimer = 'Draft for review. Not a valid credit note until it is generated' + (part ? ' after approval.' : '.'); }
     return x;
   }
-  function invoiceV2(inv, m) { var x = invoiceV2Base(inv, m); return inv.kind === 'credit' ? creditV2(inv, x) : x; }
+  // Carrier the invoice is issued on behalf of (header entity switch: PIL / MELL / MSC)
+  var ENT_NAME = { PIL: 'Pacific International Lines Pte Ltd', MELL: 'Mariana Express Lines Pte Ltd', MSC: 'Malaysia Shipping Corporation Sdn Bhd' };
+  // Header = the on-behalf entity's corporate office from Company Master (saved edits win over these defaults)
+  var ENT_HQ = { PIL: ['SG01', 'PACIFIC INTERNATIONAL LINES PTE LTD', '128 Beach Road, #15-01,Guoco Midtown, Singapore 189773', '+65 6123 4567', 'P051101234A'],
+    MELL: ['SG05', 'MARIANA EXPRESS LINES PTE LTD', '140 Robinson Road, #12-01, Crown @ Robinson, Singapore 068907', '+65 6234 5600', '199801234M'],
+    MSC: ['MY01', 'MALAYSIA SHIPPING CORPORATION SDN BHD', 'Level 18, Menara Sample, Jalan Sultan Ismail, 50250 Kuala Lumpur, Malaysia', '+60 3-2345 6700', 'C 2345678901'] };
+  // Header = the issuing branch office of the on-behalf entity, from Company Master (saved edits win over these defaults).
+  // Branch = the entity's branch at the invoice's port; when none matches, its first branch office.
+  var ENT_BR = {
+    PIL: [['Tanjong Pagar', '7 Keppel Road, #02-11, Tanjong Pagar Complex, Singapore 089053', '+65 6123 4501', 'tanjongpagar@pil.com', 'P051101234A'],
+      ['Keppel', '511 Keppel Road, #03-05, Keppel Terminal Building, Singapore 099403', '+65 6123 4502', 'keppel@pil.com', 'P051101234A'],
+      ['Brani', '1 Brani Terminal Avenue, #01-08, Brani Terminal Building, Singapore 098501', '+65 6123 4503', 'brani@pil.com', 'P051101234A'],
+      ['Pasir Panjang', '3 Harbour Drive, #02-15, Pasir Panjang Terminal Building 3, Singapore 117404', '+65 6123 4504', 'pasirpanjang@pil.com', 'P051101234A'],
+      ['Tuas Port', '10 Tuas Port Road, #01-20, Tuas Port Administration Building, Singapore 637911', '+65 6123 4505', 'tuasport@pil.com', 'P051101234A']],
+    MELL: [['Keppel', '511 Keppel Road, #02-07, Keppel Terminal Building, Singapore 099403', '+65 6234 5601', 'keppel@mell.example.com', '199801234M'],
+      ['Brani', '1 Brani Terminal Avenue, #02-03, Brani Terminal Building, Singapore 098501', '+65 6234 5602', 'brani@mell.example.com', '199801234M'],
+      ['Pasir Panjang', '3 Harbour Drive, #03-11, Pasir Panjang Terminal Building 3, Singapore 117404', '+65 6234 5603', 'pasirpanjang@mell.example.com', '199801234M'],
+      ['Tuas Port', '10 Tuas Port Road, #02-14, Tuas Port Administration Building, Singapore 637911', '+65 6234 5604', 'tuasport@mell.example.com', '199801234M']],
+    MSC: [['Port Klang', 'Lot 12, Jalan Pelabuhan Utara, 42000 Pelabuhan Klang, Selangor, Malaysia', '+60 3-3123 6701', 'portklang@mscorp.example.com', 'C 2345678901'],
+      ['Penang', '25 Lebuh Pantai, 10300 George Town, Pulau Pinang, Malaysia', '+60 4-2612 6702', 'penang@mscorp.example.com', 'C 2345678901'],
+      ['Tanjung Pelepas', 'Suite 2-05, Wisma PTP, 81560 Gelang Patah, Johor, Malaysia', '+60 7-5041 6703', 'tanjungpelepas@mscorp.example.com', 'C 2345678901'],
+      ['Kuching', 'Lot 88, Jalan Pending, 93450 Kuching, Sarawak, Malaysia', '+60 82-333 704', 'kuching@mscorp.example.com', 'C 2345678901'],
+      ['Kota Kinabalu', 'Block B, Lot 6, Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah, Malaysia', '+60 88-213 705', 'kotakinabalu@mscorp.example.com', 'C 2345678901']] };
+  // Header = issuing office in the invoice's country. Singapore uses the entity's branch offices from Company Master;
+  // other countries use that country's PIL office (MY, IN, TH).
+  function entHq(ent, inv, C, cc) {
+    var d = ENT_HQ[ent] || ENT_HQ.PIL, c = null;
+    var BR_CITY = { INNSA: 'Mumbai', INMAA: 'Chennai', MYPKG: 'Port Klang', MYPEN: 'Penang', THLCH: 'Laem Chabang', THBKK: 'Bangkok' }, out;
+    if (cc !== 'SG' && !(ent === 'MSC' && cc === 'MY') && C) { out = [C.sup.toUpperCase(), C.addr, C.ids.map(function (r) { return r[0] + ' ' + r[1]; }).join(' · ')]; out.branch = BR_CITY[(inv || {}).port] || PORT[(inv || {}).port] || '—'; return out; }
+    try { c = (JSON.parse(localStorage.getItem('girs.company.v4') || 'null') || []).filter(function (x) { return x.code === d[0]; })[0]; } catch (e) {}
+    var here = String(PORT[(inv || {}).port] || '').toLowerCase();
+    var brs = c && c.br && c.br.length ? c.br.filter(function (b) { return b.act !== 'N'; }).map(function (b) { return [b.port, b.addr, b.tel, b.email, b.tax]; }) : (ENT_BR[ent] || ENT_BR.PIL);
+    var b = brs.filter(function (x) { return here && String(x[0] || '').toLowerCase() === here; })[0] || brs[(hsh((inv || {}).no) >> 7) % (brs.length || 1)]; // sample: issuing branch varies by invoice
+    var name = String((c && c.name) || d[1]).toUpperCase();
+    if (!b) { out = [name, (c && c.addr) || d[2], 'Tel: ' + ((c && c.tel) || d[3]) + ' · Tax Registration No. ' + ((c && c.tax) || d[4])]; out.branch = '—'; return out; }
+    out = [name, b[1], 'Tel: ' + b[2] + (b[3] ? ' · ' + b[3] : '') + ' · Tax Registration No. ' + (b[4] || (c && c.tax) || d[4])]; out.branch = b[0]; return out;
+  }
+
+
+  function entOf(inv) { if (inv.ent && ENT_NAME[inv.ent]) return inv.ent; try { return localStorage.getItem('girs.ent') || 'PIL'; } catch (e) { return 'PIL'; } }
+  function invoiceV2(inv, m) { var x = invoiceV2Base(inv, m); if (x.sub) { x.title = x.sub; x.sub = ''; } return inv.kind === 'credit' ? creditV2(inv, x) : inv.type === 'DET / DEM' ? detdemV2(inv, x) : inv.type === 'MISC' ? miscV2(inv, x) : x; }
+  // DET / DEM invoice: charges per container with the free-time calculation (free days per tariff are sample values)
+  var FREE = { DET: 4, DEM: 5 };
+  function detdemV2(inv, x) {
+    var h = hsh(inv.no), d0 = new Date(inv.date), cur = x.cur, dir = String(inv.no || '').charAt(3) === 'I' ? 'I' : 'O';
+    var shipV = function (k) { var r = x.ship.filter(function (q) { return q && q[0] === k; })[0]; return r ? r[1] : '—'; }, sail = shipV(dir === 'I' ? 'ETA (Arrival Date)' : 'ETD (Sailing Date)');
+    // Review 01-Dec: title, no Mode of Payment / Ref. Proforma Invoice No., no Free Time / Tariff in the panel, Qty / UOM / Unit Price columns
+    x.title = (x.taxInv ? 'Tax Invoice' : 'Proforma Invoice') + ' - Demurrage / Detention';
+    x.sup = Object.assign({}, x.sup, { rows: x.sup.rows.filter(function (r) { return r[0] !== 'Freight Term' && r[0] !== 'Ref. Proforma Invoice No.'; }) });
+    var list = [];
+    x.rows = x.rows.map(function (r, i) {
+      var kind = /^DEM/.test(r.code) ? 'DEM' : 'DET', chg = parseInt(r.qty, 10) || 1, free = FREE[kind], tot = chg + free;
+      var to = minusDays(inv.date, 1 + i), from = to ? new Date(to.getTime()) : null; if (from) from.setDate(from.getDate() - tot + 1);
+      var c0 = String(x.cntrs[0] || 'PILU1000000').split(/[,\s]+/)[0], cn = i === 0 ? c0 : c0.slice(0, 4) + String((parseInt(c0.slice(4, 10), 10) || 100000) + i * 13).padStart(6, '0') + String((h + i) % 10);
+      list.push(cn);
+      return Object.assign({}, r, { head: r.head + ' · ' + cn + ' · 40HC', from: from ? dShort(from) : '—', to: to ? dShort(to) : '—', days: String(tot), free: String(free), chg: String(chg), dqty: String(chg), duom: 'Day', rate: r.unit });
+    });
+    x.cols = ['Charge · Container', 'From', 'To', 'Total Days', 'Free Days', 'Qty', 'UOM', 'Unit Price', 'Curr.', 'Amount', 'ROE', 'Tax Code', 'Tax %', 'Tax Amount', 'Total Incl Tax (' + cur + ')'];
+    x.keys = ['head', 'from', 'to', 'days', 'free', 'dqty', 'duom', 'rate', 'cur', 'amt', 'roe', 'tcode', 'tr', 'tax', 'incl'];
+    x.right = [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1];
+    x.fr = [[1.75, 0.72, 0.75, 0.45, 0.45, 0.38, 0.42, 0.62, 0.42, 0.75, 0.45, 0.62, 0.42, 0.7, 0.9], [2.3, 0.8, 0.8, 0.5, 0.5, 0.42, 0.45, 0.7, 0.45, 0.85, 0.5, 0.7, 0.45, 0.8, 1.0]];
+    x.cntrs = list.filter(function (c, i) { return list.indexOf(c) === i; });
+    x.ship = [['Voyage (VVD)', shipV('Voyage (VVD)')], ['BL Number', shipV('BL Number')], ['Discharge (POD)', shipV('Discharge (POD)')], ['Delivery (DEL)', shipV('Delivery (DEL)')],
+      [dir === 'I' ? 'Discharge Date' : 'Gate Out (Empty)', sail], shipV('Cargo Gross Weight') !== '—' ? ['Cargo Gross Weight', shipV('Cargo Gross Weight')] : null,
+      ['Quantity', x.cntrs.length + ' x 40HC' + (x.cntrs.length > 1 ? '' : ' (' + x.cntrs[0] + ')')], null];  // review 02-Dec: Quantity in the 3rd slot of row 2
+    x.tc = ['Detention and demurrage are charged per container per calendar day after the free time shown, at the tariff in force on the first chargeable day.',
+      'Days are counted from discharge (demurrage) or gate-out (detention) up to and including the day the container is returned or picked up.'].concat(x.tc.slice(1));
+    return x;
+  }
+  // MISC invoice: service lines, no container or cargo panel
+  function miscV2(inv, x) {
+    // Not required for MISC: Voyage, BL No., Booking No. (and no shipper / cargo panel)
+    // Review 01-Dec: title Misc Tax Invoice, no Mode of Payment, no Service Location / Service Date panel
+    x.title = x.taxInv ? 'Misc Tax Invoice' : 'Misc Proforma Invoice';
+    x.sup = Object.assign({}, x.sup, { rows: x.sup.rows.filter(function (r) { return ['BL Id', 'Shipper', 'Consignee', 'Notify Party', 'Freight Term'].indexOf(r[0]) < 0; }) });
+    x.info = [];
+    x.ship = [];
+    x.rows = x.rows.map(function (r) { return Object.assign({}, r, { uom: 'Unit' }); });
+    x.cols = x.cols.map(function (c) { return c === 'Charge' ? 'Service Description' : c; });
+    x.tc = ['Miscellaneous services are charged at the rates agreed or published for the service location on the service date.'].concat(x.tc.slice(1));
+    x.cntrs = [];
+    return x;
+  }
   function invoiceV2Base(inv, m) {
     var cust = inv.cust || {}, cc = String(inv.port || 'SG').slice(0, 2), C = V2C[cc] || V2C.SG, h = hsh(inv.no), credit = inv.kind === 'credit', sign = 1;
     var cur = (((inv.lines || []).filter(function (l) { return l.roe === '—' || !l.roe; })[0]) || (inv.lines || [])[0] || {}).cur || 'USD';
     var dir = String(inv.no || '').charAt(3) === 'I' ? 'I' : 'O', isIN = cc === 'IN';
     var gst = String(cust.tax || '').replace(/^\D+\s*/, ''), stCode = isIN ? (gst.match(/^\d\d/) || ['27'])[0] : '';
-    var intra = isIN && stCode === '27', taxName = isIN ? (intra ? 'CGST + SGST' : 'IGST') : C.tax;
+    var intra = isIN && stCode === '27', taxName = isIN ? (intra ? 'CGST / SGST' : 'IGST') : C.tax;
     var usdRoe = null; (inv.lines || []).forEach(function (l) { var r = parseFloat(l.roe); if (!isNaN(r) && l.cur === 'USD') usdRoe = r; });
-    var roeC = usdRoe || C.roe, roeS = Math.round(roeC * (1 - (h % 7) / 10000) * 1e6) / 1e6;
-    var maxQ = 1, rows = [], tv = 0, byRate = {}, order = [];
+    var roeC = Math.round((usdRoe || C.roe) * 100) / 100, roeS = roeC; // one ROE, 2 decimals, used for display and conversion
+    var maxQ = 1, rows = [], tv = 0, byRate = {}, order = [], bySac = {}, sacOrder = [];
     (inv.lines || []).forEach(function (l, i) {
       var q = qtyOf(l, h + i), r = rateOf(l.tax); r = r == null ? 0 : r;
       if (q[1] === 'CNTR') maxQ = Math.max(maxQ, q[0]);
       var amt = sign * l.amt, k = l.cur === cur ? 1 : (l.cur === 'USD' ? roeS : (parseFloat(l.roe) || 1));
       var taxable = Math.round(amt * k * 100) / 100, tx = Math.round(taxable * r) / 100;
       tv += taxable; if (!(r in byRate)) { byRate[r] = [0, 0]; order.push(r); } byRate[r][0] += taxable; byRate[r][1] += tx;
-      rows.push({ code: l.code, head: l.name || l.code, sac: isIN ? (SAC[l.code] || '996799') : (l.tax || '—'), qty: String(q[0]), uom: q[1], unit: fmtC(amt / q[0], l.cur), cur: l.cur,
-        amt: fmtC(amt, l.cur), tv: fmtC(taxable, cur), tr: r + '%', tax: fmtC(tx, cur), incl: fmtC(taxable + tx, cur) });
+      var sk = (isIN ? (SAC[l.code] || '996799') : '') + '|' + r; if (!(sk in bySac)) { bySac[sk] = [isIN ? (SAC[l.code] || '996799') : '', r, 0, 0]; sacOrder.push(sk); } bySac[sk][2] += taxable; bySac[sk][3] += tx;
+      rows.push({ code: l.code, head: l.name || l.code, sac: isIN ? (SAC[l.code] || '996799') : (l.tax || '—'), qty: String(q[0]), uom: q[1] === 'CNTR' ? 'D5' : q[1], unit: fmtC(amt / q[0], l.cur), cur: l.cur,
+        amt: fmtC(amt, l.cur), roe: (Math.round(k * 100) / 100).toFixed(2), tv: fmtC(taxable, cur), tcode: l.tax || '—', tr: r + '%', tax: fmtC(tx, cur), incl: fmtC(taxable + tx, cur) });
     });
-    var taxTot = order.reduce(function (a, r) { return a + byRate[r][1]; }, 0), grand = tv + taxTot, total = isIN ? Math.round(grand) : Math.round(grand * 100) / 100, roff = total - grand;
+    var taxTot = order.reduce(function (a, r) { return a + byRate[r][1]; }, 0), grand = tv + taxTot, total = Math.round(grand * 100) / 100; // review 03-Dec: no Round Off, total = exact sum
     var second = cur === 'USD' ? C.local : 'USD', secAmt = cur === 'USD' ? total * roeS : total / roeS;
     if (second === cur) { second = ''; }
     var vm = String(inv.vvd || '').match(/Vessel (\d+) \/ (\w+)/), sail = minusDays(inv.date, 4 + h % 6);
@@ -427,38 +511,57 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pol = dir === 'I' ? other : here, pod = dir === 'I' ? here : other;
     var other2 = PARTY[h % PARTY.length], custName = ph(cust.name, '—');
     var pref = String(inv.cntr || 'PILU1000000').slice(0, 4), base = parseInt(String(inv.cntr || '').slice(4, 10), 10) || 100000 + h % 800000;
-    var cntrs = []; for (var i = 0; i < maxQ; i++) cntrs.push(i === 0 && inv.cntr && inv.cntr !== '—' ? inv.cntr : pref + String(base + i * 13).padStart(6, '0') + String((base + i * 7) % 10));
+    var given = String(inv.cntr && inv.cntr !== '—' ? inv.cntr : '').split(/[,;\s]+/).filter(Boolean); maxQ = Math.max(maxQ, given.length);
+    var cntrs = []; for (var i = 0; i < maxQ; i++) cntrs.push(given[i] ? given[i] : pref + String(base + i * 13).padStart(6, '0') + String((base + i * 7) % 10));
     var taxInv = m.title === 'Tax Invoice' || credit, d0 = dShort(inv.date);
+    var hq = entHq(entOf(inv), inv, C, cc), roeTxt = '1 USD = ' + roeC.toFixed(2) + ' ' + C.local;
+    // Review 01-Dec: Document Type removed; Export shows Shipper, Import shows Consignee + Notify Party; Cargo Gross Weight moved to the voyage panel
+    hq = Object.assign([hq[0], hq[1], hq[2] + (hq.branch && hq.branch !== '—' ? ' · Branch: ' + hq.branch : '')], { branch: hq.branch });
+    // Review 03-Dec: BL Id, Ex. Rate and Freight Term removed from Invoice Details
+    var details = [['Customer Code', ph(cust.code, '—')], ['Customer Ref', (cust.code || 'REF').replace(/\W/g, '') + '/' + String(inv.bkg || inv.no).slice(-6)]]
+      .concat(!credit && taxInv ? [['Ref. Proforma Invoice No.', ph(inv.prf, String(inv.no) + 'PRF')]] : [])
+      .concat(dir === 'I' ? [['Consignee', ph(cust.name, '—')], ['Notify Party', PARTY[(h + 2) % PARTY.length]]] : [['Shipper', ph(cust.name, '—')]]);
+    var cgw = fmt(maxQ * (14000 + h % 9000)) + ' KGS'; // review 02-Dec: 2 decimals
+    var COMMODITY = ['Indian Black Tea', 'Polymer Resin (HDPE)', 'Household Furniture', 'Automotive Spare Parts', 'Basmati Rice', 'Cotton Yarn'];
     var ids = isIN ? [hex64(h), String(1126 * 1e11 + h * 97 % 99999999999).slice(0, 15), d0 + ' 10:' + String(10 + h % 49)]
       : cc === 'MY' ? [('MY' + hex64(h).toUpperCase()).slice(0, 26), 'VR-' + String(h % 999999).padStart(6, '0'), d0] : cc === 'TH' ? ['ET' + String(h).padStart(10, '0'), 'RD-' + String(h * 7 % 9999999), d0]
       : ['SG-INV-' + String(inv.no).slice(-8) + '-' + hex64(h).slice(0, 4).toUpperCase(), 'PPL-' + hex64(h + 1).slice(0, 12).toUpperCase(), d0];
-    var banks = C.banks.map(function (b) { return [b[0], b[1].map(function (r) { return [r[0], r[1] === 'VA' ? 'PIL' + cc + String(cust.code || '').replace(/\D/g, '').slice(-6) + String(h % 1000).padStart(3, '0') : r[1]]; })]; });
-    var rcv = [['Address', ph(cust.addr, '—')]].concat(isIN ? [['GSTIN / Unique ID', gst || '—'], ['Place of Supply', IN_STATE[stCode] || 'Maharashtra'], ['State Code', String(parseInt(stCode, 10) || 27)]] : [['Tax ID', ph(cust.tax, '—')]]);
-    var taxRows = order.map(function (r) { var v = byRate[r]; return isIN ? (intra ? [taxName + ' @ ' + r + '%', v[0], r, 0, v[1] / 2, v[1] / 2, v[1]] : [taxName + ' @ ' + r + '%', v[0], r, v[1], 0, 0, v[1]]) : [C.tax + ' @ ' + r + '%', v[0], r, v[1], 0, 0, v[1]]; });
+    var banks = C.banks.map(function (b) { return [b[0], b[1].filter(function (r) { return r[0] !== 'Branch Address'; }).map(function (r) { return [r[0] === 'Virtual Account No.' ? 'Account No.' : r[0], r[1] === 'VA' ? 'PIL' + cc + String(cust.code || '').replace(/\D/g, '').slice(-6) + String(h % 1000).padStart(3, '0') : r[1]]; })]; }).filter(function (b) { return cur === 'USD' || !/^USD /.test(b[0]); }); // review 02-Dec: non-USD invoices show only local-currency bank details
+    var rcv = [['Address', ph(cust.addr, '—')]].concat(isIN ? [['GSTIN / Unique ID', gst || '—'], ['Place of Supply', IN_STATE[stCode] || 'Maharashtra'], ['State Code', String(parseInt(stCode, 10) || 27)], ['Tax Registration No.', ph(cust.taxReg, String(49600000000 + h % 999999))]] : [['Tax Registration No.', ph(cust.tax, '—')]]);
+    var taxRows = order.reduce(function (acc, r) { var v = byRate[r], c = Math.round(v[1] / 2 * 100) / 100; return acc.concat(isIN && intra ? [['CGST @ ' + (r / 2) + '%', v[0], r / 2, 0, c, 0, c], ['SGST @ ' + (r / 2) + '%', v[0], r / 2, 0, 0, v[1] - c, v[1] - c]] : [[(isIN ? taxName : C.tax) + ' @ ' + r + '%', v[0], r, v[1], 0, 0, v[1]]]); }, []);
     var late = isIN ? 'Overdue balances bear interest at 18% per annum (1.5% per month) from the due date until paid in full.' : 'Overdue balances bear interest at 1.5% per month from the due date until paid in full.';
     return {
-      isIN: isIN, cur: cur, title: m.title, credit: credit, taxInv: taxInv, orig: !credit && taxInv, badge: m.badge, txn: m.txn, qr: m.qr || (credit ? 'PIL CREDIT NOTE ' + inv.no : ''),
-      meta: [[credit ? 'Credit Note No.' : 'Invoice No.', inv.no], [credit ? 'Credit Note Date' : 'Invoice Date', d0], ['Invoice Due Date', dShort(inv.due)], ['Currency', cur]],
-      ids: taxInv ? [[C.idK[0], ids[0]], [C.idK[1], ids[1]], [C.idK[2], ids[2]]] : null,
-      sup: { title: 'Details of Supplier (Billed from)', name: C.sup, rows: [['Address', C.addr]].concat(C.ids) },
-      rcv: { title: 'Details of Receiver (Billed to)', name: custName, rows: rcv },
-      info: [['Customer Code', ph(cust.code, '—')], ['Customer Ref', (cust.code || 'REF').replace(/\W/g, '') + '/' + String(inv.bkg || inv.no).slice(-6)], isIN ? ['Reverse Charge', 'No'] : (inv.orig ? ['Against Invoice', inv.orig] : ['Document Type', 'BL']),
-        ['Shipper', dir === 'I' ? other2 : custName], ['Consignee', dir === 'I' ? custName : other2], ['Cargo Gross Weight', fmt(cntrs.length * (14000 + h % 9000)).replace('.00', '.000') + ' KGS']],
-      ship: [['Voyage (VVD)', vvd], ['BL Number', ph(inv.bl, '—')], [dir === 'I' ? 'ETA (Arrival Date)' : 'ETD (Sailing Date)', dShort(sail)],
+      isIN: isIN, cur: cur, title: m.title, credit: credit, taxInv: taxInv, orig: !credit && taxInv && isIN /* India GST only: original copy marked for the recipient */, badge: m.badge, txn: m.txn, qr: m.qr || (credit ? 'PIL CREDIT NOTE ' + inv.no : ''),
+      sub: credit ? '' : (taxInv ? 'Tax Invoice - ' : 'Proforma Invoice - ') + (dir === 'I' ? 'Inbound' : 'Outbound'),
+      meta: [[credit ? 'Credit Note No.' : 'Invoice No.', inv.no], [credit ? 'Credit Note Date' : 'Invoice Date', d0], ['Invoice Due Date', dShort(inv.due)]],
+      ids: null, // e-invoice reference row (IRN / InvoiceNow / MyInvois / e-Tax) removed: not in the PIL spec
+      sup: { title: 'Invoice Details', name: '', rows: details },
+      rcv: { title: 'Invoice To', name: custName, rows: rcv },
+      info: [],
+      shipCols: 4,
+      ship: [['Voyage (VVD)', vvd], ['BL Number', ph(inv.bl, '—')], [dir === 'I' ? 'ETA (Arrival Date)' : 'ETD (Sailing Date)', dShort(sail)], null,
         ['Receipt (POR)', pc(pol)], ['Loaded (POL)', pc(pol)], ['Discharge (POD)', pc(pod)], ['Delivery (DEL)', pc(pod)],
-        ['Containers', cntrs.length + ' x 40HC' + (cntrs.length > 1 ? ' (container numbers listed on page 2)' : ' (' + cntrs[0] + ')')]],
-      cols: ['Code', 'Charge head', isIN ? 'SAC' : 'Tax Code', 'Qty', 'UOM', 'Unit Price', 'Ccy', 'Amount', 'Taxable Value (' + cur + ')', (isIN ? (intra ? 'GST' : 'IGST') : C.tax) + ' Rate', (isIN ? (intra ? 'GST' : 'IGST') : C.tax) + ' Amount', 'Total Incl Tax (' + cur + ')'],
-      keys: ['code', 'head', 'sac', 'qty', 'uom', 'unit', 'cur', 'amt', 'tv', 'tr', 'tax', 'incl'], right: [0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1],
+        ['Cargo Gross Weight', cgw], ['Quantity', cntrs.length + ' x 40HC' + (cntrs.length > 1 ? '' : ' (' + cntrs[0] + ')')], ['Commodity', COMMODITY[h % COMMODITY.length]], null],
+      cols: ['Charge'].concat(isIN ? ['SAC'] : []).concat(['Qty', 'UOM', 'Unit Price', 'Curr.', 'Amount', 'ROE', 'Taxable Value (' + cur + ')', 'Tax Code', 'Tax %', 'Tax Amount', 'Total Incl Tax (' + cur + ')']),
+      keys: ['head'].concat(isIN ? ['sac'] : []).concat(['qty', 'uom', 'unit', 'cur', 'amt', 'roe', 'tv', 'tcode', 'tr', 'tax', 'incl']),
+      right: [0].concat(isIN ? [0] : []).concat([1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1]),
+      fr: isIN ? [[1.75, 0.6, 0.33, 0.42, 0.88, 0.42, 0.9, 0.55, 1.0, 0.95, 0.45, 0.85, 1.0], [2.3, 0.7, 0.38, 0.45, 0.95, 0.45, 1.0, 0.6, 1.05, 0.85, 0.55, 0.95, 1.1]]
+        : [[2.1, 0.35, 0.45, 0.9, 0.42, 1.0, 0.55, 1.05, 0.75, 0.5, 0.9, 1.05], [2.4, 0.4, 0.45, 0.95, 0.45, 1.05, 0.6, 1.1, 0.8, 0.6, 0.95, 1.1]],
       rows: rows,
-      totals: [['Total Taxable Value (' + cur + ')', fmtC(tv, cur)]].concat(order.map(function (r) { return [taxName + ' @ ' + r + '%', fmtC(byRate[r][1], cur)]; })).concat(isIN ? [['Round Off', (roff < 0 ? '-' : '') + fmtC(Math.abs(roff), cur)]] : []),
-      grand: [['Invoice Total (' + cur + ')', fmtC(total, cur) + ' ' + cur]].concat(second ? [['Invoice Total (' + second + ')', fmtC(secAmt, second) + ' ' + second]] : []),
-      roe: [['ROE commercial (' + (dir === 'I' ? 'ETA ' : 'ETD ') + dShort(sail) + ')', '1 USD = ' + roeC.toFixed(6) + ' ' + C.local], ['ROE statutory tax point (' + d0 + ')', '1 USD = ' + roeS.toFixed(6) + ' ' + C.local]],
-      words: (cur === 'INR' ? 'Indian Rupees ' + wordsIN(Math.abs(total)) : cur + ' ' + inWords(Math.abs(total))) + ' only', wordsSub: second ? 'Equivalent to ' + second + ' ' + fmtC(secAmt, second) + ' at the statutory ROE.' : '',
+      totals: [['Total Taxable Value (' + cur + ')', fmtC(tv, cur)]].concat(order.reduce(function (a, r) { var t = byRate[r][1]; return a.concat(isIN && intra ? [['CGST @ ' + (r / 2) + '%', fmtC(t / 2, cur)], ['SGST @ ' + (r / 2) + '%', fmtC(t - Math.round(t / 2 * 100) / 100, cur)]] : [[taxName + ' @ ' + r + '%', fmtC(t, cur)]]); }, [])),
+      // Review 02-Dec: USD invoices also show the total in local currency (at the invoice Ex. Rate), and the amount in words in local currency
+      grand: [['Total Amount (' + cur + ')', fmtC(total, cur) + ' ' + cur]].concat(cur === 'USD' && C.local !== 'USD' ? [['Total Amount (' + C.local + ')', fmtC(Math.round(total * roeS * 100) / 100, C.local) + ' ' + C.local]] : []),
+      roe: [], // Review 01-Dec: Total Amount (2nd currency) and ROE rows removed; ROE is a column in the charges table
+      usd: null, // review 02-Dec: Amount in USD removed
+      words: (cur === 'INR' ? 'Indian Rupees ' + wordsIN(Math.abs(total)) : cur === 'USD' && C.local !== 'USD' ? C.local + ' ' + inWords(Math.abs(Math.round(total * roeS * 100) / 100)) : cur + ' ' + inWords(Math.abs(total))) + ' only', wordsSub: '',
       banks: banks,
-      taxCols: ['Tax Type', 'Taxable Value (' + cur + ')', 'Rate', (isIN ? 'IGST' : C.tax) + ' (' + cur + ')', 'CGST (' + cur + ')', 'SGST (' + cur + ')', 'Total Tax (' + cur + ')'],
-      taxRows: taxRows.map(function (r) { return [r[0], fmtC(r[1], cur), r[2] + '%', fmtC(r[3], cur), fmtC(r[4], cur), fmtC(r[5], cur), fmtC(r[6], cur)]; }),
-      taxTotal: ['Total', fmtC(tv, cur), '', fmtC(taxRows.reduce(function (a, r) { return a + r[3]; }, 0), cur), fmtC(taxRows.reduce(function (a, r) { return a + r[4]; }, 0), cur), fmtC(taxRows.reduce(function (a, r) { return a + r[5]; }, 0), cur), fmtC(taxTot, cur)],
-      showCS: isIN, regName: C.reg,
+      // Review 03-Dec: GST summary is SAC-wise - one row per SAC with its CGST/SGST (or IGST) split; replaces the per-tax-type rows
+      taxCols: isIN ? ['SAC', 'Taxable Value (' + cur + ')', 'IGST Rate', 'IGST (' + cur + ')', 'CGST Rate', 'CGST (' + cur + ')', 'SGST Rate', 'SGST (' + cur + ')', 'Total Tax (' + cur + ')'] /* review 03-Dec: IGST, CGST and SGST always shown; unused ones at 0 */ : ['Tax Type', 'Taxable Value (' + cur + ')', 'Rate', (isIN ? 'IGST' : C.tax) + ' (' + cur + ')', 'CGST (' + cur + ')', 'SGST (' + cur + ')', 'Total Tax (' + cur + ')'],
+      taxRows: isIN ? sacOrder.map(function (k) { var v = bySac[k], c = Math.round(v[3] / 2 * 100) / 100; return intra ? [v[0], fmtC(v[2], cur), '0%', fmtC(0, cur), (v[1] / 2) + '%', fmtC(c, cur), (v[1] / 2) + '%', fmtC(v[3] - c, cur), fmtC(v[3], cur)] : [v[0], fmtC(v[2], cur), v[1] + '%', fmtC(v[3], cur), '0%', fmtC(0, cur), '0%', fmtC(0, cur), fmtC(v[3], cur)]; })
+        : taxRows.map(function (r) { return [r[0], fmtC(r[1], cur), r[2] + '%', fmtC(r[3], cur), fmtC(r[4], cur), fmtC(r[5], cur), fmtC(r[6], cur)]; }),
+      taxTotal: isIN ? (function () { var c = sacOrder.reduce(function (a, k) { return a + Math.round(bySac[k][3] / 2 * 100) / 100; }, 0); return intra ? ['Total', fmtC(tv, cur), '', fmtC(0, cur), '', fmtC(c, cur), '', fmtC(taxTot - c, cur), fmtC(taxTot, cur)] : ['Total', fmtC(tv, cur), '', fmtC(taxTot, cur), '', fmtC(0, cur), '', fmtC(0, cur), fmtC(taxTot, cur)]; })()
+        : ['Total', fmtC(tv, cur), '', fmtC(taxRows.reduce(function (a, r) { return a + r[3]; }, 0), cur), fmtC(taxRows.reduce(function (a, r) { return a + r[4]; }, 0), cur), fmtC(taxRows.reduce(function (a, r) { return a + r[5]; }, 0), cur), fmtC(taxTot, cur)],
+      showCS: true, regName: C.reg,
       legal: (taxInv ? (C.legal.indexOf(C.reg) === 0 ? '' : C.reg + '. ') + C.legal : 'This is a proforma invoice and is not a tax invoice. A tax invoice will be issued on confirmation.') + (isIN ? (intra ? ' Intra-state supply: CGST and SGST apply.' : ' Inter-state supply: IGST applies.') : ''),
       late: late,
       tc: ['All services are performed subject to the PIL Conditions of Carriage and the Bill of Lading terms in force at the date of shipment (www.pilship.com).',
@@ -471,9 +574,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         'Subject to ' + C.court + ' jurisdiction. This invoice is governed by the laws of ' + C.law + '.'],
       sign: 'For ' + C.sup.toUpperCase(), signed: taxInv ? 'Digitally signed · ' + d0 : '',
       declaration: 'We declare that this invoice shows the actual price of the services described and that all particulars are true and correct.',
-      cntrs: cntrs, hq: ['PACIFIC INTERNATIONAL LINES (PTE) LTD', '128 Beach Road, #15-01 Guoco Midtown, Singapore 189773', 'Tel: +65 6221 8133 · www.pilship.com'],
-      foot: ['Pacific International Lines (Pte) Ltd · Head Office: 128 Beach Road, #15-01 Guoco Midtown, Singapore 189773 · UEN 196700080N', (C.agent ? C.agent + ' · ' : '') + 'billing@pilship.com · www.pilship.com'],
-      issued: m.issued, printed: nowStamp(), disclaimer: 'This is a computer generated invoice and further authorization is not required.'
+      cntrs: cntrs, hq: hq,
+      foot: [(C.agent ? C.agent.replace(/^Issued in \w+ by /, '') : (ENT_NAME[entOf(inv)] || C.sup)) + ' · ' + ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' }[cc] || cc), 'Issued by ' + m.issued + ' · Printed ' + nowStamp().replace(/-(\d\d)(\d\d) /, '-$2 '), inv.no],
+      issued: m.issued, printed: nowStamp(), disclaimer: taxInv ? 'This is a computer-generated tax invoice and is digitally signed.' : 'This is a computer-generated proforma invoice; no signature is required.'
     };
   }
 
@@ -487,7 +590,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.gv-co{text-align:center;font-size:9.5px;line-height:13px;color:#5D6673}.gv-co b{display:block;font-size:12px;line-height:16px;color:#1F2329;letter-spacing:.03em}.gv-qr{justify-self:end;line-height:0}',
     '.gv-ttl{display:flex;justify-content:space-between;align-items:center;gap:16px}.gv-ttl h1{margin:0;font-size:18px;line-height:24px;letter-spacing:.03em;font-weight:700}',
     '.gv-orig{font-size:8.5px;font-weight:700;color:#5D6673;border:1px solid #D9DDE2;padding:2px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:.03em}',
-    '.gv-tn{font-size:10px;color:#5D6673;display:flex;align-items:center;gap:8px}.gv-tn b{color:#1F2329}.gv-chip{font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700}',
+    '.gv-sub{margin-inline-start:12px;font-size:11px;font-weight:500;letter-spacing:0;color:#5D6673;vertical-align:middle}.gv-tn{font-size:10px;color:#5D6673;display:flex;align-items:center;gap:8px}.gv-tn b{color:#1F2329}.gv-chip{font-size:9px;padding:2px 8px;border-radius:10px;font-weight:700}',
     '.gv-g4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #D9DDE2}.gv-g4>div{padding:8px 12px;border-right:1px solid #D9DDE2;min-width:0}.gv-g4>div:nth-child(4n){border-right:0}',
     '.gv-g4>div.t{border-top:1px solid #D9DDE2}.gv-g4>div.w2{grid-column:span 2}.gv-g4 b{display:block;font-size:12.5px;margin-top:2px}.gv-brk{white-space:nowrap;font-size:8.6px;overflow:hidden;text-overflow:ellipsis}',
     '.gv-two{display:grid;grid-template-columns:1fr 1fr;gap:32px}.gv-pn{font-size:11.5px;font-weight:700;margin-bottom:6px}',
@@ -502,39 +605,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.gv-sig{display:grid;grid-template-columns:1fr 220px;gap:32px;align-items:end}.gv-sig .s{text-align:right}.gv-sig .ln{height:28px;border-bottom:1px solid #9AA2AD;margin:4px 0;display:flex;align-items:flex-end;justify-content:flex-end;color:#1F6B45;font-size:9px;padding-bottom:3px}',
     '.gv-cg{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 16px;font-size:9.5px;line-height:13px}.gv.l .gv-cg{grid-template-columns:repeat(7,1fr)}.gv-cg div{display:flex;gap:6px}.gv-cg i{font-style:normal;color:#5D6673}',
     '.gv-wm{position:absolute;left:50%;top:52%;width:520px;transform:translate(-50%,-50%);opacity:.04;pointer-events:none;z-index:5}.gv.l .gv-wm{width:560px}.gv a{color:#0071B7}.gv-ft{margin-top:auto;padding-top:8px;border-top:1px solid #D9DDE2;color:#5D6673;font-size:8.5px;line-height:12px}',
-    '.gv-ft .f1{display:flex;justify-content:space-between;color:#3B434E;font-size:9px}.gv-ft .f2,.gv-ft .f3{margin-top:4px}.gv-ft .f3{font-style:italic}.gv-sp{height:24px}'
+    '.gv-ft .f1{display:flex;justify-content:space-between;color:#3B434E;font-size:10px;line-height:14px}.gv-ft .f2{margin-top:2px;font-size:9.5px;line-height:13px}.gv-ft .f3{display:flex;justify-content:space-between;margin-top:1px;font-size:9px;line-height:12px;color:#8A919C;font-style:normal}.gv-ft .f3 .mono{letter-spacing:.02em}.gv-ft .f3{font-style:italic}.gv-sp{height:24px}'
   ].join('');
 
   function invoiceHtmlV2(m, land) {
     var x = m.v2, E = esc, cls = 'gv' + (land ? ' l' : '');
     var lh = function (qr) { return '<img class="gv-wm" src="data:image/jpeg;base64,' + LOGO + '" alt="" aria-hidden="true"><div class="gv-lh"><img src="data:image/jpeg;base64,' + LOGO + '" alt="PIL"><div class="gv-co"><b>' + E(x.hq[0]) + '</b><div>' + E(x.hq[1]) + '</div><div>' + E(x.hq[2]) + '</div></div>' + (qr && x.qr ? '<div class="gv-qr">' + qrSvg(x.qr, 64) + '</div>' : '<div></div>') + '</div>'; };
-    var ft = function (n) { return '<div class="gv-ft"><div class="f1"><span>Issued By: ' + E(x.issued) + ' · Printed: ' + E(x.printed) + '</span><span>Page ' + n + ' of 2</span></div><div class="f2">' + E(x.foot[0]) + '<br>' + E(x.foot[1]) + '</div><div class="f3">' + E(x.disclaimer) + '</div></div>'; };
+    var ft = function (n) { return '<div class="gv-ft"><div class="f1"><span>' + E(x.disclaimer) + '</span><span>Page ' + n + ' of 2</span></div><div class="f2">' + E(x.foot[0]) + '</div><div class="f3"><span>' + E(x.foot[1]) + '</span><span class="mono">' + E(x.foot[2] || '') + '</span></div></div>'; };
     var cell = function (r) { return '<div><span class="lb">' + E(r[0]) + '</span><span class="v">' + E(r[1]) + '</span></div>'; };
-    var party = function (p) { return '<div><span class="h">' + E(p.title) + '</span><div class="gv-pn">' + E(p.name) + '</div><div class="gv-kv">' + p.rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; };
+    var party = function (p) { return '<div><span class="h">' + E(p.title) + '</span>' + (p.name ? '<div class="gv-pn">' + E(p.name) + '</div>' : '') + '<div class="gv-kv">' + p.rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; };
     var kv = function (rows) { return rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span class="r">' + E(r[1]) + '</span>'; }).join(''); };
-    var chip = x.badge ? '<span class="gv-chip" style="' + BADGE[x.badge] + '">' + E(x.badge) + '</span>' : '';
+    var chip = '';
+    // GST summary (India only) sits on page 1 under the totals
+    var taxTbl = function () { return '<div class="s24"><span class="h">' + E(x.lbTax || 'GST Summary') + '</span><table><thead><tr>' + x.taxCols.map(function (c, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<th class="' + (i ? 'r' : '') + '">' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      x.taxRows.concat([x.taxTotal]).map(function (r, n, all) { return '<tr>' + r.map(function (v, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<td class="' + (i ? 'r' : '') + '">' + (n === all.length - 1 ? '<b>' + E(v) + '</b>' : E(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; };
     var p1 = '<div class="' + cls + '" role="document">' + lh(true) +
-      '<div class="gv-ttl s16"><h1>' + E(x.title.toUpperCase()) + (x.orig ? '<span class="gv-orig">ORIGINAL FOR RECIPIENT</span>' : '') + '</h1><div class="gv-tn">Transaction Name: <b>' + E(x.txn) + '</b>' + chip + '</div></div>' +
-      '<div class="gv-g4 s16">' + x.meta.map(function (r) { return '<div><span class="lb">' + E(r[0]) + '</span><b>' + E(r[1]) + '</b></div>'; }).join('') +
-        (x.ids ? '<div class="t w2"><span class="lb">' + E(x.ids[0][0]) + '</span><span class="v gv-brk" title="' + E(x.ids[0][1]) + '">' + E(x.ids[0][1]) + '</span></div><div class="t"><span class="lb">' + E(x.ids[1][0]) + '</span><span class="v">' + E(x.ids[1][1]) + '</span></div><div class="t"><span class="lb">' + E(x.ids[2][0]) + '</span><span class="v">' + E(x.ids[2][1]) + '</span></div>' : '') + '</div>' +
-      '<div class="gv-two s24">' + party(x.sup) + party(x.rcv) + '</div>' +
-      '<div class="gv-g3 s16">' + x.info.map(cell).join('') + '</div>' +
-      '<div class="gv-panel s16">' + x.ship.map(function (r, i) { return i === x.ship.length - 1 ? '<div style="grid-column:span 2"><span class="lb">' + E(r[0]) + '</span><span class="v">' + E(r[1]) + '</span></div>' : cell(r); }).join('') + '</div>' +
+      '<div class="gv-ttl s16"><h1>' + E(x.title.toUpperCase()) + (x.orig ? '<span class="gv-orig">ORIGINAL FOR RECIPIENT</span>' : '') + (x.sub ? '<span class="gv-sub">' + E(x.sub) + '</span>' : '') + '</h1></div>' +
+      '<div class="gv-g4 s16" style="grid-template-columns:repeat(' + x.meta.length + ',1fr)">' + x.meta.map(function (r) { return '<div><span class="lb">' + E(r[0]) + '</span><b>' + E(r[1]) + '</b></div>'; }).join('') +
+        (x.ids ? x.ids.map(function (r, n) { return '<div class="t' + (n === 0 ? ' w2' : '') + '"' + (x.ids.length === 1 ? ' style="grid-column:span 4"' : '') + '><span class="lb">' + E(r[0]) + '</span><span class="v' + (n === 0 ? ' gv-brk' : '') + '" title="' + E(r[1]) + '">' + E(r[1]) + '</span></div>'; }).join('') : '') + '</div>' +
+      '<div class="gv-two s24">' + party(x.rcv) + party(x.sup) + '</div>' +
+      (x.info.length ? '<div class="gv-g3 s16">' + x.info.map(cell).join('') + '</div>' : '') +
+      (!x.ship.length ? '' : '<div class="gv-panel s16"' + (x.shipCols ? ' style="grid-template-columns:repeat(' + x.shipCols + ',1fr)"' : '') + '>' + x.ship.map(function (r, i) { return !r ? '<div></div>' : !x.shipCols && i === x.ship.length - 1 ? '<div style="grid-column:span 2"><span class="lb">' + E(r[0]) + '</span><span class="v">' + E(r[1]) + '</span></div>' : cell(r); }).join('') + '</div>') +
       '<table class="s16"><thead><tr>' + x.cols.map(function (c, i) { return '<th class="' + (x.right[i] ? 'r' : '') + '">' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
         x.rows.map(function (r) { return '<tr>' + x.keys.map(function (k, i) { return '<td class="' + (x.right[i] ? 'r' : '') + (k === 'head' ? ' w' : '') + '">' + E(r[k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
-      '<div class="gv-two s16"><div><span class="lb">' + E(x.wordsLb || 'Amount in Words') + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.words) + '</div>' + (x.wordsSub ? '<div class="v gv-mu" style="margin-top:4px">' + E(x.wordsSub) + '</div>' : '') + '</div>' +
+      (x.isIN ? taxTbl() : '') +
+      '<div class="gv-two s16"><div><span class="lb">' + E(x.wordsLb || 'Amount in Words') + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.words) + '</div>' + (x.wordsSub ? '<div class="v" style="font-size:11px;line-height:16px;margin-top:4px">' + E(x.wordsSub) + '</div>' : '') +
+        (x.usd ? '<span class="lb" style="margin-top:12px">' + E(x.usd[0]) + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.usd[1]) + '</div>' : '') + '</div>' +
         '<div><div class="gv-tot">' + kv(x.totals) + '</div><div class="gv-gt">' + x.grand.map(function (g) { return '<span>' + E(g[0]) + '</span><span>' + E(g[1]) + '</span>'; }).join('') + '</div>' +
-        '<div class="gv-roe">' + x.roe.map(function (r) { return '<span>' + E(r[0]) + '</span><b>' + E(r[1]) + '</b>'; }).join('') + '</div></div></div>' +
+        (x.roe.length ? '<div class="gv-roe">' + x.roe.map(function (r) { return '<span>' + E(r[0]) + '</span><b>' + E(r[1]) + '</b>'; }).join('') + '</div>' : '') + '</div></div>' +
       '<div class="gv-sp"></div>' + ft(1) + '</div>';
     var p2 = '<div class="' + cls + '" role="document">' + lh(false) +
       '<div class="gv-ttl s16"><h1 style="font-size:14px">' + E(x.title.toUpperCase()) + ' <span style="font-weight:400;color:#5D6673;font-size:11px;letter-spacing:0">&nbsp;' + E(x.meta[0][1]) + ' · ' + E(x.meta[1][1]) + ' · continued</span></h1></div>' +
-      '<div class="s24"><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span><div class="gv-two">' + x.banks.map(function (b) { return '<div><div class="gv-pn">' + E(b[0]) + '</div><div class="gv-kv">' + b[1].map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div>' +
-      '<div class="s24"><span class="h">' + E(x.lbTax || ((x.isIN ? 'GST' : 'Tax') + ' Summary')) + '</span><table><thead><tr>' + x.taxCols.map(function (c, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<th class="' + (i ? 'r' : '') + '">' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        x.taxRows.concat([x.taxTotal]).map(function (r, n, all) { return '<tr>' + r.map(function (v, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<td class="' + (i ? 'r' : '') + '">' + (n === all.length - 1 ? '<b>' + E(v) + '</b>' : E(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' +
-      '<div class="gv-two s24"><div><span class="h">' + E(x.lbLegal || 'Statutory e-Invoice') + '</span><div>' + E(x.legal) + '</div></div><div><span class="h">' + E(x.lbLate || 'Late Payment') + '</span><div>' + E(x.late) + '</div></div></div>' +
+      (x.banks.length ? '<div class="s24"><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span><div class="gv-two">' + x.banks.map(function (b) { return '<div><div class="gv-pn">' + E(b[0]) + '</div><div class="gv-kv">' + b[1].map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div>' : '') +
+      '<div class="gv-two s24"><div>' + (x.cntrs.length ? '<span class="h">Container Nos. (' + x.cntrs.length + ' x 40HC)</span><div class="gv-cg" style="grid-template-columns:repeat(3,1fr)">' + x.cntrs.map(function (c) { return '<div><i>40HC</i><span>' + E(c) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' +
+        '<div><span class="h">' + E(x.lbLate || 'Late Payment') + '</span><div>' + E(x.late) + '</div></div></div>' +
       '<div class="s24 gv-tc"><span class="h">Terms &amp; Conditions</span><ol>' + x.tc.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ol><div style="font-size:8px;color:#5D6673;margin-top:4px">Full terms: <a href="https://www.pilship.com" target="_blank" rel="noopener">PIL Conditions of Carriage · www.pilship.com</a></div></div>' +
-      '<div class="gv-sig s24"><div><span class="h">Declaration</span><div>' + E(x.declaration) + '</div></div><div class="s">' + E(x.sign) + '<div class="ln">' + E(x.signed) + '</div>Authorised Signatory</div></div>' +
-      '<div class="s24"><span class="h">Container Nos. (' + x.cntrs.length + ' x 40HC)</span><div class="gv-cg">' + x.cntrs.map(function (c) { return '<div><i>40HC</i><span>' + E(c) + '</span></div>'; }).join('') + '</div></div>' +
       '<div class="gv-sp"></div>' + ft(2) + '</div>';
     return p1 + p2;
   }
@@ -542,7 +647,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // PDF (vector, Helvetica) · same layout, flows onto extra pages when needed
   function drawInvoiceV2(m) {
     var x = m.v2, land = m.orient === 'l', W = land ? 842 : 595, H = land ? 595 : 842, L = 36, R = W - 36, CW = R - L, MU = '#5D6673', INK = '#1F2329', LN = '#D9DDE2';
-    var pages = [], p, y, FOOT = 54;
+    var pages = [], p, y, FOOT = 52;
     var K = function (xx, yy, t, sz, col) { p.text(xx, yy, T(t).toUpperCase(), { size: sz || 6.4, bold: true, color: col || MU }); };
     var head = function (qr) {
       p.rect(0, 0, W, 3.75, '#E31D1A'); p.logo(L, 16, 24);
@@ -558,89 +663,99 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     // title row
     y += 24; p.text(L, y, x.title.toUpperCase(), { size: 13.5, bold: true });
     if (x.orig) { var tw = width(x.title.toUpperCase(), true, 13.5) + 8, ow = width('ORIGINAL FOR RECIPIENT', true, 6.4) + 9; p.rect(L + tw, y - 9, ow, 12, null, LN, 0.75); K(L + tw + 4.5, y - 0.6, 'ORIGINAL FOR RECIPIENT'); }
-    var bw = x.badge ? width(x.badge, true, 6.8) + 12 : 0, bx = R - bw;
-    if (x.badge) { var bc = CHIP[x.badge]; p.pill(bx, y - 9.5, bw, 13, bc[0]); p.text(bx + 6, y - 0.6, x.badge, { size: 6.8, bold: true, color: bc[1] }); }
-    var tv = width(x.txn, true, 7.5); p.text(bx - 6 - tv, y - 1, x.txn, { size: 7.5, bold: true }); p.text(bx - 10 - tv, y - 1, 'Transaction Name:', { size: 7.5, color: MU, align: 'r' });
+    if (x.sub) { var sx = L + width(x.title.toUpperCase(), true, 13.5) + 8 + (x.orig ? width('ORIGINAL FOR RECIPIENT', true, 6.4) + 17 : 0); p.text(sx, y - 1, x.sub, { size: 8, color: MU }); }
+    // Review 01-Dec: Transaction Name and status chip removed from the title row
     // meta grid
-    y += 12; var cw4 = CW / 4, rh = 30, nR = x.ids ? 2 : 1; p.rect(L, y, CW, rh * nR, null, LN);
-    x.meta.forEach(function (r, i) { var xx = L + i * cw4; if (i) p.line(xx, y, xx, y + rh); K(xx + 9, y + 11, r[0]); p.text(xx + 9, y + 24, r[1], { size: 9.4, bold: true }); });
-    if (x.ids) { p.line(L, y + rh, R, y + rh, LN); p.line(L + 2 * cw4, y + rh, L + 2 * cw4, y + 2 * rh); p.line(L + 3 * cw4, y + rh, L + 3 * cw4, y + 2 * rh);
-      K(L + 9, y + rh + 11, x.ids[0][0]); var id = x.ids[0][1]; while (width(id, false, 6.4) > 2 * cw4 - 18 && id.length > 8) id = id.slice(0, -1); p.text(L + 9, y + rh + 23, id, { size: 6.4 });
-      [1, 2].forEach(function (k) { K(L + (k + 1) * cw4 + 9, y + rh + 11, x.ids[k][0]); p.text(L + (k + 1) * cw4 + 9, y + rh + 23, x.ids[k][1], { size: 7.9 }); }); }
+    y += 12; var cw4 = CW / 4, cwm = CW / x.meta.length, rh = 30, nR = x.ids ? 2 : 1; p.rect(L, y, CW, rh * nR, null, LN);
+    x.meta.forEach(function (r, i) { var xx = L + i * cwm; if (i) p.line(xx, y, xx, y + rh); K(xx + 9, y + 11, r[0]); p.text(xx + 9, y + 24, r[1], { size: 9.4, bold: true }); });
+    if (x.ids) { var one = x.ids.length === 1; p.line(L, y + rh, R, y + rh, LN); if (!one) { p.line(L + 2 * cw4, y + rh, L + 2 * cw4, y + 2 * rh); p.line(L + 3 * cw4, y + rh, L + 3 * cw4, y + 2 * rh); }
+      K(L + 9, y + rh + 11, x.ids[0][0]); var id = x.ids[0][1]; while (width(id, false, 6.4) > (one ? CW : 2 * cw4) - 18 && id.length > 8) id = id.slice(0, -1); p.text(L + 9, y + rh + 23, id, { size: 6.4 });
+      x.ids.slice(1).map(function (r, n) { return n + 1; }).forEach(function (k) { K(L + (k + 1) * cw4 + 9, y + rh + 11, x.ids[k][0]); p.text(L + (k + 1) * cw4 + 9, y + rh + 23, x.ids[k][1], { size: 7.9 }); }); }
     y += rh * nR + 18;
     // parties
     var hw = (CW - 24) / 2, xs2 = [L, L + hw + 24], y0 = y, ye = y;
-    [x.sup, x.rcv].forEach(function (pt, i) { y = y0; H6(pt.title, xs2[i], hw); p.text(xs2[i], y + 27, pt.name, { size: 8.6, bold: true }); ye = Math.max(ye, kvBlock(xs2[i], y + 41, hw, pt.rows, 78)); });
-    y = ye + 6;
+    [x.rcv, x.sup].forEach(function (pt, i) { y = y0; H6(pt.title, xs2[i], hw); if (pt.name) p.text(xs2[i], y + 27, pt.name, { size: 8.6, bold: true }); ye = Math.max(ye, kvBlock(xs2[i], y + (pt.name ? 41 : 27), hw, pt.rows, i ? 104 : 78)); });
+    y = ye + 2;
     // info grid
     var c3 = CW / 3; x.info.forEach(function (r, i) { var xx = L + (i % 3) * c3, yy = y + Math.floor(i / 3) * 24; K(xx, yy + 7, r[0]); p.text(xx, yy + 18, r[1], { size: 7.9 }); });
     y += Math.ceil(x.info.length / 3) * 24 + 6;
     // shipment panel
-    var pr = Math.ceil(x.ship.length / 3), ph = 14 + pr * 24; p.rect(L, y, CW, ph, '#F4F5F7'); var pc3 = (CW - 24) / 3;
-    x.ship.forEach(function (r, i) { var xx = L + 12 + (i % 3) * pc3, yy = y + 10 + Math.floor(i / 3) * 24; K(xx, yy + 7, r[0]); p.text(xx, yy + 18, r[1], { size: 7.9 }); });
-    y += ph + 12;
+    if (x.ship.length) {
+    var nc = x.shipCols || 3, pr = Math.ceil(x.ship.length / nc), ph = 14 + pr * 24; p.rect(L, y, CW, ph, '#F4F5F7'); var pc3 = (CW - 24) / nc;
+    x.ship.forEach(function (r, i) { if (!r) return; var xx = L + 12 + (i % nc) * pc3, yy = y + 10 + Math.floor(i / nc) * 24, sv = String(r[1]); K(xx, yy + 7, r[0]); while (width(sv, false, 7.9) > pc3 * (i % nc === nc - 1 || !x.ship[i + 1] ? 1.9 : 1) - 8 && sv.length > 6) sv = sv.slice(0, -1); p.text(xx, yy + 18, sv, { size: 7.9 }); });
+    y += ph + 8;
+    }
     // charges table
-    var fr = land ? [0.65, 2.1, 0.75, 0.4, 0.5, 0.95, 0.45, 1.05, 1.15, 0.6, 0.95, 1.15] : [0.6, 1.9, 0.7, 0.35, 0.5, 0.95, 0.42, 1.05, 1.1, 0.5, 0.9, 1.1];
+    var fr = x.fr ? x.fr[land ? 1 : 0] : land ? [0.65, 2.1, 0.75, 0.4, 0.5, 0.95, 0.45, 1.05, 1.15, 0.6, 0.95, 1.15] : [0.6, 1.9, 0.7, 0.35, 0.5, 0.95, 0.42, 1.05, 1.1, 0.5, 0.9, 1.1];
     var ft = fr.reduce(function (a, b) { return a + b; }, 0), xs = [L]; fr.forEach(function (f) { xs.push(xs[xs.length - 1] + f * CW / ft); });
     var thead = function () { var hh = 24; p.rect(L, y, CW, hh, '#F4F5F7'); p.line(L, y, R, y, LN); p.line(L, y + hh, R, y + hh, '#9AA2AD');
       x.cols.forEach(function (c, i) { var ln = wrap(c, true, 6.4, xs[i + 1] - xs[i] - 5), yy = y + hh - 6 - (ln.length - 1) * 7.5; ln.forEach(function (t, k) { p.text(x.right[i] ? xs[i + 1] - 3 : xs[i] + 3, yy + k * 7.5, t, { size: 6.4, bold: true, color: '#3B434E', align: x.right[i] ? 'r' : 'l' }); }); });
       y += hh; };
     thead();
     x.rows.forEach(function (r) {
-      var hl = wrap(r.head, false, 7.5, xs[2] - xs[1] - 5), rh2 = Math.max(19, 8 + hl.length * 10);
+      var hi = x.keys.indexOf('head'), hl = wrap(r.head, false, 7.5, xs[hi + 1] - xs[hi] - 5), rh2 = Math.max(19, 8 + hl.length * 10);
       if (y + rh2 > H - FOOT) { newPage(false); y += 12; thead(); }
-      x.keys.forEach(function (k, i) { if (k === 'head') { hl.forEach(function (t, n) { p.text(xs[1] + 3, y + 12 + n * 10, t, { size: 7.5 }); }); return; }
+      x.keys.forEach(function (k, i) { if (k === 'head') { hl.forEach(function (t, n) { p.text(xs[i] + 3, y + 12 + n * 10, t, { size: 7.5 }); }); return; }
         var s = String(r[k]); while (width(s, false, 7.5) > xs[i + 1] - xs[i] - 5 && s.length > 3) s = s.slice(0, -1); p.text(x.right[i] ? xs[i + 1] - 3 : xs[i] + 3, y + 12, s, { size: 7.5, align: x.right[i] ? 'r' : 'l' }); });
       y += rh2; p.line(L, y, R, y, '#E8EAED');
     });
+    // Review 03-Dec: GST summary (India only) sits between the charges table and Amount in Words / totals
+    if (x.isIN) {
+      var tcols = x.taxCols.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }), trows = x.taxRows.concat([x.taxTotal]).map(function (r) { return r.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }); });
+      need(40 + trows.length * 19); y += 8; H6(x.lbTax || 'GST Summary', L, CW); y += 20; var tf = tcols.map(function (c, i) { return /Rate$/.test(c) ? 0.85 : i === 1 || i === tcols.length - 1 ? 1.25 : 1; }), tft = tf.reduce(function (a, b) { return a + b; }, 0), txs = [L];
+      tf.forEach(function (f) { txs.push(txs[txs.length - 1] + f * CW / tft); });
+      p.rect(L, y, CW, 18, '#F4F5F7'); p.line(L, y, R, y, LN); p.line(L, y + 18, R, y + 18, '#9AA2AD');
+      tcols.forEach(function (c, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, c, { size: 6.4, bold: true, color: '#3B434E', align: i ? 'r' : 'l' }); }); y += 18;
+      trows.forEach(function (r, n) { var b = n === trows.length - 1; r.forEach(function (v, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, v, { size: 7.5, bold: b, align: i ? 'r' : 'l' }); }); y += 19; p.line(L, y, R, y, '#E8EAED'); });
+    }
     // words + totals
     var tb = 12 + x.totals.length * 12 + 10 + x.grand.length * 13 + 10 + x.roe.length * 11; need(tb + 8); y += 12;
     K(L, y + 7, x.wordsLb || 'Amount in Words'); var wl = wrap(x.words, false, 8.2, hw); wl.forEach(function (t, i) { p.text(L, y + 20 + i * 12, t, { size: 8.2 }); });
-    if (x.wordsSub) p.text(L, y + 24 + wl.length * 12, x.wordsSub, { size: 7.5, color: MU });
+    if (x.wordsSub) { var wl2 = wrap(x.wordsSub, false, 8.2, hw); wl2.forEach(function (t, i) { p.text(L, y + 26 + (wl.length + i) * 12, t, { size: 8.2 }); }); wl = wl.concat(wl2); }
+    if (x.usd) { var uy = y + 20 + wl.length * 12 + 12; K(L, uy, x.usd[0]); p.text(L, uy + 13, x.usd[1], { size: 8.2 }); }
     var tx = xs2[1], ty = y + 7;
     x.totals.forEach(function (t) { p.text(tx, ty, t[0], { size: 7.9 }); p.text(R, ty, t[1], { size: 7.9, align: 'r' }); ty += 12; });
     ty += 2; p.line(tx, ty, R, ty, INK, 1.1); ty += 13;
     x.grand.forEach(function (g, i) { p.text(tx, ty, g[0], { size: i ? 7.9 : 8.6, bold: !i, color: i ? '#3B434E' : INK }); p.text(R, ty, g[1], { size: i ? 9 : 10.5, bold: true, color: i ? '#3B434E' : INK, align: 'r' }); ty += 14; });
-    ty += 1; p.line(tx, ty - 6, R, ty - 6, '#E3E6EA'); ty += 6;
+    if (x.roe.length) { ty += 1; p.line(tx, ty - 6, R, ty - 6, '#E3E6EA'); ty += 6; }
     x.roe.forEach(function (r) { p.text(tx, ty, r[0], { size: 7.1, color: MU }); p.text(R, ty, r[1], { size: 7.1, align: 'r' }); ty += 11; });
-    // page 2 (always starts a new page)
-    newPage(false); y += 18;
-    p.text(L, y, x.title.toUpperCase(), { size: 10.5, bold: true }); p.text(L + width(x.title.toUpperCase(), true, 10.5) + 8, y, x.meta[0][1] + ' · ' + x.meta[1][1] + ' · continued', { size: 8.2, color: MU });
-    y += 14; H6(x.lbBank || 'Bank Details for Remittance', L, CW); y += 20; var by = y;
-    x.banks.forEach(function (b, i) { p.text(xs2[i], y + 6, b[0], { size: 8.6, bold: true }); by = Math.max(by, kvBlock(xs2[i], y + 20, hw, b[1], 82)); });
-    y = by + 12;
-    // tax summary
-    var tcols = x.taxCols.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }), trows = x.taxRows.concat([x.taxTotal]).map(function (r) { return r.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }); });
-    need(40 + trows.length * 19); H6(x.lbTax || ((x.isIN ? 'GST' : 'Tax') + ' Summary'), L, CW); y += 20; var tf = tcols.map(function (c, i) { return i ? 1 : 1.3; }), tft = tf.reduce(function (a, b) { return a + b; }, 0), txs = [L];
-    tf.forEach(function (f) { txs.push(txs[txs.length - 1] + f * CW / tft); });
-    p.rect(L, y, CW, 18, '#F4F5F7'); p.line(L, y, R, y, LN); p.line(L, y + 18, R, y + 18, '#9AA2AD');
-    tcols.forEach(function (c, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, c, { size: 6.4, bold: true, color: '#3B434E', align: i ? 'r' : 'l' }); }); y += 18;
-    trows.forEach(function (r, n) { var b = n === trows.length - 1; r.forEach(function (v, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, v, { size: 7.5, bold: b, align: i ? 'r' : 'l' }); }); y += 19; p.line(L, y, R, y, '#E8EAED'); });
-    y += 18;
-    // statutory + late payment
-    var sl = wrap(x.legal, false, 7.9, hw), ll = wrap(x.late, false, 7.9, hw); need(24 + Math.max(sl.length, ll.length) * 11);
-    H6(x.lbLegal || 'Statutory e-Invoice', L, hw); H6(x.lbLate || 'Late Payment', xs2[1], hw);
-    sl.forEach(function (t, i) { p.text(L, y + 26 + i * 11, t, { size: 7.9 }); }); ll.forEach(function (t, i) { p.text(xs2[1], y + 26 + i * 11, t, { size: 7.9 }); });
-    y += 26 + Math.max(sl.length, ll.length) * 11 + 10;
+    y = Math.max(ty, y + 20 + wl.length * 12 + (x.usd ? 30 : 0)) + 4;
+    // Review 01-Dec: the rest flows on page 1 when it fits; a new page (with a "continued" title) starts only when needed
+    var cont = function () { y += 18; p.text(L, y, x.title.toUpperCase(), { size: 10.5, bold: true }); p.text(L + width(x.title.toUpperCase(), true, 10.5) + 8, y, x.meta[0][1] + ' · ' + x.meta[1][1] + ' · continued', { size: 8.2, color: MU }); y += 14; };
+    need = function (hh) { if (y + hh > H - FOOT) { newPage(false); cont(); } };
+    var drawBanks = function () {
+      if (!x.banks.length) return;
+      need(34 + Math.max.apply(null, x.banks.map(function (b) { return b[1].length; })) * 12.5);
+      H6(x.lbBank || 'Bank Details for Remittance', L, CW); y += 20; var by = y;
+      x.banks.forEach(function (b, i) { p.text(xs2[i], y + 6, b[0], { size: 8.6, bold: true }); by = Math.max(by, kvBlock(xs2[i], y + 20, hw, b[1], 82)); });
+      y = by + 6; };
+    // Review 02-Dec: India - bank details start on the next page; others - a little more space above bank details
+    var per = 3, ll = wrap(x.late, false, 7.9, hw), cr = Math.ceil(x.cntrs.length / per), lateDone = false;
+    if (x.isIN) y += 18;  // India: a little more space after the GST Summary (review 02-Dec)
+    else if (x.banks.length === 1) {
+      // Review 02-Dec: one bank account - Bank details and Late Payment share a row (two-column grid, same as the other blocks)
+      y += 16; var b1 = x.banks[0]; need(34 + Math.max(b1[1].length * 12.5, ll.length * 11));
+      H6(x.lbBank || 'Bank Details for Remittance', L, hw); H6(x.lbLate || 'Late Payment', xs2[1], hw);
+      p.text(L, y + 26, b1[0], { size: 8.6, bold: true }); var by1 = kvBlock(L, y + 40, hw, b1[1], 82);
+      ll.forEach(function (t, i) { p.text(xs2[1], y + 26 + i * 11, t, { size: 7.9 }); });
+      y = Math.max(by1, y + 26 + ll.length * 11) + 10; lateDone = true;
+    } else { y += 16; drawBanks(); }
+    // Review 01-Dec: Statutory e-Invoice, Declaration and signatory removed; Container Nos. move up beside Late Payment
+    if (x.cntrs.length || !lateDone) need(26 + Math.max(lateDone ? 0 : ll.length * 11, cr * 11));
+    if (x.cntrs.length) { H6('Container Nos. (' + x.cntrs.length + ' x 40HC)', L, hw); var ccw = hw / per; x.cntrs.forEach(function (c, i) { var xx = L + (i % per) * ccw, yy = y + 26 + Math.floor(i / per) * 11; p.text(xx, yy, '40HC', { size: 7.1, color: MU }); p.text(xx + 22, yy, c, { size: 7.1 }); }); }
+    if (!lateDone) { H6(x.lbLate || 'Late Payment', xs2[1], hw); ll.forEach(function (t, i) { p.text(xs2[1], y + 26 + i * 11, t, { size: 7.9 }); }); }
+    if (x.cntrs.length || !lateDone) y += 26 + Math.max(lateDone ? 0 : ll.length, cr) * 11 + 6;
+    if (x.isIN && x.banks.length) { newPage(false); cont(); y += 4; drawBanks(); }
     // T&C (two columns, small)
     var tcw = hw - 10, half = Math.ceil(x.tc.length / 2), colH = [0, 0], tcl = x.tc.map(function (t, i) { return wrap((i + 1) + '. ' + t, false, 6, tcw); });
-    tcl.forEach(function (l, i) { colH[i < half ? 0 : 1] += l.length * 8 + 2.5; }); need(30 + Math.max(colH[0], colH[1]));
+    tcl.forEach(function (l, i) { colH[i < half ? 0 : 1] += l.length * 8 + 2.5; }); need(30 + Math.max(colH[0], colH[1]) - 6);
     H6('Terms & Conditions', L, CW); var cy = [y + 24, y + 24];
     tcl.forEach(function (l, i) { var c = i < half ? 0 : 1; l.forEach(function (t, k) { p.text(xs2[c] + (k ? 7 : 0), cy[c], t, { size: 6, color: MU }); cy[c] += 8; }); cy[c] += 2.5; });
-    y = Math.max(cy[0], cy[1]) + 2; p.text(L, y + 4, 'Full terms: PIL Conditions of Carriage · www.pilship.com', { size: 6, color: '#0071B7' }); y += 22;
-    // declaration + signatory
-    need(52); var dw = CW - 190, dl = wrap(x.declaration, false, 7.9, dw - 20);
-    H6('Declaration', L, dw - 20); dl.forEach(function (t, i) { p.text(L, y + 26 + i * 11, t, { size: 7.9 }); });
-    p.text(R, y + 6, x.sign, { size: 7.9, align: 'r' }); if (x.signed) p.text(R, y + 26, x.signed, { size: 6.8, color: '#1F6B45', align: 'r' }); p.line(R - 165, y + 30, R, y + 30, '#9AA2AD'); p.text(R, y + 41, 'Authorised Signatory', { size: 7.9, align: 'r' });
-    y += 58;
-    // containers (last)
-    var per = land ? 7 : 5, cr = Math.ceil(x.cntrs.length / per); need(26 + Math.min(cr, 3) * 11);
-    H6('Container Nos. (' + x.cntrs.length + ' x 40HC)', L, CW); y += 24; var ccw = CW / per;
-    x.cntrs.forEach(function (c, i) { if (i % per === 0 && i) { y += 11; need(11); } var xx = L + (i % per) * ccw; p.text(xx, y, '40HC', { size: 7.1, color: MU }); p.text(xx + 22, y, c, { size: 7.1 }); });
+    y = Math.max(cy[0], cy[1]) + 2; p.text(L, y + 4, 'Full terms: PIL Conditions of Carriage · www.pilship.com', { size: 6, color: '#0071B7' }); y += 10;
     // footers
-    pages.forEach(function (pg, n) { pg.wm(land ? 340 : 390); var fy = H - 42; pg.line(L, fy - 8, R, fy - 8, LN);
-      pg.text(L, fy, 'Issued By: ' + x.issued + ' · Printed: ' + x.printed, { size: 6.8, color: '#3B434E' }); pg.text(R, fy, 'Page ' + (n + 1) + ' of ' + pages.length, { size: 6.8, color: '#3B434E', align: 'r' });
-      pg.text(L, fy + 10, x.foot[0], { size: 6.2, color: MU }); pg.text(L, fy + 19, x.foot[1], { size: 6.2, color: MU }); pg.text(L, fy + 28, x.disclaimer, { size: 6.2, color: MU }); });
+    pages.forEach(function (pg, n) { pg.wm(land ? 340 : 390); var fy = H - 38; pg.line(L, fy - 10, R, fy - 10, LN);
+      pg.text(L, fy, x.disclaimer, { size: 7.6, color: '#3B434E' }); pg.text(R, fy, 'Page ' + (n + 1) + ' of ' + pages.length, { size: 7.6, color: '#3B434E', align: 'r' });
+      pg.text(L, fy + 11, x.foot[0], { size: 7, color: MU }); pg.text(L, fy + 21, x.foot[1], { size: 6.6, color: '#8A919C' }); if (x.foot[2]) pg.text(R, fy + 21, x.foot[2], { size: 6.6, color: '#8A919C', align: 'r' }); });
     return pages;
   }
 
@@ -1018,7 +1133,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var port = cn.port || CN_PORT[String(cn.no || '').slice(0, 3)] || 'SGSIN', cc = port.slice(0, 2), c = CN_CUST[cn.party] || [];
     var ap = cn.appr || [], who = function (a) { return !a ? '' : a[2] === 'Approved' ? a[1] + ' · ' + (a[3] || '') : a[2]; };
     return { no: cn.no, kind: 'credit', ctype: cn.ctype || 'Full', orig: cn.orig, origDate: cn.origDate, date: cn.date || nowStamp(), due: '—', port: port, status: cn.status,
-      cust: { code: c[0] || '', name: cn.party, tax: c[1] || '', addr: c[2] || '' }, reason: cn.reason, ref: cn.ref, repl: cn.repl, remark: cn.remark, by: cn.by, gfs: cn.gfs,
+      origTotal: cn.origTotal, origTotalTxt: cn.origTotalTxt, cust: { code: c[0] || '', name: cn.party, tax: c[1] || '', addr: c[2] || '' }, reason: cn.reason, ref: cn.ref, repl: cn.repl, remark: cn.remark, by: cn.by, gfs: cn.gfs,
       l1: who(ap[0]), l2: who(ap[1]), bl: cn.bl, vvd: cn.vvd, cntr: cn.cntr, type: 'Freight',
       lines: (cn.lines || []).map(function (l) { return { code: l[0], name: l[1], amt: +l[2] || 0, tax: l[3], cur: l[5], roe: l[5] === 'USD' && CN_LOCAL[cc] !== 'USD' ? CN_ROE[cc] : '—' }; }) };
   }
@@ -1030,6 +1145,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     receiptPdf: function (rc) { download([receiptModel(rc)]); },
     credit: function (cn, opts) { show(invoiceModel(creditInput(cn)), opts); },
     creditPdf: function (cn) { download([invoiceModel(creditInput(cn))]); },
+    creditMeta: creditInput, // credit note fields incl. B/L, vessel/voyage and customer (used by Credit Note List v3)
     json: function (name, obj) { saveFile(name + '.json', JSON.stringify(obj, null, 2), 'application/json'); },
     model: invoiceModel, // the document fields (used by the Ready to invoice screen)
     close: close
