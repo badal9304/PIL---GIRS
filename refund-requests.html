@@ -246,6 +246,19 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:focus-visible{color:#fff!importa
 /* v2: table + side panel (standard .panel, wider for the charge-line table) */
 .panel.rr-panel{width:min(1240px,100vw)}
 .panel.rr-panel .panel-h{align-items:center}
+
+/* Action column + row menu (same as Invoice List / Credit Note List) */
+.lst .c-act{position:sticky;inset-inline-end:0;z-index:1;width:48px;text-align:center;background:var(--surface);box-shadow:inset 1px 0 0 var(--line2)}
+.lst thead .c-act{z-index:3;background:var(--sub)}
+.dots{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.dots:hover,.dots[aria-expanded=true]{background:var(--neutral)}
+.mback{position:fixed;inset:0;z-index:80;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.amenu{position:fixed;z-index:81;width:264px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16)}
+.amenu .ai{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:7px 10px;border-radius:6px;font-size:13px;line-height:18px;color:var(--ink);cursor:pointer}
+.amenu .ai:hover:not([disabled]),.amenu .ai:focus-visible{background:var(--hover)}
+.amenu .ai[disabled]{cursor:not-allowed;color:var(--muted)}
+.amenu .ai small{font-size:11px;line-height:14px;color:var(--muted)}
+.amenu .sep{height:1px;margin:4px 0;background:var(--line2)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -680,7 +693,7 @@ class GirsPage extends DCLogic {
     let q0 = '';
     try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
     this.state = { tab: 'raise', q: q0, st: 'all', sel: '', open: '', local, draft: {}, dlg: null, alert: '' };
-    try { document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (this.state.dlg) this.setState({ dlg: null }); else if (this.state.open) this.setState({ open: '' }); }); } catch (e) {}
+    try { document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (this.state.menu) this.setState({ menu: null }); else if (this.state.dlg) this.setState({ dlg: null }); else if (this.state.open) this.setState({ open: '' }); }); } catch (e) {}
   }
   renderVals() {
     const s = this.state, self = this, ME = 'Daniel Tan', LAYOUT = 'v1';
@@ -736,10 +749,36 @@ class GirsPage extends DCLogic {
       return { no: r.no, on: on ? 'true' : 'false', cls: 'rr-card' + (on ? ' on' : ''), pick: () => self.setState({ sel: r.no, draft: {}, alert: '' }), bl: r.bl, route: r.pol + ' - ' + r.pod, amt: fmt(decided(r) ? t.apI : t.rqI) + ' ' + r.cur,
         inv: r.inv, invAmt: fmt(t.paid) + ' ' + r.cur, rrDate: r.on, invDate: r.invDate, cn: r.cn || '—', cnAmt: r.cn ? fmt(t.apI) + ' ' + r.cur : '', st: STT[r.status], stCls: stCls(r.status), pend: r.status === 'Requested', party: r.party, mode: r.mode };
     });
+    // Row actions (Action column), from SRS 3.4: requester and approver actions
+    const openMenu = (no, e) => { let pos = { x: 0, y: 0 }; try { const z = parseFloat(s.__z || 1) || 1, b = e.currentTarget.getBoundingClientRect(), vh = window.innerHeight / z, top = b.bottom / z + 4, h = 260; pos = { x: Math.max(8, b.right / z - 264), y: top + h > vh ? Math.max(8, b.top / z - h - 4) : top }; } catch (er) {} self.setState({ menu: s.menu && s.menu.no === no ? null : { no, pos } }); };
+    const itemsFor = (r) => { const reqd = r.status === 'Requested', close = (fn) => () => { self.setState({ menu: null }); fn(); };
+      const it = (label, run, dis, note, sep) => ({ label, run: dis ? () => {} : run, dis: !!dis, note: dis ? note : '', hasNote: !!(dis && note), sep: !!sep });
+      const openP = () => self.setState({ menu: null, open: r.no, draft: {}, alert: '' });
+      if (!isAppr) return [
+        it('View Details', () => self.setState({ menu: null, dlg: { k: 'det', no: r.no } })),
+        it('Send Reminder', close(() => saveLocal(r.no, {}, [now(), 'Reminder sent to approver', ME, ''], { __toast: 'Reminder sent to the approver for ' + r.no })), !reqd, 'Only for requests waiting for approval'),
+        it('Cancel', () => self.setState({ menu: null, dlg: { k: 'cancel', no: r.no } }), !reqd, 'Only for requests waiting for approval'),
+        it('View History', () => self.setState({ menu: null, dlg: { k: 'hist', no: r.no } }), false, '', true)];
+      return [
+        it('View Details', () => self.setState({ menu: null, dlg: { k: 'det', no: r.no } })),
+        it('Approve', openP, !reqd, 'Only for requests waiting for approval', true),
+        it('Reject', openP, !reqd, 'Only for requests waiting for approval'),
+        it('Forward Request', () => self.setState({ menu: null, dlg: { k: 'fwd', no: r.no, to: '' } }), !reqd, 'Only for requests waiting for approval'),
+        it('Finalize Credit Note', close(() => finalizeOf(r)), r.status !== 'Approved', 'Available once the refund request is approved'),
+        it('View History', () => self.setState({ menu: null, dlg: { k: 'hist', no: r.no } }), false, '', true)]; };
     const size = s.size || 25, pages = Math.max(1, Math.ceil(list.length / size)), page = Math.min(s.page || 0, pages - 1);
     const rows = list.slice(page * size, page * size + size).map((r) => { const t = totals(r);
-      return { no: r.no, open: () => self.setState({ open: r.no, draft: {}, alert: '' }), inv: r.inv, bl: r.bl, party: r.party, mode: r.mode, by: r.by, on: r.on, amt: fmt(decided(r) ? t.apI : t.rqI), cur: r.cur, cn: r.cn || '—', st: STT[r.status], stCls: stCls(r.status), pend: r.status === 'Requested', rowCls: s.open === r.no ? 'on' : '' };
+      return { no: r.no, menuOpen: s.menu && s.menu.no === r.no ? 'true' : 'false', openMenu: (e) => openMenu(r.no, e), open: () => self.setState({ open: r.no, draft: {}, alert: '' }), inv: r.inv, bl: r.bl, party: r.party, mode: r.mode, by: r.by, on: r.on, amt: fmt(decided(r) ? t.apI : t.rqI), cur: r.cur, cn: r.cn || '—', st: STT[r.status], stCls: stCls(r.status), pend: r.status === 'Requested', rowCls: s.open === r.no ? 'on' : '' };
     });
+    const evsOf = (r) => {
+        const evs = [[r.on, r.mode === 'Auto' ? 'Requested automatically' : 'Requested', r.by, r.rrem]];
+        if (r.fwd && !(s.local[r.no] || {}).fwd) evs.push([r.on.split(' ').slice(0, 3).join(' ') + ' 08:30', 'Forwarded to ' + r.fwd, 'Mei Lin Ong', '']);
+        if (r.apBy && !(s.local[r.no] || {}).status) evs.push([r.apOn, r.status === 'Rejected' ? 'Rejected' : 'Approved', r.apBy, r.arem || '']);
+        if (r.cn && !(s.local[r.no] || {}).cn) evs.push([r.fnOn, 'Credit note ' + r.cn + ' generated and posted to GFS', 'GIRS', r.gfs]);
+        ((s.local[r.no] || {}).ev || []).forEach((e) => evs.push(e));
+      return evs; };
+    const finalizeOf = (r) => { const cn = r.inv.slice(0, 5) + '26003' + (50 + (r.no.charCodeAt(r.no.length - 1) % 40)) + 'CR', gfs = 'JV-' + ({ SIN: 'SG', NSA: 'IN', PKG: 'MY', LCH: 'TH' }[r.inv.slice(0, 3)] || 'SG') + '-26-1184' + (60 + (r.no.charCodeAt(r.no.length - 1) % 30));
+      saveLocal(r.no, { status: 'Finalized', cn, gfs, fnOn: now() }, [now(), 'Credit note ' + cn + ' generated and posted to GFS', ME, gfs], { alert: 'final', sel: r.no, menu: null, __toast: 'Credit note ' + cn + ' generated and posted to GFS' }); };
     // ---------- details of the selected request
     let d = { on: false };
     if (cur) {
@@ -761,17 +800,16 @@ class GirsPage extends DCLogic {
       const refundI = canAct ? cTot.apI : decided(r) ? t.apI : r.status === 'Rejected' || r.status === 'Cancelled' ? 0 : t.rqI;
       const kvReq = [['B/L No.', r.bl], ['POL > POD', r.pol + ' > ' + r.pod], ['Chargeable Wt.', r.wt], ['Contractual Rate', r.rate], ['Requested By', r.by], ['Requested On', r.on]];
       const kvApp = [['B/L No.', r.bl], ['POL > POD', r.pol + ' > ' + r.pod], ['Chargeable Wt.', r.wt], ['Invoice No.', r.inv], ['Invoice Amount', fmt(t.paid) + ' ' + r.cur], ['Credit Note No.', r.cn || '—'], ['Requested By', r.by], ['Requested On', r.on], ['Credit Note Amount', r.cn ? fmt(t.apI) + ' ' + r.cur : '—'], ['Refund Request', r.no], ['Sub-Refund Request Number', '—'], ['Request Mode (Manual / Auto)', r.mode], ['Approver Mode (Manual / e-mail)', r.amode]];
-      const evs = [[r.on, r.mode === 'Auto' ? 'Requested automatically' : 'Requested', r.by, r.rrem]];
-      if (r.fwd && !(s.local[r.no] || {}).fwd) evs.push([r.on.split(' ').slice(0, 3).join(' ') + ' 08:30', 'Forwarded to ' + r.fwd, 'Mei Lin Ong', '']);
-      if (r.apBy && !(s.local[r.no] || {}).status) evs.push([r.apOn, r.status === 'Rejected' ? 'Rejected' : 'Approved', r.apBy, r.arem || '']);
-      if (r.cn && !(s.local[r.no] || {}).cn) evs.push([r.fnOn, 'Credit note ' + r.cn + ' generated and posted to GFS', 'GIRS', r.gfs]);
-      ((s.local[r.no] || {}).ev || []).forEach((e) => evs.push(e));
+
+
+
+
+
       const toast = (m) => { self.setState({ __toast: m }); autoHide(); };
       const approve = () => { if (over) return self.setState({ alert: 'over' });
         const nl = r.lines.map((l, i) => { const x = c[i]; const out = l.slice(); out[7] = x.apPct; out[8] = x.rsn; out[9] = x.arm; return out; });
         saveLocal(r.no, { status: 'Approved', lines: nl, apBy: ME, apOn: now(), arem: dr.arem || '' }, [now(), 'Approved', ME, (dr.arem || '') + (dr.chg ? ' · refund amount changed' : '')], { draft: Object.assign({}, s.draft, { [r.no]: null }), __toast: r.no + ' approved · ' + fmt(cTot.apI) + ' ' + r.cur + '. Finalize the credit note to post it to GFS.' }); };
-      const finalize = () => { const cn = r.inv.slice(0, 5) + '26003' + (50 + (r.no.charCodeAt(r.no.length - 1) % 40)) + 'CR', gfs = 'JV-' + ({ SIN: 'SG', NSA: 'IN', PKG: 'MY', LCH: 'TH' }[r.inv.slice(0, 3)] || 'SG') + '-26-1184' + (60 + (r.no.charCodeAt(r.no.length - 1) % 30));
-        saveLocal(r.no, { status: 'Finalized', cn, gfs, fnOn: now() }, [now(), 'Credit note ' + cn + ' generated and posted to GFS', ME, gfs], { alert: 'final' }); };
+      const finalize = () => finalizeOf(r);
       d = { on: true, no: r.no, party: r.party, isReq: !isAppr, isAppr, st: STT[r.status], stCls: stCls(r.status), stChip: stCls(r.status), aremC: s.alert === 'rejrem' ? 'bad' : '', showCn: r.status === 'Finalized' && !(s.alert === 'final' || (isAppr && r.status === 'Finalized')), pend: r.status === 'Requested', fwd: r.fwd ? 'Forwarded to ' + r.fwd : '', hasFwd: !!r.fwd && r.status === 'Requested',
         kv: (isAppr ? kvApp : kvReq).map(([l, v]) => ({ l, v })), cur: r.cur, paid: fmt(t.paid), refund: refundI > 0 ? fmt(refundI) : '-', lines,
         tot: { excl: fmt(cTot.excl), incl: fmt(cTot.incl), rq: fmt(cTot.rq), rqI: fmt(cTot.rqI), ap: decided(r) || canAct ? fmt(cTot.ap) : '—' }, totTxt: 'Total refund amount - ' + r.cur + ' ' + fmt(refundI),
@@ -783,7 +821,7 @@ class GirsPage extends DCLogic {
         approve, canFinal: isAppr && r.status === 'Approved', canFinalDis: !(isAppr && r.status === 'Approved'), finalize, reject: () => { if (!(dr.arem || '').trim()) return self.setState({ alert: 'rejrem' }); saveLocal(r.no, { status: 'Rejected', apBy: ME, apOn: now(), arem: dr.arem.trim(), lines: r.lines.map((l) => { const o = l.slice(); o[7] = 0; return o; }) }, [now(), 'Rejected', ME, dr.arem.trim()], { __toast: r.no + ' rejected. The requester is notified.' }); },
         forward: () => self.setState({ dlg: { k: 'fwd', no: r.no, to: '' } }),
         aOver: s.alert === 'over' || over, aFinal: s.alert === 'final' || (isAppr && r.status === 'Finalized'), aRej: s.alert === 'rejrem', isFinal: r.status === 'Finalized', cnNote: r.cn ? 'Credit note ' + r.cn + ' · posted to GFS (' + r.gfs + ')' : '',
-        evs, close: () => self.setState({ open: '' }) };
+        evs: evsOf(r), close: () => self.setState({ open: '' }) };
     }
     // ---------- dialogs
     let dlg = { on: false };
@@ -795,7 +833,7 @@ class GirsPage extends DCLogic {
         Object.assign(dlg, { title: 'View Details of Refund Requested', paid: fmt(t.paid), refund: (ap ? t.apI : t.rqI) > 0 && r.status !== 'Rejected' && r.status !== 'Cancelled' ? fmt(ap ? t.apI : t.rqI) : '-', cur: r.cur,
           rows: c.map((x) => ({ name: x.name, qty: String(x.qty), uom: x.uom, unit: fmt(x.unit), excl: fmt(x.excl), incl: fmt(x.incl), pct: pctT(x.rqPct), amt: fmt(x.rq), amtI: fmt(x.rqI) })),
           tExcl: fmt(t.excl), tIncl: fmt(t.paid), tAmt: fmt(t.rq), tAmtI: fmt(t.rqI), totTxt: 'Total refund amount - ' + r.cur + ' ' + fmt(t.rqI) }); }
-      if (dg.k === 'hist') { const ev = (d.on && d.no === r.no) ? d.evs : [];
+      if (dg.k === 'hist') { const ev = evsOf(r);
         Object.assign(dlg, { title: 'Refund request history', trs: ev.map((e) => ({ at: e[0], what: e[1], who: e[2], det: e[3] || '' })) }); }
       if (dg.k === 'fwd') Object.assign(dlg, { title: 'Forward refund request', errC: dg.err ? 'bad' : '', to: dg.to, opts: APPROVERS, onTo: (e) => self.setState({ dlg: Object.assign({}, dg, { to: e.target.value, err: false }) }), err: !!dg.err,
         ok: () => { if (!dg.to) return self.setState({ dlg: Object.assign({}, dg, { err: true }) }); const who = dg.to.split(' · ')[0]; saveLocal(r.no, { fwd: who }, [now(), 'Forwarded to ' + who, ME, ''], { dlg: null, __toast: r.no + ' forwarded to ' + who }); } });
@@ -807,6 +845,7 @@ class GirsPage extends DCLogic {
       clear: () => self.setState({ q: '', st: 'all', page: 0 }), filtered: !!(s.q || s.st !== 'all'),
       tabNote: isAppr ? 'Refund requests raised by the system / user, for approval' : 'Refund requests raised by the system / user, with their latest status',
       q: s.q, onQ: (e) => self.setState({ q: e.target.value, page: 0 }), chips: STS.map(([k, t, v]) => ({ t, n: String(base.filter((r) => !v || r.status === v).length), on: s.st === k ? 'true' : 'false', go: () => self.setState({ st: k, page: 0 }) })),
+      menuOn: !!(s.menu && ALL.find((r) => r.no === s.menu.no)), menuItems: s.menu && ALL.find((r) => r.no === s.menu.no) ? itemsFor(ALL.find((r) => r.no === s.menu.no)) : [], menuPos: s.menu ? 'left:' + s.menu.pos.x + 'px;top:' + s.menu.pos.y + 'px' : '', closeMenu: () => self.setState({ menu: null }),
       cards, rows, empty: list.length === 0,
       pg: { text: list.length ? 'Showing ' + (page * size + 1) + '–' + Math.min(list.length, page * size + size) + ' of ' + list.length + ' refund requests' : 'Showing 0 of 0 refund requests', size: String(size), sizes: ['25', '50', '100'], onSize: (e) => self.setState({ size: +e.target.value, page: 0 }), pos: (page + 1) + ' / ' + pages, firstDis: page === 0, prevDis: page === 0, nextDis: page >= pages - 1, lastDis: page >= pages - 1, first: () => self.setState({ page: 0 }), prev: () => self.setState({ page: Math.max(0, page - 1) }), next: () => self.setState({ page: Math.min(pages - 1, page + 1) }), last: () => self.setState({ page: pages - 1 }) }, count: list.length + ' of ' + ALL.length + ' refund requests', d, dlg, drOn: LAYOUT === 'v2' && d.on
     };
