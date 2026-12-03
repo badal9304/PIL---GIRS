@@ -1110,7 +1110,7 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
               <sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" aria-haspopup="menu" onClick="{{det.openMenu}}">All actions<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button><sc-if value="{{det.showPrim2}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{det.primRun}}">{{det.prim}}</button></sc-if><button class="btn btn-primary" onClick="{{det.mailRun}}" disabled="{{det.mailDis}}" title="{{det.mailTip}}">e-Mail / Post</button></div></sc-if>
               <sc-if value="{{dPrf}}" hint-placeholder-val="{{ false }}"><div class="df"><sc-if value="{{prf.canCancel}}" hint-placeholder-val="{{ false }}"><button class="btn dbtn-danger" onClick="{{prf.cancel}}">Cancel proforma</button></sc-if><sc-if value="{{prf.canPaid}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{prf.transfer}}">Booking cancelled · transfer payment</button><button class="btn btn-primary" onClick="{{prf.convert}}">Convert to final + debit note</button></sc-if></div></sc-if>
               <sc-if value="{{dlgDl}}" hint-placeholder-val="{{ false }}"><div class="df"><span class="mu" style="margin-inline-end: auto">Download</span><button class="btn btn-sm" onClick="{{dl.pdf}}">PDF</button><button class="btn btn-sm" onClick="{{dl.xls}}">Excel</button><button class="btn btn-sm" onClick="{{dl.csv}}">CSV</button></div></sc-if>
-              <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" style="margin-inline-end: auto" onClick="{{man.close}}">Cancel</button><button class="btn" onClick="{{man.save}}">Save Draft</button><button class="btn btn-primary" onClick="{{man.preview}}">Preview Invoice</button></div></sc-if>
+              <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" style="margin-inline-end: auto" onClick="{{man.close}}">Cancel</button><button class="btn" onClick="{{man.save}}">Save Draft</button><button class="btn" onClick="{{man.preview}}">Preview Invoice</button><button class="btn btn-primary" onClick="{{man.generate}}">Generate Invoice</button></div></sc-if>
               <sc-if value="{{dlgAct}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" onClick="{{closeDlg}}">Cancel</button><button class="btn {{okCls}}" onClick="{{dlgOk}}">{{okLabel}}</button></div></sc-if>
             </sc-if>
           </div>
@@ -2009,6 +2009,11 @@ class GirsPage extends DCLogic {
               newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(draftObj(newNo));
               self.ev(x, newNo, 'Manual invoice raised as draft from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
               () => ({ dlg: null, __toast: newNo + ' saved as a draft manual invoice' })); };
+          man.generate = () => { if (!check()) return; let newNo = '';
+            self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
+              newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(Object.assign(draftObj(newNo), { status: 'Generated', due: ivPlus(14), files: 'PDF · JSON' }));
+              self.ev(x, newNo, 'Manual invoice generated from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
+              () => ({ dlg: null, __toast: newNo + ' generated · manual invoice for ' + di.bl })); };
           man.close = () => self.setState({ dlg: null });
         }
         gen.hasKv = gen.kv.length > 0; gen.hasForm = gen.fields.length > 0; gen.hasTbl = gen.rows.length > 0; gen.hasNote = !!gen.note;
