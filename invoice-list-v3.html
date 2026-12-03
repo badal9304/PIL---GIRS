@@ -1009,7 +1009,7 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
               <div class="df" style="justify-content: center; background: var(--surface); border: 0; padding-bottom: 28px"><button class="btn" onClick="{{closeDlg}}">Back</button><button class="btn btn-primary" onClick="{{doGenerate}}">Generate</button></div>
             </sc-if>
             <sc-if value="{{dStd}}" hint-placeholder-val="{{ true }}">
-              <div class="dh"><div><h2>{{dlgTitle}}</h2><p>{{dlgSub}}</p><sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}"><div class="ivd-chips"><sc-for list="{{det.chips}}" as="c" hint-placeholder-count="4"><span class="chip" style="{{c.st}}">{{c.t}}</span></sc-for></div></sc-if></div><button class="btn btn-icon btn-sm" onClick="{{closeDlg}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+              <div class="dh"><div><h2>{{dlgTitle}}<sc-if value="{{dlgDraft}}" hint-placeholder-val="{{ false }}"><span class="chip" style="margin-inline-start: 10px; vertical-align: 2px; background: var(--neutral); color: var(--muted2)">Draft</span></sc-if></h2><p>{{dlgSub}}</p><sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}"><div class="ivd-chips"><sc-for list="{{det.chips}}" as="c" hint-placeholder-count="4"><span class="chip" style="{{c.st}}">{{c.t}}</span></sc-for></div></sc-if></div><button class="btn btn-icon btn-sm" onClick="{{closeDlg}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
               <div class="db">
                 <sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}">
                   <div class="ivd-sum">
@@ -1089,10 +1089,11 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
                   <p class="cf-foot">Dated <b>{{cnv.docDate}}</b> · no back-dating · credit note total <b>{{cnv.crTot}}</b> · {{cnv.apprT}}</p>
                 </sc-if>
                 <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}">
+                  <sc-if value="{{man.isDraft}}" hint-placeholder-val="{{ false }}"><div class="banner b-info" role="status"><span><b>Draft.</b> {{man.draftNote}}</span></div></sc-if>
                   <div class="kv3"><sc-for list="{{man.ctx}}" as="f" hint-placeholder-count="7"><div><span class="l">{{f.k}}</span><span class="v" style="{{f.st}}">{{f.v}}</span></div></sc-for></div>
                   <div class="mn-h"><div><h3>Charges</h3><span class="mu">Charge lines as received from LMS</span></div><button class="btn btn-sm" onClick="{{man.addCharge}}">Add Charges</button></div>
                   <table class="cn-lt mn-lt"><thead><tr><th scope="col">Charge Description</th><th scope="col" class="num">Quantity</th><th scope="col">UOM</th><th scope="col" class="num">Unit Price</th><th scope="col">Currency</th><th scope="col" class="num">Total exc. tax</th><th scope="col" class="num">Tax applicability</th><th scope="col" class="num">Tax Amount</th><th scope="col" class="num">Total Inc. Tax</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
-                    <tbody><sc-for list="{{man.lines}}" as="l" hint-placeholder-count="3"><tr><td><b>{{l.name}}</b> <span class="mono mu">{{l.code}}</span></td><td class="num mono">{{l.qty}}</td><td>{{l.uom}}</td><td class="num mono">{{l.unit}}</td><td class="mono">{{l.cur}}</td><td class="num mono">{{l.ex}}</td><td class="num mono">{{l.rate}}</td><td class="num mono">{{l.tx}}</td><td class="num mono">{{l.inc}}</td><td></td></tr></sc-for>
+                    <tbody><sc-for list="{{man.lines}}" as="l" hint-placeholder-count="3"><tr><td><b>{{l.name}}</b> <span class="mono mu">{{l.code}}</span><sc-if value="{{l.added}}" hint-placeholder-val="{{ false }}"> <span class="chip" style="height: 20px; font-size: 11px; background: var(--tint); color: var(--accent2)">Added</span></sc-if></td><td class="num mono">{{l.qty}}</td><td>{{l.uom}}</td><td class="num mono">{{l.unit}}</td><td class="mono">{{l.cur}}</td><td class="num mono">{{l.ex}}</td><td class="num mono">{{l.rate}}</td><td class="num mono">{{l.tx}}</td><td class="num mono">{{l.inc}}</td><td></td></tr></sc-for>
                       <sc-for list="{{man.adds}}" as="a" hint-placeholder-count="1"><tr class="mn-add"><td><div style="position: relative; min-width: 240px"><select class="select select-sm" style="width: 100%" aria-label="Added charge {{a.n}}" aria-invalid="{{a.bad}}" value="{{a.chg}}" onChange="{{a.onChg}}"><option value="">Select charge</option><sc-for list="{{man.chgs}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{a.bad}}" hint-placeholder-val="{{ false }}"><span class="err">{{a.badT}}</span></sc-if></td>
                         <td class="num"><input class="input mono mn-in" inputmode="decimal" aria-label="Quantity for added charge {{a.n}}" value="{{a.qty}}" onInput="{{a.onQty}}"></td>
                         <td><div style="position: relative; width: 104px"><select class="select select-sm" style="width: 104px" aria-label="UOM for added charge {{a.n}}" value="{{a.uom}}" onChange="{{a.onUom}}"><sc-for list="{{man.uoms}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></td>
@@ -1333,6 +1334,7 @@ function ivIn(v, x) { const a = ivArr(v); return !a.length || a.includes(x); }
 function ivSt2(i) {
   if (i.status === 'Cancelled' || i.status === 'Credited') return 'Cancelled';
   if (i.status === 'Paid') return ['Paid', 'Receipted'][ivHash(i.no) % 2];
+  if (i.status === 'Draft') return 'Draft'; // review 03-Dec: drafts show as Draft, not Unpaid
   return 'Unpaid';
 }
 // Search: every word typed must match; plain words match the start of a word ("paid" finds Paid, not Unpaid), codes and numbers match anywhere
@@ -1348,7 +1350,7 @@ function ivHay(i) {
     .concat(i.lines.map((l) => l[0] + ' ' + l[2])).join(' | ').toLowerCase();
 }
 function ivChip2(v) {
-  const M = { Unpaid: 'background:var(--warnbg);color:var(--warn)', Paid: 'background:var(--okbg);color:var(--ok)', Receipted: 'background:var(--tint);color:var(--accent2)',
+  const M = { Draft: 'background:var(--neutral);color:var(--muted2)', Unpaid: 'background:var(--warnbg);color:var(--warn)', Paid: 'background:var(--okbg);color:var(--ok)', Receipted: 'background:var(--tint);color:var(--accent2)',
     Reconciled: 'background:var(--goldbg, #FFF4D6);color:var(--gold, #8A5A00)', Cancelled: 'background:var(--badbg);color:var(--bad)', Active: 'background:var(--okbg);color:var(--ok)',
     Pending: 'background:var(--warnbg);color:var(--warn)', Posted: 'background:var(--tint);color:var(--accent2)', Acknowledged: 'background:var(--okbg);color:var(--ok)' };
   return M[v] || 'background:var(--neutral);color:var(--muted)';
@@ -1468,7 +1470,7 @@ class GirsPage extends DCLogic {
   invoices() {
     const d = this.state.store;
     const all = (d.gen || []).concat(IV_ALL);
-    return all.map((i) => { const o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status }); o.pay = ivPay(o, (d.prf || {})[i.no]); o.st2 = ivSt2(o); o.einv = o.st2 === 'Cancelled' ? 'Cancelled' : 'Active'; o.gfs = o.st2 === 'Unpaid' ? 'Pending' : (ivHash(o.no + 'g') % 3 === 0 ? 'Posted' : 'Acknowledged'); o.ctry = ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' })[(IV_LOC[o.port] || [])[1]] || (IV_LOC[o.port] || [])[1] || String(o.port).slice(0, 2); return o; });
+    return all.map((i) => { const o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status }); o.pay = ivPay(o, (d.prf || {})[i.no]); o.st2 = ivSt2(o); o.einv = o.st2 === 'Cancelled' ? 'Cancelled' : o.st2 === 'Draft' ? 'Pending' : 'Active'; o.gfs = o.st2 === 'Unpaid' || o.st2 === 'Draft' ? 'Pending' : (ivHash(o.no + 'g') % 3 === 0 ? 'Posted' : 'Acknowledged'); o.ctry = ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' })[(IV_LOC[o.port] || [])[1]] || (IV_LOC[o.port] || [])[1] || String(o.port).slice(0, 2); return o; });
   }
   readyList() { const d = this.state.store; return IV_RDY.filter((r) => !(d.done || []).includes(r.id)).map((r) => ivRdyEff(r, (d.rdy || {})[r.id])); }
   openMenu(no, e) {
@@ -1672,7 +1674,7 @@ class GirsPage extends DCLogic {
         it('Request refund', () => self.dlg('refund', i, { amount: ivFmt(ivMain(i)), reason: '', note: '' }), !paid, 'Only for paid invoices'),
         it('View payment', () => self.dlg('pay', i), !paid, 'No payment received yet'),
         it('View receipt', close(() => ivReceipt(i, toast)), !paid, 'No receipt yet'),
-        it('Raise Manual Invoice', () => self.dlg('manual', i, { reason: '', add: [] }), false, '', { sep: true }),
+        it('Raise Manual Invoice', () => self.dlg('manual', i, { reason: i.status === 'Draft' && i.manual ? i.manual.reason : '', add: [] }), false, '', { sep: true }),
         it('View audit trail', () => self.dlg('audit', i)),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
@@ -1977,7 +1979,9 @@ class GirsPage extends DCLogic {
           gen.empty = !rows.length; gen.emptyText = 'No open invoices for this customer.';
         } else if (d.kind === 'manual') {
           // Review 03-Dec (SRS Invoice CTA: Raise Manual Invoice): raise a manual invoice for the charge lines received from LMS
-          dlgTitle = 'Raise Manual Invoice'; dlgSub = 'From ' + di.no + ' · ' + di.party + ' · charge lines as received from LMS'; dlgCls = 'full';
+          const isDraft = di.status === 'Draft' && !!di.manual; // review 03-Dec: a saved draft re-opens as a draft
+          dlgTitle = 'Raise Manual Invoice'; dlgSub = isDraft ? di.no + ' · ' + di.party + ' · raised from ' + di.manual.from : 'From ' + di.no + ' · ' + di.party + ' · charge lines as received from LMS'; dlgCls = 'full';
+          man.isDraft = isDraft; man.draftNote = isDraft ? 'Draft saved on ' + di.manual.saved + ' by ' + di.manual.by + '. Review the charges, then generate the invoice.' : '';
           const pre = di.no.slice(0, 3), CC = { SIN: ['Singapore', 'Singapore · SIN'], NSA: ['India', 'India · NSA'], PKG: ['Malaysia', 'Malaysia · PKG'], LCH: ['Thailand', 'Thailand · LCH'] }[pre] || ['—', '—'];
           const TYP = { Freight: 'Freight', 'DET / DEM': 'D&D', MISC: 'Misc.', Proforma: 'Freight' }[di.type] || di.type;
           const UOM = (c) => c === 'DOC' ? 'BL' : 'CNTR', f2 = (n) => ivFmt(Math.round((+n || 0) * 100) / 100), num = (v) => parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
@@ -1985,7 +1989,8 @@ class GirsPage extends DCLogic {
           const by = {}, tot = (cur, ex, tx) => { const b = by[cur] || (by[cur] = { ex: 0, tx: 0 }); b.ex += ex; b.tx += tx; };
           const mr = (() => { try { return window.GirsDocs.model(ivDocData(di)).v2.rows || []; } catch (e) { return []; } })();
           man.lines = di.lines.map((l, n) => { const rate = ivRate(l[4]), ex = l[1], tx = Math.round(ex * rate) / 100, r0 = mr[n] || {}; tot(l[2], ex, tx);
-            return { name: IV_CHG[l[0]] || l[0], code: l[0], qty: r0.qty || '1', uom: r0.uom || UOM(l[0]), unit: r0.unit || f2(ex), cur: l[2], ex: f2(ex), rate: rate + '%', tx: f2(tx), inc: f2(ex + tx) }; });
+            const aq = isDraft && n >= (di.manual.lms || di.lines.length) ? (di.manual.aq || [])[n - (di.manual.lms || di.lines.length)] : null;
+            return { added: isDraft && n >= (di.manual.lms || di.lines.length), name: IV_CHG[l[0]] || l[0], code: l[0], qty: aq ? String(aq[0]) : (r0.qty || '1'), uom: aq ? aq[1] : (r0.uom || UOM(l[0])), unit: aq ? f2(ex / (aq[0] || 1)) : (r0.unit || f2(ex)), cur: l[2], ex: f2(ex), rate: rate + '%', tx: f2(tx), inc: f2(ex + tx) }; });
           const adds = f.add || [], taxCode = di.lines[0][4], rate0 = ivRate(taxCode), setAdd = (n, o) => self.setF({ add: adds.map((a, k) => k === n ? Object.assign({}, a, o) : a), addErr: false });
           man.adds = adds.map((a, n) => { const q = num(a.qty), u = num(a.unit), ok = q > 0 && u > 0, ex = ok ? q * u : 0, tx = Math.round(ex * rate0) / 100; if (ok) tot(a.cur, ex, tx);
             const bad = !!f.addErr && (!a.chg || !(q > 0) || !(u > 0));
@@ -2000,16 +2005,19 @@ class GirsPage extends DCLogic {
           man.reason = f.reason || ''; man.reasonErr = !!f.reasonErr; man.reasonCls = f.reasonErr ? 'bad' : '';
           man.onReason = (e) => self.setF({ reason: e.target.value, reasonErr: false });
           man.addCharge = () => self.setF({ add: adds.concat([{ chg: '', qty: '1', uom: 'D5', unit: '', cur: di.lines[0][2] }]), addErr: false });
-          const draftObj = (no) => ({ no, type: di.type, bkg: di.bkg, bl: di.bl, cntr: di.cntr, vvd: di.vvd, party: di.party, cust: di.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: di.port,
+          const draftObj = (no) => ({ manual: { from: isDraft ? di.manual.from : di.no, reason: f.reason, saved: ivStamp(), by: 'Daniel Tan', lms: isDraft ? (di.manual.lms || di.lines.length) : di.lines.length, aq: (isDraft ? (di.manual.aq || []) : []).concat(adds.map((a) => [num(a.qty), a.uom])) }, no, type: di.type, bkg: di.bkg, bl: di.bl, cntr: di.cntr, vvd: di.vvd, party: di.party, cust: di.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: di.port,
             lines: di.lines.map((l) => l.slice()).concat(adds.map((a, k) => [a.chg, Math.round(num(a.qty) * num(a.unit) * 100) / 100, a.cur, a.cur === 'USD' ? di.lines[0][3] : '—', taxCode, 'AUD-26-' + String(107000 + k)])) });
           const check = () => { const err = { reasonErr: !f.reason, addErr: adds.some((a) => !a.chg || !(num(a.qty) > 0) || !(num(a.unit) > 0)) }; if (err.reasonErr || err.addErr) { self.setF(err); return false; } return true; };
-          man.preview = () => { if (!check()) return; try { const dd = ivDocData(draftObj('[Draft] ' + di.bl)), base = di.lines.length; dd.lines = dd.lines.map((l, k) => { if (k < base) { const r0 = mr[k] || {}; return Object.assign({}, l, { qty: +r0.qty || 0, uom: r0.uom }); } const a = adds[k - base]; return Object.assign({}, l, { qty: num(a.qty), uom: a.uom }); }); window.GirsDocs.invoice(dd, {}); } catch (e) {} };
-          man.save = () => { if (!check()) return; let newNo = '';
+          man.preview = () => { if (!check()) return; try { const dd = ivDocData(draftObj('[Draft] ' + di.bl)), base = di.lines.length; dd.lines = dd.lines.map((l, k) => { if (k < base) { const r0 = mr[k] || {}, aq = isDraft && k >= (di.manual.lms || base) ? (di.manual.aq || [])[k - (di.manual.lms || base)] : null; return Object.assign({}, l, aq ? { qty: aq[0], uom: aq[1] } : { qty: +r0.qty || 0, uom: r0.uom }); } const a = adds[k - base]; return Object.assign({}, l, { qty: num(a.qty), uom: a.uom }); }); window.GirsDocs.invoice(dd, {}); } catch (e) {} };
+          const upd = (status) => { self.put((x) => { x.gen = x.gen || []; const k = x.gen.findIndex((g) => g.no === di.no); const o = Object.assign(draftObj(di.no), status === 'Generated' ? { status, due: ivPlus(14), files: 'PDF · JSON' } : {}); if (k >= 0) x.gen[k] = o; else x.gen.unshift(o);
+              self.ev(x, di.no, status === 'Generated' ? 'Manual invoice generated from draft · ' + f.reason : 'Draft updated' + (adds.length ? ' · ' + adds.length + ' charge' + (adds.length > 1 ? 's' : '') + ' added' : '') + ' · ' + f.reason); },
+              () => ({ dlg: null, __toast: status === 'Generated' ? di.no + ' generated · manual invoice for ' + di.bl : 'Draft ' + di.no + ' updated' })); };
+          man.save = () => { if (!check()) return; if (isDraft) return upd('Draft'); let newNo = '';
             self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
               newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(draftObj(newNo));
               self.ev(x, newNo, 'Manual invoice raised as draft from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
               () => ({ dlg: null, __toast: newNo + ' saved as a draft manual invoice' })); };
-          man.generate = () => { if (!check()) return; let newNo = '';
+          man.generate = () => { if (!check()) return; if (isDraft) return upd('Generated'); let newNo = '';
             self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
               newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(Object.assign(draftObj(newNo), { status: 'Generated', due: ivPlus(14), files: 'PDF · JSON' }));
               self.ev(x, newNo, 'Manual invoice generated from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
@@ -2180,7 +2188,7 @@ class GirsPage extends DCLogic {
       viewRoe: () => self.setState({ dlg: { kind: 'roe' } }), viewSrc: () => self.setState({ dlg: { kind: 'src' } }), viewCtx: () => self.setState({ dlg: { kind: 'ctx' } }),
       dlgOn: !!d, dConf: !!d && d.kind === 'confirm', dStd: !!d && d.kind !== 'confirm', dlgTitle, dlgSub, dlgCls,
       confText: d && d.kind === 'confirm' && (d.ids || []).length > 1 ? 'These ' + d.ids.length + ' invoices will be created immediately.' : 'This invoice will be created immediately.',
-      dDetails: !!d && d.kind === 'details', dTable: !!d && ['audit', 'dist', 'roe', 'src', 'ctx', 'bulkmail'].includes(d.kind), dPrf: !!d && d.kind === 'prf', dGen: !!d && ['pay', 'refund', 'cnv', 'soa'].includes(d.kind), dMan: !!d && d.kind === 'manual', man, dMail: !!d && d.kind === 'mail', dCn: !!d && d.kind === 'cn', dCancel: !!d && d.kind === 'cancel',
+      dDetails: !!d && d.kind === 'details', dTable: !!d && ['audit', 'dist', 'roe', 'src', 'ctx', 'bulkmail'].includes(d.kind), dPrf: !!d && d.kind === 'prf', dGen: !!d && ['pay', 'refund', 'cnv', 'soa'].includes(d.kind), dMan: !!d && d.kind === 'manual', man, dlgDraft: !!d && d.kind === 'manual' && !!man.isDraft, dMail: !!d && d.kind === 'mail', dCn: !!d && d.kind === 'cn', dCancel: !!d && d.kind === 'cancel',
       dlgDl: !!d && ['audit', 'dist', 'ctx'].includes(d.kind), dl, dlgAct: !!d && !kinds.includes(d.kind) || (!!d && d.kind === 'bulkmail'), det, tbl, prf, gen, okLabel, okCls, dlgOk, doGenerate,
       closeDlg: () => self.setState({ dlg: null, f: {} }),
       chans, ctypes, cnv, cd, reasons: ['FCA approval', 'DAR waiver', 'Pricing correction', 'Invoice amendment'],
