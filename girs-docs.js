@@ -68,6 +68,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var BL_UNIT = { DOC: 1, AMD: 1, SEAL: 0, ADMIN: 1 };
   function qtyOf(l, h) {
+    if (+l.qty > 0) return [+l.qty, l.uom === 'D5' ? 'CNTR' : (l.uom || 'CNTR')]; // a quantity given on the line (e.g. a manual invoice) is used as is
     if (/^(DET|DEM)/.test(l.code)) { var d = [2, 3, 4, 5, 6, 8, 10].filter(function (x) { return Math.round(l.amt * 100) % x === 0; }).pop() || 1; return [d, 'Day']; }
     if (BL_UNIT[l.code] === 1) return [1, 'BL'];
     var n = [3, 2].filter(function (x) { return Math.round(l.amt * 100) % x === 0; })[(h % 2)] || 1; return [n, 'CNTR'];

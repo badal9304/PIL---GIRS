@@ -543,6 +543,9 @@ th.num .th-s{justify-content:flex-end;width:100%}
 .fdw-cat[aria-current=true]{border-radius:6px!important;border-bottom-color:transparent}
 .fdw-desc{margin:2px 0 0;font-size:12.5px;color:var(--muted)}.fdw-pt{align-items:flex-start}
 input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{cursor:pointer}input[type=date].dt-i:hover{border-color:var(--bdh)}
+.mn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.mn-h h3{margin:0;font-size:14px;font-weight:600}.mn-h .mu{font-size:12px}
+.mn-lt td{white-space:nowrap}.mn-lt .mn-add td{background:var(--tint2);vertical-align:top}.mn-in{width:84px!important;height:32px;text-align:end}.mn-in-u{width:112px!important}
+.mn-lt select[aria-invalid=true]{border-color:var(--bad)}.mn-r{max-width:520px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1085,6 +1088,20 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
                   <label class="cf-f"><span class="cf-l">Remarks <span class="cf-o">Optional · seen by the approver</span></span><textarea class="input cf-ta" value="{{cnv.remark}}" onInput="{{cnv.onRemark}}" maxlength="500" placeholder="Add context, for example who agreed the correction and when"></textarea></label>
                   <p class="cf-foot">Dated <b>{{cnv.docDate}}</b> · no back-dating · credit note total <b>{{cnv.crTot}}</b> · {{cnv.apprT}}</p>
                 </sc-if>
+                <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}">
+                  <div class="kv3"><sc-for list="{{man.ctx}}" as="f" hint-placeholder-count="7"><div><span class="l">{{f.k}}</span><span class="v" style="{{f.st}}">{{f.v}}</span></div></sc-for></div>
+                  <div class="mn-h"><div><h3>Charges</h3><span class="mu">Charge lines as received from LMS</span></div><button class="btn btn-sm" onClick="{{man.addCharge}}">Add Charges</button></div>
+                  <table class="cn-lt mn-lt"><thead><tr><th scope="col">Charge Description</th><th scope="col" class="num">Quantity</th><th scope="col">UOM</th><th scope="col" class="num">Unit Price</th><th scope="col">Currency</th><th scope="col" class="num">Total exc. tax</th><th scope="col" class="num">Tax applicability</th><th scope="col" class="num">Tax Amount</th><th scope="col" class="num">Total Inc. Tax</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+                    <tbody><sc-for list="{{man.lines}}" as="l" hint-placeholder-count="3"><tr><td><b>{{l.name}}</b> <span class="mono mu">{{l.code}}</span></td><td class="num mono">{{l.qty}}</td><td>{{l.uom}}</td><td class="num mono">{{l.unit}}</td><td class="mono">{{l.cur}}</td><td class="num mono">{{l.ex}}</td><td class="num mono">{{l.rate}}</td><td class="num mono">{{l.tx}}</td><td class="num mono">{{l.inc}}</td><td></td></tr></sc-for>
+                      <sc-for list="{{man.adds}}" as="a" hint-placeholder-count="1"><tr class="mn-add"><td><div style="position: relative; min-width: 240px"><select class="select select-sm" style="width: 100%" aria-label="Added charge {{a.n}}" aria-invalid="{{a.bad}}" value="{{a.chg}}" onChange="{{a.onChg}}"><option value="">Select charge</option><sc-for list="{{man.chgs}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{a.bad}}" hint-placeholder-val="{{ false }}"><span class="err">{{a.badT}}</span></sc-if></td>
+                        <td class="num"><input class="input mono mn-in" inputmode="decimal" aria-label="Quantity for added charge {{a.n}}" value="{{a.qty}}" onInput="{{a.onQty}}"></td>
+                        <td><div style="position: relative; width: 104px"><select class="select select-sm" style="width: 104px" aria-label="UOM for added charge {{a.n}}" value="{{a.uom}}" onChange="{{a.onUom}}"><sc-for list="{{man.uoms}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></td>
+                        <td class="num"><input class="input mono mn-in mn-in-u" inputmode="decimal" aria-label="Unit price for added charge {{a.n}}" value="{{a.unit}}" onInput="{{a.onUnit}}"></td>
+                        <td><div style="position: relative; width: 88px"><select class="select select-sm" style="width: 88px" aria-label="Currency for added charge {{a.n}}" value="{{a.cur}}" onChange="{{a.onCur}}"><sc-for list="{{man.curs}}" as="o" hint-placeholder-count="2"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></td>
+                        <td class="num mono">{{a.ex}}</td><td class="num mono">{{a.rate}}</td><td class="num mono">{{a.tx}}</td><td class="num mono">{{a.inc}}</td><td><button class="btn btn-icon btn-sm" aria-label="Remove added charge {{a.n}}" onClick="{{a.remove}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></td></tr></sc-for></tbody>
+                    <tfoot><sc-for list="{{man.tots}}" as="t" hint-placeholder-count="1"><tr><td colspan="5"><b>Grand Total</b> <span class="mu">· {{t.cur}}</span></td><td class="num mono"><b>{{t.ex}}</b></td><td></td><td class="num mono"><b>{{t.tx}}</b></td><td class="num mono"><b>{{t.inc}}</b></td><td></td></tr></sc-for></tfoot></table>
+                  <label class="fld mn-r">Reason for Manual Invoice<div style="position: relative"><select class="select {{man.reasonCls}}" style="width: 100%" aria-invalid="{{man.reasonErr}}" value="{{man.reason}}" onChange="{{man.onReason}}"><option value="">Select reason</option><sc-for list="{{man.reasons}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{man.reasonErr}}" hint-placeholder-val="{{ false }}"><span class="err">Choose a reason</span></sc-if></label>
+                </sc-if>
                 <sc-if value="{{dCancel}}" hint-placeholder-val="{{ false }}">
                   <div class="banner b-warn">{{cancelText}}</div>
                   <label class="fld">Reason<textarea class="input" style="height: 80px; padding-top: 8px; resize: vertical" value="{{f.why}}" onInput="{{f.onWhy}}"></textarea><sc-if value="{{f.whyErr}}" hint-placeholder-val="{{ false }}"><span class="err">A reason is required</span></sc-if></label>
@@ -1093,6 +1110,7 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
               <sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" aria-haspopup="menu" onClick="{{det.openMenu}}">All actions<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button><sc-if value="{{det.showPrim2}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{det.primRun}}">{{det.prim}}</button></sc-if><button class="btn btn-primary" onClick="{{det.mailRun}}" disabled="{{det.mailDis}}" title="{{det.mailTip}}">e-Mail / Post</button></div></sc-if>
               <sc-if value="{{dPrf}}" hint-placeholder-val="{{ false }}"><div class="df"><sc-if value="{{prf.canCancel}}" hint-placeholder-val="{{ false }}"><button class="btn dbtn-danger" onClick="{{prf.cancel}}">Cancel proforma</button></sc-if><sc-if value="{{prf.canPaid}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{prf.transfer}}">Booking cancelled · transfer payment</button><button class="btn btn-primary" onClick="{{prf.convert}}">Convert to final + debit note</button></sc-if></div></sc-if>
               <sc-if value="{{dlgDl}}" hint-placeholder-val="{{ false }}"><div class="df"><span class="mu" style="margin-inline-end: auto">Download</span><button class="btn btn-sm" onClick="{{dl.pdf}}">PDF</button><button class="btn btn-sm" onClick="{{dl.xls}}">Excel</button><button class="btn btn-sm" onClick="{{dl.csv}}">CSV</button></div></sc-if>
+              <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" style="margin-inline-end: auto" onClick="{{man.close}}">Cancel</button><button class="btn" onClick="{{man.save}}">Save Draft</button><button class="btn btn-primary" onClick="{{man.preview}}">Preview Invoice</button></div></sc-if>
               <sc-if value="{{dlgAct}}" hint-placeholder-val="{{ false }}"><div class="df"><button class="btn" onClick="{{closeDlg}}">Cancel</button><button class="btn {{okCls}}" onClick="{{dlgOk}}">{{okLabel}}</button></div></sc-if>
             </sc-if>
           </div>
@@ -1654,7 +1672,7 @@ class GirsPage extends DCLogic {
         it('Request refund', () => self.dlg('refund', i, { amount: ivFmt(ivMain(i)), reason: '', note: '' }), !paid, 'Only for paid invoices'),
         it('View payment', () => self.dlg('pay', i), !paid, 'No payment received yet'),
         it('View receipt', close(() => ivReceipt(i, toast)), !paid, 'No receipt yet'),
-        it('Create manual invoice', () => self.dlg('manual', i, { type: 'MISC', reason: 'Ancillary (MISC) charges', bl: i.bl, chg: '', amount: '', cur: i.lines[0][2] }), false, '', { sep: true }),
+        it('Raise Manual Invoice', () => self.dlg('manual', i, { reason: '', add: [] }), false, '', { sep: true }),
         it('View audit trail', () => self.dlg('audit', i)),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
@@ -1833,6 +1851,7 @@ class GirsPage extends DCLogic {
     const d = s.dlg, f = s.f || {};
     const di = d && d.no ? byNo[d.no] : null;
     let cnv = { strip: [], reasons: [], modes: [], lines: [], tots: [] };
+    let man = { ctx: [], lines: [], adds: [], tots: [], reasons: [], chgs: [], curs: [], uoms: [] };
     let dlgTitle = '', dlgSub = '', dlgCls = '', det = { fields: [], lines: [] }, tbl = { cols: [], rows: [] }, okLabel = '', okCls = 'btn-primary', dlgOk = () => {}, dl = {}, prf = { rows: [] }, gen = { kv: [], fields: [], rows: [], cols: [], note: '', noteCls: '', tblTitle: '', empty: false, emptyText: '' };
     const tableOf = (cols, rows) => ({ cols, rows: rows.map((r) => ({ cells: r.map((v, n) => ({ v, cls: n === 0 ? 'mono' : '' })) })) });
     const dlFor = (name, cols, rows) => {
@@ -1957,30 +1976,40 @@ class GirsPage extends DCLogic {
           Object.assign(gen, TB(['Invoice No.', 'Invoice Type', 'Due Date', 'Days Overdue', 'Aging', 'Amount', 'Currency', 'Payment Status'], rows, [3, 5]));
           gen.empty = !rows.length; gen.emptyText = 'No open invoices for this customer.';
         } else if (d.kind === 'manual') {
-          dlgTitle = 'Create manual invoice'; dlgSub = 'From ' + di.no + ' · ' + di.party; okLabel = 'Create draft';
-          const curs = uniq(di.lines.map((l) => l[2]).concat(['USD']));
-          gen.kv = KV([['Billing Party', di.party], ['Customer Code', di.cust], ['Booking No.', di.bkg]]);
-          gen.fields = [sel('Invoice Type', 'type', ['Freight', 'DET / DEM', 'MISC', 'Proforma']),
-            sel('Reason', 'reason', ['Ancillary (MISC) charges', 'Single invoice outside the batch', 'Cancelled booking with applicable charges']),
-            fld('B/L No.', 'bl', { cls: 'mono', err: 'Enter the B/L number' }),
-            sel('Charge', 'chg', Object.keys(IV_CHG).map((k) => ({ v: k, label: k + ' · ' + IV_CHG[k] })), { hasPh: true, ph: 'Select charge', err: 'Select a charge' }),
-            fld('Amount', 'amount', { cls: 'mono', err: 'Enter an amount' }),
-            sel('Currency', 'cur', curs)];
-          gen.note = 'Created as a draft. Validate it to generate the invoice.'; gen.noteCls = 'b-info';
-          dlgOk = () => {
-            const amt = parseFloat(String(f.amount || '').replace(/,/g, ''));
-            const err = { blErr: !(f.bl || '').trim(), chgErr: !f.chg, amountErr: !(amt > 0) };
-            if (err.blErr || err.chgErr || err.amountErr) { self.setF(err); return; }
-            let newNo = '';
-            self.put((x) => {
-              x.gen = x.gen || [];
-              const code = f.type === 'DET / DEM' ? 'OD' : (f.type === 'MISC' ? 'MI' : 'OF');
-              newNo = di.no.slice(0, 3) + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7) + (f.type === 'Proforma' ? 'PRF' : '');
-              x.gen.unshift({ no: newNo, type: f.type, bkg: di.bkg, bl: f.bl.trim(), cntr: di.cntr, vvd: di.vvd, party: di.party, cust: di.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: di.port,
-                lines: [[f.chg, amt, f.cur, f.cur === 'USD' ? di.lines[0][3] : '—', di.lines[0][4], 'AUD-26-' + String(106000 + x.gen.length)]] });
-              self.ev(x, newNo, 'Manual ' + f.type + ' invoice created as draft from ' + di.no + ' · ' + f.reason);
-            }, () => ({ dlg: null, __toast: newNo + ' created as a draft · ' + f.type }));
-          };
+          // Review 03-Dec (SRS Invoice CTA: Raise Manual Invoice): raise a manual invoice for the charge lines received from LMS
+          dlgTitle = 'Raise Manual Invoice'; dlgSub = 'From ' + di.no + ' · ' + di.party + ' · charge lines as received from LMS'; dlgCls = 'full';
+          const pre = di.no.slice(0, 3), CC = { SIN: ['Singapore', 'Singapore · SIN'], NSA: ['India', 'India · NSA'], PKG: ['Malaysia', 'Malaysia · PKG'], LCH: ['Thailand', 'Thailand · LCH'] }[pre] || ['—', '—'];
+          const TYP = { Freight: 'Freight', 'DET / DEM': 'D&D', MISC: 'Misc.', Proforma: 'Freight' }[di.type] || di.type;
+          const UOM = (c) => c === 'DOC' ? 'BL' : 'CNTR', f2 = (n) => ivFmt(Math.round((+n || 0) * 100) / 100), num = (v) => parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
+          man.ctx = [['Country', CC[0]], ['Entity', s.__ent || 'PIL'], ['AR Office', CC[1]], ['Invoice Type', TYP], ['Booking No.', di.bkg], ['B/L No.', di.bl], ['VVD No.', di.vvd]].map(([k, v]) => ({ k, v, st: ['Booking No.', 'B/L No.', 'VVD No.'].includes(k) ? 'font-family: monospace' : '' }));
+          const by = {}, tot = (cur, ex, tx) => { const b = by[cur] || (by[cur] = { ex: 0, tx: 0 }); b.ex += ex; b.tx += tx; };
+          const mr = (() => { try { return window.GirsDocs.model(ivDocData(di)).v2.rows || []; } catch (e) { return []; } })();
+          man.lines = di.lines.map((l, n) => { const rate = ivRate(l[4]), ex = l[1], tx = Math.round(ex * rate) / 100, r0 = mr[n] || {}; tot(l[2], ex, tx);
+            return { name: IV_CHG[l[0]] || l[0], code: l[0], qty: r0.qty || '1', uom: r0.uom || UOM(l[0]), unit: r0.unit || f2(ex), cur: l[2], ex: f2(ex), rate: rate + '%', tx: f2(tx), inc: f2(ex + tx) }; });
+          const adds = f.add || [], taxCode = di.lines[0][4], rate0 = ivRate(taxCode), setAdd = (n, o) => self.setF({ add: adds.map((a, k) => k === n ? Object.assign({}, a, o) : a), addErr: false });
+          man.adds = adds.map((a, n) => { const q = num(a.qty), u = num(a.unit), ok = q > 0 && u > 0, ex = ok ? q * u : 0, tx = Math.round(ex * rate0) / 100; if (ok) tot(a.cur, ex, tx);
+            const bad = !!f.addErr && (!a.chg || !(q > 0) || !(u > 0));
+            return { n: String(n + 1), chg: a.chg, qty: a.qty, uom: a.uom, unit: a.unit, cur: a.cur, ex: ok ? f2(ex) : '—', rate: rate0 + '%', tx: ok ? f2(tx) : '—', inc: ok ? f2(ex + tx) : '—', bad, badT: 'Choose a charge and enter a quantity and unit price',
+              onChg: (e) => setAdd(n, { chg: e.target.value }), onQty: (e) => setAdd(n, { qty: e.target.value }), onUom: (e) => setAdd(n, { uom: e.target.value }), onUnit: (e) => setAdd(n, { unit: e.target.value }), onCur: (e) => setAdd(n, { cur: e.target.value }),
+              remove: () => self.setF({ add: adds.filter((x, k) => k !== n), addErr: false }) }; });
+          man.tots = Object.keys(by).map((c) => ({ cur: c, ex: f2(by[c].ex), tx: f2(by[c].tx), inc: f2(by[c].ex + by[c].tx) }));
+          man.chgs = Object.keys(IV_CHG).map((k) => ({ v: k, label: k + ' · ' + IV_CHG[k] }));
+          man.curs = uniq(di.lines.map((l) => l[2]).concat(['USD']));
+          man.uoms = ['D5', 'BL', 'Day'];
+          man.reasons = ['Ancillary (MISC) charges', 'Single invoice outside the batch', 'Cancelled booking with applicable charges', 'Replacement after approved Credit Note Request'];
+          man.reason = f.reason || ''; man.reasonErr = !!f.reasonErr; man.reasonCls = f.reasonErr ? 'bad' : '';
+          man.onReason = (e) => self.setF({ reason: e.target.value, reasonErr: false });
+          man.addCharge = () => self.setF({ add: adds.concat([{ chg: '', qty: '1', uom: 'D5', unit: '', cur: di.lines[0][2] }]), addErr: false });
+          const draftObj = (no) => ({ no, type: di.type, bkg: di.bkg, bl: di.bl, cntr: di.cntr, vvd: di.vvd, party: di.party, cust: di.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: di.port,
+            lines: di.lines.map((l) => l.slice()).concat(adds.map((a, k) => [a.chg, Math.round(num(a.qty) * num(a.unit) * 100) / 100, a.cur, a.cur === 'USD' ? di.lines[0][3] : '—', taxCode, 'AUD-26-' + String(107000 + k)])) });
+          const check = () => { const err = { reasonErr: !f.reason, addErr: adds.some((a) => !a.chg || !(num(a.qty) > 0) || !(num(a.unit) > 0)) }; if (err.reasonErr || err.addErr) { self.setF(err); return false; } return true; };
+          man.preview = () => { if (!check()) return; try { const dd = ivDocData(draftObj('[Draft] ' + di.bl)), base = di.lines.length; dd.lines = dd.lines.map((l, k) => { if (k < base) { const r0 = mr[k] || {}; return Object.assign({}, l, { qty: +r0.qty || 0, uom: r0.uom }); } const a = adds[k - base]; return Object.assign({}, l, { qty: num(a.qty), uom: a.uom }); }); window.GirsDocs.invoice(dd, {}); } catch (e) {} };
+          man.save = () => { if (!check()) return; let newNo = '';
+            self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
+              newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(draftObj(newNo));
+              self.ev(x, newNo, 'Manual invoice raised as draft from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
+              () => ({ dlg: null, __toast: newNo + ' saved as a draft manual invoice' })); };
+          man.close = () => self.setState({ dlg: null });
         }
         gen.hasKv = gen.kv.length > 0; gen.hasForm = gen.fields.length > 0; gen.hasTbl = gen.rows.length > 0; gen.hasNote = !!gen.note;
       } else if (d.kind === 'audit' && di) {
@@ -2099,7 +2128,7 @@ class GirsPage extends DCLogic {
       sum: platRows.filter((t) => t.tone === 'ok').length + ' of ' + platRows.length + ' uploaded', tog: () => { const ks = platAvail.map((t) => t.k), all = platOnN === platAvail.length; self.setF({ toErr: false, pt: all ? ptSel.filter((k) => !ks.includes(k)) : ptSel.filter((k) => !ks.includes(k)).concat(ks) }); } };
     const ctypes = [['Full', true], ['Partial', false]].map(([label, full]) => ({ label, on: !!f.full === full ? 'true' : 'false',
       pick: () => self.setF({ full, amountErr: false, amount: full && di ? ivFmt(ivMain(di)) : '' }) }));
-    const kinds = ['details', 'audit', 'roe', 'src', 'ctx', 'bulkmail', 'dist', 'prf', 'pay', 'cnv', 'soa'];
+    const kinds = ['details', 'audit', 'roe', 'src', 'ctx', 'bulkmail', 'dist', 'prf', 'pay', 'cnv', 'soa', 'manual'];
     return {
       groups, cards, pQ: PQ.p, dCards: !dRows, dRows, views: [['cards', 'Cards'], ['rows', 'Rows']].map(([k, label]) => ({ label, on: (s.dview || 'cards') === k ? 'true' : 'false', pick: () => self.setState({ dview: k, menu: null }) })),
       gCount: gShown.length.toLocaleString('en-US') + ' invoice' + (gShown.length === 1 ? '' : 's'), cardsEmpty: cards.length === 0, dv: dv || {}, hasDv: !!dv, noDv: !dv, stop: (e) => { try { e.stopPropagation(); } catch (er) {} }, gLabel: gNow[1], gHint: gNow[3],
@@ -2146,7 +2175,7 @@ class GirsPage extends DCLogic {
       viewRoe: () => self.setState({ dlg: { kind: 'roe' } }), viewSrc: () => self.setState({ dlg: { kind: 'src' } }), viewCtx: () => self.setState({ dlg: { kind: 'ctx' } }),
       dlgOn: !!d, dConf: !!d && d.kind === 'confirm', dStd: !!d && d.kind !== 'confirm', dlgTitle, dlgSub, dlgCls,
       confText: d && d.kind === 'confirm' && (d.ids || []).length > 1 ? 'These ' + d.ids.length + ' invoices will be created immediately.' : 'This invoice will be created immediately.',
-      dDetails: !!d && d.kind === 'details', dTable: !!d && ['audit', 'dist', 'roe', 'src', 'ctx', 'bulkmail'].includes(d.kind), dPrf: !!d && d.kind === 'prf', dGen: !!d && ['pay', 'refund', 'cnv', 'soa', 'manual'].includes(d.kind), dMail: !!d && d.kind === 'mail', dCn: !!d && d.kind === 'cn', dCancel: !!d && d.kind === 'cancel',
+      dDetails: !!d && d.kind === 'details', dTable: !!d && ['audit', 'dist', 'roe', 'src', 'ctx', 'bulkmail'].includes(d.kind), dPrf: !!d && d.kind === 'prf', dGen: !!d && ['pay', 'refund', 'cnv', 'soa'].includes(d.kind), dMan: !!d && d.kind === 'manual', man, dMail: !!d && d.kind === 'mail', dCn: !!d && d.kind === 'cn', dCancel: !!d && d.kind === 'cancel',
       dlgDl: !!d && ['audit', 'dist', 'ctx'].includes(d.kind), dl, dlgAct: !!d && !kinds.includes(d.kind) || (!!d && d.kind === 'bulkmail'), det, tbl, prf, gen, okLabel, okCls, dlgOk, doGenerate,
       closeDlg: () => self.setState({ dlg: null, f: {} }),
       chans, ctypes, cnv, cd, reasons: ['FCA approval', 'DAR waiver', 'Pricing correction', 'Invoice amendment'],
