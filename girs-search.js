@@ -11,7 +11,7 @@
   // extra words people use for a screen, so "tax", "gst", "fx" or "aging" find the right page
   var ALIAS = { 'tax-setup.html': 'gst vat tax code rate', 'exchange-rate-master.html': 'fx roe rate of exchange currency rate',
     'soa-aging.html': 'statement of account ageing aging overdue', 'receipting.html': 'receipt payment collection',
-    'credit-note-list-v3.html': 'cn credit note refund', 'credit-notes.html': 'cn credit note refund', 'enquiry.html': 'enquiry monitoring track',
+    'credit-note-list-v3.html': 'cn credit note refund', 'refund-requests.html': 'refund request rr credit note approval', 'credit-notes.html': 'cn credit note refund', 'enquiry.html': 'enquiry monitoring track',
     'invoice-list-v2.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice', 'einvoice-exceptions.html': 'e-invoice einvoice irn',
     'dar-console.html': 'dar daily activity report', 'month-end.html': 'close period month end', 'reconciliation.html': 'reconcile bank gfs' };
   var ICON = {
