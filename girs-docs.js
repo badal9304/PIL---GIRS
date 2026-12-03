@@ -543,15 +543,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ship: [['Voyage (VVD)', vvd], ['BL Number', ph(inv.bl, '—')], [dir === 'I' ? 'ETA (Arrival Date)' : 'ETD (Sailing Date)', dShort(sail)], null,
         ['Receipt (POR)', pc(pol)], ['Loaded (POL)', pc(pol)], ['Discharge (POD)', pc(pod)], ['Delivery (DEL)', pc(pod)],
         ['Cargo Gross Weight', cgw], ['Quantity', cntrs.length + ' x 40HC' + (cntrs.length > 1 ? '' : ' (' + cntrs[0] + ')')], ['Commodity', COMMODITY[h % COMMODITY.length]], null],
-      cols: ['Charge'].concat(isIN ? ['SAC'] : []).concat(['Qty', 'UOM', 'Unit Price', 'Curr.', 'Amount', 'ROE', 'Taxable Value (' + cur + ')', 'Tax Code', 'Tax %', 'Tax Amount', 'Total Incl Tax (' + cur + ')']),
-      keys: ['head'].concat(isIN ? ['sac'] : []).concat(['qty', 'uom', 'unit', 'cur', 'amt', 'roe', 'tv', 'tcode', 'tr', 'tax', 'incl']),
-      right: [0].concat(isIN ? [0] : []).concat([1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1]),
-      fr: isIN ? [[1.75, 0.6, 0.33, 0.42, 0.88, 0.42, 0.9, 0.55, 1.0, 0.95, 0.45, 0.85, 1.0], [2.3, 0.7, 0.38, 0.45, 0.95, 0.45, 1.0, 0.6, 1.05, 0.85, 0.55, 0.95, 1.1]]
+      cols: isIN ? ['Charge', 'SAC', 'Qty', 'UOM', 'Unit Price', 'Curr.', 'Amount', 'ROE', 'Amount (' + cur + ')'] : ['Charge'].concat([]).concat(['Qty', 'UOM', 'Unit Price', 'Curr.', 'Amount', 'ROE', 'Taxable Value (' + cur + ')', 'Tax Code', 'Tax %', 'Tax Amount', 'Total Incl Tax (' + cur + ')']),
+      keys: isIN ? ['head', 'sac', 'qty', 'uom', 'unit', 'cur', 'amt', 'roe', 'tv'] : ['head'].concat([]).concat(['qty', 'uom', 'unit', 'cur', 'amt', 'roe', 'tv', 'tcode', 'tr', 'tax', 'incl']),
+      right: isIN ? [0, 0, 1, 0, 1, 0, 1, 1, 1] : [0].concat([]).concat([1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 1]),
+      fr: isIN ? [[2.4, 0.8, 0.5, 0.5, 1.1, 0.55, 1.15, 0.75, 1.35], [2.6, 0.8, 0.5, 0.5, 1.1, 0.55, 1.15, 0.75, 1.35]] : false ? [[1.75, 0.6, 0.33, 0.42, 0.88, 0.42, 0.9, 0.55, 1.0, 0.95, 0.45, 0.85, 1.0], [2.3, 0.7, 0.38, 0.45, 0.95, 0.45, 1.0, 0.6, 1.05, 0.85, 0.55, 0.95, 1.1]]
         : [[2.1, 0.35, 0.45, 0.9, 0.42, 1.0, 0.55, 1.05, 0.75, 0.5, 0.9, 1.05], [2.4, 0.4, 0.45, 0.95, 0.45, 1.05, 0.6, 1.1, 0.8, 0.6, 0.95, 1.1]],
       rows: rows,
       totals: [['Total Taxable Value (' + cur + ')', fmtC(tv, cur)]].concat(order.reduce(function (a, r) { var t = byRate[r][1]; return a.concat(isIN && intra ? [['CGST @ ' + (r / 2) + '%', fmtC(t / 2, cur)], ['SGST @ ' + (r / 2) + '%', fmtC(t - Math.round(t / 2 * 100) / 100, cur)]] : [[taxName + ' @ ' + r + '%', fmtC(t, cur)]]); }, [])),
       // Review 02-Dec: USD invoices also show the total in local currency (at the invoice Ex. Rate), and the amount in words in local currency
       grand: [['Total Amount (' + cur + ')', fmtC(total, cur) + ' ' + cur]].concat(cur === 'USD' && C.local !== 'USD' ? [['Total Amount (' + C.local + ')', fmtC(Math.round(total * roeS * 100) / 100, C.local) + ' ' + C.local]] : []),
+      // Review 03-Dec: India follows the current PIL invoice - tax lines and totals sit in the charges table (no separate GST summary)
+      inSum: isIN ? { before: ['Total Amount Before Tax (' + cur + ')', fmtC(tv, cur)],
+        taxes: order.reduce(function (a, r) { var t = byRate[r][1], c = Math.round(t / 2 * 100) / 100;
+          return a.concat(intra ? [['CGST - Central Goods and Services Tax', (r / 2).toFixed(2) + '%', fmtC(c, cur)], ['SGST - State Goods and Services Tax', (r / 2).toFixed(2) + '%', fmtC(t - c, cur)]] : [['IGST - Integrated Goods and Services Tax', Number(r).toFixed(2) + '%', fmtC(t, cur)]]); }, []),
+        total: ['Total Amount (' + cur + ')', fmtC(total, cur) + ' ' + cur] } : null,
       roe: [], // Review 01-Dec: Total Amount (2nd currency) and ROE rows removed; ROE is a column in the charges table
       usd: null, // review 02-Dec: Amount in USD removed
       words: (cur === 'INR' ? 'Indian Rupees ' + wordsIN(Math.abs(total)) : cur === 'USD' && C.local !== 'USD' ? C.local + ' ' + inWords(Math.abs(Math.round(total * roeS * 100) / 100)) : cur + ' ' + inWords(Math.abs(total))) + ' only', wordsSub: '',
@@ -599,6 +604,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     '.gv-g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}.gv-panel{background:#F4F5F7;padding:12px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px}',
     '.gv table{width:100%;border-collapse:collapse;table-layout:auto}.gv th{font-size:8.5px;font-weight:700;color:#3B434E;text-align:left;padding:6px 4px;vertical-align:bottom;border:0;border-bottom:1px solid #9AA2AD;border-top:1px solid #D9DDE2;line-height:11px;background:#F4F5F7;height:auto;position:static;white-space:normal;text-transform:none;letter-spacing:0}',
     '.gv td{padding:7px 4px;border:0;border-bottom:1px solid #E8EAED;font-size:10px;height:auto;white-space:nowrap;vertical-align:top}.gv td.w{white-space:normal}.gv .r{text-align:right}.gv tbody tr:hover td{background:none}',
+    '.gv-inf td{font-size:11px;padding:6px 8px;border:0}.gv-inf tr.b td{border-top:1.5px solid #1F2329;border-bottom:1px solid #D5D9DF}.gv-inf tr.g td{border-top:1.5px solid #1F2329;border-bottom:1.5px solid #1F2329;font-size:12px}' +
     '.gv-tot{display:grid;grid-template-columns:1fr auto;gap:3px 12px}.gv-gt{margin-top:8px;border-top:1.5px solid #1F2329;padding-top:8px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}',
     '.gv-gt span:nth-child(1){font-weight:700;font-size:11.5px}.gv-gt span:nth-child(2){font-weight:700;font-size:14px;text-align:right}.gv-gt span:nth-child(n+3){color:#3B434E}.gv-gt span:nth-child(4){font-weight:700;font-size:12px;text-align:right}',
     '.gv-roe{margin-top:8px;padding-top:8px;border-top:1px solid #E3E6EA;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:9.5px;color:#5D6673}.gv-roe b{font-weight:400;color:#1F2329;text-align:right}',
@@ -618,6 +624,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var kv = function (rows) { return rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span class="r">' + E(r[1]) + '</span>'; }).join(''); };
     var chip = '';
     // GST summary (India only) sits on page 1 under the totals
+    // Review 03-Dec: India - tax lines and totals inside the charges table (current PIL format)
+    var inFoot = function () { if (!x.inSum) return ''; var S = x.inSum, n = x.cols.length, ir = x.keys.indexOf('roe');
+      return '<tfoot class="gv-inf"><tr class="b"><td colspan="' + (n - 1) + '" class="r">' + E(S.before[0]) + '</td><td class="r"><b>' + E(S.before[1]) + '</b></td></tr>' +
+        S.taxes.map(function (t) { return '<tr><td colspan="' + ir + '">' + E(t[0]) + '</td><td class="r">' + E(t[1]) + '</td><td class="r">' + E(t[2]) + '</td></tr>'; }).join('') +
+        '<tr class="g"><td colspan="' + (n - 1) + '" class="r"><b>' + E(S.total[0]) + '</b></td><td class="r"><b>' + E(S.total[1]) + '</b></td></tr></tfoot>'; };
     var taxTbl = function () { return '<div class="s24"><span class="h">' + E(x.lbTax || 'GST Summary') + '</span><table><thead><tr>' + x.taxCols.map(function (c, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<th class="' + (i ? 'r' : '') + '">' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
       x.taxRows.concat([x.taxTotal]).map(function (r, n, all) { return '<tr>' + r.map(function (v, i) { return (!x.showCS && (i === 4 || i === 5)) ? '' : '<td class="' + (i ? 'r' : '') + '">' + (n === all.length - 1 ? '<b>' + E(v) + '</b>' : E(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; };
     var p1 = '<div class="' + cls + '" role="document">' + lh(true) +
@@ -628,12 +639,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (x.info.length ? '<div class="gv-g3 s16">' + x.info.map(cell).join('') + '</div>' : '') +
       (!x.ship.length ? '' : '<div class="gv-panel s16"' + (x.shipCols ? ' style="grid-template-columns:repeat(' + x.shipCols + ',1fr)"' : '') + '>' + x.ship.map(function (r, i) { return !r ? '<div></div>' : !x.shipCols && i === x.ship.length - 1 ? '<div style="grid-column:span 2"><span class="lb">' + E(r[0]) + '</span><span class="v">' + E(r[1]) + '</span></div>' : cell(r); }).join('') + '</div>') +
       '<table class="s16"><thead><tr>' + x.cols.map(function (c, i) { return '<th class="' + (x.right[i] ? 'r' : '') + '">' + E(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        x.rows.map(function (r) { return '<tr>' + x.keys.map(function (k, i) { return '<td class="' + (x.right[i] ? 'r' : '') + (k === 'head' ? ' w' : '') + '">' + E(r[k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
-      (x.isIN ? taxTbl() : '') +
+        x.rows.map(function (r) { return '<tr>' + x.keys.map(function (k, i) { return '<td class="' + (x.right[i] ? 'r' : '') + (k === 'head' ? ' w' : '') + '">' + E(r[k]) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>' + inFoot() + '</table>' +
       '<div class="gv-two s16"><div><span class="lb">' + E(x.wordsLb || 'Amount in Words') + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.words) + '</div>' + (x.wordsSub ? '<div class="v" style="font-size:11px;line-height:16px;margin-top:4px">' + E(x.wordsSub) + '</div>' : '') +
         (x.usd ? '<span class="lb" style="margin-top:12px">' + E(x.usd[0]) + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.usd[1]) + '</div>' : '') + '</div>' +
-        '<div><div class="gv-tot">' + kv(x.totals) + '</div><div class="gv-gt">' + x.grand.map(function (g) { return '<span>' + E(g[0]) + '</span><span>' + E(g[1]) + '</span>'; }).join('') + '</div>' +
-        (x.roe.length ? '<div class="gv-roe">' + x.roe.map(function (r) { return '<span>' + E(r[0]) + '</span><b>' + E(r[1]) + '</b>'; }).join('') + '</div>' : '') + '</div></div>' +
+        (x.inSum ? '' : '<div><div class="gv-tot">' + kv(x.totals) + '</div><div class="gv-gt">' + x.grand.map(function (g) { return '<span>' + E(g[0]) + '</span><span>' + E(g[1]) + '</span>'; }).join('') + '</div>' +
+        (x.roe.length ? '<div class="gv-roe">' + x.roe.map(function (r) { return '<span>' + E(r[0]) + '</span><b>' + E(r[1]) + '</b>'; }).join('') + '</div>' : '') + '</div>') + '</div>' +
       '<div class="gv-sp"></div>' + ft(1) + '</div>';
     var p2 = '<div class="' + cls + '" role="document">' + lh(false) +
       '<div class="gv-ttl s16"><h1 style="font-size:14px">' + E(x.title.toUpperCase()) + ' <span style="font-weight:400;color:#5D6673;font-size:11px;letter-spacing:0">&nbsp;' + E(x.meta[0][1]) + ' · ' + E(x.meta[1][1]) + ' · continued</span></h1></div>' +
@@ -700,24 +710,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var s = String(r[k]); while (width(s, false, 7.5) > xs[i + 1] - xs[i] - 5 && s.length > 3) s = s.slice(0, -1); p.text(x.right[i] ? xs[i + 1] - 3 : xs[i] + 3, y + 12, s, { size: 7.5, align: x.right[i] ? 'r' : 'l' }); });
       y += rh2; p.line(L, y, R, y, '#E8EAED');
     });
-    // Review 03-Dec: GST summary (India only) sits between the charges table and Amount in Words / totals
-    if (x.isIN) {
-      var tcols = x.taxCols.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }), trows = x.taxRows.concat([x.taxTotal]).map(function (r) { return r.filter(function (c, i) { return x.showCS || (i !== 4 && i !== 5); }); });
-      need(40 + trows.length * 19); y += 8; H6(x.lbTax || 'GST Summary', L, CW); y += 20; var tf = tcols.map(function (c, i) { return /Rate$/.test(c) ? 0.85 : i === 1 || i === tcols.length - 1 ? 1.25 : 1; }), tft = tf.reduce(function (a, b) { return a + b; }, 0), txs = [L];
-      tf.forEach(function (f) { txs.push(txs[txs.length - 1] + f * CW / tft); });
-      p.rect(L, y, CW, 18, '#F4F5F7'); p.line(L, y, R, y, LN); p.line(L, y + 18, R, y + 18, '#9AA2AD');
-      tcols.forEach(function (c, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, c, { size: 6.4, bold: true, color: '#3B434E', align: i ? 'r' : 'l' }); }); y += 18;
-      trows.forEach(function (r, n) { var b = n === trows.length - 1; r.forEach(function (v, i) { p.text(i ? txs[i + 1] - 3 : txs[i] + 3, y + 12, v, { size: 7.5, bold: b, align: i ? 'r' : 'l' }); }); y += 19; p.line(L, y, R, y, '#E8EAED'); });
+    // Review 03-Dec: India - tax lines and totals inside the charges table (current PIL format)
+    if (x.isIN && x.inSum) {
+      // Review 03-Dec: PIL format - before-tax total, each tax line and the total amount all line up in the last column (Amount INR)
+      var S = x.inSum, vR = R - 3, lbR = xs[xs.length - 2] - 14, rtR = xs[x.keys.indexOf('roe') + 1] - 3;
+      need(24 + S.taxes.length * 16 + 40); p.line(L, y, R, y, INK, 1.1); y += 15;
+      p.text(lbR, y, S.before[0], { size: 7.9, align: 'r' }); p.text(vR, y, S.before[1], { size: 7.9, bold: true, align: 'r' }); y += 9; p.line(L, y, R, y, LN); y += 14;
+      S.taxes.forEach(function (t) { p.text(L + 3, y, t[0], { size: 7.9 }); p.text(rtR, y, t[1], { size: 7.9, align: 'r' }); p.text(vR, y, t[2], { size: 7.9, align: 'r' }); y += 15; });
+      y -= 5; p.line(L, y, R, y, INK, 1.1); y += 16;
+      p.text(Math.min(lbR, R - 3 - width(S.total[1], true, 10.5) - 16), y, S.total[0], { size: 8.6, bold: true, align: 'r' }); p.text(vR, y, S.total[1], { size: 10.5, bold: true, align: 'r' }); y += 9; p.line(L, y, R, y, INK, 1.1); y += 4;
     }
     // words + totals
-    var tb = 12 + x.totals.length * 12 + 10 + x.grand.length * 13 + 10 + x.roe.length * 11; need(tb + 8); y += 12;
-    K(L, y + 7, x.wordsLb || 'Amount in Words'); var wl = wrap(x.words, false, 8.2, hw); wl.forEach(function (t, i) { p.text(L, y + 20 + i * 12, t, { size: 8.2 }); });
+    var tb = x.inSum ? 40 : 12 + x.totals.length * 12 + 10 + x.grand.length * 13 + 10 + x.roe.length * 11; need(tb + 8); y += 12;
+    K(L, y + 7, x.wordsLb || 'Amount in Words'); var wl = wrap(x.words, false, 8.2, x.inSum ? CW : hw); wl.forEach(function (t, i) { p.text(L, y + 20 + i * 12, t, { size: 8.2 }); });
     if (x.wordsSub) { var wl2 = wrap(x.wordsSub, false, 8.2, hw); wl2.forEach(function (t, i) { p.text(L, y + 26 + (wl.length + i) * 12, t, { size: 8.2 }); }); wl = wl.concat(wl2); }
     if (x.usd) { var uy = y + 20 + wl.length * 12 + 12; K(L, uy, x.usd[0]); p.text(L, uy + 13, x.usd[1], { size: 8.2 }); }
     var tx = xs2[1], ty = y + 7;
-    x.totals.forEach(function (t) { p.text(tx, ty, t[0], { size: 7.9 }); p.text(R, ty, t[1], { size: 7.9, align: 'r' }); ty += 12; });
-    ty += 2; p.line(tx, ty, R, ty, INK, 1.1); ty += 13;
-    x.grand.forEach(function (g, i) { p.text(tx, ty, g[0], { size: i ? 7.9 : 8.6, bold: !i, color: i ? '#3B434E' : INK }); p.text(R, ty, g[1], { size: i ? 9 : 10.5, bold: true, color: i ? '#3B434E' : INK, align: 'r' }); ty += 14; });
+    if (!x.inSum) x.totals.forEach(function (t) { p.text(tx, ty, t[0], { size: 7.9 }); p.text(R, ty, t[1], { size: 7.9, align: 'r' }); ty += 12; });
+    if (!x.inSum) { ty += 2; p.line(tx, ty, R, ty, INK, 1.1); ty += 13; }
+    if (!x.inSum) x.grand.forEach(function (g, i) { p.text(tx, ty, g[0], { size: i ? 7.9 : 8.6, bold: !i, color: i ? '#3B434E' : INK }); p.text(R, ty, g[1], { size: i ? 9 : 10.5, bold: true, color: i ? '#3B434E' : INK, align: 'r' }); ty += 14; });
     if (x.roe.length) { ty += 1; p.line(tx, ty - 6, R, ty - 6, '#E3E6EA'); ty += 6; }
     x.roe.forEach(function (r) { p.text(tx, ty, r[0], { size: 7.1, color: MU }); p.text(R, ty, r[1], { size: 7.1, align: 'r' }); ty += 11; });
     y = Math.max(ty, y + 20 + wl.length * 12 + (x.usd ? 30 : 0)) + 4;
