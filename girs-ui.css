@@ -155,3 +155,41 @@ button.ov{display:block;margin:0;padding:0;border:0;cursor:default;appearance:no
 .gnt-h{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px;font-weight:600}
 .gnt-b{padding:28px 16px;text-align:center;font-size:13px;color:var(--muted)}
 .hdd-ent .hdd-p{width:140px}
+
+/* Invoice view (same content as the invoice PDF) used by the invoice pop-ups: Voyage Invoicing, Invoice List details */
+.ivw{font-size:13px;line-height:19px;color:var(--ink)}
+.ivw .k{display:block;font-size:11px;line-height:16px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600}
+.ivw .k.h{padding-bottom:6px;border-bottom:1px solid var(--line2)}
+.ivw-lh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 0 14px;border-bottom:1px solid var(--line2);text-align:center}
+.ivw-lh b{font-size:14px;line-height:20px}
+.ivw-lh span{font-size:12px;line-height:17px;color:var(--muted)}
+.ivw-ttl{display:flex;align-items:center;gap:12px;margin-top:20px}
+.ivw-ttl h1{margin:0;font-size:20px;line-height:26px;letter-spacing:.03em;font-weight:700}
+.ivw-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border:1px solid var(--line);border-radius:8px}
+.ivw-strip>div{padding:12px 16px;border-inline-start:1px solid var(--line)}
+.ivw-strip>div:first-child{border-inline-start:0}
+.ivw-strip .v{margin-top:4px;font-weight:600;font-size:15px;line-height:20px}
+.ivw-two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
+.ivw-two .n{font-weight:600;font-size:15px;line-height:21px;margin-top:8px}
+.ivw-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin-top:8px}
+.ivw-kv span:nth-child(odd){color:var(--muted)}
+.ivw-ship{margin-top:24px;padding:16px 20px;border-radius:8px;background:var(--sub);display:grid;gap:14px 32px}
+.ivw-ship .v{margin-top:2px;font-weight:500}
+.ivw-tbl{width:100%;border-collapse:collapse;margin-top:24px;font-size:13px}
+.ivw-tbl th{background:var(--bg);text-align:left;font-weight:600;font-size:12px;color:var(--muted2);padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ivw-tbl td{padding:10px 8px;border-bottom:1px solid var(--line2);white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
+.ivw-tbl td.w{white-space:normal;min-width:180px;font-weight:500}
+.ivw-tbl .r{text-align:end}
+.ivw-tbl th:first-child,.ivw-tbl td:first-child{padding-inline-start:12px}
+.ivw-tbl tfoot tr.b td{border-top:1px solid var(--ink)}
+.ivw-tbl tfoot tr.g td{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:15px;padding-block:11px}
+.ivw-wt{display:grid;grid-template-columns:1fr 360px;gap:48px;margin-top:20px;align-items:start}
+.ivw-w{margin-top:6px}
+.ivw-tot{display:flex;flex-direction:column;gap:8px}
+.ivw-tot>div{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+.ivw-tot>div.g{border-top:1px solid var(--ink);padding-top:10px;margin-top:2px;font-weight:700;font-size:16px;line-height:22px}
+.ivw-cg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 24px;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px}
+.ivw-cg i{font-style:normal;color:var(--muted);margin-inline-end:6px}
+.ivw-tc{margin-top:24px}
+.ivw-tc ol{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:40px;font-size:12px;line-height:17px;color:var(--muted2)}
+.ivw-tc li{break-inside:avoid;margin-bottom:4px}

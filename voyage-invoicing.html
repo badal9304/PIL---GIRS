@@ -654,24 +654,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .dots{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
 .dots:hover{background:var(--hover);color:var(--ink)}
 .dots:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.rv-lh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 0 14px;border-bottom:1px solid var(--line2);text-align:center}
-.rv-lh b{font-size:14px;line-height:20px}
-.rv-lh span{font-size:12px;line-height:17px;color:var(--muted)}
-.rv-ttl{display:flex;align-items:center;gap:12px;margin-top:20px}
-.rv-ttl h1{margin:0;font-size:20px;line-height:26px;letter-spacing:.03em;font-weight:700}
-.rv-two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:24px}
-.rv-two .n{font-weight:600;font-size:15px;line-height:21px;margin-top:8px}
-.rv .k.rv-h{padding-bottom:6px;border-bottom:1px solid var(--line2)}
-.rv-inf td{padding:9px 8px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
-.rv-inf tr.b td{border-top:1px solid var(--ink)}
-.rv-inf tr.g td{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:15px;padding-block:11px}
-.rv-wt{display:grid;grid-template-columns:1fr 360px;gap:48px;margin-top:20px;align-items:start}
-.rv-w{margin-top:6px}
-.rv-cg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 24px;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12px}
-.rv-cg i{font-style:normal;color:var(--muted);margin-inline-end:6px}
-.rv-tc{margin-top:24px}
-.rv-tc ol{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:40px;font-size:12px;line-height:17px;color:var(--muted2)}
-.rv-tc li{break-inside:avoid;margin-bottom:4px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1220,41 +1202,28 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       </div>
       <div class="hm-rib2">
         <sc-if value="{{ri.done}}" hint-placeholder-val="{{ false }}">
-        <section class="ri rv" aria-label="Invoice">
-          <div class="rv-lh"><b>{{ri.iv.hq0}}</b><span>{{ri.iv.hq1}}</span><span>{{ri.iv.hq2}}</span></div>
-          <div class="rv-ttl"><h1>{{ri.iv.title}}</h1><sc-if value="{{ri.iv.orig}}" hint-placeholder-val="{{ false }}"><span class="chip t-neutral">ORIGINAL FOR RECIPIENT</span></sc-if></div>
-          <div class="ri-strip"><sc-for list="{{ri.iv.meta}}" as="x" hint-placeholder-count="3"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div>
-          <div class="rv-two">
-            <div><div class="k rv-h">{{ri.iv.rcvT}}</div><div class="n">{{ri.iv.rcvN}}</div><div class="ri-kv"><sc-for list="{{ri.iv.rcv}}" as="x" hint-placeholder-count="5"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
-            <div><div class="k rv-h">{{ri.iv.supT}}</div><div class="ri-kv"><sc-for list="{{ri.iv.sup}}" as="x" hint-placeholder-count="3"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
+        <section class="ri ivw" aria-label="Invoice">
+          <div class="ivw-lh"><b>{{ri.iv.hq0}}</b><span>{{ri.iv.hq1}}</span><span>{{ri.iv.hq2}}</span></div>
+          <div class="ivw-ttl"><h1>{{ri.iv.title}}</h1><sc-if value="{{ri.iv.orig}}" hint-placeholder-val="{{ false }}"><span class="chip t-neutral">ORIGINAL FOR RECIPIENT</span></sc-if></div>
+          <div class="ivw-strip"><sc-for list="{{ri.iv.meta}}" as="x" hint-placeholder-count="3"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div>
+          <div class="ivw-two">
+            <div><div class="k h">{{ri.iv.rcvT}}</div><div class="n">{{ri.iv.rcvN}}</div><div class="ivw-kv"><sc-for list="{{ri.iv.rcv}}" as="x" hint-placeholder-count="5"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
+            <div><div class="k h">{{ri.iv.supT}}</div><div class="ivw-kv"><sc-for list="{{ri.iv.sup}}" as="x" hint-placeholder-count="3"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
           </div>
-          <div class="ri-ship" style="{{ri.iv.shipSt}}"><sc-for list="{{ri.iv.ship}}" as="x" hint-placeholder-count="8"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div>
-          <table class="ri-tbl"><thead><tr><sc-for list="{{ri.iv.cols}}" as="c" hint-placeholder-count="9"><th class="{{c.cls}}">{{c.c}}</th></sc-for></tr></thead>
+          <sc-if value="{{ri.iv.hasShip}}" hint-placeholder-val="{{ true }}"><div class="ivw-ship" style="{{ri.iv.shipSt}}"><sc-for list="{{ri.iv.ship}}" as="x" hint-placeholder-count="8"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div></sc-if>
+          <table class="ivw-tbl"><thead><tr><sc-for list="{{ri.iv.cols}}" as="c" hint-placeholder-count="9"><th class="{{c.cls}}">{{c.c}}</th></sc-for></tr></thead>
             <tbody><sc-for list="{{ri.iv.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="9"><td class="{{c.cls}}">{{c.v}}</td></sc-for></tr></sc-for></tbody>
-            <sc-if value="{{ri.iv.isIN}}" hint-placeholder-val="{{ true }}"><tfoot class="rv-inf">
+            <sc-if value="{{ri.iv.isIN}}" hint-placeholder-val="{{ true }}"><tfoot>
               <tr class="b"><td colspan="{{ri.iv.n1}}" class="r">{{ri.iv.inB0}}</td><td class="r"><b>{{ri.iv.inB1}}</b></td></tr>
               <sc-for list="{{ri.iv.inT}}" as="t" hint-placeholder-count="2"><tr><td colspan="{{ri.iv.ir}}">{{t.l}}</td><td class="r">{{t.r}}</td><td class="r">{{t.v}}</td></tr></sc-for>
               <tr class="g"><td colspan="{{ri.iv.n1}}" class="r"><b>{{ri.iv.inG0}}</b></td><td class="r"><b>{{ri.iv.inG1}}</b></td></tr>
             </tfoot></sc-if>
           </table>
-          <div class="rv-wt">
-            <div><div class="k">{{ri.iv.wordsLb}}</div><div class="rv-w">{{ri.iv.words}}</div><sc-if value="{{ri.iv.hasSub}}" hint-placeholder-val="{{ false }}"><div class="rv-w">{{ri.iv.wordsSub}}</div></sc-if>
-              <sc-if value="{{ri.iv.hasUsd}}" hint-placeholder-val="{{ false }}"><div class="k" style="margin-top: 12px">{{ri.iv.usd0}}</div><div class="rv-w">{{ri.iv.usd1}}</div></sc-if></div>
-            <sc-if value="{{ri.iv.notIN}}" hint-placeholder-val="{{ false }}"><div class="ri-tot"><sc-for list="{{ri.iv.tots}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}"><span>{{t.k}}</span><span>{{t.v}}</span></div></sc-for></div></sc-if>
+          <div class="ivw-wt">
+            <div><div class="k">{{ri.iv.wordsLb}}</div><div class="ivw-w">{{ri.iv.words}}</div><sc-if value="{{ri.iv.hasSub}}" hint-placeholder-val="{{ false }}"><div class="ivw-w">{{ri.iv.wordsSub}}</div></sc-if>
+              <sc-if value="{{ri.iv.hasUsd}}" hint-placeholder-val="{{ false }}"><div class="k" style="margin-top: 12px">{{ri.iv.usd0}}</div><div class="ivw-w">{{ri.iv.usd1}}</div></sc-if></div>
+            <sc-if value="{{ri.iv.notIN}}" hint-placeholder-val="{{ false }}"><div class="ivw-tot"><sc-for list="{{ri.iv.tots}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}"><span>{{t.k}}</span><span>{{t.v}}</span></div></sc-for></div></sc-if>
           </div>
-          <sc-if value="{{ri.iv.oneBank}}" hint-placeholder-val="{{ true }}">
-            <div class="rv-two">
-              <div><div class="k rv-h">{{ri.iv.lbBank}}</div><div class="n">{{ri.iv.b0n}}</div><div class="ri-kv"><sc-for list="{{ri.iv.b0}}" as="x" hint-placeholder-count="5"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
-              <div><div class="k rv-h">{{ri.iv.lbLate}}</div><div class="rv-w">{{ri.iv.late}}</div></div>
-            </div>
-            <sc-if value="{{ri.iv.hasC}}" hint-placeholder-val="{{ false }}"><div class="rv-two"><div><div class="k rv-h">Container Nos. ({{ri.iv.cn}} x 40HC)</div><div class="rv-cg"><sc-for list="{{ri.iv.cntrs}}" as="c" hint-placeholder-count="3"><span><i>40HC</i>{{c}}</span></sc-for></div></div><div></div></div></sc-if>
-          </sc-if>
-          <sc-if value="{{ri.iv.multiBank}}" hint-placeholder-val="{{ false }}">
-            <div class="k rv-h" style="margin-top: 24px">{{ri.iv.lbBank}}</div>
-            <div class="rv-two" style="margin-top: 8px"><sc-for list="{{ri.iv.banks}}" as="b" hint-placeholder-count="2"><div><div class="n">{{b.n}}</div><div class="ri-kv"><sc-for list="{{b.rows}}" as="x" hint-placeholder-count="5"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div></sc-for></div>
-            <div class="rv-two"><div><sc-if value="{{ri.iv.hasC}}" hint-placeholder-val="{{ false }}"><div class="k rv-h">Container Nos. ({{ri.iv.cn}} x 40HC)</div><div class="rv-cg"><sc-for list="{{ri.iv.cntrs}}" as="c" hint-placeholder-count="3"><span><i>40HC</i>{{c}}</span></sc-for></div></sc-if></div><div><div class="k rv-h">{{ri.iv.lbLate}}</div><div class="rv-w">{{ri.iv.late}}</div></div></div>
-          </sc-if>
-          <div class="rv-tc"><div class="k rv-h">Terms &amp; Conditions</div><ol><sc-for list="{{ri.iv.tc}}" as="t" hint-placeholder-count="8"><li>{{t}}</li></sc-for></ol></div>
         </section>
         </sc-if>
         <sc-if value="{{ri.notDone}}" hint-placeholder-val="{{ true }}">
@@ -1980,23 +1949,11 @@ class GirsPage extends DCLogic {
         hmSyncInv(recFor(docFor(HM_TODAY)));
         self.save({ blGen: bg, decl: false, __toast: 'Invoice ' + invNo + ' generated for B/L ' + bl + '.' });
       };
-      let iv = { meta: [], rcv: [], sup: [], ship: [], cols: [], rows: [], inT: [], tots: [], banks: [], b0: [], cntrs: [], tc: [] };
-      if (done && window.GirsDocs && GirsDocs.model) {
+      let iv = GirsDocs.view.empty;
+      if (done && window.GirsDocs && GirsDocs.view) {
         const doc = docFor(byUser ? HM_TODAY : (dv.date < HM_TODAY ? dv.date : HM_TODAY));
         setTimeout(() => hmSyncInv(recFor(doc)), 0);
-        const x = GirsDocs.model(doc).v2, S = x.inSum, one = x.banks.length === 1;
-        iv = { hq0: x.hq[0], hq1: x.hq[1], hq2: x.hq[2], title: String(x.title).toUpperCase(), orig: !!x.orig, meta: kv(x.meta),
-          rcvT: x.rcv.title, rcvN: x.rcv.name, rcv: kv(x.rcv.rows), supT: x.sup.title, sup: kv(x.sup.rows),
-          ship: x.ship.map((r2) => (r2 ? { k: r2[0], v: r2[1] } : { k: '', v: '' })), shipSt: 'grid-template-columns:repeat(' + (x.shipCols || 3) + ',1fr)',
-          cols: x.cols.map((c, n) => ({ c, cls: x.right[n] ? 'r' : '' })),
-          rows: x.rows.map((r2) => ({ cells: x.keys.map((kk, n) => ({ v: r2[kk], cls: (x.right[n] ? 'r' : '') + (kk === 'head' ? ' w' : '') })) })),
-          isIN: !!S, notIN: !S, n1: String(x.cols.length - 1), ir: String(x.keys.indexOf('roe')),
-          inB0: S ? S.before[0] : '', inB1: S ? S.before[1] : '', inT: S ? S.taxes.map((t) => ({ l: t[0], r: t[1], v: t[2] })) : [], inG0: S ? S.total[0] : '', inG1: S ? S.total[1] : '',
-          tots: S ? [] : x.totals.map(([kk, v]) => ({ k: kk, v, cls: '' })).concat(x.grand.map(([kk, v], n) => ({ k: kk, v, cls: n ? '' : 'g' }))),
-          wordsLb: x.wordsLb || 'Amount in Words', words: x.words, wordsSub: x.wordsSub || '', hasSub: !!x.wordsSub, hasUsd: !!x.usd, usd0: x.usd ? x.usd[0] : '', usd1: x.usd ? x.usd[1] : '',
-          lbBank: x.lbBank || 'Bank Details for Remittance', lbLate: x.lbLate || 'Late Payment', late: x.late, oneBank: one, multiBank: !one && x.banks.length > 1,
-          b0n: one ? x.banks[0][0] : '', b0: one ? kv(x.banks[0][1]) : [], banks: x.banks.map((b) => ({ n: b[0], rows: kv(b[1]) })),
-          hasC: x.cntrs.length > 0, cn: String(x.cntrs.length), cntrs: x.cntrs, tc: x.tc };
+        iv = GirsDocs.view(doc);
       }
       ri = {
         show: true, bl, title: done ? 'INVOICE' : 'READY TO INVOICE', iv, h2: done ? 'Invoiced' : 'Ready to invoice', hasErr: errs.length > 0, noErr: !errs.length, errs, done, notDone: !done,

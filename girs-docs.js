@@ -1163,6 +1163,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       lines: (cn.lines || []).map(function (l) { return { code: l[0], name: l[1], amt: +l[2] || 0, tax: l[3], cur: l[5], roe: l[5] === 'USD' && CN_LOCAL[cc] !== 'USD' ? CN_ROE[cc] : '—' }; }) };
   }
 
+
+  // On-screen invoice view (same content as the PDF), shared by the invoice pop-ups (Voyage Invoicing, Invoice List details …)
+  function invoiceView(doc) {
+    var x = invoiceModel(doc).v2, S = x.inSum, one = x.banks.length === 1;
+    var kv = function (a) { return a.map(function (r) { return { k: r[0], v: r[1] }; }); };
+    return { hq0: x.hq[0], hq1: x.hq[1], hq2: x.hq[2], title: String(x.title).toUpperCase(), orig: !!x.orig, meta: kv(x.meta),
+      rcvT: x.rcv.title, rcvN: x.rcv.name, rcv: kv(x.rcv.rows), supT: x.sup.title, sup: kv(x.sup.rows),
+      ship: x.ship.map(function (r) { return r ? { k: r[0], v: r[1] } : { k: '', v: '' }; }), hasShip: x.ship.length > 0, shipSt: 'grid-template-columns:repeat(' + (x.shipCols || 3) + ',1fr)',
+      cols: x.cols.map(function (c, n) { return { c: c, cls: x.right[n] ? 'r' : '' }; }),
+      rows: x.rows.map(function (r) { return { cells: x.keys.map(function (k, n) { return { v: r[k], cls: (x.right[n] ? 'r' : '') + (k === 'head' ? ' w' : '') }; }) }; }),
+      isIN: !!S, notIN: !S, n1: String(x.cols.length - 1), ir: String(x.keys.indexOf('roe')),
+      inB0: S ? S.before[0] : '', inB1: S ? S.before[1] : '', inT: S ? S.taxes.map(function (t) { return { l: t[0], r: t[1], v: t[2] }; }) : [], inG0: S ? S.total[0] : '', inG1: S ? S.total[1] : '',
+      tots: S ? [] : x.totals.map(function (t) { return { k: t[0], v: t[1], cls: '' }; }).concat(x.grand.map(function (g, n) { return { k: g[0], v: g[1], cls: n ? '' : 'g' }; })),
+      wordsLb: x.wordsLb || 'Amount in Words', words: x.words, wordsSub: x.wordsSub || '', hasSub: !!x.wordsSub, hasUsd: !!x.usd, usd0: x.usd ? x.usd[0] : '', usd1: x.usd ? x.usd[1] : '',
+      lbBank: x.lbBank || 'Bank Details for Remittance', lbLate: x.lbLate || 'Late Payment', late: x.late, oneBank: one, multiBank: !one && x.banks.length > 1,
+      b0n: one ? x.banks[0][0] : '', b0: one ? kv(x.banks[0][1]) : [], banks: x.banks.map(function (b) { return { n: b[0], rows: kv(b[1]) }; }),
+      hasC: x.cntrs.length > 0, cn: String(x.cntrs.length), cntrs: x.cntrs, tc: x.tc };
+  }
+  invoiceView.empty = { meta: [], rcv: [], sup: [], ship: [], cols: [], rows: [], inT: [], tots: [], banks: [], b0: [], cntrs: [], tc: [] };
   window.GirsDocs = {
     invoice: function (inv, opts) { show(invoiceModel(inv), opts); },
     receipt: function (rc, opts) { show(receiptModel(rc), opts); },
@@ -1173,6 +1192,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     creditMeta: creditInput, // credit note fields incl. B/L, vessel/voyage and customer (used by Credit Note List v3)
     json: function (name, obj) { saveFile(name + '.json', JSON.stringify(obj, null, 2), 'application/json'); },
     model: invoiceModel, // the document fields (used by the Ready to invoice screen)
+    view: invoiceView, // on-screen invoice view model for the invoice pop-ups
+    creditView: function (cn) { return invoiceView(creditInput(cn)); },
     close: close
   };
 })();

@@ -395,7 +395,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .icd-f{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid var(--line)}.icd-f a{text-decoration:none}
 button.cnc-no{all:unset;cursor:pointer;color:var(--accent);font-family:var(--mono, monospace);font-size:13px;white-space:nowrap}button.cnc-no:hover{text-decoration:underline}button.cnc-no:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-.dlg.wide.ivdw{width:min(980px,calc(100vw - 48px))}.ivdw .db > *{flex-shrink:0}
+.dlg.wide.ivdw{width:min(1180px,calc(100vw - 48px));height:calc(100% - 36px);max-height:calc(100% - 36px)}.ivdw .ivd-bot{margin-top:28px}.ivdw .db > *{flex-shrink:0}
 .ivd-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .ivd-sum{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ivd-sum > div{display:flex;flex-direction:column;gap:3px;padding:14px 16px;border-inline-start:1px solid var(--line)}
@@ -411,7 +411,7 @@ button.cnc-no{all:unset;cursor:pointer;color:var(--accent);font-family:var(--mon
 .ivd-info dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px}
 .ivd-info section:first-child dl{grid-template-columns:1fr}
 .ivd-info dt{font-size:12px;color:var(--muted);margin-bottom:2px}.ivd-info dd{margin:0;font-size:13.5px;color:var(--ink)}.ivd-info dd.mu{color:var(--muted)}
-.ivd-sec{margin-top:24px}.ivd-sh{display:flex;justify-content:space-between;align-items:baseline}
+.ivd-sec{margin-top:24px}.ivdw .ivd-bot{grid-template-columns:1fr 1.4fr;gap:32px;align-items:start}.ivdw .ivd-bot>.ivd-sec{margin-top:0}.ivdw .ivd-bot>.ivd-sec h3{margin-top:0;line-height:48px}.ivd-acc{border:1px solid var(--line);border-radius:8px;overflow:hidden}.ivd-acc-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 16px;background:var(--sub)}.ivd-acc-h:hover{background:var(--hover)}.ivd-acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}.ivd-acc-h[aria-expanded=true]{border-bottom:1px solid var(--line)}.ivd-acc-t{font-size:14px;font-weight:600}.ivd-acc-h .cnt{font-size:12px;padding:0 6px;border-radius:9px;background:var(--neutral);color:var(--muted2)}.ivd-acc-s{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end;font-size:12px;color:var(--muted)}.ivd-acc-h svg{flex:none;color:var(--muted)}.ivd-acc-b{padding:4px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.ivd-acc-b .ivd-h{width:100%;box-sizing:border-box;border:0;border-radius:0}.ivd-acc-b .ivd-h li{padding-inline:0}.ivd-sh{display:flex;justify-content:space-between;align-items:baseline}
 .ivd-t th,.ivd-t td{padding:8px 12px}.ivd-t .num{text-align:right}.ivd-t tfoot td{padding:9px 12px;line-height:18px;background:var(--sub);font-weight:600;border-bottom:0}
 .ivd-t td small{display:block;font-size:11.5px;color:var(--muted);font-family:inherit}.ivd-t td{vertical-align:top}.ivd-gt{color:var(--accent2)}
 .ivd-bot{display:grid;grid-template-columns:1fr 1.4fr;gap:32px}
@@ -950,25 +950,40 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
               <div class="dh"><div><h2>{{dlgTitle}}<sc-if value="{{dlgDraft}}" hint-placeholder-val="{{ false }}"><span class="chip" style="margin-inline-start: 10px; vertical-align: 2px; background: var(--neutral); color: var(--muted2)">Draft</span></sc-if></h2><p>{{dlgSub}}</p><sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}"><div class="ivd-chips"><sc-for list="{{det.chips}}" as="c" hint-placeholder-count="4"><span class="chip" style="{{c.st}}">{{c.t}}</span></sc-for></div></sc-if></div><button class="btn btn-icon btn-sm" onClick="{{closeDlg}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
               <div class="db">
                 <sc-if value="{{dDetails}}" hint-placeholder-val="{{ false }}">
-                  <div class="ivd-sum">
-                    <div class="ivd-amt"><span class="ivd-k">{{det.amtL}}</span><b>{{det.due1}}</b><sc-if value="{{det.hasDue2}}" hint-placeholder-val="{{ false }}"><span class="ivd-k2">{{det.due2}}</span></sc-if></div>
-                    <div><span class="ivd-k">Due date</span><span class="ivd-v">{{det.dueL}}</span><sc-if value="{{det.hasDueNote}}" hint-placeholder-val="{{ false }}"><span class="{{det.dueCls}}">{{det.dueNote}}</span></sc-if></div>
-                    <div><span class="ivd-k">Invoice date</span><span class="ivd-v">{{det.idate}}</span></div>
-                    <div><span class="ivd-k">Govt. reference</span><span class="{{det.govCls}}">{{det.gov}}</span></div>
+                  <div class="ivw">
+                    <div class="ivw-lh"><b>{{det.iv.hq0}}</b><span>{{det.iv.hq1}}</span><span>{{det.iv.hq2}}</span></div>
+                    <div class="ivw-ttl"><h1>{{det.iv.title}}</h1><sc-if value="{{det.iv.orig}}" hint-placeholder-val="{{ false }}"><span class="chip t-neutral">ORIGINAL FOR RECIPIENT</span></sc-if></div>
+                    <div class="ivw-strip"><sc-for list="{{det.iv.meta}}" as="x" hint-placeholder-count="3"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div>
+                    <div class="ivw-two">
+                      <div><div class="k h">{{det.iv.rcvT}}</div><div class="n">{{det.iv.rcvN}}</div><div class="ivw-kv"><sc-for list="{{det.iv.rcv}}" as="x" hint-placeholder-count="5"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
+                      <div><div class="k h">{{det.iv.supT}}</div><div class="ivw-kv"><sc-for list="{{det.iv.sup}}" as="x" hint-placeholder-count="3"><span>{{x.k}}</span><span>{{x.v}}</span></sc-for></div></div>
+                    </div>
+                    <sc-if value="{{det.iv.hasShip}}" hint-placeholder-val="{{ true }}"><div class="ivw-ship" style="{{det.iv.shipSt}}"><sc-for list="{{det.iv.ship}}" as="x" hint-placeholder-count="8"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div></sc-if>
+                    <table class="ivw-tbl"><thead><tr><sc-for list="{{det.iv.cols}}" as="c" hint-placeholder-count="9"><th class="{{c.cls}}">{{c.c}}</th></sc-for></tr></thead>
+                      <tbody><sc-for list="{{det.iv.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="9"><td class="{{c.cls}}">{{c.v}}</td></sc-for></tr></sc-for></tbody>
+                      <sc-if value="{{det.iv.isIN}}" hint-placeholder-val="{{ true }}"><tfoot>
+                        <tr class="b"><td colspan="{{det.iv.n1}}" class="r">{{det.iv.inB0}}</td><td class="r"><b>{{det.iv.inB1}}</b></td></tr>
+                        <sc-for list="{{det.iv.inT}}" as="t" hint-placeholder-count="2"><tr><td colspan="{{det.iv.ir}}">{{t.l}}</td><td class="r">{{t.r}}</td><td class="r">{{t.v}}</td></tr></sc-for>
+                        <tr class="g"><td colspan="{{det.iv.n1}}" class="r"><b>{{det.iv.inG0}}</b></td><td class="r"><b>{{det.iv.inG1}}</b></td></tr>
+                      </tfoot></sc-if>
+                    </table>
+                    <div class="ivw-wt">
+                      <div><div class="k">{{det.iv.wordsLb}}</div><div class="ivw-w">{{det.iv.words}}</div><sc-if value="{{det.iv.hasSub}}" hint-placeholder-val="{{ false }}"><div class="ivw-w">{{det.iv.wordsSub}}</div></sc-if>
+                        <sc-if value="{{det.iv.hasUsd}}" hint-placeholder-val="{{ false }}"><div class="k" style="margin-top: 12px">{{det.iv.usd0}}</div><div class="ivw-w">{{det.iv.usd1}}</div></sc-if></div>
+                      <sc-if value="{{det.iv.notIN}}" hint-placeholder-val="{{ false }}"><div class="ivw-tot"><sc-for list="{{det.iv.tots}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}"><span>{{t.k}}</span><span>{{t.v}}</span></div></sc-for></div></sc-if>
+                    </div>
                   </div>
-                  <div class="ivd-info"><sc-for list="{{det.groups}}" as="g" hint-placeholder-count="2"><section><h3>{{g.t}}</h3><dl><sc-for list="{{g.fs}}" as="f" hint-placeholder-count="4"><div><dt>{{f.k}}</dt><dd class="{{f.c}}">{{f.v}}</dd></div></sc-for></dl></section></sc-for></div>
-                  <section class="ivd-sec"><div class="ivd-sh"><h3>Charges</h3><button class="lnk" onClick="{{det.openDoc}}">View PDF / Interface file</button></div>
-                    <table class="ctab ivd-t"><thead><tr><th>Charge</th><th>Currency</th><th>ROE</th><th class="num">Amount</th><th>Tax code</th><th class="num">Tax</th><th class="num">Total</th></tr></thead>
-                      <tbody><sc-for list="{{det.lines}}" as="l" hint-placeholder-count="3"><tr><td><span class="mono">{{l.chg}}</span><small>{{l.name}}</small></td><td>{{l.cur}}</td><td class="mono">{{l.roe}}</td><td class="mono num">{{l.amt}}</td><td><span class="mono">{{l.tax}}</span><small>{{l.rate}}</small></td><td class="mono num">{{l.taxAmt}}</td><td class="mono num">{{l.tot}}</td></tr></sc-for></tbody>
-                      <tfoot><sc-for list="{{det.tots}}" as="t" hint-placeholder-count="1"><tr><td colspan="3">Total · {{t.cur}}</td><td class="mono num">{{t.a}}</td><td></td><td class="mono num">{{t.t}}</td><td class="mono num ivd-gt">{{t.cur}} {{t.g}}</td></tr></sc-for></tfoot></table>
-                  </section>
                   <div class="ivd-bot">
                     <section class="ivd-sec"><h3>Credit note</h3>
                       <sc-if value="{{det.hasCn}}" hint-placeholder-val="{{ false }}"><div class="ivd-cn"><button class="lnk mono" onClick="{{det.cnOpen}}">{{det.cnNo}}</button><span class="chip" style="{{det.cnPill}}">{{det.cnSt}}</span></div></sc-if>
                       <sc-if value="{{det.noCn}}" hint-placeholder-val="{{ true }}"><p class="ivd-none">No credit note against this invoice.</p></sc-if>
                     </section>
-                    <section class="ivd-sec"><div class="ivd-sh"><h3>History</h3><button class="lnk" onClick="{{det.openAudit}}">Full audit trail</button></div>
-                      <ol class="ivd-h"><sc-for list="{{det.hist}}" as="h" hint-placeholder-count="3"><li><div><span>{{h.ev}}</span><small>{{h.by}}</small></div><time>{{h.when}}</time></li></sc-for></ol>
+                    <section class="ivd-acc">
+                      <button class="ivd-acc-h" aria-expanded="{{det.histA}}" aria-controls="ivd-hist" onClick="{{det.toggleHist}}"><span class="ivd-acc-t">History</span><span class="cnt mono">{{det.histC}}</span><span class="ivd-acc-s">{{det.histLast}}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{det.histRot}})"><path d="M6 9l6 6 6-6"></path></svg></button>
+                      <sc-if value="{{det.histOpen}}" hint-placeholder-val="{{ false }}"><div class="ivd-acc-b" id="ivd-hist">
+                        <ol class="ivd-h"><sc-for list="{{det.hist}}" as="h" hint-placeholder-count="3"><li><div><span>{{h.ev}}</span><small>{{h.by}}</small></div><time>{{h.when}}</time></li></sc-for></ol>
+                        <button class="lnk" onClick="{{det.openAudit}}">Full audit trail</button>
+                      </div></sc-if>
                     </section>
                   </div>
                 </sc-if>
@@ -1445,7 +1460,7 @@ class GirsPage extends DCLogic {
     } catch (er) {}
     this.setState({ menu: this.state.menu && this.state.menu.no === no ? null : { no, pos } });
   }
-  dlg(kind, inv, f) { this.setState({ menu: null, dlg: { kind, no: inv ? inv.no : null }, f: f || {}, __toast: '' }); }
+  dlg(kind, inv, f) { this.setState({ menu: null, dlg: { kind, no: inv ? inv.no : null }, f: f || {}, __toast: '', histOpen: false }); }
   setF(patch) { this.setState({ f: Object.assign({}, this.state.f, patch) }); }
   audit(inv) {
     const base = [
@@ -1818,7 +1833,7 @@ class GirsPage extends DCLogic {
     const di = d && d.no ? byNo[d.no] : null;
     let cnv = { strip: [], reasons: [], modes: [], lines: [], tots: [] };
     let man = { ctx: [], lines: [], adds: [], tots: [], reasons: [], chgs: [], curs: [], uoms: [] };
-    let dlgTitle = '', dlgSub = '', dlgCls = '', det = { fields: [], lines: [] }, tbl = { cols: [], rows: [] }, okLabel = '', okCls = 'btn-primary', dlgOk = () => {}, dl = {}, prf = { rows: [] }, gen = { kv: [], fields: [], rows: [], cols: [], note: '', noteCls: '', tblTitle: '', empty: false, emptyText: '' };
+    let dlgTitle = '', dlgSub = '', dlgCls = '', det = { fields: [], lines: [], iv: { meta: [], rcv: [], sup: [], ship: [], cols: [], rows: [], inT: [], tots: [], banks: [], b0: [], cntrs: [], tc: [] } }, tbl = { cols: [], rows: [] }, okLabel = '', okCls = 'btn-primary', dlgOk = () => {}, dl = {}, prf = { rows: [] }, gen = { kv: [], fields: [], rows: [], cols: [], note: '', noteCls: '', tblTitle: '', empty: false, emptyText: '' };
     const tableOf = (cols, rows) => ({ cols, rows: rows.map((r) => ({ cells: r.map((v, n) => ({ v, cls: n === 0 ? 'mono' : '' })) })) });
     const dlFor = (name, cols, rows) => {
       const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
@@ -1860,13 +1875,17 @@ class GirsPage extends DCLogic {
           ['Shipment', [['Booking no.', di.bkg, 'mono'], ['B/L no.', di.bl, 'mono'], ['Container no.', di.cntr, 'mono'], ['Vessel / voyage', di.vvd]]]
         ].map(([t, fs]) => ({ t, fs: fs.map(([k, v, c]) => ({ k, v: v || '—', c: (c || '') + (!v || v === '—' ? ' mu' : '') })) }));
         det.openDoc = () => ivView(di);
+        // Review 04-Dec: same invoice view as the Voyage Invoicing pop-up (content as in the invoice PDF)
+        det.iv = (window.GirsDocs && GirsDocs.view) ? GirsDocs.view(ivDocData(di)) : { meta: [], rcv: [], sup: [], ship: [], cols: [], rows: [], inT: [], tots: [], banks: [], b0: [], cntrs: [], tc: [] };
         const cn = CNM[di.no];
         det.hasCn = !!cn; det.noCn = !cn; det.cnNo = cn ? cn.no : ''; det.cnSt = cn ? (IV_CN_LBL[cn.st] || cn.st) : ''; det.cnPill = cn ? (IV_CN_PILL[cn.st] || IV_CN_PILL.Draft) : '';
         det.cnOpen = () => self.setState({ dlg: null, cnOpen: cn ? cn.no : '' });
         const hist = this.audit(di) || [];
-        det.hist = hist.slice(-4).reverse().map((r) => ({ when: r[0], ev: r[1], by: r[2] }));
+        det.hist = hist.slice(-4).reverse().map((r) => ({ when: r[0], ev: r[1], by: r[2] })); det.histC = String(det.hist.length); det.histLast = det.hist.length ? 'Latest: ' + det.hist[0].ev + ' · ' + det.hist[0].when : '';
         det.hasHist = det.hist.length > 0; det.histMore = hist.length > 4;
         det.openAudit = () => self.dlg('audit', di);
+        // Review 04-Dec: History starts collapsed
+        det.histOpen = !!s.histOpen; det.histA = s.histOpen ? 'true' : 'false'; det.histRot = s.histOpen ? '180deg' : '0deg'; det.toggleHist = () => self.setState({ histOpen: !s.histOpen });
         const pr = primaryOf(di);
         det.showPrim = pr.label !== 'View invoice details' && !pr.dis; det.prim = pr.label;
         det.showPrim2 = det.showPrim && pr.label !== 'e-Mail / Post';
