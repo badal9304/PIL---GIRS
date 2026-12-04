@@ -122,3 +122,110 @@
   };
   try { document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var b = document.querySelector('.ghl-p'); if (b) { var x = document.querySelector('.ghl-scrim'); if (x) x.click(); } } }); } catch (e) {}
 })();
+
+/* Top bar context: Country, Port and Entity pickers (searchable) and the Notifications pop-up.
+   Countries are the 42 countries in the PIL invoice set; ports are each country's main UN/LOCODE ports.
+   The port also drives the older 3-letter hub code (girs.hub) that Home and Voyage Invoicing read. */
+(function () {
+  'use strict';
+  var C = [
+    ['AR', 'Argentina', [['ARBUE', 'Buenos Aires']]],
+    ['AU', 'Australia', [['AUSYD', 'Sydney'], ['AUMEL', 'Melbourne'], ['AUBNE', 'Brisbane'], ['AUFRE', 'Fremantle'], ['AUADL', 'Adelaide'], ['AUDRW', 'Darwin']]],
+    ['BD', 'Bangladesh', [['BDCGP', 'Chattogram'], ['BDMGL', 'Mongla']]],
+    ['BJ', 'Benin', [['BJCOO', 'Cotonou']]],
+    ['BR', 'Brazil', [['BRSSZ', 'Santos'], ['BRPNG', 'Paranaguá'], ['BRITJ', 'Itajaí'], ['BRRIG', 'Rio Grande'], ['BRRIO', 'Rio de Janeiro'], ['BRSUA', 'Suape']]],
+    ['KH', 'Cambodia', [['KHKOS', 'Sihanoukville'], ['KHPNH', 'Phnom Penh']]],
+    ['CM', 'Cameroon', [['CMDLA', 'Douala'], ['CMKBI', 'Kribi']]],
+    ['CL', 'Chile', [['CLSAI', 'San Antonio'], ['CLVAP', 'Valparaíso'], ['CLIQQ', 'Iquique']]],
+    ['CN', 'China', [['CNSHA', 'Shanghai'], ['CNNGB', 'Ningbo'], ['CNYTN', 'Yantian'], ['CNSHK', 'Shekou'], ['CNNSA', 'Nansha'], ['CNQIN', 'Qingdao'], ['CNTXG', 'Tianjin Xingang'], ['CNXMN', 'Xiamen'], ['CNDLC', 'Dalian']]],
+    ['CI', "Côte d'Ivoire", [['CIABJ', 'Abidjan'], ['CISPY', 'San Pedro']]],
+    ['DJ', 'Djibouti', [['DJJIB', 'Djibouti']]],
+    ['EC', 'Ecuador', [['ECGYE', 'Guayaquil']]],
+    ['EG', 'Egypt', [['EGALY', 'Alexandria'], ['EGPSD', 'Port Said'], ['EGSOK', 'Sokhna']]],
+    ['GH', 'Ghana', [['GHTEM', 'Tema'], ['GHTKD', 'Takoradi']]],
+    ['GT', 'Guatemala', [['GTPRQ', 'Puerto Quetzal'], ['GTSTC', 'Santo Tomás de Castilla']]],
+    ['HK', 'Hong Kong', [['HKHKG', 'Hong Kong']]],
+    ['IN', 'India', [['INNSA', 'Nhava Sheva'], ['INMUN', 'Mundra'], ['INMAA', 'Chennai'], ['INKAT', 'Kattupalli'], ['INPAV', 'Pipavav'], ['INHZA', 'Hazira'], ['INCCU', 'Kolkata'], ['INVTZ', 'Visakhapatnam'], ['INCOK', 'Kochi'], ['INTUT', 'Tuticorin']]],
+    ['ID', 'Indonesia', [['IDTPP', 'Tanjung Priok'], ['IDSUB', 'Surabaya'], ['IDSRG', 'Semarang'], ['IDBLW', 'Belawan']]],
+    ['JO', 'Jordan', [['JOAQJ', 'Aqaba']]],
+    ['KE', 'Kenya', [['KEMBA', 'Mombasa']]],
+    ['MY', 'Malaysia', [['MYPKG', 'Port Klang'], ['MYTPP', 'Tanjung Pelepas'], ['MYPGU', 'Pasir Gudang'], ['MYPEN', 'Penang'], ['MYKCH', 'Kuching'], ['MYBKI', 'Kota Kinabalu']]],
+    ['MX', 'Mexico', [['MXZLO', 'Manzanillo'], ['MXLZC', 'Lázaro Cárdenas'], ['MXVER', 'Veracruz']]],
+    ['MZ', 'Mozambique', [['MZMPM', 'Maputo'], ['MZBEW', 'Beira'], ['MZMNC', 'Nacala']]],
+    ['MM', 'Myanmar', [['MMRGN', 'Yangon']]],
+    ['NZ', 'New Zealand', [['NZAKL', 'Auckland'], ['NZTRG', 'Tauranga'], ['NZLYT', 'Lyttelton']]],
+    ['NG', 'Nigeria', [['NGAPP', 'Apapa'], ['NGTIN', 'Tin Can Island'], ['NGONN', 'Onne']]],
+    ['PG', 'Papua New Guinea', [['PGPOM', 'Port Moresby'], ['PGLAE', 'Lae']]],
+    ['PE', 'Peru', [['PECLL', 'Callao'], ['PEPAI', 'Paita']]],
+    ['PH', 'Philippines', [['PHMNL', 'Manila'], ['PHCEB', 'Cebu'], ['PHDVO', 'Davao']]],
+    ['SG', 'Singapore', [['SGSIN', 'Singapore']]],
+    ['ZA', 'South Africa', [['ZADUR', 'Durban'], ['ZACPT', 'Cape Town'], ['ZAPLZ', 'Gqeberha (Port Elizabeth)'], ['ZAZBA', 'Ngqura']]],
+    ['KR', 'South Korea', [['KRPUS', 'Busan'], ['KRINC', 'Incheon'], ['KRKAN', 'Gwangyang']]],
+    ['LK', 'Sri Lanka', [['LKCMB', 'Colombo']]],
+    ['SD', 'Sudan', [['SDPZU', 'Port Sudan']]],
+    ['TW', 'Taiwan', [['TWKHH', 'Kaohsiung'], ['TWKEL', 'Keelung'], ['TWTXG', 'Taichung']]],
+    ['TZ', 'Tanzania', [['TZDAR', 'Dar es Salaam'], ['TZZNZ', 'Zanzibar']]],
+    ['TH', 'Thailand', [['THLCH', 'Laem Chabang'], ['THBKK', 'Bangkok'], ['THSGZ', 'Songkhla']]],
+    ['TG', 'Togo', [['TGLFW', 'Lomé']]],
+    ['AE', 'United Arab Emirates', [['AEJEA', 'Jebel Ali'], ['AEKHL', 'Khalifa Port'], ['AEKLF', 'Khor Fakkan']]],
+    ['VN', 'Vietnam', [['VNSGN', 'Ho Chi Minh City'], ['VNCMT', 'Cai Mep'], ['VNHPH', 'Haiphong'], ['VNDAD', 'Da Nang']]],
+    ['ZM', 'Zambia', [['ZMLUN', 'Lusaka'], ['ZMNLA', 'Ndola']]],
+    ['ZW', 'Zimbabwe', [['ZWHRE', 'Harare'], ['ZWBUQ', 'Bulawayo']]]
+  ];
+  var ENT = [['PIL', ''], ['MELL', ''], ['MSC', '']];
+  // older 3-letter hub codes used by Home, Voyage Invoicing and the health pop-up
+  var HUB = { SGSIN: 'SIN', INNSA: 'NSA', THLCH: 'LCH', MYPKG: 'PKG', MXZLO: 'ZLO' }, HUB_PORT = { SIN: 'SGSIN', NSA: 'INNSA', LCH: 'THLCH', PKG: 'MYPKG', ZLO: 'MXZLO' };
+  var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var put = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var byCode = {}; C.forEach(function (c) { byCode[c[0]] = c; });
+  function current(s) {
+    var port = s.__port || get('girs.port') || HUB_PORT[s.__hub || get('girs.hub')] || 'SGSIN';
+    var cty = s.__cty || get('girs.cty') || port.slice(0, 2);
+    if (!byCode[cty]) cty = 'SG';
+    var ports = byCode[cty][2];
+    if (!ports.some(function (p) { return p[0] === port; })) port = ports[0][0];
+    var ent = s.__ent || get('girs.ent') || 'PIL';
+    if (!ENT.some(function (e) { return e[0] === ent; })) ent = 'PIL';
+    return { cty: cty, port: port, ent: ent };
+  }
+  window.GIRS_CTX_SEL = function (s) {
+    var c = current(s || {}), cc = byCode[c.cty], p = cc[2].filter(function (x) { return x[0] === c.port; })[0];
+    return { cc: c.cty, country: cc[1], locode: c.port, port: p[1], ent: c.ent };
+  };
+  window.GIRS_CTX = function (comp, s) {
+    var cur = current(s), dd = s.__dd || '', q = (s.__ddq || '').trim().toLowerCase();
+    var close = function () { comp.setState({ __dd: '', __ddq: '' }); };
+    var match = function (t) { return !q || t.toLowerCase().indexOf(q) >= 0; };
+    var setPort = function (code) { put('girs.port', code); var h = HUB[code] || code; put('girs.hub', h); return { __port: code, __hub: h }; };
+    function picker(key, name, w, label, opts, pickFn) {
+      var open = dd === key, list = open ? opts.filter(function (o) { return match(o.label + ' ' + o.sub); }) : [];
+      return {
+        key: key, name: name, lname: name.toLowerCase(), label: label, tip: key === 'port' ? label + ' (' + cur.port + ')' : label, search: key !== 'ent', w: 'width:' + w + 'px', open: open, aria: open ? 'true' : 'false',
+        btn: 'hdd-b' + (open ? ' on' : ''), q: open ? (s.__ddq || '') : '', none: open && !list.length,
+        toggle: function () { comp.setState({ __dd: open ? '' : key, __ddq: '', __um: false, __hl: false, __nt: false }); if (!open) setTimeout(function () { var i = document.querySelector('.hdd-q') || document.querySelector('.hdd-o.on') || document.querySelector('.hdd-o'); if (i) i.focus(); }, 30); },
+        setQ: function (e) { comp.setState({ __ddq: e.target.value }); },
+        key2: function (e) { if (e.key === 'Enter' && list.length) { e.preventDefault(); list[0].pick(); } },
+        close: close,
+        items: list.map(function (o) { o.pick = function () { pickFn(o.v); }; o.on = o.v === (key === 'cty' ? cur.cty : key === 'port' ? cur.port : cur.ent) ? 'true' : 'false'; o.cls = 'hdd-o' + (o.on === 'true' ? ' on' : ''); return o; })
+      };
+    }
+    var cc = byCode[cur.cty], pn = cc[2].filter(function (p) { return p[0] === cur.port; })[0];
+    var dds = [
+      picker('cty', 'Country', 120, cc[1], C.map(function (c) { return { v: c[0], label: c[1], sub: c[0] }; }), function (v) {
+        put('girs.cty', v); comp.setState(Object.assign({ __cty: v, __dd: '', __ddq: '' }, setPort(byCode[v][2][0][0])));
+      }),
+      picker('port', 'Port', 140, pn[1], cc[2].map(function (p) { return { v: p[0], label: p[1], sub: p[0] }; }), function (v) {
+        comp.setState(Object.assign({ __dd: '', __ddq: '' }, setPort(v)));
+      }),
+      picker('ent', 'Entity', 72, cur.ent, ENT.map(function (e) { return { v: e[0], label: e[0], sub: e[1] }; }), function (v) {
+        put('girs.ent', v); comp.setState({ __ent: v, __dd: '', __ddq: '' });
+      })
+    ];
+    var nt = !!s.__nt;
+    return {
+      dds: dds,
+      nt: { open: nt, aria: nt ? 'true' : 'false', toggle: function () { comp.setState({ __nt: !nt, __dd: '', __um: false, __hl: false }); }, close: function () { comp.setState({ __nt: false }); } }
+    };
+  };
+  try { document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; ['.hdd-scrim', '.gnt-scrim'].forEach(function (sel) { var x = document.querySelector(sel); if (x) x.click(); }); }); } catch (e) {}
+})();
