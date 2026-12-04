@@ -10,10 +10,8 @@
     ['cntr', 'Containers'], ['vvd', 'Vessel / Voyage'], ['chg', 'Charge codes'], ['master', 'Master data']];
   // extra words people use for a screen, so "tax", "gst", "fx" or "aging" find the right page
   var ALIAS = { 'tax-setup.html': 'gst vat tax code rate', 'exchange-rate-master.html': 'fx roe rate of exchange currency rate',
-    'soa-aging.html': 'statement of account ageing aging overdue', 'receipting.html': 'receipt payment collection',
-    'credit-note-list-v3.html': 'cn credit note refund', 'refund-requests.html': 'refund request rr credit note approval', 'credit-notes.html': 'cn credit note refund', 'enquiry.html': 'enquiry monitoring track',
-    'invoice-list-v3.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice', 'einvoice-exceptions.html': 'e-invoice einvoice irn',
-    'dar-console.html': 'dar daily activity report', 'month-end.html': 'close period month end', 'reconciliation.html': 'reconcile bank gfs' };
+    'credit-note-list-v3.html': 'cn credit note refund', 'refund-requests.html': 'refund request rr credit note approval',
+    'invoice-list-v3.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice' };
   var ICON = {
     screen: '<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>', inv: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     rdy: '<path d="M5 12l4 4 10-10"/>', cust: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -131,8 +129,7 @@
         if (g.more) html += row(g.more);
       });
       if (!r.groups.length) html += '<div class="gs-empty">No results for “' + esc(q.trim()) + '”</div>';
-      html += '<div class="gs-sep"></div>' + row({ g: 'enq', main: 'Search “' + q.trim() + '” in Enquiry & Monitoring', href: 'enquiry.html', enq: true });
-    }
+          }
     html += '<div class="gs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span><span style="margin-inline-start:auto"><kbd>Ctrl</kbd><kbd>K</kbd> search from anywhere</span></div>';
     panel.innerHTML = html;
     act = items.length && q.trim() ? 0 : -1;
@@ -180,7 +177,7 @@
     input.addEventListener('blur', function () { setTimeout(close, 120); });
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!panel || panel.hidden) open(); if (!items.length) return; act = (act + (e.key === 'ArrowDown' ? 1 : items.length - 1) + (act < 0 && e.key === 'ArrowUp' ? 1 : 0)) % items.length; highlight(); }
-      else if (e.key === 'Enter') { e.preventDefault(); if (act >= 0) go(items[act]); else if (input.value.trim()) go({ g: 'enq', href: 'enquiry.html', enq: true }); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (act >= 0) go(items[act]); }
       else if (e.key === 'Escape') { if (panel && !panel.hidden) { e.preventDefault(); close(); } else input.blur(); }
     });
   }
