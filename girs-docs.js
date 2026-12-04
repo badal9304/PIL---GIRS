@@ -618,7 +618,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function invoiceHtmlV2(m, land) {
     var x = m.v2, E = esc, cls = 'gv' + (land ? ' l' : '');
     var lh = function (qr) { return '<img class="gv-wm" src="data:image/jpeg;base64,' + LOGO + '" alt="" aria-hidden="true"><div class="gv-lh"><img src="data:image/jpeg;base64,' + LOGO + '" alt="PIL"><div class="gv-co"><b>' + E(x.hq[0]) + '</b><div>' + E(x.hq[1]) + '</div><div>' + E(x.hq[2]) + '</div></div>' + (qr && x.qr ? '<div class="gv-qr">' + qrSvg(x.qr, 64) + '</div>' : '<div></div>') + '</div>'; };
-    var ft = function (n) { return '<div class="gv-ft"><div class="f1"><span>' + E(x.disclaimer) + '</span><span>Page ' + n + ' of 2</span></div><div class="f2">' + E(x.foot[0]) + '</div><div class="f3"><span>' + E(x.foot[1]) + '</span><span class="mono">' + E(x.foot[2] || '') + '</span></div></div>'; };
+    var ft = function (n, of) { return '<div class="gv-ft"><div class="f1"><span>' + E(x.disclaimer) + '</span><span>Page ' + n + ' of ' + (of || 2) + '</span></div><div class="f2">' + E(x.foot[0]) + '</div><div class="f3"><span>' + E(x.foot[1]) + '</span><span class="mono">' + E(x.foot[2] || '') + '</span></div></div>'; };
     var cell = function (r) { return '<div><span class="lb">' + E(r[0]) + '</span><span class="v">' + E(r[1]) + '</span></div>'; };
     var party = function (p) { return '<div><span class="h">' + E(p.title) + '</span>' + (p.name ? '<div class="gv-pn">' + E(p.name) + '</div>' : '') + '<div class="gv-kv">' + p.rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; };
     var kv = function (rows) { return rows.map(function (r) { return '<span>' + E(r[0]) + '</span><span class="r">' + E(r[1]) + '</span>'; }).join(''); };
@@ -644,15 +644,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (x.usd ? '<span class="lb" style="margin-top:12px">' + E(x.usd[0]) + '</span><div class="v" style="font-size:11px;line-height:16px">' + E(x.usd[1]) + '</div>' : '') + '</div>' +
         (x.inSum ? '' : '<div><div class="gv-tot">' + kv(x.totals) + '</div><div class="gv-gt">' + x.grand.map(function (g) { return '<span>' + E(g[0]) + '</span><span>' + E(g[1]) + '</span>'; }).join('') + '</div>' +
         (x.roe.length ? '<div class="gv-roe">' + x.roe.map(function (r) { return '<span>' + E(r[0]) + '</span><b>' + E(r[1]) + '</b>'; }).join('') + '</div>' : '') + '</div>') + '</div>' +
-      '<div class="gv-sp"></div>' + ft(1) + '</div>';
-    var p2 = '<div class="' + cls + '" role="document">' + lh(false) +
-      '<div class="gv-ttl s16"><h1 style="font-size:14px">' + E(x.title.toUpperCase()) + ' <span style="font-weight:400;color:#5D6673;font-size:11px;letter-spacing:0">&nbsp;' + E(x.meta[0][1]) + ' · ' + E(x.meta[1][1]) + ' · continued</span></h1></div>' +
+      '';
+    var p2h = '<div class="' + cls + '" role="document">' + lh(false) +
+      '<div class="gv-ttl s16"><h1 style="font-size:14px">' + E(x.title.toUpperCase()) + ' <span style="font-weight:400;color:#5D6673;font-size:11px;letter-spacing:0">&nbsp;' + E(x.meta[0][1]) + ' · ' + E(x.meta[1][1]) + ' · continued</span></h1></div>';
+    var p2 = '' +
       (x.banks.length ? '<div class="s24"><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span><div class="gv-two">' + x.banks.map(function (b) { return '<div><div class="gv-pn">' + E(b[0]) + '</div><div class="gv-kv">' + b[1].map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div>' : '') +
       '<div class="gv-two s24"><div>' + (x.cntrs.length ? '<span class="h">Container Nos. (' + x.cntrs.length + ' x 40HC)</span><div class="gv-cg" style="grid-template-columns:repeat(3,1fr)">' + x.cntrs.map(function (c) { return '<div><i>40HC</i><span>' + E(c) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' +
         '<div><span class="h">' + E(x.lbLate || 'Late Payment') + '</span><div>' + E(x.late) + '</div></div></div>' +
       '<div class="s24 gv-tc"><span class="h">Terms &amp; Conditions</span><ol>' + x.tc.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ol><div style="font-size:8px;color:#5D6673;margin-top:4px">Full terms: <a href="https://www.pilship.com" target="_blank" rel="noopener">PIL Conditions of Carriage · www.pilship.com</a></div></div>' +
-      '<div class="gv-sp"></div>' + ft(2) + '</div>';
-    return p1 + p2;
+      '';
+    // Review 04-Dec: one sheet when the invoice fits on one page (same page count as the PDF); otherwise page 2 continues
+    var one = false; try { one = drawInvoiceV2(m).length === 1; } catch (e) {}
+    var end = function (n, of) { return '<div class="gv-sp"></div>' + ft(n, of) + '</div>'; };
+    return one ? p1 + p2 + end(1, 1) : p1 + end(1, 2) + p2h + p2 + end(2, 2);
   }
 
   // PDF (vector, Helvetica) · same layout, flows onto extra pages when needed
@@ -757,7 +761,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (x.cntrs.length) { H6('Container Nos. (' + x.cntrs.length + ' x 40HC)', L, hw); var ccw = hw / per; x.cntrs.forEach(function (c, i) { var xx = L + (i % per) * ccw, yy = y + 26 + Math.floor(i / per) * 11; p.text(xx, yy, '40HC', { size: 7.1, color: MU }); p.text(xx + 22, yy, c, { size: 7.1 }); }); }
     if (!lateDone) { H6(x.lbLate || 'Late Payment', xs2[1], hw); ll.forEach(function (t, i) { p.text(xs2[1], y + 26 + i * 11, t, { size: 7.9 }); }); }
     if (x.cntrs.length || !lateDone) y += 26 + Math.max(lateDone ? 0 : ll.length, cr) * 11 + 6;
-    if (x.isIN && x.banks.length) { newPage(false); cont(); y += 4; drawBanks(); }
+    // Review 04-Dec: India bank details follow on page 1 when they fit (one page when the content fits)
+    if (x.isIN && x.banks.length) { y += 4; drawBanks(); }
     // T&C (two columns, small)
     var tcw = hw - 10, half = Math.ceil(x.tc.length / 2), colH = [0, 0], tcl = x.tc.map(function (t, i) { return wrap((i + 1) + '. ' + t, false, 6, tcw); });
     tcl.forEach(function (l, i) { colH[i < half ? 0 : 1] += l.length * 8 + 2.5; }); need(30 + Math.max(colH[0], colH[1]) - 6);
