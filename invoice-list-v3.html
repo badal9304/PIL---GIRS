@@ -546,6 +546,9 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
 .mn-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.mn-h h3{margin:0;font-size:14px;font-weight:600}.mn-h .mu{font-size:12px}
 .mn-lt td{white-space:nowrap}.mn-lt .mn-add td{background:var(--tint2);vertical-align:top}.mn-in{width:84px!important;height:32px;text-align:end}.mn-in-u{width:112px!important}
 .mn-lt select[aria-invalid=true]{border-color:var(--bad)}.mn-r{max-width:520px}
+html.embed,html.embed body{background:transparent!important}
+html.embed .groot{visibility:hidden;background:transparent!important}
+html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed .groot .amenu,html.embed .groot .icd-scrim,html.embed .groot .icd{visibility:visible}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1376,6 +1379,9 @@ class GirsPage extends DCLogic {
     // deep links from the global search: ?rv=<ready id> opens that B/L's review, ?open=<invoice no> opens the invoice
     let rvId = '', tab = 'inv';
     // ?type=MISC (from Voyage Invoicing > Misc. Invoicing) opens the list filtered to that invoice type
+    // ?embed=menu|view&no=<invoice> (from Voyage Invoicing > Misc. Invoicing): shows only this invoice's action menu or invoice view,
+    // over the calling screen, so every action works exactly as here; the caller is told when it closes
+    try { const P = new URLSearchParams(location.search), e = P.get('embed'); if (e) { this.__emb = { act: e, no: P.get('no') || '', r: +P.get('r') || 0, b: +P.get('b') || 0, t: +P.get('t') || 0 }; document.documentElement.classList.add('embed'); } } catch (e) {}
     let ft0 = []; try { const t = new URLSearchParams(location.search).get('type'); if (t) ft0 = [t]; } catch (e) {}
     try { const P = new URLSearchParams(location.search); rvId = P.get('rv') || ''; this.__open = P.get('open') || ''; if (P.get('tab') === 'ready') tab = 'ready'; } catch (e) {}
     const rvOk = rvId && IV_RDY.some((r) => r.id === rvId);
@@ -1400,7 +1406,26 @@ class GirsPage extends DCLogic {
         this.setState({ ordDraft: o }); setTimeout(() => { const n = document.querySelector('[data-colk="' + k + '"] input'); if (n) n.focus(); }, 30); });
     } catch (e) {}
   }
-  componentDidMount() { if (this.__open) { const i = this.invoices().find((x) => x.no === this.__open); if (i) setTimeout(() => ivView(i), 50); } }
+  componentDidMount() { if (this.__emb) this.embedStart();
+    if (this.__open) { const i = this.invoices().find((x) => x.no === this.__open); if (i) setTimeout(() => ivView(i), 50); } }
+  embedStart() {
+    const E = this.__emb, post = (m) => { try { window.parent.postMessage(Object.assign({ girsEmbed: true }, m), '*'); } catch (e) {} };
+    const i = this.invoices().find((x) => x.no === E.no);
+    if (!i) return post({ close: true });
+    setTimeout(() => {
+      if (E.act === 'view') ivView(i, this.__toastFn);
+      else {
+        const z = parseFloat(this.state.__z || 1) || 1, vh = window.innerHeight / z, top = E.b / z + 4, h = 580;
+        this.setState({ menu: { no: i.no, pos: { x: Math.max(8, E.r / z - 264), y: top + h > vh ? Math.max(8, E.t / z - h - 4) : top, up: false } } });
+      }
+      let idle = 0;
+      this.__embT = setInterval(() => {
+        const s = this.state, open = !!(s.menu || s.dlg || s.cnOpen || document.querySelector('.gd-scrim'));
+        idle = open ? 0 : idle + 1;
+        if (idle >= 2) { clearInterval(this.__embT); post({ close: true, toast: s.__toast || '' }); }
+      }, 200);
+    }, 40);
+  }
   put(mut, extra) { const d = JSON.parse(JSON.stringify(this.state.store)); mut(d); ivSave(d); if (typeof extra === 'function') extra = extra(); this.setState(Object.assign({ store: d }, extra || {})); if (extra && extra.__toast) this.fade(extra.__toast); }
   fade(t) { try { clearTimeout(this.__ft); this.__ft = setTimeout(() => { if (this.state.__toast === t) this.setState({ __toast: '' }); }, 5000); } catch (e) {} }
   ev(d, no, what) { d.ev = d.ev || {}; (d.ev[no] = d.ev[no] || []).push([ivStamp(), what, 'Daniel Tan']); }
@@ -1618,6 +1643,7 @@ class GirsPage extends DCLogic {
         it('Cancel invoice', () => self.dlg('cancel', i, { why: '' }), !cancelOk, st === 'Cancelled' ? 'Already cancelled' : (st === 'Accepted' ? 'E-invoice accepted · raise a credit note instead' : 'Paid or credited invoices are reversed by credit note'), { cls: 'd', sep: true })
       ].filter(Boolean);
     };
+    self.__itemsFor = itemsFor; self.__toastFn = toast;
     const PRIMARY = { 'Draft': 'View invoice details', 'Pending validation': 'View audit trail', 'Generated': 'e-Mail / Post', 'Sent': 'Download PDF / Interface file', 'Accepted': 'Download PDF / Interface file',
       'Paid': 'View receipt', 'Rejected': 'View audit trail', 'Credited': 'View credit note', 'Cancelled': 'View audit trail' };
     const primaryOf = (i) => itemsFor(i).find((m) => m.label === PRIMARY[i.status]) || itemsFor(i)[0];

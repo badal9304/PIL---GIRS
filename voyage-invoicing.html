@@ -651,6 +651,9 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .hm-dot.blk,.hm-stk .blk{background:repeating-linear-gradient(-45deg,var(--bar-blk) 0 3px,var(--bar-blk2) 3px 5px)}
 .hm-stk i:first-child{border-radius:4px 0 0 4px}.hm-stk i:last-child{border-radius:0 4px 4px 0}
 .theme{--bar-rdy:#9CC7E6}.theme[data-theme=dark]{--bar-rdy:#2F5F86}.hm-dot.inv,.hm-stk .inv{background:var(--ok)!important}.hm-dot.rdy,.hm-stk .rdy{background:var(--bar-rdy)!important}.hm-dot.blk,.hm-stk .blk{background:var(--bar-blk)!important}
+.dots{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.dots:hover{background:var(--hover);color:var(--ink)}
+.dots:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1107,14 +1110,15 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                 </div>
                 <div class="hm-tw">
                 <table class="lst hm-vtab">
-                  <thead><tr><th scope="col" class="c-no">Invoice No.</th><th scope="col">Invoice Status</th><th scope="col">Customer (Billing Party)</th><th scope="col">B/L No.</th><th scope="col">Vessel/Voyage</th><th scope="col">Charge Code</th><th scope="col" class="r">Invoice Amount</th><th scope="col">Currency</th><th scope="col">Due Date</th></tr></thead>
+                  <thead><tr><th scope="col" class="c-no">Invoice No.</th><th scope="col">Invoice Status</th><th scope="col">Customer (Billing Party)</th><th scope="col">B/L No.</th><th scope="col">Vessel/Voyage</th><th scope="col">Charge Code</th><th scope="col" class="r">Invoice Amount</th><th scope="col">Currency</th><th scope="col">Due Date</th><th scope="col" class="c-act">Action</th></tr></thead>
                   <tbody>
                     <sc-for list="{{misc.rows}}" as="m" hint-placeholder-count="8">
                       <tr>
-                        <td class="c-no"><a class="lnk mono" href="{{m.href}}">{{m.no}}</a></td>
+                        <td class="c-no"><button class="lnk mono" aria-haspopup="dialog" onClick="{{m.view}}">{{m.no}}</button></td>
                         <td><span class="chip" style="{{m.stS}}">{{m.st}}</span></td>
                         <td>{{m.party}}</td><td class="mono">{{m.bl}}</td><td>{{m.vvd}}</td><td class="mono">{{m.chg}}</td>
                         <td class="r mono">{{m.amt}}</td><td class="mono">{{m.cur}}</td><td>{{m.due}}</td>
+                        <td class="c-act"><button class="dots" aria-label="Actions for {{m.no}}" aria-haspopup="menu" onClick="{{m.menu}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button></td>
                       </tr>
                     </sc-for>
                   </tbody>
@@ -1305,6 +1309,23 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 // D&D Invoicing: containers given to customers; detention / demurrage to invoice.
 // Sample data is generated per location and date, so any date can be opened. "Today" is moved to the real current date by girs-dates.js.
 const HM_TODAY = '2026-11-20';
+// Misc. Invoicing row actions: opens the Invoice List's own action menu / invoice view (embed mode) over this screen,
+// so every action and pop-up is the same as in the Invoice List; the overlay closes itself when the user is done.
+function hmEmbed(comp, act, no, e) {
+  let q = 'embed=' + act + '&no=' + encodeURIComponent(no);
+  try { if (e && e.currentTarget) { const b = e.currentTarget.getBoundingClientRect(); q += '&r=' + Math.round(b.right) + '&b=' + Math.round(b.bottom) + '&t=' + Math.round(b.top); } } catch (x) {}
+  try {
+    const old = document.getElementById('hm-emb'); if (old) old.remove();
+    const f = document.createElement('iframe');
+    f.id = 'hm-emb'; f.title = act === 'view' ? 'Invoice ' + no : 'Actions for ' + no; f.src = 'invoice-list-v3.html?' + q;
+    f.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:400;background:transparent;color-scheme:normal';
+    f.setAttribute('allowtransparency', 'true');
+    const done = (m) => { if (!m.data || !m.data.girsEmbed || !m.data.close) return; window.removeEventListener('message', done); f.remove(); comp.setState({ miscRev: Date.now(), __toast: m.data.toast || comp.state.__toast }); };
+    window.addEventListener('message', done);
+    f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch (x) {} });
+    document.body.appendChild(f);
+  } catch (x) {}
+}
 const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 11], NSA: ['India', 'INNSA', 'IN', 7], LCH: ['Thailand', 'THLCH', 'TH', 5], PKG: ['Malaysia', 'MYPKG', 'MY', 6], JED: ['Saudi Arabia', 'SAJED', 'SA', 4], ZLO: ['Mexico', 'MXZLO', 'MX', 3] };
 const HM_CCY = { SG: 'SGD', NZ: 'NZD', MY: 'MYR', CN: 'CNY', IN: 'INR', TH: 'THB', SA: 'SAR', MX: 'MXN', AE: 'AED', ID: 'IDR', VN: 'VND', KR: 'KRW', JP: 'JPY', AU: 'AUD', HK: 'HKD', LK: 'LKR', BD: 'BDT' };
 const HM_PORTS = ['NZAKL', 'CNSHA', 'INNSA', 'MYPKG', 'THLCH', 'SAJED', 'AEJEA', 'IDJKT', 'VNSGN', 'KRPUS', 'JPTYO', 'AUSYD', 'HKHKG', 'LKCMB', 'BDCGP', 'CNNGB', 'SGSIN'];
@@ -2020,7 +2041,7 @@ class GirsPage extends DCLogic {
         return {
           fil: [['all', 'All', ALL.length]].concat(ST.map((k) => [k, k, ALL.filter((i) => i.st2 === k).length])).map(([k, l, n]) => ({ l, n: String(n), cur: s.miscF === k ? 'true' : 'false', pick: () => self.setState({ miscF: k, miscPg: 1 }) })),
           q: s.miscQ, onQ: (e) => self.setState({ miscQ: e.target.value, miscPg: 1 }),
-          rows: list.slice(off, off + ps).map((i) => ({ no: i.no, href: 'invoice-list-v3.html?type=MISC&q=' + encodeURIComponent(i.no), st: i.st2, stS: CHIP[i.st2] || CHIP.Draft, party: i.party, bl: i.bl, vvd: i.vvd,
+          rows: list.slice(off, off + ps).map((i) => ({ no: i.no, view: () => hmEmbed(self, 'view', i.no), menu: (e) => hmEmbed(self, 'menu', i.no, e), st: i.st2, stS: CHIP[i.st2] || CHIP.Draft, party: i.party, bl: i.bl, vvd: i.vvd,
             chg: i.lines.map((l) => l[0]).join(', '), amt: fmt(i.amt), cur: i.cur, due: i.due })),
           empty: !list.length,
           sum: [{ l: 'All', s: 'background:var(--neutral);color:var(--ink)', v: String(ALL.length), sub: byCur(ALL) }].concat(ST.map((k) => { const l = ALL.filter((i) => i.st2 === k); return { l: k, s: CHIP[k], v: String(l.length), sub: byCur(l) }; })),
