@@ -1203,7 +1203,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       <div class="hm-rib2">
         <sc-if value="{{ri.done}}" hint-placeholder-val="{{ false }}">
         <section class="ri ivw" aria-label="Invoice">
-          <div class="ivw-lh"><b>{{ri.iv.hq0}}</b><span>{{ri.iv.hq1}}</span><span>{{ri.iv.hq2}}</span></div>
           <div class="ivw-ttl"><h1>{{ri.iv.title}}</h1><sc-if value="{{ri.iv.orig}}" hint-placeholder-val="{{ false }}"><span class="chip t-neutral">ORIGINAL FOR RECIPIENT</span></sc-if></div>
           <div class="ivw-strip"><sc-for list="{{ri.iv.meta}}" as="x" hint-placeholder-count="3"><div><div class="k">{{x.k}}</div><div class="v">{{x.v}}</div></div></sc-for></div>
           <div class="ivw-two">
