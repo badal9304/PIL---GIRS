@@ -647,10 +647,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '';
     var p2h = '<div class="' + cls + '" role="document">' + lh(false) +
       '<div class="gv-ttl s16"><h1 style="font-size:14px">' + E(x.title.toUpperCase()) + ' <span style="font-weight:400;color:#5D6673;font-size:11px;letter-spacing:0">&nbsp;' + E(x.meta[0][1]) + ' · ' + E(x.meta[1][1]) + ' · continued</span></h1></div>';
-    var p2 = '' +
-      (x.banks.length ? '<div class="s24"><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span><div class="gv-two">' + x.banks.map(function (b) { return '<div><div class="gv-pn">' + E(b[0]) + '</div><div class="gv-kv">' + b[1].map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; }).join('') + '</div></div>' : '') +
-      '<div class="gv-two s24"><div>' + (x.cntrs.length ? '<span class="h">Container Nos. (' + x.cntrs.length + ' x 40HC)</span><div class="gv-cg" style="grid-template-columns:repeat(3,1fr)">' + x.cntrs.map(function (c) { return '<div><i>40HC</i><span>' + E(c) + '</span></div>'; }).join('') + '</div>' : '') + '</div>' +
-        '<div><span class="h">' + E(x.lbLate || 'Late Payment') + '</span><div>' + E(x.late) + '</div></div></div>' +
+    // Review 04-Dec: one bank account - Bank Details and Late Payment on the same row (PDF does the same); Container Nos. below
+    var bankBox = function (b) { return '<div><div class="gv-pn">' + E(b[0]) + '</div><div class="gv-kv">' + b[1].map(function (r) { return '<span>' + E(r[0]) + '</span><span>' + E(r[1]) + '</span>'; }).join('') + '</div></div>'; };
+    var lateBox = '<div><span class="h">' + E(x.lbLate || 'Late Payment') + '</span><div>' + E(x.late) + '</div></div>';
+    var cntrBox = x.cntrs.length ? '<span class="h">Container Nos. (' + x.cntrs.length + ' x 40HC)</span><div class="gv-cg" style="grid-template-columns:repeat(3,1fr)">' + x.cntrs.map(function (c) { return '<div><i>40HC</i><span>' + E(c) + '</span></div>'; }).join('') + '</div>' : '';
+    var p2 = '' + (x.banks.length === 1
+      ? '<div class="gv-two s24"><div><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span>' + bankBox(x.banks[0]).slice(5, -6) + '</div>' + lateBox + '</div>' +
+        (cntrBox ? '<div class="gv-two s24"><div>' + cntrBox + '</div><div></div></div>' : '')
+      : (x.banks.length ? '<div class="s24"><span class="h">' + E(x.lbBank || 'Bank Details for Remittance') + '</span><div class="gv-two">' + x.banks.map(bankBox).join('') + '</div></div>' : '') +
+        '<div class="gv-two s24"><div>' + cntrBox + '</div>' + lateBox + '</div>') +
       '<div class="s24 gv-tc"><span class="h">Terms &amp; Conditions</span><ol>' + x.tc.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ol><div style="font-size:8px;color:#5D6673;margin-top:4px">Full terms: <a href="https://www.pilship.com" target="_blank" rel="noopener">PIL Conditions of Carriage · www.pilship.com</a></div></div>' +
       '';
     // Review 04-Dec: one sheet when the invoice fits on one page (same page count as the PDF); otherwise page 2 continues
@@ -747,8 +752,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       y = by + 6; };
     // Review 02-Dec: India - bank details start on the next page; others - a little more space above bank details
     var per = 3, ll = wrap(x.late, false, 7.9, hw), cr = Math.ceil(x.cntrs.length / per), lateDone = false;
-    if (x.isIN) y += 18;  // India: a little more space after the GST Summary (review 02-Dec)
-    else if (x.banks.length === 1) {
+    if (x.banks.length === 1) {
+      if (x.isIN) y += 2;  // India: a little more space after the totals
       // Review 02-Dec: one bank account - Bank details and Late Payment share a row (two-column grid, same as the other blocks)
       y += 16; var b1 = x.banks[0]; need(34 + Math.max(b1[1].length * 12.5, ll.length * 11));
       H6(x.lbBank || 'Bank Details for Remittance', L, hw); H6(x.lbLate || 'Late Payment', xs2[1], hw);
@@ -761,8 +766,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (x.cntrs.length) { H6('Container Nos. (' + x.cntrs.length + ' x 40HC)', L, hw); var ccw = hw / per; x.cntrs.forEach(function (c, i) { var xx = L + (i % per) * ccw, yy = y + 26 + Math.floor(i / per) * 11; p.text(xx, yy, '40HC', { size: 7.1, color: MU }); p.text(xx + 22, yy, c, { size: 7.1 }); }); }
     if (!lateDone) { H6(x.lbLate || 'Late Payment', xs2[1], hw); ll.forEach(function (t, i) { p.text(xs2[1], y + 26 + i * 11, t, { size: 7.9 }); }); }
     if (x.cntrs.length || !lateDone) y += 26 + Math.max(lateDone ? 0 : ll.length, cr) * 11 + 6;
-    // Review 04-Dec: India bank details follow on page 1 when they fit (one page when the content fits)
-    if (x.isIN && x.banks.length) { y += 4; drawBanks(); }
+
     // T&C (two columns, small)
     var tcw = hw - 10, half = Math.ceil(x.tc.length / 2), colH = [0, 0], tcl = x.tc.map(function (t, i) { return wrap((i + 1) + '. ' + t, false, 6, tcw); });
     tcl.forEach(function (l, i) { colH[i < half ? 0 : 1] += l.length * 8 + 2.5; }); need(30 + Math.max(colH[0], colH[1]) - 6);
