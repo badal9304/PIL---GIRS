@@ -1203,7 +1203,7 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:focus-visible{color:#fff!importa
               <ul class="pk-l"><sc-for list="{{ct.rows}}" as="r" hint-placeholder-count="4"><li><i class="{{r.k}}"></i><span>{{r.l}}</span><b>{{r.n}}</b></li></sc-for></ul>
             </div>
             <p class="{{ct.alertC}}">{{ct.alert}}</p>
-            <div class="pk-f"><span>{{ct.foot}}</span><a class="lnk" href="voyage-invoicing.html?tab=dd">D&amp;D Billing</a></div>
+            <div class="pk-f"><span>{{ct.foot}}</span><a class="lnk" href="voyage-invoicing.html?tab=dd">D&amp;D Invoicing</a></div>
           </section>
 
           <section class="card pk-c" aria-labelledby="pk-ot">
@@ -1242,7 +1242,7 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:focus-visible{color:#fff!importa
 <script type="text/x-dc" id="logic">
 // Home — port / office invoicing workspace. Shipment data arrives from LMS.
 // Voyage Invoicing: export voyages (…E) loading at my port and import voyages (…I) discharging at my port, any date.
-// D&D Billing: containers given to customers; detention / demurrage to invoice.
+// D&D Invoicing: containers given to customers; detention / demurrage to invoice.
 // Sample data is generated per location and date, so any date can be opened. "Today" is fixed for the prototype.
 const HM_TODAY = '2026-11-20';
 const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 11], NSA: ['India', 'INNSA', 'IN', 7], LCH: ['Thailand', 'THLCH', 'TH', 5], PKG: ['Malaysia', 'MYPKG', 'MY', 6], JED: ['Saudi Arabia', 'SAJED', 'SA', 4], ZLO: ['Mexico', 'MXZLO', 'MX', 3] };

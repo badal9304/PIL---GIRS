@@ -900,7 +900,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       <main class="gmain" style="flex: 1 0 auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
         <div class="tabs hm-tabs" role="tablist" aria-label="Home">
           <button class="tabb" role="tab" id="hm-t1" aria-controls="hm-p1" aria-selected="{{tabs.voyA}}" onClick="{{tabs.toVoy}}">Voyage Invoicing<span class="count">{{tabs.voyN}}</span></button>
-          <button class="tabb" role="tab" id="hm-t2" aria-controls="hm-p2" aria-selected="{{tabs.ddA}}" onClick="{{tabs.toDd}}">D&amp;D Billing<span class="count">{{tabs.ddN}}</span></button>
+          <button class="tabb" role="tab" id="hm-t2" aria-controls="hm-p2" aria-selected="{{tabs.ddA}}" onClick="{{tabs.toDd}}">D&amp;D Invoicing<span class="count">{{tabs.ddN}}</span></button>
+          <button class="tabb" role="tab" id="hm-t3" aria-controls="hm-p3" aria-selected="{{tabs.miscA}}" onClick="{{tabs.toMisc}}">Misc. Invoicing<span class="count">{{tabs.miscN}}</span></button>
         </div>
         <sc-if value="{{done.show}}" hint-placeholder-val="{{ false }}">
           <div class="banner b-ok" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8 12l3 3 5-6"></path></svg><span>{{done.txt}}</span><a class="lnk" href="{{done.href}}">View in Invoice List</a><button class="btn btn-icon btn-sm x" aria-label="Dismiss" onClick="{{done.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
@@ -1093,6 +1094,47 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             </div>
           </div>
         </sc-if>
+        <sc-if value="{{tabs.misc}}" hint-placeholder-val="{{ false }}">
+          <div id="hm-p3" role="tabpanel" aria-labelledby="hm-t3" class="hm-panel">
+            <div class="hm-grid">
+              <section class="card hm-main" aria-labelledby="hm-mc">
+                <div class="hm-th">
+                  <h2 class="card-title" id="hm-mc">Misc. invoices</h2>
+                  <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Invoice no., B/L or customer" aria-label="Search misc. invoices" value="{{misc.q}}" onInput="{{misc.onQ}}" autocomplete="off" spellcheck="false"></div>
+                </div>
+                <div class="chips hm-fbar" role="group" aria-label="Invoice Status">
+                  <sc-for list="{{misc.fil}}" as="f" hint-placeholder-count="6"><button class="chipb" aria-pressed="{{f.cur}}" onClick="{{f.pick}}">{{f.l}}<span>{{f.n}}</span></button></sc-for>
+                </div>
+                <div class="hm-tw">
+                <table class="lst hm-vtab">
+                  <thead><tr><th scope="col" class="c-no">Invoice No.</th><th scope="col">Invoice Status</th><th scope="col">Customer (Billing Party)</th><th scope="col">B/L No.</th><th scope="col">Vessel/Voyage</th><th scope="col">Charge Code</th><th scope="col" class="r">Invoice Amount</th><th scope="col">Currency</th><th scope="col">Due Date</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{misc.rows}}" as="m" hint-placeholder-count="8">
+                      <tr>
+                        <td class="c-no"><a class="lnk mono" href="{{m.href}}">{{m.no}}</a></td>
+                        <td><span class="chip" style="{{m.stS}}">{{m.st}}</span></td>
+                        <td>{{m.party}}</td><td class="mono">{{m.bl}}</td><td>{{m.vvd}}</td><td class="mono">{{m.chg}}</td>
+                        <td class="r mono">{{m.amt}}</td><td class="mono">{{m.cur}}</td><td>{{m.due}}</td>
+                      </tr>
+                    </sc-for>
+                  </tbody>
+                </table>
+                <sc-if value="{{misc.empty}}" hint-placeholder-val="{{ false }}"><div class="empty">No misc. invoices match.</div></sc-if>
+                </div>
+                <div class="pager" role="navigation" aria-label="Pages"><span>{{misc.pg.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{misc.pg.size}}" onChange="{{misc.pg.onSize}}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{misc.pg.firstDis}}" onClick="{{misc.pg.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{misc.pg.prevDis}}" onClick="{{misc.pg.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{misc.pg.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{misc.pg.nextDis}}" onClick="{{misc.pg.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{misc.pg.lastDis}}" onClick="{{misc.pg.last}}">»</button></span></div>
+              </section>
+              <aside class="hm-rail" aria-label="Misc. invoicing summary">
+                <section class="card hm-gl" aria-labelledby="hm-mg">
+                  <div class="hm-rh"><h2 id="hm-mg">At a glance</h2><span>From Invoice List · Invoice Type = MISC</span></div>
+                  <ul class="hm-gll">
+                    <sc-for list="{{misc.sum}}" as="t" hint-placeholder-count="5"><li><span><span class="chip" style="{{t.s}}">{{t.l}}</span></span><b>{{t.v}}</b><small>{{t.sub}}</small></li></sc-for>
+                  </ul>
+                  <a class="btn btn-primary hm-full" href="invoice-list-v3.html?type=MISC" style="text-decoration: none">Open in Invoice List</a>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </sc-if>
       </main>
     </div>
   </div>
@@ -1260,7 +1302,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 // Home — port / office invoicing workspace. Shipment data arrives from LMS.
 // Voyage Invoicing: export voyages (…E) loading at my port and import voyages (…I) discharging at my port, any date.
-// D&D Billing: containers given to customers; detention / demurrage to invoice.
+// D&D Invoicing: containers given to customers; detention / demurrage to invoice.
 // Sample data is generated per location and date, so any date can be opened. "Today" is moved to the real current date by girs-dates.js.
 const HM_TODAY = '2026-11-20';
 const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 11], NSA: ['India', 'INNSA', 'IN', 7], LCH: ['Thailand', 'THLCH', 'TH', 5], PKG: ['Malaysia', 'MYPKG', 'MY', 6], JED: ['Saudi Arabia', 'SAJED', 'SA', 4], ZLO: ['Mexico', 'MXZLO', 'MX', 3] };
@@ -1413,14 +1455,14 @@ class GirsPage extends DCLogic {
       dir: 'all', stf: 'all', q: '', sort: 'urgency', sdir: 1, grp: true, pg: 1, psz: 25, sel: {},
       gen: saved.gen || {}, blGen: saved.blGen || {}, ri: null, decl: false, mail: null, mailPrev: false, riEd: saved.riEd || {}, riCu: null, riSug: null, fu: saved.fu || {}, roeReq: saved.roeReq || {}, roeSet: saved.roeSet || {}, ddGen: saved.ddGen || {}, ddAct: saved.ddAct || {},
       drw: '', drwF: '', drwQ: '', drwPg: 1, blSel: {}, confirm: null, rateFor: '', rateVal: '', done: null, alertOff: false,
-      ddF: 'all', ddQ: '', ddPg: 1
+      ddF: 'all', ddQ: '', ddPg: 1, miscF: 'all', miscQ: '', miscPg: 1
     };
-    // links from Home: ?d=<date> opens that day, &v=<voyage id> opens the voyage, ?tab=dd opens D&D Billing
+    // links from Home: ?d=<date> opens that day, &v=<voyage id> opens the voyage, ?tab=dd opens D&D Invoicing, ?tab=misc opens Misc. Invoicing
     try {
       const q = new URLSearchParams(location.search), d = q.get('d'), v = q.get('v'), t = q.get('tab');
       if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) Object.assign(this.state, { from: d, to: d, win: hmAdd(d, -6) });
       if (v) Object.assign(this.state, { drw: v, drwF: '', drwQ: '', drwPg: 1 });
-      if (t === 'dd') this.state.tab = 'dd';
+      if (t === 'dd' || t === 'misc') this.state.tab = t;
       if (q.get('view') === 'overdue') this.state.view = 'overdue';
       if (q.get('dir') === 'E' || q.get('dir') === 'I') this.state.dir = q.get('dir');
       // ?act=nod|roe|hold opens that follow-up email (or the rate entry once ROE was requested);
@@ -1926,7 +1968,7 @@ class GirsPage extends DCLogic {
     const voyOpenToday = tally(day(HM_TODAY), 'open') + tally(overdue, 'open');
     return {
       greet: 'Voyage Invoicing', ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago',
-      tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false',
+      tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false', misc: s.tab === 'misc', miscA: s.tab === 'misc' ? 'true' : 'false', miscN: String(((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC').length), toMisc: () => self.setState({ tab: 'misc' }),
         voyN: hmN(voyOpenToday) + ' open', ddN: (dReady.length + dBlk.length) + ' to bill', toVoy: () => self.setState({ tab: 'voy' }), toDd: () => self.setState({ tab: 'dd' }) },
       alert: !s.alertOff && s.tab === 'voy' && !Object.keys(s.roeSet).length && day(HM_TODAY).some((v) => v.roe), alertOff: () => self.setState({ alertOff: true }),
       done: s.done ? { show: true, txt: s.done.n + ' invoices generated for ' + s.done.nos + '.', href: 'invoice-list-v3.html' + (s.done.q ? '?q=' + s.done.q : ''), close: () => self.setState({ done: null }) } : { show: false },
@@ -1962,6 +2004,28 @@ class GirsPage extends DCLogic {
             if (m.reason === 'roe' && m.pair) rq[m.pair] = t;
             self.save(Object.assign(patch, { fu, roeReq: rq }));
           }
+        };
+      })(),
+      // Misc. Invoicing: summary of Invoice List rows with Invoice Type = MISC (shared data, girs-inv.js)
+      misc: (() => {
+        const ALL = ((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC');
+        const CHIP = { Unpaid: 'background:var(--warnbg);color:var(--warn)', Draft: 'background:var(--neutral);color:var(--muted2)', Paid: 'background:var(--okbg);color:var(--ok)', Receipted: 'background:var(--tint);color:var(--accent2)', Cancelled: 'background:var(--badbg);color:var(--bad)' };
+        const ST = ['Unpaid', 'Draft', 'Paid', 'Receipted', 'Cancelled'].filter((k) => ALL.some((i) => i.st2 === k));
+        const fmt = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const byCur = (l) => { const t = {}; l.forEach((i) => { t[i.cur] = (t[i.cur] || 0) + i.amt; }); return Object.keys(t).sort().map((c) => c + ' ' + fmt(t[c])).join(' · ') || '—'; };
+        const q = (s.miscQ || '').trim().toLowerCase();
+        const list = ALL.filter((i) => (s.miscF === 'all' || i.st2 === s.miscF) && (!q || [i.no, i.bl, i.party, i.cust, i.vvd].join(' ').toLowerCase().includes(q)))
+          .sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
+        const ps = s.psz, pgs = Math.max(1, Math.ceil(list.length / ps)), pn = Math.min(s.miscPg, pgs), off = (pn - 1) * ps, go = (v) => () => self.setState({ miscPg: v });
+        return {
+          fil: [['all', 'All', ALL.length]].concat(ST.map((k) => [k, k, ALL.filter((i) => i.st2 === k).length])).map(([k, l, n]) => ({ l, n: String(n), cur: s.miscF === k ? 'true' : 'false', pick: () => self.setState({ miscF: k, miscPg: 1 }) })),
+          q: s.miscQ, onQ: (e) => self.setState({ miscQ: e.target.value, miscPg: 1 }),
+          rows: list.slice(off, off + ps).map((i) => ({ no: i.no, href: 'invoice-list-v3.html?type=MISC&q=' + encodeURIComponent(i.no), st: i.st2, stS: CHIP[i.st2] || CHIP.Draft, party: i.party, bl: i.bl, vvd: i.vvd,
+            chg: i.lines.map((l) => l[0]).join(', '), amt: fmt(i.amt), cur: i.cur, due: i.due })),
+          empty: !list.length,
+          sum: [{ l: 'All', s: 'background:var(--neutral);color:var(--ink)', v: String(ALL.length), sub: byCur(ALL) }].concat(ST.map((k) => { const l = ALL.filter((i) => i.st2 === k); return { l: k, s: CHIP[k], v: String(l.length), sub: byCur(l) }; })),
+          pg: { text: list.length ? 'Showing ' + (off + 1) + '–' + Math.min(off + ps, list.length) + ' of ' + list.length + ' misc. invoices' : 'No misc. invoices', pos: pn + ' / ' + pgs,
+            firstDis: pn <= 1, prevDis: pn <= 1, nextDis: pn >= pgs, lastDis: pn >= pgs, first: go(1), prev: go(pn - 1), next: go(pn + 1), last: go(pgs), size: String(ps), onSize: (e) => self.setState({ psz: parseInt(e.target.value, 10), miscPg: 1 }) }
         };
       })(),
       dd: {
@@ -2060,6 +2124,7 @@ class Component extends GirsPage {
 <script src="runtime.js"></script>
 <script src="girs-search.js"></script>
 <script src="girs-ui.js"></script>
+<script src="girs-inv.js"></script>
 <script src="girs-i18n.js"></script>
 </body>
 </html>

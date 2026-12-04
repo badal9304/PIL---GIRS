@@ -1375,10 +1375,12 @@ class GirsPage extends DCLogic {
     try { const fq = localStorage.getItem('girs.find'); if (fq) { q = fq; localStorage.removeItem('girs.find'); } } catch (e) {}
     // deep links from the global search: ?rv=<ready id> opens that B/L's review, ?open=<invoice no> opens the invoice
     let rvId = '', tab = 'inv';
+    // ?type=MISC (from Voyage Invoicing > Misc. Invoicing) opens the list filtered to that invoice type
+    let ft0 = []; try { const t = new URLSearchParams(location.search).get('type'); if (t) ft0 = [t]; } catch (e) {}
     try { const P = new URLSearchParams(location.search); rvId = P.get('rv') || ''; this.__open = P.get('open') || ''; if (P.get('tab') === 'ready') tab = 'ready'; } catch (e) {}
     const rvOk = rvId && IV_RDY.some((r) => r.id === rvId);
     if (rvOk) tab = 'ready';
-    this.state = { tab, view: rvOk ? 'review' : 'list', rv: rvOk ? { ids: [rvId], i: 0 } : null, q, fd: null, fo: [], fpt: [], fs: [], fe: [], fg: [], fp: [], ft: [], fc: [], fopen: null, sel: {}, exp: {}, menu: null, dlg: null, f: {}, cols: ivColsLoad(), colOrder: ivOrdLoad(), colsOpen: false, colsDraft: null,
+    this.state = { tab, view: rvOk ? 'review' : 'list', rv: rvOk ? { ids: [rvId], i: 0 } : null, q, fd: null, fo: [], fpt: [], fs: [], fe: [], fg: [], fp: [], ft: ft0, fc: [], fopen: null, sel: {}, exp: {}, menu: null, dlg: null, f: {}, cols: ivColsLoad(), colOrder: ivOrdLoad(), colsOpen: false, colsDraft: null,
       period: '', rPort: '', rProc: '', rKpi: '', rsel: {}, rexp: {}, decl: false, store: ivLoad(), pg: {}, psz: {}, sort: 'new', dview: 'cards' };
     try { document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && this.state.cnOpen) this.setState({ cnOpen: '' }); }); } catch (e) {}
     try { document.addEventListener('click', (ev) => { const t = ev.target; if (t && t.matches && t.matches('input[type=date]') && t.showPicker) { try { t.showPicker(); } catch (x) {} } }); } catch (e) {}
