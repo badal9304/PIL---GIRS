@@ -508,8 +508,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var vm = String(inv.vvd || '').match(/Vessel (\d+) \/ (\w+)/), sail = minusDays(inv.date, 4 + h % 6);
     var vvd = vm ? (VESSEL[vm[1]] || 'KOTA LAYANG') + ' / ' + vm[2] : ph(inv.vvd, '—');
     var here = PORT[inv.port] || inv.port || '—', other = (OTHER_PORT[inv.port] || ['SHANGHAI'])[h % 4] || 'SHANGHAI';
-    var pc = function (n) { return n + ' (' + (PORT_CODE[n] || '—') + ')'; };
+    var pcx = {}, pc = function (n) { return n + ' (' + (pcx[n] || PORT_CODE[n] || '—') + ')'; };
     var pol = dir === 'I' ? other : here, pod = dir === 'I' ? here : other;
+    // a load / discharge port given on the document (e.g. from Voyage Invoicing) is used as is
+    var PN = { NZAKL: 'AUCKLAND', CNSHA: 'SHANGHAI', CNNGB: 'NINGBO', SAJED: 'JEDDAH', AEJEA: 'JEBEL ALI', IDJKT: 'JAKARTA', VNSGN: 'HO CHI MINH CITY', KRPUS: 'BUSAN', JPTYO: 'TOKYO', AUSYD: 'SYDNEY', HKHKG: 'HONG KONG', LKCMB: 'COLOMBO', BDCGP: 'CHATTOGRAM', KEMBA: 'MOMBASA', MXZLO: 'MANZANILLO' };
+    if (inv.pol) { pol = PORT[inv.pol] || PN[inv.pol] || inv.pol; pcx[pol] = inv.pol; }
+    if (inv.pod) { pod = PORT[inv.pod] || PN[inv.pod] || inv.pod; pcx[pod] = inv.pod; }
     var other2 = PARTY[h % PARTY.length], custName = ph(cust.name, '—');
     var pref = String(inv.cntr || 'PILU1000000').slice(0, 4), base = parseInt(String(inv.cntr || '').slice(4, 10), 10) || 100000 + h % 800000;
     var given = String(inv.cntr && inv.cntr !== '—' ? inv.cntr : '').split(/[,;\s]+/).filter(Boolean); maxQ = Math.max(maxQ, given.length);

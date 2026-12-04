@@ -1252,6 +1252,7 @@ function ivFile(name, text, type) {
 function ivMain(i) { const c = i.lines[0][2]; return i.lines.filter((l) => l[2] === c).reduce((a, l) => a + l[1], 0); }
 function ivRate(t) { if (!t || t === '—') return 0; if (/^ZR/.test(t)) return 0; const m = String(t).match(/-(\d+(?:\.\d+)?)$/); return m ? Number(m[1]) : 0; }
 function ivDocData(i) {
+  if (i.doc) return Object.assign({}, i.doc, { status: i.status, pay: i.st2 || i.pay }); // invoice from Voyage Invoicing: same document as shown there
   const c = IV_CUST[i.cust] || {};
   return { no: i.no, type: i.type, status: i.status, pay: i.st2 || i.pay, date: i.date, due: i.due, bkg: i.bkg, bl: i.bl, cntr: i.cntr, vvd: i.vvd, port: i.port, gov: i.gov, audit: i.lines[0][5],
     cust: { code: i.cust, name: c.name || i.party, tax: c.tax, addr: c.addr }, lines: i.lines.map((l) => ({ code: l[0], name: IV_CHG[l[0]] || l[0], amt: l[1], cur: l[2], roe: l[3], tax: l[4] })) };
@@ -1259,7 +1260,7 @@ function ivDocData(i) {
 function ivRcptData(i) {
   const per = {}, order = [];
   i.lines.forEach((l) => { if (!(l[2] in per)) { per[l[2]] = 0; order.push(l[2]); } per[l[2]] += l[1] + Math.round(l[1] * ivRate(l[4])) / 100; });
-  const c = IV_CUST[i.cust] || {};
+  const c = IV_CUST[i.cust] || (i.doc && i.doc.cust) || {};
   return { no: '[Receipt no.]', date: i.due, inv: i.no, bl: i.bl, port: i.port, cur: order[0], amt: per[order[0]],
     items: order.map((cur) => ({ inv: i.no, bl: i.bl, cur, amt: per[cur] })), cust: { code: i.cust, name: c.name || i.party, tax: c.tax, addr: c.addr } };
 }
@@ -1431,7 +1432,7 @@ class GirsPage extends DCLogic {
   ev(d, no, what) { d.ev = d.ev || {}; (d.ev[no] = d.ev[no] || []).push([ivStamp(), what, 'Daniel Tan']); }
   invoices() {
     const d = this.state.store;
-    const all = (d.gen || []).concat(IV_ALL);
+    const all = (d.gen || []).concat(d.vy || [], IV_ALL); // vy: invoices generated in Voyage Invoicing
     return all.map((i) => { const o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status }); o.pay = ivPay(o, (d.prf || {})[i.no]); o.st2 = ivSt2(o); o.einv = o.st2 === 'Cancelled' ? 'Cancelled' : o.st2 === 'Draft' ? 'Pending' : 'Active'; o.gfs = o.st2 === 'Unpaid' || o.st2 === 'Draft' ? 'Pending' : (ivHash(o.no + 'g') % 3 === 0 ? 'Posted' : 'Acknowledged'); o.ctry = ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' })[(IV_LOC[o.port] || [])[1]] || (IV_LOC[o.port] || [])[1] || String(o.port).slice(0, 2); return o; });
   }
   readyList() { const d = this.state.store; return IV_RDY.filter((r) => !(d.done || []).includes(r.id)).map((r) => ivRdyEff(r, (d.rdy || {})[r.id])); }

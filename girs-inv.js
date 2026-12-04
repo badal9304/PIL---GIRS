@@ -53,7 +53,7 @@ function ivSt2(i) {
   function all() {
     if (!BASE) BASE = IV_SEED.concat(ivGen(491));
     var d = {}; try { d = JSON.parse(localStorage.getItem('girs.inv.v3') || '{}') || {}; } catch (e) {}
-    return (d.gen || []).concat(BASE).map(function (i) {
+    return (d.gen || []).concat(d.vy || [], BASE).map(function (i) {
       var o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status });
       o.st2 = ivSt2(o); o.amt = ivMain(o); o.cur = o.lines[0][2];
       return o;
