@@ -475,7 +475,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
           <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
             <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
-          <a href="invoice-list-v2.html" class="nav-item" title="Invoice List">Invoice List
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
           </a>
           <a href="split-billing.html" class="nav-item" title="{{shell.l.nSplitBilling}}">{{shell.l.nSplitBilling}}
           </a>
@@ -1069,10 +1069,10 @@ class GirsPage extends DCLogic {
         const amt = tot(l, 'amt'), taxOf = (b) => ivs.filter((i) => i.bkg === b.bkg).reduce((t, i) => t + i.tax, 0), tax = l.reduce((t, b) => t + taxOf(b), 0);
         return { kpis: [['Bookings invoiced', l.length, 'n', '', 'up'], ['Invoice value (USD)', amt, 'm', '', 'up'], ['Tax (USD)', tax, 'm'], ['Avg per booking (USD)', amt / Math.max(1, l.length), 'm']],
           cols: [['Booking no.'], ['Voyage'], ['Customer'], ['B/Ls', 1], ['Invoice date'], ['Amount (USD)', 1], ['Tax (USD)', 1], ['Total (USD)', 1]],
-          rows: l.map((b) => { const t = taxOf(b); return { id: b.bkg, cells: [C(b.bkg, { mono: true }), C(b.voy, { mono: true }), C(b.cust), num(b.bls, 'n'), C(misDay(b.date), { v: +b.date }), num(b.amt), num(t), num(b.amt + t)], act: ['View invoices', go('invoice-list-v2.html?tab=invoices&q=' + b.bkg)] }; }).sort((a, b) => b.cells[4].v - a.cells[4].v),
+          rows: l.map((b) => { const t = taxOf(b); return { id: b.bkg, cells: [C(b.bkg, { mono: true }), C(b.voy, { mono: true }), C(b.cust), num(b.bls, 'n'), C(misDay(b.date), { v: +b.date }), num(b.amt), num(t), num(b.amt + t)], act: ['View invoices', go('invoice-list-v3.html?tab=invoices&q=' + b.bkg)] }; }).sort((a, b) => b.cells[4].v - a.cells[4].v),
           chart: { kind: 'cols', title: 'Invoice value by day (USD)', legend: [['Invoiced', MIS_COL.act]], fmt: 'm', data: Array.from({ length: X.days }, (_, i) => ({ l: String(i + 1), v: [l.filter((b) => b.date.getDate() === i + 1).reduce((t, b) => t + b.amt, 0)] })) },
           ins: [(() => { const c = {}; l.forEach((b) => c[b.cust] = (c[b.cust] || 0) + b.amt); const k = Object.keys(c).sort((a, b) => c[b] - c[a])[0]; return k ? ['Top customer: ' + k + ' (USD ' + misK(c[k]) + ')', ''] : ['No bookings invoiced', '']; })(),
-            [ivs.filter((i) => i.st === 'Unpaid').length + ' of ' + ivs.length + ' invoices are still unpaid', 'warn', 'Open Invoice List', go('invoice-list-v2.html?tab=invoices')]] }; },
+            [ivs.filter((i) => i.st === 'Unpaid').length + ' of ' + ivs.length + ' invoices are still unpaid', 'warn', 'Open Invoice List', go('invoice-list-v3.html?tab=invoices')]] }; },
       uninv: (X) => { const l = X.bkg.filter((b) => okL(b) && b.openBl > 0);
         const old = l.filter((b) => b.age > 7), byR = {}; l.forEach((b) => { byR[b.reason] = (byR[b.reason] || 0) + 1; });
         const top = Object.keys(byR).sort((a, b) => byR[b] - byR[a])[0];
@@ -1096,7 +1096,7 @@ class GirsPage extends DCLogic {
         const cty = [...new Set(l.map((b) => b.ctry))];
         return { kpis: [['Invoices', tot(l, 'n'), 'n'], ['Taxable value (USD)', tot(l, 'a'), 'm'], ['Tax (USD)', tot(l, 'tx'), 'm'], ['Zero-rated share', tot(l.filter((b) => !b.rate), 'a') / Math.max(1, tot(l, 'a')) * 100, 'p']],
           cols: [['Period'], ['Country'], ['Tax code'], ['Rate', 1], ['Invoices', 1], ['Taxable (USD)', 1], ['Tax (USD)', 1]],
-          rows: l.map((b) => ({ id: b.ctry + b.t, cells: [C(X.label), C(b.ctry), C(b.t, { mono: true }), C(b.rate + '%', { v: b.rate, num: true }), num(b.n, 'n'), num(b.a), num(b.tx)], act: ['View invoices', go('invoice-list-v2.html?tab=invoices&q=' + b.t)] })),
+          rows: l.map((b) => ({ id: b.ctry + b.t, cells: [C(X.label), C(b.ctry), C(b.t, { mono: true }), C(b.rate + '%', { v: b.rate, num: true }), num(b.n, 'n'), num(b.a), num(b.tx)], act: ['View invoices', go('invoice-list-v3.html?tab=invoices&q=' + b.t)] })),
           chart: { kind: 'bars', title: 'Taxable value by country (USD)', fmt: 'm', legend: [['Standard-rated', MIS_COL.act], ['Zero-rated (ZR-INTL)', MIS_COL.done]], data: cty.map((c) => ({ l: c, v: [tot(l.filter((b) => b.ctry === c && b.rate), 'a'), tot(l.filter((b) => b.ctry === c && !b.rate), 'a')] })) },
           ins: [['Tax for ' + X.label + ': USD ' + misK(tot(l, 'tx')) + ' across ' + new Set(l.map((b) => b.t)).size + ' tax codes', ''], ['Ready for the period tax return; export to Excel for the tax team', '', 'Export', 'exp']] }; },
       lmsdata: (X) => { const l = X.mm.filter(okL);
@@ -1214,9 +1214,9 @@ class GirsPage extends DCLogic {
     const ir = s.insp && R.rows.find((r) => r.id === s.insp);
     const LINK = {
       lmsgirs: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + r.cells[0].t], vslbl: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + encodeURIComponent(r.cells[0].t)],
-      inv: (r) => ['Open in Invoice List', 'invoice-list-v2.html?tab=invoices&q=' + r.cells[0].t], uninv: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + r.cells[1].t],
-      cn: (r) => ['Open in Credit Note List', 'credit-note-list.html?q=' + r.cells[0].t], tax: (r) => ['Open in Invoice List', 'invoice-list-v2.html?tab=invoices&q=' + r.cells[2].t],
-      lmsdata: (r) => ['Open in Invoice List', 'invoice-list-v2.html?tab=invoices&q=' + r.cells[0].t], gfs: (r) => ['Open in Invoice List', 'invoice-list-v2.html?tab=invoices&q=' + r.cells[0].t], ctry: () => null
+      inv: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], uninv: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + r.cells[1].t],
+      cn: (r) => ['Open in Credit Note List', 'credit-note-list.html?q=' + r.cells[0].t], tax: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[2].t],
+      lmsdata: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], gfs: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], ctry: () => null
     };
     let insp = { on: false };
     if (ir) {

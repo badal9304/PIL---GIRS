@@ -711,7 +711,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
             <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
-          <a href="invoice-list-v2.html" class="nav-item" title="Invoice List">Invoice List
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
           </a>
           <a href="split-billing.html" class="nav-item" title="{{shell.l.nSplitBilling}}">{{shell.l.nSplitBilling}}
           </a>
@@ -1817,7 +1817,7 @@ class GirsPage extends DCLogic {
         sel, allOn: allOn ? 'true' : 'false', allDis: !pageSel.length,
         allT: () => { const n2 = Object.assign({}, blSel); pageSel.forEach((i) => { if (allOn) delete n2[i]; else n2[i] = 1; }); self.setState({ blSel: n2 }); },
         canGen: dv.ready > 0, genL: 'Generate ' + hmN(dv.ready) + ' ready',
-        gen: () => self.setState({ confirm: { kind: 'voy', ids: [dv.id] } }), list: 'invoice-list-v2.html?q=' + dv.no,
+        gen: () => self.setState({ confirm: { kind: 'voy', ids: [dv.id] } }), list: 'invoice-list-v3.html?q=' + dv.no,
         close: () => self.setState({ drw: '', blSel: {} })
       };
     }
@@ -1925,7 +1925,7 @@ class GirsPage extends DCLogic {
         decl: s.decl, toggleDecl: () => self.setState({ decl: !s.decl }), genDis: !!errs.length || !s.decl || done, gen,
         hint: done ? 'This B/L is already invoiced.' : errs.length ? 'Resolve the errors to generate this invoice.' : !s.decl ? 'Confirm the declaration to generate.' : '',
         stLabel: HM_BLST[k][0], stC: 'chip t-' + HM_BLST[k][1],
-        list: 'invoice-list-v2.html?q=' + bl, close: () => self.setState({ ri: null, decl: false })
+        list: 'invoice-list-v3.html?q=' + bl, close: () => self.setState({ ri: null, decl: false })
       };
     }
 
@@ -1992,7 +1992,7 @@ class GirsPage extends DCLogic {
       tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false',
         voyN: hmN(voyOpenToday) + ' open', ddN: (dReady.length + dBlk.length) + ' to bill', toVoy: () => self.setState({ tab: 'voy' }), toDd: () => self.setState({ tab: 'dd' }) },
       alert: !s.alertOff && s.tab === 'voy' && !Object.keys(s.roeSet).length && day(HM_TODAY).some((v) => v.roe), alertOff: () => self.setState({ alertOff: true }),
-      done: s.done ? { show: true, txt: s.done.n + ' invoices generated for ' + s.done.nos + '.', href: 'invoice-list-v2.html' + (s.done.q ? '?q=' + s.done.q : ''), close: () => self.setState({ done: null }) } : { show: false },
+      done: s.done ? { show: true, txt: s.done.n + ' invoices generated for ' + s.done.nos + '.', href: 'invoice-list-v3.html' + (s.done.q ? '?q=' + s.done.q : ''), close: () => self.setState({ done: null }) } : { show: false },
       nav, ribbon,
       dirs: [['all', 'All'], ['E', 'Export'], ['I', 'Import']].map(([k, l]) => ({ l, cur: s.dir === k ? 'true' : 'false', pick: () => self.setState({ dir: k, pg: 1 }) })),
       stfs: [['all', 'All voyages'], ['ready', 'Ready to generate'], ['blocked', 'With blockers'], ['done', 'Complete'], ['notdue', 'Not due']].map(([k, l]) => ({ l, n: hmN(stCount(k)), cur: s.stf === k ? 'true' : 'false', pick: () => self.setState({ stf: k, pg: 1 }) })),

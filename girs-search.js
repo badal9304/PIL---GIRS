@@ -12,7 +12,7 @@
   var ALIAS = { 'tax-setup.html': 'gst vat tax code rate', 'exchange-rate-master.html': 'fx roe rate of exchange currency rate',
     'soa-aging.html': 'statement of account ageing aging overdue', 'receipting.html': 'receipt payment collection',
     'credit-note-list-v3.html': 'cn credit note refund', 'refund-requests.html': 'refund request rr credit note approval', 'credit-notes.html': 'cn credit note refund', 'enquiry.html': 'enquiry monitoring track',
-    'invoice-list-v2.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice', 'einvoice-exceptions.html': 'e-invoice einvoice irn',
+    'invoice-list-v3.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice', 'einvoice-exceptions.html': 'e-invoice einvoice irn',
     'dar-console.html': 'dar daily activity report', 'month-end.html': 'close period month end', 'reconciliation.html': 'reconcile bank gfs' };
   var ICON = {
     screen: '<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>', inv: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
@@ -68,15 +68,15 @@
     };
     (D.inv || []).forEach(function (i) {
       R.push({ g: 'inv', main: i[0], sub: [i[1], i[4], i[2], i[7], i[8]].filter(Boolean).join(' · '), hay: i.join(' '), tag: i[10],
-        href: 'invoice-list-v2.html?q=' + encodeURIComponent(i[0]) + '&open=' + encodeURIComponent(i[0]) });
+        href: 'invoice-list-v3.html?q=' + encodeURIComponent(i[0]) + '&open=' + encodeURIComponent(i[0]) });
     });
     (D.rdy || []).forEach(function (r) {
-      R.push({ g: 'rdy', main: r[1], sub: [r[3], r[5], r[2]].filter(Boolean).join(' · '), hay: r.slice(1).join(' '), tag: r[6], href: 'invoice-list-v2.html?rv=' + encodeURIComponent(r[0]) });
+      R.push({ g: 'rdy', main: r[1], sub: [r[3], r[5], r[2]].filter(Boolean).join(' · '), hay: r.slice(1).join(' '), tag: r[6], href: 'invoice-list-v3.html?rv=' + encodeURIComponent(r[0]) });
     });
     var inv = D.inv || [];
-    uniq('bkg', inv.map(function (i) { return [i[3], i[4]]; }).concat((D.rdy || []).map(function (r) { return [r[2], r[3]]; })), function (k) { return 'invoice-list-v2.html?q=' + encodeURIComponent(k); });
-    uniq('cntr', inv.map(function (i) { return [i[5], i[4]]; }), function (k) { return 'invoice-list-v2.html?q=' + encodeURIComponent(k); });
-    uniq('vvd', inv.map(function (i) { return [i[6], '']; }), function (k) { return 'invoice-list-v2.html?q=' + encodeURIComponent(k); });
+    uniq('bkg', inv.map(function (i) { return [i[3], i[4]]; }).concat((D.rdy || []).map(function (r) { return [r[2], r[3]]; })), function (k) { return 'invoice-list-v3.html?q=' + encodeURIComponent(k); });
+    uniq('cntr', inv.map(function (i) { return [i[5], i[4]]; }), function (k) { return 'invoice-list-v3.html?q=' + encodeURIComponent(k); });
+    uniq('vvd', inv.map(function (i) { return [i[6], '']; }), function (k) { return 'invoice-list-v3.html?q=' + encodeURIComponent(k); });
     (D.cust || []).forEach(function (c) { R.push({ g: 'cust', main: c[1], sub: c[0] + (c[2] ? ' · ' + c[2] : ''), hay: c.join(' '), href: 'customer-master.html?q=' + encodeURIComponent(c[0]) }); });
     (D.chg || []).forEach(function (c) { R.push({ g: 'chg', main: c[0], sub: c[1], hay: c.join(' '), href: 'charge-master-v2c.html?q=' + encodeURIComponent(c[0]) }); });
     (D.master || []).forEach(function (m) {
@@ -99,7 +99,7 @@
       var l = (by[g[0]] || []).sort(function (a, b) { return b[0] - a[0]; });
       if (!l.length) return;
       out.push({ head: g[1], n: l.length, best: l[0][0], items: l.slice(0, MAX[g[0]]).map(function (x) { return x[1]; }),
-        more: l.length > MAX[g[0]] && g[0] === 'inv' ? { main: 'Show all ' + l.length + ' ' + g[1].toLowerCase() + ' in Invoice List', href: 'invoice-list-v2.html?q=' + encodeURIComponent(query.trim()), g: 'enq', more: true } : null });
+        more: l.length > MAX[g[0]] && g[0] === 'inv' ? { main: 'Show all ' + l.length + ' ' + g[1].toLowerCase() + ' in Invoice List', href: 'invoice-list-v3.html?q=' + encodeURIComponent(query.trim()), g: 'enq', more: true } : null });
     });
     // a group with an exact hit moves to the top (e.g. typing a full invoice number)
     out.sort(function (a, b) { return (b.best >= 100) - (a.best >= 100); });

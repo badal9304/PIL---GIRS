@@ -606,7 +606,7 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
           <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
             <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
-          <a href="invoice-list-v2.html" class="nav-item nav-on" aria-current="page" title="Invoice List">Invoice List
+          <a href="invoice-list-v3.html" class="nav-item nav-on" aria-current="page" title="Invoice List">Invoice List
           </a>
           <a href="split-billing.html" class="nav-item" title="{{shell.l.nSplitBilling}}">{{shell.l.nSplitBilling}}
           </a>
@@ -854,7 +854,6 @@ input[type=date].dt-i,input[type=date].dt-i::-webkit-calendar-picker-indicator{c
             <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Rule-driven invoicing automation using LMS booking, B/L and container data</p>
           </div>
           <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
-          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="invoice-list-v2.html" title="Current">1</a><a class="lay" href="invoice-list-v3.html" aria-current="page" title="Partial credit">2</a></div></nav>
           <span class="chip" style="background: var(--warnbg); color: var(--warn); height: 32px; border-radius: 6px">Sample values</span>
           <div style="position: relative">
             <label for="gexp" class="sr">Export</label>
@@ -1281,7 +1280,7 @@ const IV_ALL = IV_SEED.concat(ivGen(491));
 const IV_CHECKS = ["Customer", "Billing Party", "Charges", "Currency/ROE", "Tax Configuration", "B/L Data"];
 const IV_LINK = { 'CreditNoteList.dc.html': 'credit-note-list-v2.html', 'SOADashboard.dc.html': 'soa-aging.html', 'Receipting.dc.html': 'receipting.html',
   'CashAppWorkbench.dc.html': 'cashapp-workbench.html', 'ManualInvoice.dc.html': 'manual-invoice.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
-  'InvoiceListB.dc.html': 'invoice-list-b.html', 'InvoiceListC.dc.html': 'invoice-list-c.html', 'InvoiceListD.dc.html': 'invoice-list-d.html', 'InvoiceList.dc.html': 'invoice-list-v2.html' };
+  'InvoiceListB.dc.html': 'invoice-list-b.html', 'InvoiceListC.dc.html': 'invoice-list-c.html', 'InvoiceListD.dc.html': 'invoice-list-d.html', 'InvoiceList.dc.html': 'invoice-list-v3.html' };
 const IV_TONE = { 'Draft': 'var(--muted)', 'Pending validation': 'var(--warn)', 'Generated': 'var(--accent2)', 'Sent': 'var(--accent2)', 'Accepted': 'var(--ok)', 'Paid': 'var(--ok)',
   'Rejected': 'var(--bad)', 'Credited': 'var(--ai)', 'Cancelled': 'var(--muted)' };
 const IV_PILL = { Ready: 'background:var(--okbg);color:var(--ok)', Warning: 'background:var(--warnbg);color:var(--warn)', Blocked: 'background:var(--badbg);color:var(--bad)' };
@@ -1296,7 +1295,7 @@ function ivGo(page, q) {
 function ivAct(i, page, act, label) {
   try {
     const cur = i.lines[0][2], usd = i.lines.reduce((a, l) => a + (l[2] === 'USD' ? l[1] : l[1] / ((IV_FX.USD || {})[l[2]] || 1)), 0);
-    let back = 'invoice-list-v2.html'; try { back = location.pathname.split('/').pop() || back; } catch (e) {}
+    let back = 'invoice-list-v3.html'; try { back = location.pathname.split('/').pop() || back; } catch (e) {}
     window.GirsCtx.put({ page, act, label, inv: i.no, bl: i.bl, bkg: i.bkg, cust: i.cust, party: i.party, cur, amt: ivMain(i), usd: Math.round(usd * 100) / 100,
       date: i.date, due: i.due, status: i.status, type: i.type, port: i.port, fromName: 'Invoice List', back });
   } catch (e) {}
