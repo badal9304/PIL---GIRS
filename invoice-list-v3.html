@@ -1204,8 +1204,8 @@ function ivGenReady(n) {
   return out;
 }
 const IV_RDY = IV_READY.concat(ivGenReady(52));
-const IV_COLS = [["st2", "Invoice Status"], ["einv", "e-Invoice"], ["gfs", "GFS Status"], ["pay", "Payment Status"], ["cnst", "Credit Note Status"], ["cnno", "Credit Note No."], ["party", "Customer (Billing Party)"], ["cust", "Customer Code"], ["type", "Invoice Type"], ["bkg", "Booking No."], ["bl", "B/L No."], ["cntr", "Container No."], ["vvd", "Vessel/Voyage"], ["chg", "Charge Code"], ["camt", "Charge Amount"], ["amt", "Invoice Amount"], ["cur", "Currency"], ["roe", "ROE"], ["tax", "Tax Code"], ["due", "Due Date"], ["gov", "Govt. Reference"], ["files", "PDF / Interface file"], ["audit", "Audit ID"]];
-const IV_COLS_DEF = ["st2", "einv", "gfs", "cnst", "cnno", "party", "type", "bl", "vvd", "amt", "cur", "due"];
+const IV_COLS = [["st2", "Invoice Status"], ["einv", "e-Invoice"], ["gfs", "GFS Status"], ["pay", "Payment Status"], ["cnst", "Credit Note Status"], ["cnno", "Credit Note No."], ["party", "Customer (Billing Party)"], ["cust", "Customer Code"], ["type", "Invoice Type"], ["pt", "Proforma / Tax"], ["bkg", "Booking No."], ["bl", "B/L No."], ["cntr", "Container No."], ["vvd", "Vessel/Voyage"], ["chg", "Charge Code"], ["camt", "Charge Amount"], ["amt", "Invoice Amount"], ["cur", "Currency"], ["roe", "ROE"], ["tax", "Tax Code"], ["due", "Due Date"], ["gov", "Govt. Reference"], ["files", "PDF / Interface file"], ["audit", "Audit ID"]];
+const IV_COLS_DEF = ["st2", "einv", "gfs", "cnst", "cnno", "party", "type", "pt", "bl", "vvd", "amt", "cur", "due"];
 function ivInDate(d, from, to) { if (!from && !to) return true; const t = Date.parse(d); if (isNaN(t)) return false; if (from && t < Date.parse(from + 'T00:00:00')) return false; if (to && t > Date.parse(to + 'T23:59:59')) return false; return true; }
 function ivDShort(v) { if (!v) return ''; const d = new Date(v + 'T00:00:00'); return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); }
 function ivDRange(f, t) { const D = (v) => new Date(v + 'T00:00:00'), m = (d) => d.toLocaleDateString('en-GB', { month: 'short' });
@@ -1215,9 +1215,9 @@ function ivDRange(f, t) { const D = (v) => new Date(v + 'T00:00:00'), m = (d) =>
 const IV_REGIONS = [['Asia Pacific', ['Australia', 'Bangladesh', 'Cambodia', 'China', 'Hong Kong', 'India', 'Indonesia', 'Malaysia', 'Myanmar', 'New Zealand', 'Pakistan', 'Papua New Guinea', 'Philippines', 'Singapore', 'South Korea', 'Sri Lanka', 'Taiwan', 'Thailand', 'Vietnam']],
   ['Middle East', ['Jordan', 'Saudi Arabia', 'UAE']], ['Africa', ['Benin', 'Cameroon', "Côte d'Ivoire", 'Djibouti', 'Egypt', 'Ghana', 'Kenya', 'Mozambique', 'Nigeria', 'Rwanda', 'South Africa', 'Sudan', 'Tanzania', 'Togo', 'Uganda']],
   ['Latin America', ['Argentina', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Guatemala', 'Mexico', 'Peru', 'Uruguay']]];
-function ivOrdLoad() { const all = IV_COLS.map((c) => c[0]); try { const v = JSON.parse(localStorage.getItem('girs.inv.colorder') || 'null'); if (Array.isArray(v)) { const o = v.filter((k) => all.includes(k)); return o.concat(all.filter((k) => !o.includes(k))); } } catch (e) {} return all; }
+function ivOrdLoad() { const all = IV_COLS.map((c) => c[0]); try { const v = JSON.parse(localStorage.getItem('girs.inv.colorder') || 'null'); if (Array.isArray(v)) { const o = v.filter((k) => all.includes(k)); if (!o.includes('pt')) { const at = o.indexOf('type'); o.splice(at >= 0 ? at + 1 : o.length, 0, 'pt'); } return o.concat(all.filter((k) => !o.includes(k))); } } catch (e) {} return all; }
 function ivMove(arr, k, to, after) { const a = arr.filter((x) => x !== k); let i = a.indexOf(to); if (i < 0) return arr; if (after) i += 1; a.splice(i, 0, k); return a; }
-function ivColsLoad() { try { const v = JSON.parse(localStorage.getItem('girs.inv.cols') || 'null'); if (Array.isArray(v)) { let o = v.filter((k) => IV_COLS.some((c) => c[0] === k)); if (!o.includes('cnno') && !localStorage.getItem('girs.inv.cols.cn2')) { o = IV_COLS.map((c) => c[0]).filter((k) => k === 'cnst' || k === 'cnno' || o.includes(k)); try { localStorage.setItem('girs.inv.cols.cn2', '1'); localStorage.setItem('girs.inv.cols', JSON.stringify(o)); } catch (e) {} } return o; } } catch (e) {} return IV_COLS_DEF.slice(); }
+function ivColsLoad() { try { const v = JSON.parse(localStorage.getItem('girs.inv.cols') || 'null'); if (Array.isArray(v)) { let o = v.filter((k) => IV_COLS.some((c) => c[0] === k)); if (!o.includes('pt') && !localStorage.getItem('girs.inv.cols.pt')) { const at = o.indexOf('type'); o.splice(at >= 0 ? at + 1 : o.length, 0, 'pt'); try { localStorage.setItem('girs.inv.cols.pt', '1'); localStorage.setItem('girs.inv.cols', JSON.stringify(o)); } catch (e) {} } if (!o.includes('cnno') && !localStorage.getItem('girs.inv.cols.cn2')) { o = IV_COLS.map((c) => c[0]).filter((k) => k === 'cnst' || k === 'cnno' || o.includes(k)); try { localStorage.setItem('girs.inv.cols.cn2', '1'); localStorage.setItem('girs.inv.cols', JSON.stringify(o)); } catch (e) {} } return o; } } catch (e) {} return IV_COLS_DEF.slice(); }
 // Credit note status per invoice: Credit Note List sample data + requests raised from the pop-up / Credit Notes screen, with approvals done in the list
 const IV_CN_SEED = [['SINOF2600341CR', 'SINOF2602298', 'Generated'], ['SINOD2600311CR', 'SINOD2602150', 'Generated'], ['PKGOF2600045CR', 'PKGOF2600917', 'Exception'], ['SINOF2600347CR', 'SINOF2602281', 'Exception'],
   ['NSAOF2600071CR', 'NSAOF2601044', 'Generated'], ['SINOF2600329CR', 'SINOF2602405', 'Generated'], ['SINOF2600324CR', 'SINOF2602401', 'Pending approval'], ['LCHOD2600012CR', 'LCHOD2600198', 'Rejected'], ['NSAOF2600078CR', 'NSAOF2601051', 'Draft']];
@@ -1299,7 +1299,7 @@ function ivMatch(h, q) {
 // Search text for v2: every value shown in the table (plus booking, container, customer code)
 function ivHay(i) {
   const amt = ivMain(i), cur = i.lines[0][2];
-  return [i.no, i.st2, i.einv, i.gfs, i.party, i.cust, i.type, i.bl, i.vvd, ivFmt(amt), String(amt), cur, i.due, i.bkg, i.cntr]
+  return [i.no, i.st2, i.einv, i.gfs, i.party, i.cust, i.type, i.pt, i.bl, i.vvd, ivFmt(amt), String(amt), cur, i.due, i.bkg, i.cntr]
     .concat(i.lines.map((l) => l[0] + ' ' + l[2])).join(' | ').toLowerCase();
 }
 function ivChip2(v) {
@@ -1336,7 +1336,8 @@ function ivDist(i) {
   const gov = i.gov !== '—' ? (/error|rejected/i.test(i.gov) ? 'Rejected · ' + i.gov : 'Accepted · ' + i.gov) : (['IN', 'MY'].includes(cc) ? (gen ? 'Not submitted yet' : 'Not generated yet') : 'Not required');
   return [['Email to customer-master contacts', sent ? 'Delivered' : (gen ? 'Not sent yet' : 'Not generated yet')]]
     .concat(IV_PLAT.map((p) => [p, sent && (p === 'PocketPIL / MELL / MSC' || ivHash(String(i.no) + p) % 2 === 0) ? 'Uploaded' : (gen || sent ? 'Not uploaded yet' : 'Not generated yet')]))
-    .concat([['Government tax portal', gov]]);
+    .concat([['Government tax portal', gov]])
+    .concat([['GFS', i.gfs || 'Pending']]); // review 04-Dec: same GFS Status as in the Invoice List
 }
 // Post = send the invoice to a 3rd party platform, GFS or the government portal
 function ivPostTo(i) {
@@ -1447,7 +1448,7 @@ class GirsPage extends DCLogic {
   invoices() {
     const d = this.state.store;
     const all = (d.gen || []).concat(d.vy || [], IV_ALL); // vy: invoices generated in Voyage Invoicing
-    return all.map((i) => { const o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status }); o.pay = ivPay(o, (d.prf || {})[i.no]); o.st2 = ivSt2(o); o.einv = o.st2 === 'Cancelled' ? 'Cancelled' : o.st2 === 'Draft' ? 'Pending' : 'Active'; o.gfs = o.st2 === 'Unpaid' || o.st2 === 'Draft' ? 'Pending' : (ivHash(o.no + 'g') % 3 === 0 ? 'Posted' : 'Acknowledged'); o.ctry = ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' })[(IV_LOC[o.port] || [])[1]] || (IV_LOC[o.port] || [])[1] || String(o.port).slice(0, 2); return o; });
+    return all.map((i) => { const o = Object.assign({}, i, { status: (d.st && d.st[i.no]) || i.status }); o.pay = ivPay(o, (d.prf || {})[i.no]); o.st2 = ivSt2(o); o.einv = o.st2 === 'Cancelled' ? 'Cancelled' : o.st2 === 'Draft' ? 'Pending' : 'Active'; o.gfs = o.st2 === 'Draft' ? 'Pending' : ({ 0: 'Pending', 1: 'Acknowledged' })[ivHash(o.no + 'g') % 12] || 'Posted'; /* review 04-Dec: GFS Status Posted, a few Pending / Acknowledged */ o.pt = ivIsPrf(o) ? 'Proforma' : 'Tax'; o.ctry = ({ SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand' })[(IV_LOC[o.port] || [])[1]] || (IV_LOC[o.port] || [])[1] || String(o.port).slice(0, 2); return o; });
   }
   readyList() { const d = this.state.store; return IV_RDY.filter((r) => !(d.done || []).includes(r.id)).map((r) => ivRdyEff(r, (d.rdy || {})[r.id])); }
   openMenu(no, e) {
@@ -1624,7 +1625,7 @@ class GirsPage extends DCLogic {
       const chip = (t, pill) => C({ isChip: true, t, pill }), txt = (t, cls, st) => C({ isTxt: true, t, cls: cls || '', st: st || '' }), dash = () => C({ isDash: true });
       const M = { st2: () => chip(r.st2, r.st2Pill), einv: () => chip(r.einv, r.einvPill), gfs: () => chip(r.gfs, r.gfsPill), pay: () => chip(r.pay, r.payPill),
         cnst: () => r.cnHas ? chip(r.cnSt, r.cnPill) : dash(), cnno: () => r.cnHasNo ? C({ isLink: true, t: r.cnNo, go: r.cnOpen }) : dash(),
-        party: () => txt(r.party), cust: () => txt(r.cust, 'mono'), type: () => txt(r.type), bkg: () => txt(r.bkg, 'mono'), bl: () => txt(r.bl, 'mono'), cntr: () => txt(r.cntr, 'mono'), vvd: () => txt(r.vvd), chg: () => txt(r.chg, 'mono'),
+        party: () => txt(r.party), cust: () => txt(r.cust, 'mono'), type: () => txt(r.type), pt: () => txt(r.pt), bkg: () => txt(r.bkg, 'mono'), bl: () => txt(r.bl, 'mono'), cntr: () => txt(r.cntr, 'mono'), vvd: () => txt(r.vvd), chg: () => txt(r.chg, 'mono'),
         camt: () => C({ isStack: true, amts: r.amts, cls: 'mono num' }), amt: () => txt(r.amtMain, 'mono num', 'font-weight:600'), cur: () => txt(r.curMain, 'mono'), roe: () => txt(r.roe, 'mono', r.roeSt), tax: () => txt(r.tax, 'mono'),
         due: () => txt(r.due, '', r.dueSt), gov: () => txt(r.gov, 'mono', r.govSt), files: () => r.noFile ? dash() : C({ isFiles: true, hasPdf: r.hasPdf, hasJson: r.hasJson, pdf: r.pdf, json: r.json, sep: r.hasPdf && r.hasJson }), audit: () => txt(r.audit, 'mono') };
       return Object.assign(r, { cells: shownCols.map((k) => M[k]()) });
@@ -1644,14 +1645,11 @@ class GirsPage extends DCLogic {
         it('View invoice', close(() => ivView(i, toast)), i.files === '—', 'The invoice is created after validation'),
         it('View invoice details', () => self.dlg('details', i)),
         it('View credit note', () => { if (CNM[i.no]) self.setState({ cnOpen: CNM[i.no].no, menu: null }); else self.dlg('cnv', i); }, !hasCn, 'No credit note for this invoice'),
-        it('View SOA', () => self.dlg('soa', i)),
         it('Download PDF / Interface file', close(() => ivDownload(i, toast)), i.files === '—', 'Files are created after validation'),
         it('e-Mail / Post', () => self.dlg('mail', i, { ch: 'email', to: (IV_CUST[i.cust] || {}).mail || '', msg: '' }), !live, 'Available once the invoice is generated', { sep: true }),
         it('Request credit note', () => self.dlg('cn', i, { full: true, amt: {}, sel: {}, reason: '', ref: '', file: '', remark: '' }), !cnOk || hasCn, st === 'Credited' ? 'Already credited' : hasCn ? 'A credit note already exists for this invoice' : 'Only for generated, sent, accepted or paid invoices'),
-        it('Request refund', () => self.dlg('refund', i, { amount: ivFmt(ivMain(i)), reason: '', note: '' }), !paid, 'Only for paid invoices'),
-        it('View payment', () => self.dlg('pay', i), !paid, 'No payment received yet'),
-        it('View receipt', close(() => ivReceipt(i, toast)), !paid, 'No receipt yet'),
-        it('Raise Manual Invoice', () => self.dlg('manual', i, { reason: i.status === 'Draft' && i.manual ? i.manual.reason : '', add: [] }), false, '', { sep: true }),
+        it('View Payment Details', () => self.dlg('pay', i), !paid, 'No payment received yet'),
+        it('Create Manual Invoice', () => self.dlg('manual', i, { reason: i.status === 'Draft' && i.manual ? i.manual.reason : '', add: [] }), false, '', { sep: true }),
         it('View audit trail', () => self.dlg('audit', i)),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
@@ -1660,7 +1658,7 @@ class GirsPage extends DCLogic {
     };
     self.__itemsFor = itemsFor; self.__toastFn = toast;
     const PRIMARY = { 'Draft': 'View invoice details', 'Pending validation': 'View audit trail', 'Generated': 'e-Mail / Post', 'Sent': 'Download PDF / Interface file', 'Accepted': 'Download PDF / Interface file',
-      'Paid': 'View receipt', 'Rejected': 'View audit trail', 'Credited': 'View credit note', 'Cancelled': 'View audit trail' };
+      'Paid': 'View Payment Details', 'Rejected': 'View audit trail', 'Credited': 'View credit note', 'Cancelled': 'View audit trail' };
     const primaryOf = (i) => itemsFor(i).find((m) => m.label === PRIMARY[i.status]) || itemsFor(i)[0];
     let menuItems = [], menuPos = '';
     if (s.menu && byNo[s.menu.no]) {
@@ -1962,7 +1960,7 @@ class GirsPage extends DCLogic {
         } else if (d.kind === 'manual') {
           // Review 03-Dec (SRS Invoice CTA: Raise Manual Invoice): raise a manual invoice for the charge lines received from LMS
           const isDraft = di.status === 'Draft' && !!di.manual; // review 03-Dec: a saved draft re-opens as a draft
-          dlgTitle = 'Raise Manual Invoice'; dlgSub = isDraft ? di.no + ' · ' + di.party + ' · raised from ' + di.manual.from : 'From ' + di.no + ' · ' + di.party + ' · charge lines as received from LMS'; dlgCls = 'full';
+          dlgTitle = 'Create Manual Invoice'; dlgSub = isDraft ? di.no + ' · ' + di.party + ' · raised from ' + di.manual.from : 'From ' + di.no + ' · ' + di.party + ' · charge lines as received from LMS'; dlgCls = 'full';
           man.isDraft = isDraft; man.draftNote = isDraft ? 'Draft saved on ' + di.manual.saved + ' by ' + di.manual.by + '. Review the charges, then generate the invoice.' : '';
           const pre = di.no.slice(0, 3), CC = { SIN: ['Singapore', 'Singapore · SIN'], NSA: ['India', 'India · NSA'], PKG: ['Malaysia', 'Malaysia · PKG'], LCH: ['Thailand', 'Thailand · LCH'] }[pre] || ['—', '—'];
           const TYP = { Freight: 'Freight', 'DET / DEM': 'D&D', MISC: 'Misc.', Proforma: 'Freight' }[di.type] || di.type;
