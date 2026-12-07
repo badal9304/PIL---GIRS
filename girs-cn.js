@@ -1,5 +1,5 @@
 /* Shared credit note data for pages that show credit notes outside the Credit Note List
-   (same sample data and merge rules as credit-note-list.html). */
+   (same sample data and merge rules as credit-note-list-v3.html). */
 (function () {
   const ME = 'Daniel Tan';
   function all() {

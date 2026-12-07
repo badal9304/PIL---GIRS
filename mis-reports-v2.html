@@ -1086,9 +1086,9 @@ class GirsPage extends DCLogic {
         const byR = {}; l.forEach((c) => { byR[c.reason] = byR[c.reason] || [0, 0]; byR[c.reason][c.src === 'Auto' ? 0 : 1]++; });
         return { kpis: [['Credit notes', l.length, 'n'], ['USD value (incl. tax)', l.reduce((t, c) => t + cnUsd(c, 1), 0), 'm', '', 'down'], ['Pending approval', l.filter((c) => c.status === 'Pending approval').length, 'n', 'warn', 'down'], ['Needs action', l.filter((c) => c.status === 'Exception').length, 'n', 'bad', 'down']], flat: true,
           cols: [['Credit note no.'], ['Original invoice'], ['Billing party'], ['Source'], ['Reason'], ['Total (incl. tax)', 1], ['Date'], ['Status']],
-          rows: l.map((c) => ({ id: c.no, cells: [C(c.no, { mono: true }), C(c.orig, { mono: true }), C(c.party), C(c.src === 'Auto' ? 'Automatic' : 'Manual'), C(c.reason), C(cnTxt(c), { v: cnUsd(c, 1), num: true }), C(c.date || '—'), chip((STL[c.status] || [c.status])[0], (STL[c.status] || [0, ''])[1])], act: ['View credit note', go('credit-note-list.html?q=' + c.no)] })),
+          rows: l.map((c) => ({ id: c.no, cells: [C(c.no, { mono: true }), C(c.orig, { mono: true }), C(c.party), C(c.src === 'Auto' ? 'Automatic' : 'Manual'), C(c.reason), C(cnTxt(c), { v: cnUsd(c, 1), num: true }), C(c.date || '—'), chip((STL[c.status] || [c.status])[0], (STL[c.status] || [0, ''])[1])], act: ['View credit note', go('credit-note-list-v3.html?q=' + c.no)] })),
           chart: { kind: 'bars', title: 'Credit notes by reason', legend: [['Automatic', MIS_COL.done], ['Manual', MIS_COL.act]], data: Object.keys(byR).map((k) => ({ l: k, v: byR[k], tip: (byR[k][0] + byR[k][1]) + ' credit notes' })) },
-          ins: [[l.filter((c) => c.status === 'Exception').length + ' automatic credit notes stopped and need action', 'bad', 'Open Credit Note List', go('credit-note-list.html')], [Math.round(l.filter((c) => c.src === 'Auto').length / Math.max(1, l.length) * 100) + '% of credit notes were raised automatically (FCA / DAR)', '']] }; },
+          ins: [[l.filter((c) => c.status === 'Exception').length + ' automatic credit notes stopped and need action', 'bad', 'Open Credit Note List', go('credit-note-list-v3.html')], [Math.round(l.filter((c) => c.src === 'Auto').length / Math.max(1, l.length) * 100) + '% of credit notes were raised automatically (FCA / DAR)', '']] }; },
       tax: (X) => { const by = {}; X.inv.filter(okL).forEach((x) => { const k = x.ctry + '|' + x.tcode; const b = by[k] || (by[k] = { ctry: x.ctry, t: x.tcode, rate: x.rate, n: 0, a: 0, tx: 0 }); b.n++; b.a += x.amt; b.tx += x.tax; });
         const l = Object.values(by).sort((a, b) => a.ctry.localeCompare(b.ctry) || b.rate - a.rate);
         const cty = [...new Set(l.map((b) => b.ctry))];
@@ -1219,7 +1219,7 @@ class GirsPage extends DCLogic {
     const LINK = {
       lmsgirs: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + r.cells[0].t], vslbl: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + encodeURIComponent(r.cells[0].t)],
       inv: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], uninv: (r) => ['Open in Voyage Invoicing', 'voyage-invoicing.html?q=' + r.cells[1].t],
-      cn: (r) => ['Open in Credit Note List', 'credit-note-list.html?q=' + r.cells[0].t], tax: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[2].t],
+      cn: (r) => ['Open in Credit Note List', 'credit-note-list-v3.html?q=' + r.cells[0].t], tax: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[2].t],
       lmsdata: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], gfs: (r) => ['Open in Invoice List', 'invoice-list-v3.html?tab=invoices&q=' + r.cells[0].t], ctry: () => null
     };
     let insp = { on: false };

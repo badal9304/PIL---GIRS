@@ -1168,7 +1168,7 @@ function ivCnMap(storeCn, all) {
   return m;
 }
 const IV_CHECKS = ["Customer", "Billing Party", "Charges", "Currency/ROE", "Tax Configuration", "B/L Data"];
-const IV_LINK = { 'CreditNoteList.dc.html': 'credit-note-list-v2.html',
+const IV_LINK = { 'CreditNoteList.dc.html': 'credit-note-list-v3.html',
   'ManualInvoice.dc.html': 'manual-invoice.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
   'InvoiceListB.dc.html': 'invoice-list-b.html', 'InvoiceListC.dc.html': 'invoice-list-c.html', 'InvoiceListD.dc.html': 'invoice-list-d.html', 'InvoiceList.dc.html': 'invoice-list-v3.html' };
 const IV_TONE = { 'Draft': 'var(--muted)', 'Pending validation': 'var(--warn)', 'Generated': 'var(--accent2)', 'Sent': 'var(--accent2)', 'Accepted': 'var(--ok)', 'Paid': 'var(--ok)',
@@ -1764,7 +1764,7 @@ class GirsPage extends DCLogic {
         hasAppr: cr.src !== 'Auto' && (cr.appr || []).length > 0,
         appr: (cr.appr || []).map((a) => ({ lvl: a[0], who: a[1], st: a[2], pill: AP[a[2]] || 'background:var(--neutral);color:var(--muted)', when: a[3] || '', note: a[4] || '', hasNote: !!a[4] })),
         hasRemark: !!cr.remark, remark: cr.remark || '',
-        href: 'credit-note-list-v2.html?q=' + cr.no,
+        href: 'credit-note-list-v3.html?q=' + cr.no,
         pdfDis: ['Generated', 'Pending approval', 'Draft'].includes(cr.status) ? '' : 'true', pdfTip: cr.status === 'Generated' ? 'Credit note document' : 'Preview · final once generated',
         viewPdf: () => { try { window.GirsDocs.credit(cr, {}); } catch (e) {} }, dlPdf: () => { try { window.GirsDocs.creditPdf(cr); self.setState({ __toast: 'Credit-note-' + cr.no + '.pdf downloaded' }); } catch (e) {} },
         close: () => self.setState({ cnOpen: '' }) };

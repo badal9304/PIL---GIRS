@@ -815,7 +815,7 @@ class GirsPage extends DCLogic {
         const reqBy = {}; v.lines.forEach((L0, n) => { reqBy[L0[2]] = (reqBy[L0[2]] || 0) + rq(n); });
         const tt = (full ? tots : ptots).map((t) => Object.assign({}, t, { req: reqBy[t.cur] ? m(reqBy[t.cur]) : '—' }));
         const curG = (full ? tots : ptots).map((t) => t.cur + ' ' + t.gross).join(' + ') || '—';
-        return { ro, lines, tots: tt, noTots: !tt.length, listHref: 'credit-note-list-v2.html?q=' + encodeURIComponent(s.rv),
+        return { ro, lines, tots: tt, noTots: !tt.length, listHref: 'credit-note-list-v3.html?q=' + encodeURIComponent(s.rv),
           level: pend >= 0 ? 'Waiting at ' + ap0[pend][0] : (RV ? (RV.status === 'Generated' ? 'All levels approved' : RV.status === 'Rejected' ? 'Stopped at rejection' : RV.status) : ''),
           head: [['Original invoice', v.no, ''], ['Billing party', v.party, ''], ['Raised by', RV ? RV.by + ' · ' + (RV.date || '') : '—', ''], ['Invoice total (incl. tax)', grossTxt, ''], ['Requested credit (incl. tax)', gross(req.lines), ''], [changes.length ? 'Credit after your changes' : 'Credit to approve', curG, 'hi']].map(([l, x, c]) => ({ l, v: x, cls: c })) };
       })(),
