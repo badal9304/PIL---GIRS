@@ -3,6 +3,9 @@
    Base pieces (button, field, select, checkbox, card, table, tabs, pager, banner, dialog) live in each
    screen's shared stylesheet; this file adds the merged ones. */
 
+nav[aria-label="Screens"] .nav-grp.nav-grp-on,nav[aria-label="Screens"] .nav-grp.nav-grp-on:hover{background:var(--tint);color:var(--accent)}
+.nav-grp.nav-grp-on .ng-ic,.nav-grp.nav-grp-on .ng-ch{color:var(--accent)}
+
 /* Base components (same rules as the Invoice List, the reference screen) */
 .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;box-sizing:border-box}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
