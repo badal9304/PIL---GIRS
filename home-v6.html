@@ -1250,7 +1250,8 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:focus-visible{color:#fff!importa
 // D&D Invoicing: containers given to customers; detention / demurrage to invoice.
 // Sample data is generated per location and date, so any date can be opened. "Today" is fixed for the prototype.
 const HM_TODAY = '2026-11-20';
-const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 11], NSA: ['India', 'INNSA', 'IN', 7], LCH: ['Thailand', 'THLCH', 'TH', 5], PKG: ['Malaysia', 'MYPKG', 'MY', 6], JED: ['Saudi Arabia', 'SAJED', 'SA', 4], ZLO: ['Mexico', 'MXZLO', 'MX', 3] };
+// last figure: PIL voyages per weekday at the port (review 07-Dec: sized to PIL's ~1.79M invoices a year, 2025)
+const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 4], NSA: ['India', 'INNSA', 'IN', 2], LCH: ['Thailand', 'THLCH', 'TH', 2], PKG: ['Malaysia', 'MYPKG', 'MY', 3], JED: ['Saudi Arabia', 'SAJED', 'SA', 1], ZLO: ['Mexico', 'MXZLO', 'MX', 1] };
 const HM_CCY = { SG: 'SGD', NZ: 'NZD', MY: 'MYR', CN: 'CNY', IN: 'INR', TH: 'THB', SA: 'SAR', MX: 'MXN', AE: 'AED', ID: 'IDR', VN: 'VND', KR: 'KRW', JP: 'JPY', AU: 'AUD', HK: 'HKD', LK: 'LKR', BD: 'BDT' };
 const HM_PORTS = ['NZAKL', 'CNSHA', 'INNSA', 'MYPKG', 'THLCH', 'SAJED', 'AEJEA', 'IDJKT', 'VNSGN', 'KRPUS', 'JPTYO', 'AUSYD', 'HKHKG', 'LKCMB', 'BDCGP', 'CNNGB', 'SGSIN'];
 const HM_VSL = [['CMA CGM LEKKI', 'LK', 'NZS'], ['KOTA LEMBAH', 'KL', 'NZS'], ['NORFOLK', 'NF', 'NZS'], ['KOTA PEMIMPIN', 'KP', 'IAX'], ['KOTA SEJATI', 'KS', 'CNS'], ['KOTA MAKMUR', 'KM', 'RGX'], ['KOTA GEMILANG', 'KG', 'RSS'], ['KOTA HAKIM', 'KH', 'IAX'], ['KOTA CAHAYA', 'KC', 'MCS'], ['CMA CGM KAURI', 'KR', 'NZS'], ['KOTA PERDANA', 'PD', 'KCX'], ['KOTA RAKYAT', 'RK', 'CNS'], ['KOTA SATRIA', 'ST', 'RGX'], ['KOTA LAYANG', 'LY', 'IDS'], ['KOTA NASRAT', 'NS', 'RSS'], ['KOTA JUBAH', 'JB', 'KCX']];
@@ -1264,7 +1265,7 @@ const HM_UOM = ['CNTR', 'BL', 'TEU', 'Day'];
 const HM_CITY = { SG: 'Singapore 609', IN: 'Navi Mumbai 400 7', MY: 'Port Klang 420', TH: 'Chonburi 20', SA: 'Jeddah 21', MX: 'Manzanillo 28' };
 const HM_STREET = ['Pioneer Road', 'Jurong Port Road', 'Tuas South Avenue 1', 'Harbour Front Walk', 'Logistics Park Drive', 'Industrial Estate Road', 'Free Zone Boulevard', 'Container Terminal Way'];
 // customer directory per country (code, name, address)
-const hmDir = (cc) => HM_CUST.map((n, j) => { const r = hmRnd(cc + n); r(); return { code: cc + '-' + (100000 + Math.floor(r() * 899999)), name: n + ' (' + cc + ')', addr: (10 + Math.floor(r() * 90)) + ' ' + HM_STREET[j % HM_STREET.length] + ', ' + (HM_CITY[cc] || '') + String(10 + Math.floor(r() * 89)) }; });
+const hmDir = (cc) => HM_CUST.map((n, j) => { const r = hmRnd(cc + n); r(); return { code: cc + (100000 + Math.floor(r() * 899999)), name: n + ' (' + cc + ')', addr: (10 + Math.floor(r() * 90)) + ' ' + HM_STREET[j % HM_STREET.length] + ', ' + (HM_CITY[cc] || '') + String(10 + Math.floor(r() * 89)) }; });
 const HM_FIX = { SGSIN: [['0LK5SS', 'E', 'NZAKL', 1000, 1850, [0, 935, 25, 40, 0]], ['1KP8RR', 'I', 'INNSA', 520, 620, [310, 154, 30, 20, 6]]] };
 
 const hmN = (n) => Math.round(n).toLocaleString('en-US');
@@ -1278,6 +1279,10 @@ const hmDiff = (a, b) => Math.round((hmD(b) - hmD(a)) / 864e5);
 const hmFmt = (iso, o) => hmD(iso).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
 const hmRnd = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
 const hmTime = () => { try { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+// VVD as on the LMS invoices: vessel code / voyage / direction, e.g. "KSJI / 0531 / E" (review 07-Dec)
+const hmVvd = (vsl, key) => (window.GirsFmt ? GirsFmt.vesselCode(vsl[0]) : vsl[1]) + ' / ' + String(100 + Math.floor(hmRnd(key)() * 900)).padStart(4, '0') + ' / ' + 'EWNS'[Math.floor(hmRnd(key + '#d')() * 4)];
+// B/L number: load port + 9 digits, e.g. "SIN612345678"
+const hmBlNo = (v, i) => window.GirsFmt ? GirsFmt.bl(v.dir === 'E' ? v.here : v.other, v.id, i * 3) : v.here.slice(2) + String(600000000 + i);
 const HM_CACHE = {};
 // Voyages that load (E) or discharge (I) at a port on a date.
 const hmDay = (port, date) => {
@@ -1312,19 +1317,20 @@ const hmDay = (port, date) => {
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;
     const ccy = HM_CCY[here.slice(0, 2)] || 'USD';
     const ent = r() < 0.86 ? 'PIL' : r() < 0.7 ? 'MELL' : 'MSC';
-    list.push({ id: base + dir + '@' + date, no: base + dir, dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : forceEnt || ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
+    list.push({ id: base + dir + '@' + date, no: hmVvd(vsl, base + dir + date), dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : forceEnt || ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
   };
   if (date === HM_TODAY && HM_FIX[port]) HM_FIX[port].forEach(([b, dir, other, bls, avg, f]) => make(b, dir, other, bls, avg, f, HM_VSL.find((v) => v[1] === b.slice(1, 3)) || HM_VSL[0]));
   const gen = (cnt, rr, forceEnt) => {
     for (let i = 0; i < cnt; i++) {
-      const v = HM_VSL[Math.floor(rr() * HM_VSL.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rr() * (HM_PORTS.length - 1))];
+      const free = HM_VSL.filter((x) => !list.some((l) => l.vessel === x[0])), pool = free.length ? free : HM_VSL; // a vessel calls a port once a day
+      const v = pool[Math.floor(rr() * pool.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rr() * (HM_PORTS.length - 1))];
       const base = String(Math.floor(rr() * 9)) + v[1] + String(1 + Math.floor(rr() * 8)) + String.fromCharCode(65 + Math.floor(rr() * 26)) + String.fromCharCode(65 + Math.floor(rr() * 26));
-      make(base, rr() < 0.5 ? 'E' : 'I', other, 120 + Math.round(rr() * 980), 500 + Math.round(rr() * 1600), null, v, forceEnt);
+      make(base, rr() < 0.5 ? 'E' : 'I', other, (rr() < 0.06 ? 500 + Math.round(rr() * 400) : 40 + Math.round(Math.pow(rr(), 1.6) * 280)), 500 + Math.round(rr() * 1600), null, v, forceEnt);
     }
   };
   gen(n, rnd);
   // every entity (PIL, MELL, MSC) has its own voyages on every day
-  [['MELL', 0.6], ['MSC', 0.5]].forEach(([e, k]) => gen(Math.max(2, Math.round(n * k)), hmRnd(key + e), e));
+  [['MELL', 0.35], ['MSC', 0.25]].forEach(([e, k]) => gen(Math.max(1, Math.round(n * k)), hmRnd(key + e), e));
   HM_CACHE[key] = list;
   return list;
 };
@@ -1344,8 +1350,8 @@ const hmDD = (cc) => {
     if (i % 3 === 0 || rnd() < 0.4) bl += 1 + Math.floor(rnd() * 7);
     const sz = sizes[Math.floor(rnd() * sizes.length)], st = pickSt(rnd()), gate = hmAdd(HM_TODAY, -(5 + Math.floor(rnd() * 40)));
     const back = st === 'out' ? '' : hmAdd(gate, 6 + Math.floor(rnd() * Math.max(1, hmDiff(gate, HM_TODAY) - 5)));
-    out.push({ cn: pre[i % 4] + ' ' + String(100000 + Math.floor(rnd() * 899999)) + '-' + Math.floor(rnd() * 10), sz, cust: HM_CUST[Math.floor(rnd() * HM_CUST.length)], dir: rnd() < 0.6 ? 'I' : 'E',
-      bl: 'BL-' + cc + '-' + bl, out: gate, back: back > HM_TODAY ? HM_TODAY : back, free: sz === '40RF' ? 4 : rnd() < 0.5 ? 5 : 7, type: ['Detention', 'Demurrage', 'Combined'][Math.floor(rnd() * 3)], st });
+    out.push({ cn: window.GirsFmt ? GirsFmt.cntr(key + '#' + i + rnd(), 0) : pre[i % 4] + String(1000000 + Math.floor(rnd() * 8999999)), sz, cust: HM_CUST[Math.floor(rnd() * HM_CUST.length)], dir: rnd() < 0.6 ? 'I' : 'E',
+      bl: window.GirsFmt ? GirsFmt.bl((Object.values(HM_HUB).find((h) => h[2] === cc) || HM_HUB.SIN)[1], key, bl) : cc + bl, out: gate, back: back > HM_TODAY ? HM_TODAY : back, free: sz === '40RF' ? 4 : rnd() < 0.5 ? 5 : 7, type: ['Detention', 'Demurrage', 'Combined'][Math.floor(rnd() * 3)], st });
   }
   HM_CACHE[key] = out;
   return out;

@@ -229,3 +229,29 @@
   };
   try { document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; ['.hdd-scrim', '.gnt-scrim'].forEach(function (sel) { var x = document.querySelector(sel); if (x) x.click(); }); }); } catch (e) {}
 })();
+
+/* Number formats used across the sample data (review 07-Dec), taken from the LMS SAR invoice ABJ600036200:
+   VVD "KSJI / 0531 / E" (vessel code / voyage / direction), B/L and booking "ABJ600036200" (load port + 9 digits),
+   customer code "SG802853", containers with owner / lessor prefixes (CAIU, FFAU, GAOU …) and a valid check digit. */
+(function () {
+  'use strict';
+  var VSL = [['KOTA SEJATI', 'KSJI'], ['KOTA LEMBAH', 'KLMB'], ['KOTA PEMIMPIN', 'KPMP'], ['KOTA MAKMUR', 'KMKR'], ['KOTA GEMILANG', 'KGML'], ['KOTA HAKIM', 'KHKM'],
+    ['KOTA CAHAYA', 'KCHY'], ['KOTA PERDANA', 'KPRD'], ['KOTA RAKYAT', 'KRKY'], ['KOTA SATRIA', 'KSTR'], ['KOTA LAYANG', 'KLYG'], ['KOTA NASRAT', 'KNSR'], ['KOTA JUBAH', 'KJBH'],
+    ['KOTA PEKARANG', 'KPKR'], ['KOTA CARUM', 'KCRM'], ['KOTA LUMAYAN', 'KLMY'], ['CMA CGM LEKKI', 'CLKK'], ['CMA CGM KAURI', 'CKRI'], ['NORFOLK', 'NRFK']];
+  var BY = {}; VSL.forEach(function (v) { BY[v[1]] = v[0]; });
+  var OWN = ['PCIU', 'PCIU', 'PCIU', 'CAIU', 'FFAU', 'GAOU', 'TGHU', 'TCNU'];
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  // ISO 6346 check digit
+  function check(o) { var v = function (c) { if (/\d/.test(c)) return +c; var n = c.charCodeAt(0) - 55; return n + Math.floor((n - 1) / 10); }, s = 0; for (var i = 0; i < 10; i++) s += v(o[i]) * Math.pow(2, i); return (s % 11) % 10; }
+  function cntr(key, j) { var h = hash(key), own = OWN[h % OWN.length], ser = String((h % 900000) + 100000 + (j || 0) * 37).slice(-6); return own + ser + check(own + ser); }
+  window.GirsFmt = {
+    vessels: VSL, hash: hash, cntr: cntr,
+    vesselName: function (code) { return BY[code] || ''; },
+    vesselCode: function (name) { var v = VSL.filter(function (x) { return x[0] === name; })[0]; return v ? v[1] : String(name || '').replace(/[^A-Z]/g, '').slice(0, 4); },
+    // B/L or booking number: load port (3 letters of the UN/LOCODE) + 9 digits
+    bl: function (port, key, seq) { var p = String(port || 'SGSIN'); p = p.length === 5 ? p.slice(2) : p.slice(0, 3); return p + String(600000000 + (hash(key) % 300000000) + (seq || 0)).slice(-9); },
+    vvd: function (code, voy, dir) { return code + ' / ' + String(voy).padStart(4, '0') + ' / ' + (dir || 'E'); },
+    // "KSJI / 0531 / E" -> { code, voy, dir, name }
+    parseVvd: function (s) { var m = String(s || '').match(/^([A-Z]{4}) \/ (\d{3,4}) \/ ([EWNSI])$/); return m ? { code: m[1], voy: m[2], dir: m[3], name: BY[m[1]] || '' } : null; }
+  };
+})();

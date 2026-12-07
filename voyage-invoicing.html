@@ -1133,7 +1133,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                   <ul class="hm-gll">
                     <sc-for list="{{misc.sum}}" as="t" hint-placeholder-count="5"><li><span><span class="chip" style="{{t.s}}">{{t.l}}</span></span><b>{{t.v}}</b><small>{{t.sub}}</small></li></sc-for>
                   </ul>
-                  <a class="btn btn-primary hm-full" href="invoice-list-v3.html?type=MISC" style="text-decoration: none">Open in Invoice List</a>
+                  <a class="btn btn-primary hm-full" href="{{misc.listHref}}" style="text-decoration: none">Open in Invoice List</a>
                 </section>
               </aside>
             </div>
@@ -1354,7 +1354,8 @@ function hmEmbed(comp, act, no, e) {
 function hmInvNo(dv, i) { return dv.here.slice(2) + (dv.dir === 'E' ? 'OF' : 'IF') + '26' + String(30000 + Math.floor(hmRnd(dv.id + '#inv' + i)() * 70000)); }
 // Invoices raised here are added to the Invoice List (localStorage girs.inv.v3 · vy), so their numbers can be searched there
 function hmSyncInv(rec) { try { const d = JSON.parse(localStorage.getItem('girs.inv.v3') || '{}') || {}; d.vy = d.vy || []; if (d.vy.some((x) => x.no === rec.no)) return; d.vy.unshift(rec); localStorage.setItem('girs.inv.v3', JSON.stringify(d)); } catch (e) {} }
-const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 11], NSA: ['India', 'INNSA', 'IN', 7], LCH: ['Thailand', 'THLCH', 'TH', 5], PKG: ['Malaysia', 'MYPKG', 'MY', 6], JED: ['Saudi Arabia', 'SAJED', 'SA', 4], ZLO: ['Mexico', 'MXZLO', 'MX', 3] };
+// last figure: PIL voyages per weekday at the port (review 07-Dec: sized to PIL's ~1.79M invoices a year, 2025)
+const HM_HUB = { SIN: ['Singapore', 'SGSIN', 'SG', 4], NSA: ['India', 'INNSA', 'IN', 2], LCH: ['Thailand', 'THLCH', 'TH', 2], PKG: ['Malaysia', 'MYPKG', 'MY', 3], JED: ['Saudi Arabia', 'SAJED', 'SA', 1], ZLO: ['Mexico', 'MXZLO', 'MX', 1] };
 const HM_CCY = { SG: 'SGD', NZ: 'NZD', MY: 'MYR', CN: 'CNY', IN: 'INR', TH: 'THB', SA: 'SAR', MX: 'MXN', AE: 'AED', ID: 'IDR', VN: 'VND', KR: 'KRW', JP: 'JPY', AU: 'AUD', HK: 'HKD', LK: 'LKR', BD: 'BDT' };
 const HM_PORTS = ['NZAKL', 'CNSHA', 'INNSA', 'MYPKG', 'THLCH', 'SAJED', 'AEJEA', 'IDJKT', 'VNSGN', 'KRPUS', 'JPTYO', 'AUSYD', 'HKHKG', 'LKCMB', 'BDCGP', 'CNNGB', 'SGSIN'];
 const HM_VSL = [['CMA CGM LEKKI', 'LK', 'NZS'], ['KOTA LEMBAH', 'KL', 'NZS'], ['NORFOLK', 'NF', 'NZS'], ['KOTA PEMIMPIN', 'KP', 'IAX'], ['KOTA SEJATI', 'KS', 'CNS'], ['KOTA MAKMUR', 'KM', 'RGX'], ['KOTA GEMILANG', 'KG', 'RSS'], ['KOTA HAKIM', 'KH', 'IAX'], ['KOTA CAHAYA', 'KC', 'MCS'], ['CMA CGM KAURI', 'KR', 'NZS'], ['KOTA PERDANA', 'PD', 'KCX'], ['KOTA RAKYAT', 'RK', 'CNS'], ['KOTA SATRIA', 'ST', 'RGX'], ['KOTA LAYANG', 'LY', 'IDS'], ['KOTA NASRAT', 'NS', 'RSS'], ['KOTA JUBAH', 'JB', 'KCX']];
@@ -1368,7 +1369,7 @@ const HM_UOM = ['CNTR', 'BL', 'TEU', 'Day'];
 const HM_CITY = { SG: 'Singapore 609', IN: 'Navi Mumbai 400 7', MY: 'Port Klang 420', TH: 'Chonburi 20', SA: 'Jeddah 21', MX: 'Manzanillo 28' };
 const HM_STREET = ['Pioneer Road', 'Jurong Port Road', 'Tuas South Avenue 1', 'Harbour Front Walk', 'Logistics Park Drive', 'Industrial Estate Road', 'Free Zone Boulevard', 'Container Terminal Way'];
 // customer directory per country (code, name, address)
-const hmDir = (cc) => HM_CUST.map((n, j) => { const r = hmRnd(cc + n); r(); return { code: cc + '-' + (100000 + Math.floor(r() * 899999)), name: n + ' (' + cc + ')', addr: (10 + Math.floor(r() * 90)) + ' ' + HM_STREET[j % HM_STREET.length] + ', ' + (HM_CITY[cc] || '') + String(10 + Math.floor(r() * 89)) }; });
+const hmDir = (cc) => HM_CUST.map((n, j) => { const r = hmRnd(cc + n); r(); return { code: cc + (100000 + Math.floor(r() * 899999)), name: n + ' (' + cc + ')', addr: (10 + Math.floor(r() * 90)) + ' ' + HM_STREET[j % HM_STREET.length] + ', ' + (HM_CITY[cc] || '') + String(10 + Math.floor(r() * 89)) }; });
 const HM_FIX = { SGSIN: [['0LK5SS', 'E', 'NZAKL', 1000, 1850, [0, 935, 25, 40, 0]], ['1KP8RR', 'I', 'INNSA', 520, 620, [310, 154, 30, 20, 6]]] };
 
 const hmN = (n) => Math.round(n).toLocaleString('en-US');
@@ -1382,6 +1383,10 @@ const hmDiff = (a, b) => Math.round((hmD(b) - hmD(a)) / 864e5);
 const hmFmt = (iso, o) => hmD(iso).toLocaleDateString('en-GB', o || { weekday: 'short', day: 'numeric', month: 'short' });
 const hmRnd = (str) => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 100000) / 100000; }; };
 const hmTime = () => { try { return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } };
+// VVD as on the LMS invoices: vessel code / voyage / direction, e.g. "KSJI / 0531 / E" (review 07-Dec)
+const hmVvd = (vsl, key) => (window.GirsFmt ? GirsFmt.vesselCode(vsl[0]) : vsl[1]) + ' / ' + String(100 + Math.floor(hmRnd(key)() * 900)).padStart(4, '0') + ' / ' + 'EWNS'[Math.floor(hmRnd(key + '#d')() * 4)];
+// B/L number: load port + 9 digits, e.g. "SIN612345678"
+const hmBlNo = (v, i) => window.GirsFmt ? GirsFmt.bl(v.dir === 'E' ? v.here : v.other, v.id, i * 3) : v.here.slice(2) + String(600000000 + i);
 const HM_CACHE = {};
 // Voyages that load (E) or discharge (I) at a port on a date.
 const hmDay = (port, date) => {
@@ -1416,19 +1421,20 @@ const hmDay = (port, date) => {
     const here = port, pol = dir === 'E' ? here : other, pod = dir === 'E' ? other : here;
     const ccy = HM_CCY[here.slice(0, 2)] || 'USD';
     const ent = r() < 0.86 ? 'PIL' : r() < 0.7 ? 'MELL' : 'MSC';
-    list.push({ id: base + dir + '@' + date, no: base + dir, dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : forceEnt || ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
+    list.push({ id: base + dir + '@' + date, no: hmVvd(vsl, base + dir + date), dir, vessel: vsl[0], svc: vsl[2], ent: fixed ? 'PIL' : forceEnt || ent, pol, pod, here, other, date, bls, avg, st, pair: 'USD → ' + ccy });
   };
   if (date === HM_TODAY && HM_FIX[port]) HM_FIX[port].forEach(([b, dir, other, bls, avg, f]) => make(b, dir, other, bls, avg, f, HM_VSL.find((v) => v[1] === b.slice(1, 3)) || HM_VSL[0]));
   const gen = (cnt, rr, forceEnt) => {
     for (let i = 0; i < cnt; i++) {
-      const v = HM_VSL[Math.floor(rr() * HM_VSL.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rr() * (HM_PORTS.length - 1))];
+      const free = HM_VSL.filter((x) => !list.some((l) => l.vessel === x[0])), pool = free.length ? free : HM_VSL; // a vessel calls a port once a day
+      const v = pool[Math.floor(rr() * pool.length)], other = HM_PORTS.filter((x) => x !== port)[Math.floor(rr() * (HM_PORTS.length - 1))];
       const base = String(Math.floor(rr() * 9)) + v[1] + String(1 + Math.floor(rr() * 8)) + String.fromCharCode(65 + Math.floor(rr() * 26)) + String.fromCharCode(65 + Math.floor(rr() * 26));
-      make(base, rr() < 0.5 ? 'E' : 'I', other, 120 + Math.round(rr() * 980), 500 + Math.round(rr() * 1600), null, v, forceEnt);
+      make(base, rr() < 0.5 ? 'E' : 'I', other, (rr() < 0.06 ? 500 + Math.round(rr() * 400) : 40 + Math.round(Math.pow(rr(), 1.6) * 280)), 500 + Math.round(rr() * 1600), null, v, forceEnt);
     }
   };
   gen(n, rnd);
   // every entity (PIL, MELL, MSC) has its own voyages on every day
-  [['MELL', 0.6], ['MSC', 0.5]].forEach(([e, k]) => gen(Math.max(2, Math.round(n * k)), hmRnd(key + e), e));
+  [['MELL', 0.35], ['MSC', 0.25]].forEach(([e, k]) => gen(Math.max(1, Math.round(n * k)), hmRnd(key + e), e));
   HM_CACHE[key] = list;
   return list;
 };
@@ -1448,8 +1454,8 @@ const hmDD = (cc) => {
     if (i % 3 === 0 || rnd() < 0.4) bl += 1 + Math.floor(rnd() * 7);
     const sz = sizes[Math.floor(rnd() * sizes.length)], st = pickSt(rnd()), gate = hmAdd(HM_TODAY, -(5 + Math.floor(rnd() * 40)));
     const back = st === 'out' ? '' : hmAdd(gate, 6 + Math.floor(rnd() * Math.max(1, hmDiff(gate, HM_TODAY) - 5)));
-    out.push({ cn: pre[i % 4] + ' ' + String(100000 + Math.floor(rnd() * 899999)) + '-' + Math.floor(rnd() * 10), sz, cust: HM_CUST[Math.floor(rnd() * HM_CUST.length)], dir: rnd() < 0.6 ? 'I' : 'E',
-      bl: 'BL-' + cc + '-' + bl, out: gate, back: back > HM_TODAY ? HM_TODAY : back, free: sz === '40RF' ? 4 : rnd() < 0.5 ? 5 : 7, type: ['Detention', 'Demurrage', 'Combined'][Math.floor(rnd() * 3)], st });
+    out.push({ cn: window.GirsFmt ? GirsFmt.cntr(key + '#' + i + rnd(), 0) : pre[i % 4] + String(1000000 + Math.floor(rnd() * 8999999)), sz, cust: HM_CUST[Math.floor(rnd() * HM_CUST.length)], dir: rnd() < 0.6 ? 'I' : 'E',
+      bl: window.GirsFmt ? GirsFmt.bl((Object.values(HM_HUB).find((h) => h[2] === cc) || HM_HUB.SIN)[1], key, bl) : cc + bl, out: gate, back: back > HM_TODAY ? HM_TODAY : back, free: sz === '40RF' ? 4 : rnd() < 0.5 ? 5 : 7, type: ['Detention', 'Demurrage', 'Combined'][Math.floor(rnd() * 3)], st });
   }
   HM_CACHE[key] = out;
   return out;
@@ -1682,7 +1688,7 @@ class GirsPage extends DCLogic {
       let b = v.bulk; for (let j = r0 + v.ready0 - 1; j >= r0 && b > 0; j--) if (q2[j] === 'ready') { q2[j] = 'inv'; b--; }
       return q2;
     };
-    const blRow = (v, i) => { const r = hmRnd(v.id + i); r(); const ctr = 1 + Math.floor(r() * 3); return { bl: v.here.slice(2) + v.no.slice(0, 6) + String(i + 1).padStart(4, '0'), cust: HM_CUST[Math.floor(hmRnd(v.id + i)() * HM_CUST.length)], ctr, amt: Math.round(v.avg * (0.6 + r() * 0.8) * 100) / 100 }; };
+    const blRow = (v, i) => { const r = hmRnd(v.id + i); r(); const ctr = 1 + Math.floor(r() * 3); return { bl: hmBlNo(v, i), cust: HM_CUST[Math.floor(hmRnd(v.id + i)() * HM_CUST.length)], ctr, amt: Math.round(v.avg * (0.6 + r() * 0.8) * 100) / 100 }; };
     const MAILR = {
       nod: { l: 'Data not received from LMS', to: 'Port Agency · Documentation <docs.' + port.toLowerCase() + '@pilship.com>', file: 'Missing_LMS_data', extra: ['Missing data'] },
       roe: { l: 'ROE not received', to: 'Treasury · ROE desk <treasury.roe@pilship.com>', file: 'ROE_request', extra: ['Currency pair', 'Rate date'] },
@@ -1795,7 +1801,7 @@ class GirsPage extends DCLogic {
       }
       const dq = s.drwQ.trim().toUpperCase();
       const want = (k) => !s.drwF || (s.drwF === 'blocked' ? ['roe', 'nod', 'hold'].includes(k) : k === s.drwF);
-      const blno = (i) => dv.here.slice(2) + dv.no.slice(0, 6) + String(i + 1).padStart(4, '0');
+      const blno = (i) => hmBlNo(dv, i);
       const custOf = (i) => HM_CUST[Math.floor(hmRnd(dv.id + i)() * HM_CUST.length)];
       const idx = [];
       seq.forEach((k, i) => { if (want(k) && (!dq || (blno(i) + ' ' + custOf(i)).toUpperCase().includes(dq))) idx.push(i); });
@@ -1862,7 +1868,7 @@ class GirsPage extends DCLogic {
       const loc = HM_LOC[dv.here] || ['USD', 1, 'VAT-0', 'ZR-INTL'];
       const r = hmRnd(dv.id + i); r();
       const cust = HM_CUST[Math.floor(hmRnd(dv.id + i)() * HM_CUST.length)], ctr = 1 + Math.floor(r() * 3), amt = dv.avg * (0.6 + r() * 0.8);
-      const bl = dv.here.slice(2) + dv.no.slice(0, 6) + String(i + 1).padStart(4, '0');
+      const bl = hmBlNo(dv, i);
       const roeTxt = k === 'roe' ? '' : String(1 / loc[1]); // local → USD multiplier
       const lines = (dv.dir === 'E'
         ? [['OFT', 'Ocean Freight', amt * 0.7, 'USD', '—', loc[3]], ['BAF', 'Bunker Adjustment Factor', amt * 0.12, 'USD', '—', loc[3]], ['THC', 'Terminal Handling Charge (Origin)', amt * 0.12 * loc[1], loc[0], roeTxt, loc[2]], ['DOC', 'Documentation Fee', 45 * loc[1], loc[0], roeTxt, loc[2]], ['SEAL', 'Seal Fee', 12 * ctr * loc[1], loc[0], roeTxt, loc[2]]]
@@ -1882,8 +1888,8 @@ class GirsPage extends DCLogic {
       const custCode = ed.cust;
       // Invoiced B/L: the invoice document (same model and content as the invoice PDF)
       const invNo = hmInvNo(dv, i), perBl = { DO: 1, DOC: 1 }, fd = (iso) => hmFmt(iso, { day: '2-digit', month: 'short', year: 'numeric' });
-      const cnt = Array.from({ length: ctr }, (_, j) => 'PILU' + String(1700000 + Math.floor(hmRnd(bl + '#c')() * 290000) + j * 13));
-      const docFor = (iso) => ({ no: invNo, type: 'Freight', status: 'Sent', date: fd(iso), due: fd(hmAdd(iso, 14)), bkg: dv.here.slice(2) + 'B' + bl.slice(-7), bl, cntr: cnt.join(' '), vvd: dv.vessel + ' / ' + dv.no,
+      const cnt = Array.from({ length: ctr }, (_, j) => (window.GirsFmt ? GirsFmt.cntr(bl, j) : 'PCIU' + (1700000 + j)));
+      const docFor = (iso) => ({ no: invNo, type: 'Freight', status: 'Sent', date: fd(iso), due: fd(hmAdd(iso, 14)), bkg: dv.here.slice(2) + 'B' + bl.slice(-7), bl, cntr: cnt.join(' '), vvd: dv.no,
         port: dv.here, pol: dv.pol, pod: dv.pod, cust: { code: ed.cust, name: cu ? cu.name : '', tax: '', addr: cu ? cu.addr : '' },
         lines: lines.concat(addLines).map((l) => ({ code: l.code, name: l.name, amt: l.amt, cur: l.cur, roe: l.cur === 'USD' && loc[0] !== 'USD' ? String(loc[1]) : '—', tax: l.tax, qty: perBl[l.code] ? 1 : ctr, uom: perBl[l.code] ? 'BL' : 'CNTR' })) });
       const recFor = (doc) => ({ no: doc.no, type: 'Freight', bkg: doc.bkg, bl, cntr: cnt[0], vvd: doc.vvd, party: doc.cust.name, cust: doc.cust.code, status: 'Sent', due: doc.due, gov: '—', files: 'PDF · JSON', date: doc.date, port: dv.here,
@@ -1957,7 +1963,7 @@ class GirsPage extends DCLogic {
       ri = {
         show: true, bl, title: done ? 'INVOICE' : 'READY TO INVOICE', iv, h2: done ? 'Invoiced' : 'Ready to invoice', hasErr: errs.length > 0, noErr: !errs.length, errs, done, notDone: !done,
         errTitle: errs.length === 1 ? '1 error to resolve before generating the invoice' : errs.length + ' errors to resolve before generating the invoice',
-        txn: m ? m.txn : 'B/L Released', strip: m ? kv(done ? [['Invoice No.', 'INV-' + dv.here.slice(0, 2) + '-' + dv.no + '-' + String(i + 1).padStart(4, '0')]].concat(m.strip.slice(1)) : m.strip.slice(1)) : [],
+        txn: m ? m.txn : 'B/L Released', strip: m ? kv(done ? [['Invoice No.', hmInvNo(dv, i)]].concat(m.strip.slice(1)) : m.strip.slice(1)) : [],
         from0: m ? m.from[0] : '', fromL: m ? m.from.slice(1) : [], cust: cu ? cu.name : '—', custCode,
         details: m ? kv(m.details.map((d) => (d[0] === 'Customer Code' ? [d[0], custCode] : d))) : [],
         ship: kv([['Voyage', dv.no + '  ' + hmFmt(dv.date, { day: 'numeric', month: 'short', year: '2-digit' }) + '  ' + dv.vessel], ['BL Id/Number', bl], ['Loaded', dv.pol], ['Discharge', dv.pod], ['Service', dv.svc], ['Containers', ctr + ' × 40HC']]),
@@ -2032,7 +2038,7 @@ class GirsPage extends DCLogic {
     const voyOpenToday = tally(day(HM_TODAY), 'open') + tally(overdue, 'open');
     return {
       greet: 'Voyage Invoicing', ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago',
-      tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false', misc: s.tab === 'misc', miscA: s.tab === 'misc' ? 'true' : 'false', miscN: String(((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC').length), toMisc: () => self.setState({ tab: 'misc' }),
+      tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false', misc: s.tab === 'misc', miscA: s.tab === 'misc' ? 'true' : 'false', miscN: String(((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC' && i.port === port).length), toMisc: () => self.setState({ tab: 'misc' }),
         voyN: hmN(voyOpenToday) + ' open', ddN: (dReady.length + dBlk.length) + ' to bill', toVoy: () => self.setState({ tab: 'voy' }), toDd: () => self.setState({ tab: 'dd' }) },
       alert: !s.alertOff && s.tab === 'voy' && !Object.keys(s.roeSet).length && day(HM_TODAY).some((v) => v.roe), alertOff: () => self.setState({ alertOff: true }),
       done: s.done ? { show: true, txt: s.done.n + ' invoices generated for ' + s.done.nos + '.', href: 'invoice-list-v3.html' + (s.done.q ? '?q=' + s.done.q : ''), close: () => self.setState({ done: null }) } : { show: false },
@@ -2072,7 +2078,8 @@ class GirsPage extends DCLogic {
       })(),
       // Misc. Invoicing: summary of Invoice List rows with Invoice Type = MISC (shared data, girs-inv.js)
       misc: (() => {
-        const ALL = ((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC');
+        // misc. invoices of the port picked in the header, as everywhere on this screen
+        const ALL = ((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC' && i.port === port);
         const CHIP = { Unpaid: 'background:var(--warnbg);color:var(--warn)', Draft: 'background:var(--neutral);color:var(--muted2)', Paid: 'background:var(--okbg);color:var(--ok)', Receipted: 'background:var(--tint);color:var(--accent2)', Cancelled: 'background:var(--badbg);color:var(--bad)' };
         const ST = ['Unpaid', 'Draft', 'Paid', 'Receipted', 'Cancelled'].filter((k) => ALL.some((i) => i.st2 === k));
         const fmt = (n) => Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2087,6 +2094,7 @@ class GirsPage extends DCLogic {
           rows: list.slice(off, off + ps).map((i) => ({ no: i.no, view: () => hmEmbed(self, 'view', i.no), menu: (e) => hmEmbed(self, 'menu', i.no, e), st: i.st2, stS: CHIP[i.st2] || CHIP.Draft, party: i.party, bl: i.bl, vvd: i.vvd,
             chg: i.lines.map((l) => l[0]).join(', '), amt: fmt(i.amt), cur: i.cur, due: i.due })),
           empty: !list.length,
+          listHref: 'invoice-list-v3.html?type=MISC&port=' + encodeURIComponent(port),
           sum: [{ l: 'All', s: 'background:var(--neutral);color:var(--ink)', v: String(ALL.length), sub: byCur(ALL) }].concat(ST.map((k) => { const l = ALL.filter((i) => i.st2 === k); return { l: k, s: CHIP[k], v: String(l.length), sub: byCur(l) }; })),
           pg: { text: list.length ? 'Showing ' + (off + 1) + '–' + Math.min(off + ps, list.length) + ' of ' + list.length + ' misc. invoices' : 'No misc. invoices', pos: pn + ' / ' + pgs,
             firstDis: pn <= 1, prevDis: pn <= 1, nextDis: pn >= pgs, lastDis: pn >= pgs, first: go(1), prev: go(pn - 1), next: go(pn + 1), last: go(pgs), size: String(ps), onSize: (e) => self.setState({ psz: parseInt(e.target.value, 10), miscPg: 1 }) }

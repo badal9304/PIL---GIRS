@@ -485,9 +485,9 @@ class GirsPage extends DCLogic {
       out.push({ ctry: p[0], off: p[1], port: p[2], pre, ent: 'PIL', type: TY[c.orig.slice(3, 5)] || 'Freight', bkg: pre + 'B26' + c.orig.slice(-5), bl: m.bl, vvd: m.vvd, cntr: m.cntr, party: c.party, cust: (m.cust || {}).code || '', orig: c.orig, cn: c.no, cnReason: c.reason,
         lines: (c.lines || []).map((l) => ({ code: l[0], name: l[1], qty: 1, uom: l[0] === 'DOC' ? 'BL' : 'D5', unit: +(l[6] != null ? l[6] : l[2]) || 0, cur: l[5], tcode: l[3], rate: +l[4] || 0 })) }); });
     // LMS charge lines for B/Ls with no credit note (sample values)
-    [['SIN', 'Misc.', 'SINB2611204', 'BL-SG-24131', 'Vessel 02 / 041W', 'Meridian Agro Exports (SG)', 'SG-100874', [['SEAL', 'Seal Fee', 2, 'D5', 25, 'SGD', 'SG-SR-9', 9], ['MISC', 'Miscellaneous Charge', 1, 'BL', 180, 'SGD', 'SG-SR-9', 9]]],
-     ['NSA', 'Freight', 'NSAB2610877', 'BL-IN-24140', 'Vessel 05 / 033S', 'Straits Harbour Logistics (IN)', 'IN-300552', [['OFT', 'Ocean Freight', 2, 'D5', 1450, 'USD', 'IN-GST-18', 18], ['THC-O', 'Origin THC', 2, 'D5', 9800, 'INR', 'IN-GST-18', 18], ['DOC', 'Documentation', 1, 'BL', 2500, 'INR', 'IN-GST-18', 18]]],
-     ['LCH', 'D&D', 'LCHB2610233', 'BL-TH-24118', 'Vessel 04 / 065E', 'Andaman Bay Traders (TH)', 'TH-500318', [['DET', 'Detention', 4, 'Day', 1800, 'THB', 'TH-VAT-7', 7]]]
+    [['SIN', 'Misc.', 'SIN745382756', 'SIN776544155', 'KPKR / 0041 / W', 'Meridian Agro Exports (SG)', 'SG100874', [['SEAL', 'Seal Fee', 2, 'D5', 25, 'SGD', 'SG-SR-9', 9], ['MISC', 'Miscellaneous Charge', 1, 'BL', 180, 'SGD', 'SG-SR-9', 9]]],
+     ['NSA', 'Freight', 'NSA897012250', 'NSA783575538', 'KHKM / 0033 / S', 'Straits Harbour Logistics (IN)', 'IN300552', [['OFT', 'Ocean Freight', 2, 'D5', 1450, 'USD', 'IN-GST-18', 18], ['THC-O', 'Origin THC', 2, 'D5', 9800, 'INR', 'IN-GST-18', 18], ['DOC', 'Documentation', 1, 'BL', 2500, 'INR', 'IN-GST-18', 18]]],
+     ['LCH', 'D&D', 'LCH883469346', 'LCH738349699', 'KCRM / 0065 / E', 'Andaman Bay Traders (TH)', 'TH500318', [['DET', 'Detention', 4, 'Day', 1800, 'THB', 'TH-VAT-7', 7]]]
     ].forEach(([pre, type, bkg, bl, vvd, party, cust, ls]) => { const p = PRE[pre]; out.push({ ctry: p[0], off: p[1], port: p[2], pre, ent: 'PIL', type, bkg, bl, vvd, cntr: 'PILU' + bkg.slice(-6), party, cust, orig: '', cn: '', cnReason: '',
       lines: ls.map((l) => ({ code: l[0], name: l[1], qty: l[2], uom: l[3], unit: l[4], cur: l[5], tcode: l[6], rate: l[7] })) }); });
     this._rec = out; return out;

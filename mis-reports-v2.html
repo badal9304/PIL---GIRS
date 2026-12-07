@@ -973,7 +973,7 @@ function misData(mk) {
         const b = { bkg: port.slice(2) + 'B26' + String(10000 + Math.floor(r() * 89999)), voy: no, vessel: v[0], svc: v[1], port, ctry, cc, dir, date, age: Math.max(0, age), bls, openBl, cust, amt, est: Math.round(openBl * per * 100) / 100,
           reason: !inG ? 'Data not received from LMS' : MIS_UNINV[Math.floor(r() * MIS_UNINV.length)], inG };
         books.push(b); bkg.push(b);
-        if (inG && r() < 0.06) { const F = MIS_FIELDS[Math.floor(r() * MIS_FIELDS.length)]; const pair = F[1](r); mm.push({ bkg: b.bkg, bl: 'BL-' + cc + '-' + String(24000 + Math.floor(r() * 9000)), voy: no, port, ctry, dir, cust, field: F[0], lms: pair[0], girs: pair[1], impact: F[2], date: new Date(y, m, Math.max(1, Math.min(lastDay, day + Math.floor(r() * 2)))) }); }
+        if (inG && r() < 0.06) { const F = MIS_FIELDS[Math.floor(r() * MIS_FIELDS.length)]; const pair = F[1](r); mm.push({ bkg: b.bkg, bl: (({ SG: 'SIN', IN: 'NSA', MY: 'PKG', TH: 'LCH' })[cc] || cc + 'X') + String(600000000 + Math.floor(r() * 300000000)), voy: no, port, ctry, dir, cust, field: F[0], lms: pair[0], girs: pair[1], impact: F[2], date: new Date(y, m, Math.max(1, Math.min(lastDay, day + Math.floor(r() * 2)))) }); }
         if (amt > 0) {
           const st = r() < 0.6 ? 'Unpaid' : r() < 0.85 ? 'Paid' : 'Receipted', idate = new Date(y, m, Math.min(lastDay, day + Math.floor(r() * 3)));
           const gf = r() < 0.035 ? 'Failed' : age <= 0 && r() < 0.4 ? 'Pending' : 'Posted';

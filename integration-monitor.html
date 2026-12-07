@@ -490,31 +490,31 @@ class GirsPage extends DCLogic {
       border: on ? 'var(--accent)' : 'var(--line)', shadow: on ? '0 0 0 1px var(--accent)' : 'none', pick: () => this.setState({ sel: id }) }; });
     const c = I.find((x) => x[0] === s.sel) || I[0];
     const reqs = [
-      ['REQ-0418', 'ODeX', 'BL-SG-24016', '[Customer P]', 'Freight', 'USD', '10 Nov 09:02', 'created', 'SINOF2602411'],
-      ['REQ-0419', 'ODeX', 'BL-SG-24017', '[Customer P]', 'Local', 'SGD', '10 Nov 09:05', 'created', 'SINOF2602412'],
-      ['REQ-0420', 'ODeX', 'BL-SG-24018', '[Customer V]', 'Freight', 'USD', '10 Nov 09:40', 'held', 'Pending FCA in LMS'],
-      ['REQ-0421', 'ODeX', 'BL-IN-24019', '[Customer W]', 'Local', 'INR', '10 Nov 10:12', 'failed', 'Billing party code not in LMS CMD'],
-      ['REQ-0422', 'Qwiik', 'BL-TH-24020', '[Customer X]', 'Freight', 'USD', '10 Nov 10:30', 'created', 'LCHOF2600330'],
-      ['REQ-0423', 'FAM', 'BL-SG-24021', '[Customer Y]', 'Local', 'SGD', '10 Nov 11:02', 'created', 'SINIF2601190'],
-      ['REQ-0424', 'ODeX', 'BL-SG-24022', '[Customer Z]', 'Freight', 'USD', '10 Nov 11:15', 'held', 'Generic PC linked on B/L'],
-      ['REQ-0425', 'ODeX', 'BL-MY-24023', '[Customer H]', 'Local', 'MYR', '10 Nov 11:48', 'created', 'PKGOF2600921']
+      ['REQ-0418', 'ODeX', 'SIN621379293', '[Customer P]', 'Freight', 'USD', '10 Nov 09:02', 'created', 'SINOF2602411'],
+      ['REQ-0419', 'ODeX', 'SIN698989288', '[Customer P]', 'Local', 'SGD', '10 Nov 09:05', 'created', 'SINOF2602412'],
+      ['REQ-0420', 'ODeX', 'SIN761371186', '[Customer V]', 'Freight', 'USD', '10 Nov 09:40', 'held', 'Pending FCA in LMS'],
+      ['REQ-0421', 'ODeX', 'NSA652918472', '[Customer W]', 'Local', 'INR', '10 Nov 10:12', 'failed', 'Billing party code not in LMS CMD'],
+      ['REQ-0422', 'Qwiik', 'LCH629021701', '[Customer X]', 'Freight', 'USD', '10 Nov 10:30', 'created', 'LCHOF2600330'],
+      ['REQ-0423', 'FAM', 'SIN831861620', '[Customer Y]', 'Local', 'SGD', '10 Nov 11:02', 'created', 'SINIF2601190'],
+      ['REQ-0424', 'ODeX', 'SIN898369772', '[Customer Z]', 'Freight', 'USD', '10 Nov 11:15', 'held', 'Generic PC linked on B/L'],
+      ['REQ-0425', 'ODeX', 'PKG652482684', '[Customer H]', 'Local', 'MYR', '10 Nov 11:48', 'created', 'PKGOF2600921']
     ].map(([id, pf, bl, party, kind, ccy, at, st, res]) => { const r = s.retried[id]; const k = r ? 'created' : st;
       const M = { created: ['Invoice ' + (r ? 'NSAOF2601062' : res), OK], held: ['Held · ' + res, WARN], failed: ['Failed · ' + res, BAD] };
       return { id, pf, bl, party, kind, ccy, at, st: M[k][0], chip: M[k][1], canRetry: k === 'failed', retry: () => this.setState({ retried: { ...s.retried, [id]: true }, notice: id + ' re-processed after the customer code was added in LMS CMD.' }) }; });
     const back = [
-      ['BL-SG-24001', 'SINOF2602401', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 09:16', 'Ack', OK],
-      ['BL-SG-24006', 'SINOF2602405', 'Paid', 'B/L / cargo release allowed', '10 Nov 09:31', 'Ack', OK],
-      ['BL-IN-24005', 'NSAOF2601044', 'Partially paid', 'Release on hold', '10 Nov 10:02', 'Ack', OK],
-      ['BL-SG-24009', 'SINOF2602298', 'Partially paid', 'Release on hold', '10 Nov 10:20', 'Pending', WARN],
-      ['BL-SG-24005', 'SINOF2602281', 'Paid', 'B/L / cargo release allowed', '10 Nov 10:44', 'Ack', OK],
-      ['BL-MY-24010', 'PKGID2600702', 'D&D invoiced · unpaid', 'Container release on hold', '10 Nov 11:05', 'Ack', OK],
-      ['BL-TH-24007', 'LCHOF2600318', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 11:30', 'No ack', BAD],
-      ['BL-SG-24003', 'SINOF2602290', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 11:52', 'Ack', OK]
+      ['SIN687423404', 'SINOF2602401', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 09:16', 'Ack', OK],
+      ['SIN644446331', 'SINOF2602405', 'Paid', 'B/L / cargo release allowed', '10 Nov 09:31', 'Ack', OK],
+      ['NSA730718433', 'NSAOF2601044', 'Partially paid', 'Release on hold', '10 Nov 10:02', 'Ack', OK],
+      ['SIN877315023', 'SINOF2602298', 'Partially paid', 'Release on hold', '10 Nov 10:20', 'Pending', WARN],
+      ['SIN896866901', 'SINOF2602281', 'Paid', 'B/L / cargo release allowed', '10 Nov 10:44', 'Ack', OK],
+      ['PKG841032939', 'PKGID2600702', 'D&D invoiced · unpaid', 'Container release on hold', '10 Nov 11:05', 'Ack', OK],
+      ['LCH669121721', 'LCHOF2600318', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 11:30', 'No ack', BAD],
+      ['SIN603524856', 'SINOF2602290', 'Invoiced · unpaid', 'B/L release on hold', '10 Nov 11:52', 'Ack', OK]
     ].map(([bl, doc, status, effect, at, ack, chip]) => ({ bl, doc, status, effect, at, ack, chip }));
     const msgs = [
-      ['11:58', 'Government tax portals', 'Out', 'NSAOF2601058 submitted', 'Rejected', BAD], ['11:52', 'LMS', 'Out', 'Status flow-back · BL-SG-24003', 'Delivered', OK],
+      ['11:58', 'Government tax portals', 'Out', 'NSAOF2601058 submitted', 'Rejected', BAD], ['11:52', 'LMS', 'Out', 'Status flow-back · SIN603524856', 'Delivered', OK],
       ['11:48', 'ODeX', 'In', 'Invoice request REQ-0425', 'Accepted', OK], ['11:40', 'GFS (Oracle Fusion)', 'Out', 'Receipt posting batch', 'Retrying', WARN],
-      ['11:30', 'LMS', 'Out', 'Status flow-back · BL-TH-24007', 'No ack', BAD], ['11:22', 'Banks', 'In', 'CAMT.053 statement', 'Imported', OK],
+      ['11:30', 'LMS', 'Out', 'Status flow-back · LCH669121721', 'No ack', BAD], ['11:22', 'Banks', 'In', 'CAMT.053 statement', 'Imported', OK],
       ['11:15', 'Email delivery', 'Out', 'Invoice email · [Customer E]', 'Bounced', WARN], ['11:02', 'FAM', 'In', 'Invoice request REQ-0423', 'Accepted', OK],
       ['10:58', 'PocketPIL / MELL / MSC', 'Out', 'Receipt upload · P-0006', 'Delivered', OK], ['10:44', 'PowerBI · data lake · AI agents', 'Out', 'Business events batch', 'Delivered', OK]
     ].map(([at, ifc, dir, msg, res, chip]) => ({ at: '10 Nov ' + at, ifc, dir, msg, res, chip }));

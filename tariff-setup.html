@@ -821,21 +821,21 @@ const GFS = { 'GFS-DOC-01': ['Documentation Fee Revenue', '4105-2000'], 'GFS-BLF
   'GFS-DND-01': ['D&D Revenue', '4130-1000'], 'GFS-MSC-01': ['Miscellaneous Revenue', '4190-1000'], 'GFS-FIL-01': ['Filing Fee Revenue', '4105-2200'] };
 const ROW = (o) => Object.assign({ pct: '', amt: '', cur: '', basis: 'Individual', codes: [], from: '', to: '', act: true }, o);
 const TF_SEED = [
-  { id: 'f1', code: 'TRF-SG-000101', cc: 'SG', city: 'Singapore', port: 'SGSIN - Singapore', cust: '', cat: 'Documentation Fee', type: 'Fixed Amount', chg: 'DOC', gfs: 'GFS-DOC-01', status: 'Active', ver: 2,
+  { id: 'f1', code: 'TRF-SG000101', cc: 'SG', city: 'Singapore', port: 'SGSIN - Singapore', cust: '', cat: 'Documentation Fee', type: 'Fixed Amount', chg: 'DOC', gfs: 'GFS-DOC-01', status: 'Active', ver: 2,
     rows: [ROW({ amt: '50.00', cur: 'SGD', from: '2026-01-01', act: true }), ROW({ amt: '45.00', cur: 'SGD', from: '2025-01-01', to: '2025-12-31', act: false })], by: 'jdoe 12-Nov-2026 10:02', mod: 'asmith 28-Nov-2026 16:40' },
-  { id: 'f2', code: 'TRF-SG-000102', cc: 'SG', city: 'Singapore', port: '', cust: 'SG0001 - SG Exports', cat: 'Surcharge', type: 'Percentage', chg: 'EBS', gfs: 'GFS-SUR-01', status: 'Active', ver: 1,
+  { id: 'f2', code: 'TRF-SG000102', cc: 'SG', city: 'Singapore', port: '', cust: 'SG0001 - SG Exports', cat: 'Surcharge', type: 'Percentage', chg: 'EBS', gfs: 'GFS-SUR-01', status: 'Active', ver: 1,
     rows: [ROW({ pct: '2.00', basis: 'Sum of Specific Charge Codes', codes: ['OFT', 'BAF', 'THO'], from: '2026-01-01', to: '2026-12-31' })], by: 'jdoe 03-Oct-2026 09:15', mod: 'jdoe 03-Oct-2026 09:15' },
-  { id: 'f3', code: 'TRF-MY-000040', cc: 'MY', city: 'Port Klang', port: 'MYPKG - Port Klang', cust: '', cat: 'Local Charges', type: 'Per Unit', chg: 'SEA', gfs: 'GFS-LOC-01', status: 'Active', ver: 1,
+  { id: 'f3', code: 'TRF-MY000040', cc: 'MY', city: 'Port Klang', port: 'MYPKG - Port Klang', cust: '', cat: 'Local Charges', type: 'Per Unit', chg: 'SEA', gfs: 'GFS-LOC-01', status: 'Active', ver: 1,
     rows: [ROW({ amt: '35.00', cur: 'MYR', from: '2026-03-01' })], by: 'mtan 01-Mar-2026 11:20', mod: 'mtan 01-Mar-2026 11:20' },
-  { id: 'f4', code: 'TRF-IN-000123', cc: 'IN', city: 'Mumbai', port: 'INNSA - Nhava Sheva', cust: '', cat: 'Documentation Fee', type: 'Hybrid (higher of)', chg: 'BLF', gfs: 'GFS-BLF-01', status: 'Pending Approval', ver: 3,
+  { id: 'f4', code: 'TRF-IN000123', cc: 'IN', city: 'Mumbai', port: 'INNSA - Nhava Sheva', cust: '', cat: 'Documentation Fee', type: 'Hybrid (higher of)', chg: 'BLF', gfs: 'GFS-BLF-01', status: 'Pending Approval', ver: 3,
     rows: [ROW({ pct: '1.50', amt: '500.00', cur: 'INR', basis: 'Sum of Invoice Total before Tax', from: '2026-12-01' }), ROW({ amt: '450.00', cur: 'INR', from: '2026-01-01', to: '2026-11-30' })], by: 'rkumar 12-Nov-2026 10:02', mod: 'rkumar 28-Nov-2026 16:40' },
-  { id: 'f5', code: 'TRF-IN-000124', cc: 'IN', city: 'Chennai', port: 'INMAA - Chennai', cust: 'IN0098 - IN Imports', cat: 'Discount / Incentive', type: 'Percentage', chg: 'THD', gfs: 'GFS-LOC-01', status: 'Draft', ver: 1,
+  { id: 'f5', code: 'TRF-IN000124', cc: 'IN', city: 'Chennai', port: 'INMAA - Chennai', cust: 'IN0098 - IN Imports', cat: 'Discount / Incentive', type: 'Percentage', chg: 'THD', gfs: 'GFS-LOC-01', status: 'Draft', ver: 1,
     rows: [ROW({ pct: '5.00', basis: 'Individual', from: '2027-01-01' })], by: 'rkumar 29-Nov-2026 14:05', mod: 'rkumar 29-Nov-2026 14:05' },
-  { id: 'f6', code: 'TRF-TH-000018', cc: 'TH', city: 'Laem Chabang', port: 'THLCH - Laem Chabang', cust: '', cat: 'Statutory Levy', type: 'Hybrid (lower of)', chg: 'ISP', gfs: 'GFS-LOC-01', status: 'Active', ver: 1,
+  { id: 'f6', code: 'TRF-TH000018', cc: 'TH', city: 'Laem Chabang', port: 'THLCH - Laem Chabang', cust: '', cat: 'Statutory Levy', type: 'Hybrid (lower of)', chg: 'ISP', gfs: 'GFS-LOC-01', status: 'Active', ver: 1,
     rows: [ROW({ pct: '0.50', amt: '1500.00', cur: 'THB', basis: 'Sum of Invoice Total before Tax', from: '2026-01-01' })], by: 'skwan 05-Jan-2026 08:40', mod: 'skwan 05-Jan-2026 08:40' },
-  { id: 'f7', code: 'TRF-TH-000019', cc: 'TH', city: 'Bangkok', port: '', cust: 'TH00071 - Andaman Bay Traders', cat: 'Penalty', type: 'Fixed Amount', chg: 'MSC', gfs: 'GFS-MSC-01', status: 'In-Active', ver: 2,
+  { id: 'f7', code: 'TRF-TH000019', cc: 'TH', city: 'Bangkok', port: '', cust: 'TH00071 - Andaman Bay Traders', cat: 'Penalty', type: 'Fixed Amount', chg: 'MSC', gfs: 'GFS-MSC-01', status: 'In-Active', ver: 2,
     rows: [ROW({ amt: '2000.00', cur: 'THB', from: '2025-01-01', to: '2025-12-31', act: false })], by: 'skwan 10-Jan-2025 13:10', mod: 'skwan 02-Jan-2026 09:00' },
-  { id: 'f8', code: 'TRF-MY-000041', cc: 'MY', city: 'Penang', port: 'MYPEN - Penang', cust: '', cat: 'Admin Fee', type: 'Percentage', chg: 'DEM', gfs: 'GFS-DND-01', status: 'Active', ver: 1,
+  { id: 'f8', code: 'TRF-MY000041', cc: 'MY', city: 'Penang', port: 'MYPEN - Penang', cust: '', cat: 'Admin Fee', type: 'Percentage', chg: 'DEM', gfs: 'GFS-DND-01', status: 'Active', ver: 1,
     rows: [ROW({ pct: '3.00', basis: 'Individual', from: '2026-06-01' })], by: 'mtan 25-May-2026 16:30', mod: 'mtan 25-May-2026 16:30' }
 ];
 const ctyT = (cc) => { const c = CTY.find((x) => x[0] === cc); return c ? c[0] + ' | ' + c[1] : (cc || '—'); };

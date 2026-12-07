@@ -463,7 +463,7 @@ class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
     const cx = (window.GirsCtx && window.GirsCtx.take('manual-invoice.html')) || null;
-    this.state = { ctx: cx, type: 'MISC', reason: 'misc', bl: cx && cx.bl ? cx.bl : 'BL-SG-24011', dir: 'O', ccy: 'SGD', idate: 'today', bp: 'shipper', lines: [['Lift on / lift off (LOLO)', 'Catalogue', '180.00'], ['[Ancillary charge A]', 'Catalogue', '']], notice: '', done: 0, rev: 1, reloaded: false, conflict: false };
+    this.state = { ctx: cx, type: 'MISC', reason: 'misc', bl: cx && cx.bl ? cx.bl : 'SIN761728459', dir: 'O', ccy: 'SGD', idate: 'today', bp: 'shipper', lines: [['Lift on / lift off (LOLO)', 'Catalogue', '180.00'], ['[Ancillary charge A]', 'Catalogue', '']], notice: '', done: 0, rev: 1, reloaded: false, conflict: false };
   }
   renderVals() {
     const s = this.state;

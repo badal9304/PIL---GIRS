@@ -45,13 +45,27 @@
     return s;
   }
 
+  // invoices and ready-to-invoice B/Ls come from the live sample data (girs-inv.js), the rest from girs-index.js
+  function withInv(D, cb) {
+    var go = function () {
+      var o = Object.assign({}, D);
+      try {
+        if (window.GirsInv) o.inv = GirsInv.all().map(function (i) { return [i.no, i.type, i.bl, i.bkg, i.party, i.cntr, i.vvd, i.date, (i.amt || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + i.cur, i.port, i.st2]; });
+        if (typeof IV_RDY !== 'undefined') o.rdy = IV_RDY.map(function (r) { return [r.id, r.bl, r.bkg, (typeof IV_CUST !== 'undefined' && IV_CUST[r.cust] || {}).name || r.cust, r.port, r.type, r.status, r.cntr, r.vvd]; });
+      } catch (e) {}
+      cb(o);
+    };
+    if (window.GirsInv) return go();
+    var sc = document.createElement('script'); sc.src = 'girs-inv.js'; sc.onload = go; sc.onerror = go; document.head.appendChild(sc);
+  }
   function loadIndex(cb) {
     if (IDX) return cb();
-    if (window.GIRS_INDEX) { IDX = build(window.GIRS_INDEX); return cb(); }
     if (loading) return; loading = true;
+    var done = function () { withInv(window.GIRS_INDEX || {}, function (D) { IDX = build(D); loading = false; cb(); }); };
+    if (window.GIRS_INDEX) return done();
     var sc = document.createElement('script'); sc.src = 'girs-index.js';
-    sc.onload = function () { if (window.GIRS_INDEX && window.GirsDates && GirsDates.deep) { var a0 = GirsDates.anchor; GirsDates.deep(window.GIRS_INDEX); } IDX = build(window.GIRS_INDEX || {}); loading = false; cb(); };
-    sc.onerror = function () { IDX = build({}); loading = false; cb(); };
+    sc.onload = function () { if (window.GIRS_INDEX && window.GirsDates && GirsDates.deep) { GirsDates.deep(window.GIRS_INDEX); } done(); };
+    sc.onerror = done;
     document.head.appendChild(sc);
   }
   function screens() {

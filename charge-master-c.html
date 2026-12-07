@@ -734,7 +734,7 @@ function KIT_VALS(self, s, v) {
     if (mode !== 'edit') {
       req('ctry', 'Select a country'); req('code');
       const code = String(V.code || '').trim().toUpperCase();
-      if (code && !/^[A-Z]{2}-\d{6}$/.test(code)) e.code = 'Use the format CC-000000, e.g. SG-100232';
+      if (code && !/^[A-Z]{2}\d{6}$/.test(code)) e.code = 'Use the format CC000000, e.g. SG100232';
       else if (code && V.ctry && code.slice(0, 2) !== V.ctry) e.code = 'Code must start with the country code ' + V.ctry;
       else if (code && allCodes.indexOf(code) >= 0) e.code = 'Customer code ' + code + ' already exists';
       req('g', 'Select a parent customer group');
@@ -776,7 +776,7 @@ function KIT_VALS(self, s, v) {
       const ST = [{ v: 'ok', t: 'Not listed' }, { v: 'sanc', t: 'Sanctioned' }, { v: 'black', t: 'Blacklisted' }];
       const idF = mode === 'edit'
         ? [F('code', 'Customer code', { ro: true }), F('ctry', 'Country', { ro: true, show: CM.CN[V.ctry] }), F('name', 'Customer name', { req: true, wide: true }), F('g', 'Parent customer group', { ro: true, show: exG ? exG.name : '—', wide: true })]
-        : [F('ctry', 'Country', { req: true, opts: ctrys, on: pickC, ph: 'Select country' }), F('code', 'Customer code', { req: true, ph: 'e.g. SG-100232', on: (e) => setV('code', e.target.value.toUpperCase(), { auto: false }), hint: V.auto && V.code ? 'Next free code for ' + CM.CN[V.ctry] + ' — you can change it' : 'Format CC-000000' }),
+        : [F('ctry', 'Country', { req: true, opts: ctrys, on: pickC, ph: 'Select country' }), F('code', 'Customer code', { req: true, ph: 'e.g. SG100232', on: (e) => setV('code', e.target.value.toUpperCase(), { auto: false }), hint: V.auto && V.code ? 'Next free code for ' + CM.CN[V.ctry] + ' — you can change it' : 'Format CC000000' }),
            F('name', 'Customer name', { req: true, wide: true, ph: 'e.g. Straits Harbour Logistics (VN)' }),
            F('g', 'Parent customer group', { req: true, wide: true, opts: groups, on: pickG, ph: 'Select parent group', hint: 'Customer codes of one legal entity share a parent group' })]
           .concat(isNewG ? [F('gname', 'Parent group name', { req: true, wide: true })] : []);

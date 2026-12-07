@@ -43,7 +43,7 @@
     return raw.match(/^\s*/)[0] + r + raw.match(/\s*$/)[0];
   }
   function skip(el) { return !el || (el.closest && el.closest(SKIP)); }
-  // Arabic: wrap Latin data runs (dates, codes, "Vessel 01 / 073N") in a left-to-right isolate so they keep their reading
+  // Arabic: wrap Latin data runs (dates, codes, "KLYG / 0073 / N") in a left-to-right isolate so they keep their reading
   // order inside the right-to-left layout without changing alignment
   var LRI = '\u2066', PDI = '\u2069';
   function iso(v) { return lang === 'ar' && v.charAt(0) !== LRI && /[A-Za-z0-9]/.test(v) && !/[\u0600-\u06FF]/.test(v) && /\S[\s\-\/:.,]+\S/.test(v) ? LRI + v + PDI : v; }

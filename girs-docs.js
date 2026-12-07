@@ -1142,17 +1142,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   // Credit note record (Credit Note List format) -> document input
   var CN_PORT = { SIN: 'SGSIN', NSA: 'INNSA', PKG: 'MYPKG', LCH: 'THLCH' }, CN_ROE = { SG: '1.3412', IN: '84.1200', MY: '4.4710', TH: '34.2500' }, CN_LOCAL = { SG: 'SGD', IN: 'INR', MY: 'MYR', TH: 'THB' };
   var CN_CUST = {
-    'Straits Harbour Logistics (SG)': ['SG-100231', 'UEN 201812345K', '21 Pioneer Road, #04-02, Singapore 628491'], 'Meridian Agro Exports (SG)': ['SG-100874', 'UEN 199904417M', '8 Jurong Port Road, Singapore 619088'],
-    'Kinabalu Home Furnishings (SG)': ['SG-101066', 'UEN 201533018D', '60 Tuas South Ave 1, Singapore 637611'], 'Straits Harbour Logistics (MY)': ['MY-200417', 'C20811047090', 'Lot 12, Jalan Pelabuhan, 42000 Port Klang'],
-    'Straits Harbour Logistics (IN)': ['IN-300552', 'GSTIN 27AAGCS4412L1Z5', 'Plot 7, JNPT Road, Navi Mumbai 400707'], 'Orchid Lane Polymers (IN)': ['IN-300781', 'GSTIN 24AACCO9021P1ZK', 'Survey 118, Vapi GIDC, Gujarat 396195'],
-    'Kinabalu Home Furnishings (MY)': ['MY-200903', 'C21003391080', 'No. 3, Jalan Perigi, 81700 Pasir Gudang'], 'Andaman Bay Traders (TH)': ['TH-500318', 'TIN 0105559013374', '88 Moo 3, Laem Chabang, Chonburi 20230']
+    'Straits Harbour Logistics (SG)': ['SG100231', 'UEN 201812345K', '21 Pioneer Road, #04-02, Singapore 628491'], 'Meridian Agro Exports (SG)': ['SG100874', 'UEN 199904417M', '8 Jurong Port Road, Singapore 619088'],
+    'Kinabalu Home Furnishings (SG)': ['SG101066', 'UEN 201533018D', '60 Tuas South Ave 1, Singapore 637611'], 'Straits Harbour Logistics (MY)': ['MY200417', 'C20811047090', 'Lot 12, Jalan Pelabuhan, 42000 Port Klang'],
+    'Straits Harbour Logistics (IN)': ['IN300552', 'GSTIN 27AAGCS4412L1Z5', 'Plot 7, JNPT Road, Navi Mumbai 400707'], 'Orchid Lane Polymers (IN)': ['IN300781', 'GSTIN 24AACCO9021P1ZK', 'Survey 118, Vapi GIDC, Gujarat 396195'],
+    'Kinabalu Home Furnishings (MY)': ['MY200903', 'C21003391080', 'No. 3, Jalan Perigi, 81700 Pasir Gudang'], 'Andaman Bay Traders (TH)': ['TH500318', 'TIN 0105559013374', '88 Moo 3, Laem Chabang, Chonburi 20230']
   };
   // Original invoices behind the sample credit notes (same values as the invoice sample data)
-  var CN_ORIG = { SINOF2602401: ['06 Nov 2026', 'BL-SG-24001', 'Vessel 01 / 012E', 'PILU1000016'], SINOF2602405: ['03 Nov 2026', 'BL-SG-24006', 'Vessel 01 / 012E', 'PILU3000014'],
-    SINOD2602150: ['29 Oct 2026', 'BL-SG-24004', 'Vessel 03 / 108N', 'PILU4000021'], NSAOF2601044: ['04 Nov 2026', 'BL-IN-24005', 'Vessel 04 / 021S', 'PILU2000013'],
-    NSAOF2601051: ['07 Nov 2026', 'BL-IN-24008', 'Vessel 04 / 021S', 'PILU2000027'], PKGOF2600917: ['10 Nov 2026', 'BL-MY-24003', 'Vessel 02 / 044W', 'PILU6000011'] };
+  var CN_ORIG = { SINOF2602401: ['06 Nov 2026', 'SIN687423404', 'KLYG / 0012 / E', 'PILU1000016'], SINOF2602405: ['03 Nov 2026', 'SIN644446331', 'KLYG / 0012 / E', 'PILU3000014'],
+    SINOD2602150: ['29 Oct 2026', 'SIN635920585', 'KSTR / 0108 / N', 'PILU4000021'], NSAOF2601044: ['04 Nov 2026', 'NSA730718433', 'KCRM / 0021 / S', 'PILU2000013'],
+    NSAOF2601051: ['07 Nov 2026', 'NSA799047450', 'KCRM / 0021 / S', 'PILU2000027'], PKGOF2600917: ['10 Nov 2026', 'PKG846120409', 'KPKR / 0044 / W', 'PILU6000011'] };
   function creditInput(cn) {
-    var oh = hsh(cn.orig), od = CN_ORIG[cn.orig] || [dShort(minusDays(cn.date, 9 + oh % 12)), 'BL-' + ({ SIN: 'SG', NSA: 'IN', PKG: 'MY', LCH: 'TH' }[String(cn.no).slice(0, 3)] || 'SG') + '-' + (24010 + oh % 80), 'Vessel 0' + (1 + oh % 6) + ' / 0' + (10 + oh % 89) + 'E', 'PILU' + (1000000 + oh % 899999)];
+    var oh = hsh(cn.orig), od = CN_ORIG[cn.orig] || [dShort(minusDays(cn.date, 9 + oh % 12)), (window.GirsFmt ? GirsFmt.bl(String(cn.no).slice(0, 3), cn.orig) : String(cn.no).slice(0, 3) + (600000000 + oh % 99999999)), (window.GirsFmt ? GirsFmt.vessels[oh % GirsFmt.vessels.length][1] : 'KSJI') + ' / ' + String(100 + oh % 900).padStart(4, '0') + ' / ' + 'EWNS'[oh % 4], (window.GirsFmt ? GirsFmt.cntr(cn.orig, 0) : 'PCIU' + (1000000 + oh % 8999999))];
     cn = Object.assign({ origDate: od[0], bl: od[1], vvd: od[2], cntr: od[3] }, cn);
     ['origDate', 'bl', 'vvd', 'cntr'].forEach(function (k, i) { if (!cn[k] || cn[k] === '—') cn[k] = od[i]; });
     var port = cn.port || CN_PORT[String(cn.no || '').slice(0, 3)] || 'SGSIN', cc = port.slice(0, 2), c = CN_CUST[cn.party] || [];

@@ -898,11 +898,11 @@ const RL_BASE = {
 };
 const RL_HIST = { GL: [['v6', 'Credit limit check changed to "Warn, allow invoice"', '18 Nov 2026 · approved by Finance Controller'], ['v5', 'Added Key Account billing to corporate office', '2 Oct 2026 · approved by Finance Controller'], ['v4', 'D&D invoice on container return', '14 Aug 2026 · approved by Finance Controller'], ['v1', 'Global defaults created', '12 Dec 2025 · Daniel Tan']] };
 const RL_BLS = [
-  { id: 'BL-IN-25056', t: 'BL-IN-25056', sub: 'Nhava Sheva · Export · Straits Harbour Logistics', loc: 'IN-NSA', dir: 'exp', term: 'Prepaid', cust: 'Standard', supply: 'Inter-state', etd: '26 Nov 2026', ok: {} ,
+  { id: 'NSA603647020', t: 'NSA603647020', sub: 'Nhava Sheva · Export · Straits Harbour Logistics', loc: 'IN-NSA', dir: 'exp', term: 'Prepaid', cust: 'Standard', supply: 'Inter-state', etd: '26 Nov 2026', ok: {} ,
     lines: [['Freight', 'USD', 9765], ['Origin local charges', 'INR', 136000]], facts: [['Customer', 'Straits Harbour Logistics (IN)'], ['Direction', 'Export · Prepaid'], ['Vessel / voyage', 'KOTA CANTIK / 0124W'], ['ETD', '26 Nov 2026'], ['Place of supply', 'Uttar Pradesh (inter-state)'], ['Charges', 'Freight USD 9,765 · Local INR 1,36,000']] },
-  { id: 'BL-SG-25283', t: 'BL-SG-25283', sub: 'Singapore · Import · Straits Harbour Logistics', loc: 'SG-SIN', dir: 'imp', term: 'Collect', cust: 'Key Account', supply: 'International transport', etd: '25 Nov 2026', ok: { roe: false },
+  { id: 'SIN840153551', t: 'SIN840153551', sub: 'Singapore · Import · Straits Harbour Logistics', loc: 'SG-SIN', dir: 'imp', term: 'Collect', cust: 'Key Account', supply: 'International transport', etd: '25 Nov 2026', ok: { roe: false },
     lines: [['Freight', 'USD', 3225], ['Destination local charges', 'SGD', 1180]], facts: [['Customer', 'Straits Harbour Logistics (SG)'], ['Direction', 'Import · Collect'], ['Vessel / voyage', 'KOTA LAYANG / 034S'], ['ATA', '25 Nov 2026'], ['Customer group', 'Key Account'], ['ROE for invoice date', 'Not received']] },
-  { id: 'BL-MY-25475', t: 'BL-MY-25475', sub: 'Port Klang · Export · Straits Harbour Logistics', loc: 'MY-PKG', dir: 'exp', term: 'Prepaid', cust: 'Standard', supply: 'International transport', etd: '27 Nov 2026', ok: { hold: false },
+  { id: 'PKG747174372', t: 'PKG747174372', sub: 'Port Klang · Export · Straits Harbour Logistics', loc: 'MY-PKG', dir: 'exp', term: 'Prepaid', cust: 'Standard', supply: 'International transport', etd: '27 Nov 2026', ok: { hold: false },
     lines: [['Freight', 'USD', 3670], ['Origin local charges', 'MYR', 2410]], facts: [['Customer', 'Straits Harbour Logistics (MY)'], ['Direction', 'Export · Prepaid'], ['Vessel / voyage', 'KOTA SATRIA / 046W'], ['ETD', '27 Nov 2026'], ['Credit status', 'On credit hold'], ['Charges', 'Freight USD 3,670 · Local MYR 2,410']] }
 ];
 const RL_STAGES = [
@@ -1147,7 +1147,7 @@ class GirsPage extends DCLogic {
             d.hist = d.hist || {}; d.hist[sel[0]] = [['v1', 'Created from ' + (par.id === 'GL' ? 'Global defaults' : par.short), '24 Nov 2026 · Daniel Tan']];
             save(d, { loc: sel[0], stage: 'trg', dlg: null, open: '', __toast: sel[1] + ' added. It uses ' + (par.id === 'GL' ? 'the Global defaults' : par.short + ' rules') + ' until you change them.' }); }, noOk: sel ? '' : 'true' }; }
       dlg = Object.assign({ on: true, close, note: D.t === 'loc' ? '' : 'Added as an unsaved change for ' + loc.short + '.' }, dlg); }
-    return { loc: locV, stages, st, tst, hist, rq, dlg, openTest: () => set({ tst: { bl: s.loc.startsWith('SG') ? 'BL-SG-25283' : s.loc.startsWith('MY') ? 'BL-MY-25475' : 'BL-IN-25056' }, open: '' }), openHist: () => set({ hist: true, open: '' }) };
+    return { loc: locV, stages, st, tst, hist, rq, dlg, openTest: () => set({ tst: { bl: s.loc.startsWith('SG') ? 'SIN840153551' : s.loc.startsWith('MY') ? 'PKG747174372' : 'NSA603647020' }, open: '' }), openHist: () => set({ hist: true, open: '' }) };
   }
 }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';

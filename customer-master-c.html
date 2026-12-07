@@ -784,11 +784,11 @@ class GirsPage extends DCLogic {
       k10: ['No. 66 Huangpu Avenue West, Tianhe, Guangzhou 510620, China', 'ap.cn@orchidlanepoly.example']
     };
     const C = [
-      ['k1', 'SG-100231', 'Straits Harbour Logistics (SG)', 'gA', 'SG', 'ok'], ['k2', 'MY-200417', 'Straits Harbour Logistics (MY)', 'gA', 'MY', 'ok'], ['k3', 'IN-300552', 'Straits Harbour Logistics (IN)', 'gA', 'IN', 'ok'],
-      ['k4', 'SG-100874', 'Meridian Agro Exports (SG)', 'gB', 'SG', 'ok'], ['k5', 'CN-400129', 'Meridian Agro Exports (CN)', 'gB', 'CN', 'ok'],
-      ['k6', 'TH-500318', 'Andaman Bay Traders (TH)', 'gC', 'TH', 'sanc'],
-      ['k7', 'SG-101066', 'Kinabalu Home Furnishings (SG)', 'gD', 'SG', 'ok'], ['k8', 'MY-200903', 'Kinabalu Home Furnishings (MY)', 'gD', 'MY', 'ok'],
-      ['k9', 'IN-300781', 'Orchid Lane Polymers (IN)', 'gE', 'IN', 'black'], ['k10', 'CN-400566', 'Orchid Lane Polymers (CN)', 'gE', 'CN', 'black']
+      ['k1', 'SG100231', 'Straits Harbour Logistics (SG)', 'gA', 'SG', 'ok'], ['k2', 'MY200417', 'Straits Harbour Logistics (MY)', 'gA', 'MY', 'ok'], ['k3', 'IN300552', 'Straits Harbour Logistics (IN)', 'gA', 'IN', 'ok'],
+      ['k4', 'SG100874', 'Meridian Agro Exports (SG)', 'gB', 'SG', 'ok'], ['k5', 'CN400129', 'Meridian Agro Exports (CN)', 'gB', 'CN', 'ok'],
+      ['k6', 'TH500318', 'Andaman Bay Traders (TH)', 'gC', 'TH', 'sanc'],
+      ['k7', 'SG101066', 'Kinabalu Home Furnishings (SG)', 'gD', 'SG', 'ok'], ['k8', 'MY200903', 'Kinabalu Home Furnishings (MY)', 'gD', 'MY', 'ok'],
+      ['k9', 'IN300781', 'Orchid Lane Polymers (IN)', 'gE', 'IN', 'black'], ['k10', 'CN400566', 'Orchid Lane Polymers (CN)', 'gE', 'CN', 'black']
     ].map((r, i) => ({ id: r[0], code: r[1], name: r[2], g: r[3], ctry: r[4], st: r[5], ref: 'CMD-' + String(70412 + i * 137).padStart(7, '0'), addr: AD[r[0]][0], email: AD[r[0]][1] }));
     // Customers created / edited / deleted in the prototype (Create new Customer, Edit, Copy, Delete) — kept in this browser
     const CX = (() => { try { return JSON.parse(localStorage.getItem('girs.cust.v1') || '{}') || {}; } catch (e) { return {}; } })();
@@ -831,7 +831,7 @@ class GirsPage extends DCLogic {
     };
   }
 }
-const KIT_M = {"key": "CustomerMaster", "noun": "customer", "newLabel": "Create new Customer", "copyLabel": "Copy as new customer code", "danger": "delete", "readonly": false, "def_": "k2", "opts": {"Registration / Tax ID": ["0105561012345", "200912345W", "201534567D", "201812345K", "27AABCO1234F1Z5"], "Credit terms": ["Cash · pay before invoice", "Net 15 days", "Net 30 days", "Net 45 days"], "Sanction / Blacklist": ["Blacklisted", "Not listed", "Sanctioned"], "Parent customer group": ["Andaman Bay Traders", "Kinabalu Home Furnishings", "Meridian Agro Exports", "Orchid Lane Polymers", "Straits Harbour Logistics"], "Invoicing arrangement": ["Default · on customer-code grouping", "Split · on customer-code grouping"], "Document / data delivery": ["PDF", "PDF, JSON"]}, "recs": [], "contracts": {"SG-100231": 2, "MY-200417": 1, "IN-300552": 0, "SG-100874": 1, "CN-400129": 1, "TH-500318": 1, "SG-101066": 1, "MY-200903": 1, "IN-300781": 1, "CN-400566": 0}};
+const KIT_M = {"key": "CustomerMaster", "noun": "customer", "newLabel": "Create new Customer", "copyLabel": "Copy as new customer code", "danger": "delete", "readonly": false, "def_": "k2", "opts": {"Registration / Tax ID": ["0105561012345", "200912345W", "201534567D", "201812345K", "27AABCO1234F1Z5"], "Credit terms": ["Cash · pay before invoice", "Net 15 days", "Net 30 days", "Net 45 days"], "Sanction / Blacklist": ["Blacklisted", "Not listed", "Sanctioned"], "Parent customer group": ["Andaman Bay Traders", "Kinabalu Home Furnishings", "Meridian Agro Exports", "Orchid Lane Polymers", "Straits Harbour Logistics"], "Invoicing arrangement": ["Default · on customer-code grouping", "Split · on customer-code grouping"], "Document / data delivery": ["PDF", "PDF, JSON"]}, "recs": [], "contracts": {"SG100231": 2, "MY200417": 1, "IN300552": 0, "SG100874": 1, "CN400129": 1, "TH500318": 1, "SG101066": 1, "MY200903": 1, "IN300781": 1, "CN400566": 0}};
 function KIT_CM() {
     const G = {
       gA: { name: 'Straits Harbour Logistics', legal: 'Straits Harbour Logistics Pte. Ltd.', arr: 'Split' , tax: '201812345K', terms: 'Net 30 days' },
@@ -854,11 +854,11 @@ function KIT_CM() {
       k10: ['No. 66 Huangpu Avenue West, Tianhe, Guangzhou 510620, China', 'ap.cn@orchidlanepoly.example']
     };
     const C = [
-      ['k1', 'SG-100231', 'Straits Harbour Logistics (SG)', 'gA', 'SG', 'ok'], ['k2', 'MY-200417', 'Straits Harbour Logistics (MY)', 'gA', 'MY', 'ok'], ['k3', 'IN-300552', 'Straits Harbour Logistics (IN)', 'gA', 'IN', 'ok'],
-      ['k4', 'SG-100874', 'Meridian Agro Exports (SG)', 'gB', 'SG', 'ok'], ['k5', 'CN-400129', 'Meridian Agro Exports (CN)', 'gB', 'CN', 'ok'],
-      ['k6', 'TH-500318', 'Andaman Bay Traders (TH)', 'gC', 'TH', 'sanc'],
-      ['k7', 'SG-101066', 'Kinabalu Home Furnishings (SG)', 'gD', 'SG', 'ok'], ['k8', 'MY-200903', 'Kinabalu Home Furnishings (MY)', 'gD', 'MY', 'ok'],
-      ['k9', 'IN-300781', 'Orchid Lane Polymers (IN)', 'gE', 'IN', 'black'], ['k10', 'CN-400566', 'Orchid Lane Polymers (CN)', 'gE', 'CN', 'black']
+      ['k1', 'SG100231', 'Straits Harbour Logistics (SG)', 'gA', 'SG', 'ok'], ['k2', 'MY200417', 'Straits Harbour Logistics (MY)', 'gA', 'MY', 'ok'], ['k3', 'IN300552', 'Straits Harbour Logistics (IN)', 'gA', 'IN', 'ok'],
+      ['k4', 'SG100874', 'Meridian Agro Exports (SG)', 'gB', 'SG', 'ok'], ['k5', 'CN400129', 'Meridian Agro Exports (CN)', 'gB', 'CN', 'ok'],
+      ['k6', 'TH500318', 'Andaman Bay Traders (TH)', 'gC', 'TH', 'sanc'],
+      ['k7', 'SG101066', 'Kinabalu Home Furnishings (SG)', 'gD', 'SG', 'ok'], ['k8', 'MY200903', 'Kinabalu Home Furnishings (MY)', 'gD', 'MY', 'ok'],
+      ['k9', 'IN300781', 'Orchid Lane Polymers (IN)', 'gE', 'IN', 'black'], ['k10', 'CN400566', 'Orchid Lane Polymers (CN)', 'gE', 'CN', 'black']
     ].map((r, i) => ({ id: r[0], code: r[1], name: r[2], g: r[3], ctry: r[4], st: r[5], ref: 'CMD-' + String(70412 + i * 137).padStart(7, '0'), addr: AD[r[0]][0], email: AD[r[0]][1] }));
     // Customers created / edited / deleted in the prototype (Create new Customer, Edit, Copy, Delete) — kept in this browser
     const CX = (() => { try { return JSON.parse(localStorage.getItem('girs.cust.v1') || '{}') || {}; } catch (e) { return {}; } })();
@@ -945,7 +945,7 @@ function KIT_VALS(self, s, v) {
     if (mode !== 'edit') {
       req('ctry', 'Select a country'); req('code');
       const code = String(V.code || '').trim().toUpperCase();
-      if (code && !/^[A-Z]{2}-\d{6}$/.test(code)) e.code = 'Use the format CC-000000, e.g. SG-100232';
+      if (code && !/^[A-Z]{2}\d{6}$/.test(code)) e.code = 'Use the format CC000000, e.g. SG100232';
       else if (code && V.ctry && code.slice(0, 2) !== V.ctry) e.code = 'Code must start with the country code ' + V.ctry;
       else if (code && allCodes.indexOf(code) >= 0) e.code = 'Customer code ' + code + ' already exists';
       req('g', 'Select a parent customer group');
@@ -987,7 +987,7 @@ function KIT_VALS(self, s, v) {
       const ST = [{ v: 'ok', t: 'Not listed' }, { v: 'sanc', t: 'Sanctioned' }, { v: 'black', t: 'Blacklisted' }];
       const idF = mode === 'edit'
         ? [F('code', 'Customer code', { ro: true }), F('ctry', 'Country', { ro: true, show: CM.CN[V.ctry] }), F('name', 'Customer name', { req: true, wide: true }), F('g', 'Parent customer group', { ro: true, show: exG ? exG.name : '—', wide: true })]
-        : [F('ctry', 'Country', { req: true, opts: ctrys, on: pickC, ph: 'Select country' }), F('code', 'Customer code', { req: true, ph: 'e.g. SG-100232', on: (e) => setV('code', e.target.value.toUpperCase(), { auto: false }), hint: V.auto && V.code ? 'Next free code for ' + CM.CN[V.ctry] + ' — you can change it' : 'Format CC-000000' }),
+        : [F('ctry', 'Country', { req: true, opts: ctrys, on: pickC, ph: 'Select country' }), F('code', 'Customer code', { req: true, ph: 'e.g. SG100232', on: (e) => setV('code', e.target.value.toUpperCase(), { auto: false }), hint: V.auto && V.code ? 'Next free code for ' + CM.CN[V.ctry] + ' — you can change it' : 'Format CC000000' }),
            F('name', 'Customer name', { req: true, wide: true, ph: 'e.g. Straits Harbour Logistics (VN)' }),
            F('g', 'Parent customer group', { req: true, wide: true, opts: groups, on: pickG, ph: 'Select parent group', hint: 'Customer codes of one legal entity share a parent group' })]
           .concat(isNewG ? [F('gname', 'Parent group name', { req: true, wide: true })] : []);

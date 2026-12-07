@@ -12,7 +12,7 @@
         lines: [L('DEM', 'Demurrage', 4200, 'SG-SR-9', 9, 'SGD')], status: 'Generated', gfs: 'JV-SG-26-118377', repl: '', steps: { val: 'done', cxl: 'done', cn: 'done', gfs: 'done' } },
       { no: 'PKGOF2600045CR', orig: 'PKGOF2600917', party: 'Kinabalu Home Furnishings (MY)', src: 'Auto', reason: 'FCA approval', ref: 'FCA-26-0151', date: '20 Nov 2026', by: 'GIRS rule BR-CRN-003',
         lines: [L('OFT', 'Ocean Freight', 1650, 'MY-SST-8', 8, 'USD')], status: 'Exception', gfs: '', repl: '', steps: { val: 'fail' },
-        exc: 'Revised charges for BL-MY-24003 not received from LMS. The credit note and new invoice can\'t be generated until LMS sends them.' },
+        exc: 'Revised charges for PKG846120409 not received from LMS. The credit note and new invoice can\'t be generated until LMS sends them.' },
       { no: 'SINOF2600347CR', orig: 'SINOF2602281', party: 'Meridian Agro Exports (SG)', src: 'Auto', reason: 'FCA approval', ref: 'FCA-26-0160', date: '19 Nov 2026', by: 'GIRS rule BR-CRN-003',
         lines: [L('OFT', 'Ocean Freight', 62400, 'ZR-INTL', 0, 'USD')], status: 'Exception', gfs: '', repl: '', steps: { val: 'done', cxl: 'done', cn: 'done', inv: 'done', gfs: 'fail' },
         exc: 'GFS posting failed: accounting period 2026-11 is closed for entity PIL-SG. Credit note and new invoice are created but not yet posted.' },
@@ -41,7 +41,10 @@
       status: c.appr === 'Approved' ? 'Generated' : (c.appr || 'Pending approval'), appr: c.ctype === 'Partial' ? [['L1 · Agency Finance', 'Mei Lin Ong', 'Pending', '', ''], ['L2 · Finance Approver', 'Thushy (PIL)', 'Not reached', '', '']] : [] }));
     let local = {};
     try { local = JSON.parse(localStorage.getItem('girs.cnl.p2') || '{}') || {}; } catch (e) {}
-    return fromPopup.concat(SEED).map((r) => { const o = local[r.no]; return o ? Object.assign({}, r, o) : r; });
+    // Credit notes of the generated sample invoices (girs-inv.js), when the page loads it
+    const head = fromPopup.concat(SEED), seen = new Set(head.map((r) => r.orig));
+    const gen = window.GirsInv && window.GirsInv.creditNotes ? window.GirsInv.creditNotes().filter((r) => !seen.has(r.orig)) : [];
+    return head.concat(gen).map((r) => { const o = local[r.no]; return o ? Object.assign({}, r, o) : r; });
   }
   function flowOf(r) {
       const auto = r.src === 'Auto', fca = r.reason === 'FCA approval', repl = auto ? fca : !!r.repl || (r.status === 'Pending approval' || r.status === 'Draft') && (fca || r.reason === 'Pricing correction' || r.reason === 'Invoice amendment');
