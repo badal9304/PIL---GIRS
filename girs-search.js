@@ -1,12 +1,12 @@
 /* GIRS global search — one search box in the top bar that finds anything:
-   screens, invoices, B/Ls ready to invoice, bookings, containers, vessel/voyages, customers,
+   screens, invoices, credit notes, B/Ls ready to invoice, bookings, containers, vessel/voyages, customers,
    charge codes and master data (ports, tax codes, currencies, countries, cities, exchange rates, contracts).
    Data comes from girs-index.js (built by tools/build-search-index.js), loaded on first use.
    Shortcuts: Ctrl/⌘ + K or "/" focuses the search; ↑ ↓ move, Enter opens, Esc closes. */
 (function () {
   'use strict';
-  var MAX = { screen: 5, inv: 5, rdy: 5, bkg: 3, cntr: 3, vvd: 3, cust: 4, chg: 4, master: 5 };
-  var GROUPS = [['screen', 'Screens'], ['inv', 'Invoices'], ['rdy', 'Ready to invoice'], ['cust', 'Customers'], ['bkg', 'Bookings'],
+  var MAX = { screen: 5, inv: 5, cn: 5, rdy: 5, bkg: 3, cntr: 3, vvd: 3, cust: 4, chg: 4, master: 5 };
+  var GROUPS = [['screen', 'Screens'], ['inv', 'Invoices'], ['cn', 'Credit notes'], ['rdy', 'Ready to invoice'], ['cust', 'Customers'], ['bkg', 'Bookings'],
     ['cntr', 'Containers'], ['vvd', 'Vessel / Voyage'], ['chg', 'Charge codes'], ['master', 'Master data']];
   // extra words people use for a screen, so "tax", "gst", "fx" or "aging" find the right page
   var ALIAS = { 'tax-setup.html': 'gst vat tax code rate', 'exchange-rate-master.html': 'fx roe rate of exchange currency rate',
@@ -14,7 +14,7 @@
     'invoice-list-v3.html': 'invoices ready to invoice generate', 'manual-invoice.html': 'manual misc invoice' };
   var ICON = {
     screen: '<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>', inv: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
-    rdy: '<path d="M5 12l4 4 10-10"/>', cust: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    cn: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 15h6"/>', rdy: '<path d="M5 12l4 4 10-10"/>', cust: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
     bkg: '<path d="M6 3h12v18l-6-4-6 4z"/>', cntr: '<path d="M3 7h18v10H3z"/><path d="M7 7v10M11 7v10M15 7v10"/>',
     vvd: '<path d="M3 17l2 3h14l2-3M5 17V9h14v8M12 9V4"/>', chg: '<path d="M4 7h16M4 12h10M4 17h7"/>', master: '<path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
     recent: '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', enq: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
@@ -45,18 +45,21 @@
     return s;
   }
 
-  // invoices and ready-to-invoice B/Ls come from the live sample data (girs-inv.js), the rest from girs-index.js
+  // invoices, credit notes and ready-to-invoice B/Ls come from the live sample data (girs-inv.js, girs-cn-v2.js), the rest from girs-index.js
   function withInv(D, cb) {
     var go = function () {
       var o = Object.assign({}, D);
       try {
         if (window.GirsInv) o.inv = GirsInv.all().map(function (i) { return [i.no, i.type, i.bl, i.bkg, i.party, i.cntr, i.vvd, i.date, (i.amt || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + i.cur, i.port, i.st2]; });
+        // credit notes: Credit Note List sample + raised from pop-ups (girs-cn-v2.js, which adds those of the generated invoices)
+        var cns = window.GirsCN ? GirsCN.all() : (window.GirsInv && GirsInv.creditNotes ? GirsInv.creditNotes() : []);
+        o.cn = cns.map(function (c) { return [c.no, c.orig, c.party, c.reason, c.date, c.status, c.ctype, c.bl, c.vvd]; });
         if (typeof IV_RDY !== 'undefined') o.rdy = IV_RDY.map(function (r) { return [r.id, r.bl, r.bkg, (typeof IV_CUST !== 'undefined' && IV_CUST[r.cust] || {}).name || r.cust, r.port, r.type, r.status, r.cntr, r.vvd]; });
       } catch (e) {}
       cb(o);
     };
-    if (window.GirsInv) return go();
-    var sc = document.createElement('script'); sc.src = 'girs-inv.js'; sc.onload = go; sc.onerror = go; document.head.appendChild(sc);
+    var add = function (src, ok, next) { if (ok()) return next(); var sc = document.createElement('script'); sc.src = src; sc.onload = next; sc.onerror = next; document.head.appendChild(sc); };
+    add('girs-inv.js', function () { return !!window.GirsInv; }, function () { add('girs-cn-v2.js', function () { return !!window.GirsCN; }, go); });
   }
   function loadIndex(cb) {
     if (IDX) return cb();
@@ -81,6 +84,10 @@
     (D.inv || []).forEach(function (i) {
       R.push({ g: 'inv', main: i[0], sub: [i[1], i[4], i[2], i[7], i[8]].filter(Boolean).join(' · '), hay: i.join(' '), tag: i[10],
         href: 'invoice-list-v3.html?q=' + encodeURIComponent(i[0]) + '&open=' + encodeURIComponent(i[0]) });
+    });
+    (D.cn || []).forEach(function (c) {
+      R.push({ g: 'cn', main: c[0], sub: ['Credit note for ' + c[1], c[2], c[3], c[4]].filter(Boolean).join(' · '), hay: c.join(' '), tag: c[5] === 'Exception' ? 'Needs action' : c[5],
+        href: 'credit-note-list-v3.html?q=' + encodeURIComponent(c[0]) });
     });
     (D.rdy || []).forEach(function (r) {
       R.push({ g: 'rdy', main: r[1], sub: [r[3], r[5], r[2]].filter(Boolean).join(' · '), hay: r.slice(1).join(' '), tag: r[6], href: 'invoice-list-v3.html?rv=' + encodeURIComponent(r[0]) });
@@ -127,12 +134,12 @@
       return '<a class="gs-row" role="option" id="' + id + '" href="' + esc(it.href) + '" data-i="' + (items.length - 1) + '" aria-selected="false">' +
         '<span class="gs-ic">' + svg(it.g === 'enq' ? 'enq' : (it.recent ? 'recent' : it.g)) + '</span><span class="gs-tx"><span class="gs-m' + (it.more ? ' gs-more' : '') + '">' + (toks ? mark(it.main, toks) : esc(it.main)) + '</span>' +
         (it.sub ? '<span class="gs-s">' + (toks ? mark(it.sub, toks) : esc(it.sub)) + '</span>' : '') + '</span>' +
-        (it.tag ? '<span class="gs-tag gs-' + norm(it.tag) + '">' + esc(it.tag) + '</span>' : '') + '</a>';
+        (it.tag ? '<span class="gs-tag gs-' + norm(it.tag).replace(/[^a-z0-9]+/g, '-') + '">' + esc(it.tag) + '</span>' : '') + '</a>';
     };
     if (!q.trim()) {
       var rc = recent();
       if (rc.length) { html += '<div class="gs-h">Recent<button type="button" class="gs-clear" aria-label="Clear recent searches" title="Clear recent searches">Clear</button></div>'; rc.forEach(function (r) { r.recent = true; html += row(r); }); }
-      html += '<div class="gs-tip">Search invoice no., B/L, booking, container, vessel/voyage, customer, charge code, port, tax code, currency or any screen.</div>';
+      html += '<div class="gs-tip">Search invoice no., credit note no., B/L, booking, container, vessel/voyage, customer, charge code, port, tax code, currency or any screen.</div>';
     } else if (!IDX) {
       html += '<div class="gs-tip">Loading…</div>';
     } else {
@@ -217,7 +224,7 @@
     '.gs-tx{display:flex;flex-direction:column;min-width:0;flex:1}.gs-m{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gs-more{color:var(--accent)}',
     '.gs-s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.gs-panel mark{background:transparent;color:var(--accent);font-weight:700}',
-    '.gs-tag{flex:none;height:22px;padding:0 8px;border-radius:11px;font-size:12px;line-height:22px;font-weight:500}.gs-ready,.gs-paid,.gs-receipted,.gs-reconciled{background:var(--okbg);color:var(--ok)}.gs-unpaid{background:var(--warnbg);color:var(--warn)}.gs-cancelled{background:var(--badbg);color:var(--bad)}.gs-warning{background:var(--warnbg);color:var(--warn)}.gs-blocked{background:var(--badbg);color:var(--bad)}',
+    '.gs-tag{flex:none;height:22px;padding:0 8px;border-radius:11px;font-size:12px;line-height:22px;font-weight:500}.gs-ready,.gs-paid,.gs-receipted,.gs-reconciled{background:var(--okbg);color:var(--ok)}.gs-unpaid{background:var(--warnbg);color:var(--warn)}.gs-cancelled{background:var(--badbg);color:var(--bad)}.gs-warning{background:var(--warnbg);color:var(--warn)}.gs-blocked{background:var(--badbg);color:var(--bad)}.gs-generated{background:var(--okbg);color:var(--ok)}.gs-needs-action{background:var(--badbg);color:var(--bad)}.gs-pending-approval{background:var(--warnbg);color:var(--warn)}.gs-rejected{background:var(--neutral);color:var(--bad)}.gs-draft{background:var(--neutral);color:var(--muted)}',
     '.gs-tip,.gs-empty{padding:12px 10px;color:var(--muted)}.gs-sep{height:1px;background:var(--line2);margin:6px 4px}',
     '.gs-foot{display:flex;gap:14px;align-items:center;padding:8px 10px 4px;margin-top:6px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}',
     '.gs-foot kbd{display:inline-block;min-width:16px;padding:0 4px;margin-inline-end:3px;border:1px solid var(--line);border-radius:4px;background:var(--sub);font:11px/16px "IBM Plex Mono",monospace;text-align:center;color:var(--muted2)}'
