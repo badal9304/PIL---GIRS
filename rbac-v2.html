@@ -302,7 +302,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .rb-asg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:20px}
 .rb-asg-f{display:flex;flex-direction:column;gap:6px}.rb-asg-f .rb-sel{width:300px}.rb-asg-f input{width:180px}
 .rb-asg-b{display:flex;gap:10px;margin-inline-start:auto}.rb-asg-n{flex-basis:100%;margin:0}
-.rb-eff{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.rb-eff{display:block}
 .rb-ro td{height:34px}
 .rb-ef{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font-size:13px;font-weight:700}
 .rb-ef.ok{background:var(--okbg);color:var(--ok)}.rb-ef.add{background:var(--tint);color:var(--accent2);box-shadow:inset 0 0 0 1.5px var(--accent)}.rb-ef.deny{background:var(--badbg);color:var(--bad)}
@@ -465,6 +465,11 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
 .v2-ms .v2-risk{margin:0}
 .v2-chm{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:600}.v2-chm:hover{background:var(--hover)}.v2-chm:focus-visible{outline:2px solid var(--accent)}
 .v2-ms.single .v2-msc{border:0;background:transparent!important;color:transparent}.v2-ms.single .v2-mso.on .v2-msc{color:var(--accent)}.v2-ms.single .v2-mso{padding-left:16px}
+.v2-whoh{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted2);margin-bottom:-4px}
+.v2-who{max-height:340px;overflow:auto;padding:2px}.v2-pkw{display:flex;gap:8px;align-items:center}.v2-pkw .v2-pk{flex:1 1 auto;min-width:0}.v2-pkw .v2-pk span span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.v2-pk:disabled{cursor:default;opacity:.75;background:var(--sub)}.v2-pk:disabled:hover{border-color:var(--line)}.v2-pko{flex:none}
+.v2-reg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px dashed var(--bd);border-radius:10px;font-size:12.5px;color:var(--muted2)}
+.rb-iam.man{background:var(--warnbg);color:var(--warn)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -806,7 +811,7 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
               <section class="card v2-det" aria-label="Person">
                 <div class="v2-dh">
                   <span class="v2-av v2-avl" aria-hidden="true">{{ud.ini}}</span>
-                  <div class="v2-dt"><div class="v2-dtt"><h2>{{ud.name}}</h2><span class="chip" style="{{ud.stSt}}">{{ud.st}}</span><span class="rb-iam"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>From PIL IAM</span></div><p>{{ud.meta}}</p></div>
+                  <div class="v2-dt"><div class="v2-dtt"><h2>{{ud.name}}</h2><span class="chip" style="{{ud.stSt}}">{{ud.st}}</span><span class="rb-iam {{ud.srcCls}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>{{ud.srcT}}</span></div><p>{{ud.meta}}</p></div>
                   <div class="v2-da"><button class="btn btn-sm" onClick="{{ud.temp}}" disabled="{{ud.dis}}">Give temporary access</button><button class="btn btn-sm btn-primary" onClick="{{ud.move}}" disabled="{{ud.dis}}">{{ud.moveL}}</button></div>
                 </div>
                 <div class="v2-body">
@@ -933,9 +938,24 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
 
         <!-- wizard: who -->
         <sc-if value="{{dl.wWho}}" hint-placeholder-val="{{ false }}">
-          <p class="v2-p" style="margin: 0">People in PIL IAM who don't have GIRS access yet. Identity, e-mail and office come from IAM.</p>
-          <div class="v2-pick"><sc-for list="{{dl.who}}" as="u" hint-placeholder-count="3"><button class="v2-pk" aria-pressed="{{u.on}}" onClick="{{u.pick}}"><span class="v2-av" aria-hidden="true">{{u.ini}}</span><span><b>{{u.name}}</b><span>{{u.sub}}</span></span><span class="v2-pkc" aria-hidden="true">✓</span></button></sc-for></div>
-          <sc-if value="{{dl.noWho}}" hint-placeholder-val="{{ false }}"><p class="empty-t">Everyone active in IAM already has a role.</p></sc-if>
+          <div class="search" style="width: 100%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" style="width: 100%" placeholder="{{dl.wqPh}}" aria-label="Search people in PIL IAM" value="{{dl.wq}}" onInput="{{dl.onWq}}"></div>
+          <div class="v2-whoh"><span>{{dl.whoT}}</span></div>
+          <div class="v2-pick v2-who"><sc-for list="{{dl.who}}" as="u" hint-placeholder-count="3"><div class="v2-pkw"><button class="v2-pk" aria-pressed="{{u.on}}" disabled="{{u.dis}}" onClick="{{u.pick}}"><span class="v2-av" aria-hidden="true">{{u.ini}}</span><span><b>{{u.name}}</b><span>{{u.sub}}</span></span><sc-if value="{{u.hasTag}}" hint-placeholder-val="{{ false }}"><span class="chip {{u.tagCls}}" style="flex: none">{{u.tag}}</span></sc-if><sc-if value="{{u.hasTag}}" hint-placeholder-val="{{ true }}"><span class="v2-pkc" aria-hidden="true">✓</span></sc-if></button><sc-if value="{{u.canOpen}}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm v2-pko" onClick="{{u.open}}">Open</button></sc-if></div></sc-for></div>
+          <sc-if value="{{dl.noWho}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{dl.noWhoT}}</p></sc-if>
+          <div class="v2-reg"><span>Can't find them in PIL IAM, for example a contractor or someone joining today?</span><button class="btn btn-sm" onClick="{{dl.toReg}}">Register by e-mail</button></div>
+        </sc-if>
+        <sc-if value="{{dl.wReg}}" hint-placeholder-val="{{ false }}">
+          <div class="banner b-info" role="note">Use this only when the person isn't in PIL IAM yet. Manually registered people are tagged "Manual", need a second administrator's approval and lose access on the end date.</div>
+          <div class="kf {{dl.cEmail}}"><span class="kl" id="v2-me">Work e-mail <span class="rb-req">*</span></span><input class="input" type="email" aria-labelledby="v2-me" placeholder="name@pil.com" value="{{dl.mEmail}}" onInput="{{dl.onEmail}}"><sc-if value="{{dl.hEmail}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.eEmail}}</span></sc-if></div>
+          <sc-if value="{{dl.isFound}}" hint-placeholder-val="{{ false }}"><div class="v2-ans ok" role="status"><b>Found.</b> {{dl.foundT}}</div></sc-if>
+          <sc-if value="{{dl.notFound}}" hint-placeholder-val="{{ true }}">
+            <div class="v2-row2"><div class="kf {{dl.cName}}" style="flex: 1 1 260px"><span class="kl" id="v2-mn">Full name <span class="rb-req">*</span></span><input class="input" aria-labelledby="v2-mn" value="{{dl.mName}}" onInput="{{dl.onName}}"><sc-if value="{{dl.hName}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.eName}}</span></sc-if></div>
+              <div class="kf" style="flex: 0 1 200px"><span class="kl" id="v2-mi">Employee ID (optional)</span><input class="input mono" aria-labelledby="v2-mi" value="{{dl.mEid}}" onInput="{{dl.onEid}}"></div></div>
+            <div class="v2-row2"><div class="kf" style="flex: 1 1 240px"><span class="kl" id="v2-mo">Home office</span><span class="rb-sel" style="display: block"><select class="select" aria-labelledby="v2-mo" value="{{dl.mOff}}" onChange="{{dl.onOff}}"><sc-for list="{{dl.offOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+              <div class="kf" style="flex: 1 1 240px"><span class="kl" id="v2-mt">Job title (optional)</span><input class="input" aria-labelledby="v2-mt" value="{{dl.mTitle}}" onInput="{{dl.onTitle}}"></div>
+              <div class="kf {{dl.cUntil}}" style="flex: 0 1 180px"><span class="kl" id="v2-mu">Access until <span class="rb-req">*</span></span><input type="date" class="input" aria-labelledby="v2-mu" value="{{dl.mUntil}}" onInput="{{dl.onUntil}}"><sc-if value="{{dl.hUntil}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.eUntil}}</span></sc-if></div></div>
+            <div class="kf {{dl.cRsn}}"><span class="kl" id="v2-mr">Why isn't this person in IAM? <span class="rb-req">*</span></span><input class="input" aria-labelledby="v2-mr" placeholder="e.g. contractor for the year-end close, ticket number" value="{{dl.mRsn}}" onInput="{{dl.onRsn2}}"><sc-if value="{{dl.hRsn}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.eRsn}}</span></sc-if></div>
+          </sc-if>
         </sc-if>
         <!-- wizard: role -->
         <sc-if value="{{dl.wRole}}" hint-placeholder-val="{{ false }}">
@@ -1185,6 +1205,23 @@ const V2_GROUPS = [['cnappr', 'Approve credit notes', [['cnr.appr', 'ap']]], ['p
 const V2_IAM_NEW = [{ id: 'U10151', name: 'Lakshmi Iyer', email: 'lakshmi.iyer@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: '', from: '', asgOn: '', fo: [], dov: [], rsn: '', until: '', title: 'Billing Executive', joined: '03 Dec 2026' },
   { id: 'U10158', name: 'Tan Boon Huat', email: 'boonhuat.tan@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: '', from: '', asgOn: '', fo: [], dov: [], rsn: '', until: '', title: 'Finance Approver', joined: '05 Dec 2026' }];
 const V2_TITLE = { U10120: 'Billing Executive', U10021: 'Billing Executive', U10034: 'Billing Executive', U10045: 'Agency Finance', U10052: 'Agency Finance', U10067: 'Back-office Executive', U10071: 'Team Lead', U10088: 'Billing Executive', U10093: 'Master Data Analyst', U10102: 'Finance Approver', U10115: 'Agency Finance', U10133: 'Internal Auditor', U10140: 'IT Administrator' };
+// sample PIL IAM directory (review 07-Dec): about 1,250 employees across the four offices, searched when giving access
+const V2_DIR = (() => {
+  let x = 20261207; const r = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const F = { SG: ['Wei Ming', 'Hui Min', 'Jun Jie', 'Siew Ling', 'Kelvin', 'Rachel', 'Marcus', 'Felicia', 'Darren', 'Grace', 'Benjamin', 'Shi Hui', 'Aloysius', 'Nur Hidayah', 'Ravi', 'Priscilla'],
+    IN: ['Arjun', 'Sneha', 'Vikram', 'Pooja', 'Rohan', 'Divya', 'Karthik', 'Meera', 'Sanjay', 'Kavya', 'Amit', 'Neha', 'Suresh', 'Ananya', 'Rajesh', 'Deepa'],
+    MY: ['Ahmad', 'Siti', 'Hafiz', 'Nurul', 'Kumaran', 'Mei Ling', 'Faizal', 'Aishah', 'Wong', 'Farah', 'Daniel', 'Syafiq', 'Lim', 'Zarina', 'Ganesh', 'Hana'],
+    TH: ['Somsak', 'Nattaya', 'Krit', 'Pimchanok', 'Anan', 'Sirilak', 'Thanakorn', 'Kanokwan', 'Wichai', 'Ploy', 'Narong', 'Chanida', 'Prasert', 'Arisa', 'Ekachai', 'Malee'] };
+  const L = { SG: ['Tan', 'Lim', 'Lee', 'Ng', 'Wong', 'Goh', 'Chua', 'Koh', 'Teo', 'Ong', 'Low', 'Yeo', 'Rahman', 'Pillai'], IN: ['Sharma', 'Patel', 'Iyer', 'Reddy', 'Nair', 'Gupta', 'Kulkarni', 'Menon', 'Joshi', 'Desai', 'Rao', 'Pillai', 'Shetty', 'Bhat'],
+    MY: ['Abdullah', 'Ismail', 'Hassan', 'Tan', 'Lee', 'Raj', 'Yusof', 'Chong', 'Ibrahim', 'Ahmad', 'Lim', 'Kaur', 'Omar', 'Wong'], TH: ['Srisuk', 'Wongsa', 'Chaiyaporn', 'Boonmee', 'Rattanakul', 'Saetang', 'Phromma', 'Kittisak', 'Thongchai', 'Sukjai', 'Panya', 'Jaidee', 'Intharasuk', 'Meesuk'] };
+  const T = ['Billing Executive', 'Billing Executive', 'Billing Executive', 'Customer Service Executive', 'Documentation Executive', 'Operations Executive', 'Team Lead', 'Agency Finance', 'Finance Approver', 'Accounts Executive', 'Sales Executive', 'Equipment Controller', 'Master Data Analyst', 'IT Analyst', 'Internal Auditor', 'Back-office Executive'];
+  const W = { SG: 0.38, IN: 0.27, MY: 0.2, TH: 0.15 }, out = [], seen = {};
+  for (let i = 0; i < 1248; i++) { const v = r(), c = v < W.SG ? 'SG' : v < W.SG + W.IN ? 'IN' : v < W.SG + W.IN + W.MY ? 'MY' : 'TH', o = RB_OFF.find((y) => y[0] === c);
+    const fn = F[c][Math.floor(r() * F[c].length)], ln = L[c][Math.floor(r() * L[c].length)], base = (fn + '.' + ln).toLowerCase().replace(/[^a-z.]/g, ''); seen[base] = (seen[base] || 0) + 1;
+    out.push({ id: 'U' + (20000 + i * 7 + Math.floor(r() * 7)), name: fn + ' ' + ln, email: base + (seen[base] > 1 ? seen[base] : '') + '@pil.com', c, off: o[4], st: r() < 0.03 ? 'Inactive' : 'Active', title: T[Math.floor(r() * T.length)] }); }
+  return out; })();
+const v2Person = (D, id, man) => { const u = D.users.find((x) => x.id === id); if (u) return u; if (man && man.id === id) return man; const p = V2_DIR.find((x) => x.id === id);
+  return p ? Object.assign({ role: '', from: '', asgOn: '', fo: [], dov: [], rsn: '', until: '' }, p) : null; };
 // adds what version 2 needs to data saved by either version (approvals, review, new IAM joiners, end dates)
 const v2Ensure = (d) => {
   if (!d.v2) { d.v2 = 1;
@@ -1208,7 +1245,7 @@ class GirsPage extends DCLogic {
     super(p);
     const d = v2Ensure(rbLoad()); rbStore(d);
     let tab = 'ov'; try { const h = (location.hash || '').slice(1); if (['ov', 'ro', 'us', 'ex', 'ap'].includes(h)) tab = h; } catch (e) {}
-    this.state = { d, tab, rsel: 'BILL', usel: 'U10067', rq: '', uq: '', hold: '', exf: 'all', menu: false, k: null, czo: {}, dp: {}, ds: {}, ask: { f: 'inv.post|x', r: '' }, ans: null };
+    this.state = { pk: {}, d, tab, rsel: 'BILL', usel: 'U10067', rq: '', uq: '', hold: '', exf: 'all', menu: false, k: null, czo: {}, dp: {}, ds: {}, ask: { f: 'inv.post|x', r: '' }, ans: null };
     try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target && e.target.classList && e.target.classList.contains('v2-msq') && document.querySelector('.v2-msp')) return; // Esc closes an open picker list first
       if (e.key === 'Escape' && (this.state.k || this.state.menu)) this.setState({ k: null, menu: false });
       // keep keyboard focus inside an open dialog (Tab / Shift+Tab cycle)
@@ -1373,7 +1410,7 @@ class GirsPage extends DCLogic {
       const U = userOf(s.usel) || D.users[0], role = roleOf(U.role), live = U.st === 'Active' && role && role.st === 'Active';
       us = { on: true, q: s.uq, onQ: (e) => set({ uq: e.target.value }),
         none: false, items: (grp ? [{ t: 'Showing people who can: ' + grp[1].toLowerCase(), sub: 'Select to clear this filter', ini: '×', cur: 'false', hasFlag: false, pick: () => set({ hold: '' }) }] : []).concat(list.map((u) => { const r = roleOf(u.role), nX = u.fo.length + u.dov.length, sod = u.st === 'Active' && uSod(u).length;
-          const flag = u.st !== 'Active' ? ['IAM inactive', 'bad'] : !u.role ? ['No role', 'warn'] : sod ? ['Conflict', 'bad'] : nX ? [nX + ' exc.', 'info'] : null;
+          const flag = u.st !== 'Active' ? ['IAM inactive', 'bad'] : !u.role ? [u.manual ? 'Manual · pending' : 'No role', 'warn'] : u.manual ? ['Manual', 'info'] : sod ? ['Conflict', 'bad'] : nX ? [nX + ' exc.', 'info'] : null;
           return { t: u.name, sub: (r ? r.name : 'No role') + ' · ' + u.off, ini: v2Ini(u.name), cur: u.id === U.id ? 'page' : 'false', hasFlag: !!flag, flag: flag ? flag[0] : '', flagCls: flag ? flag[1] : '', pick: () => set({ usel: u.id, ans: null }) }; })) };
       us.none = !list.length;
       const first = U.name.split(' ')[0];
@@ -1402,12 +1439,12 @@ class GirsPage extends DCLogic {
         .map((e) => { const dd = v2Days(e.until); return Object.assign(e, { r: U.rsn || '—', u: e.until ? v2Fmt(e.until) + (dd != null && dd <= 30 ? ' · ' + (dd < 0 ? 'ended' : dd + ' days') : '') : 'No end date', uCls: !e.until ? 't-warn' : dd <= 30 ? 't-bad' : 't-neutral',
           del: () => set({ k: { m: 'conf', title: 'Remove this exception?', sub: U.name + ' · ' + e.t, ok: 'Remove', danger: true, text: first + ' goes back to the role\'s access for this.', run: () => { const d = clone(), y = d.users.find((z) => z.id === U.id); if (e.kind === 'f') y.fo.splice(e.i, 1); else y.dov.splice(e.i, 1); aud(d, [[rbNow(), ME, 'user:' + U.id, 'Exception removed · ' + e.t, e.x, '—', '']]); commit(d, { k: null, __toast: 'Exception removed.' }); } } }) }); });
       const audR = D.aud.filter((a) => a[2] === 'user:' + U.id);
-      ud = { name: U.name, first, ini: v2Ini(U.name), st: U.st === 'Active' ? 'Active' : 'IAM inactive', stSt: RB_UST[U.st], meta: U.id + ' · ' + U.email + ' · ' + (V2_TITLE[U.id] || U.title || '') + ' · ' + U.off,
+      ud = { srcT: U.manual ? 'Manual · not in IAM' : 'From PIL IAM', srcCls: U.manual ? 'man' : '', name: U.name, first, ini: v2Ini(U.name), st: U.st === 'Active' ? 'Active' : 'IAM inactive', stSt: RB_UST[U.st], meta: U.id + ' · ' + U.email + ' · ' + (V2_TITLE[U.id] || U.title || '') + ' · ' + U.off,
         dis: U.st !== 'Active' ? 'true' : '', moveL: U.role ? 'Change role' : 'Assign role', move: () => U.role ? openMove(U) : openOnboard(U.id), temp: () => { if (!U.role) return toast('Assign a role first.'); openTemp(U); },
         sumCls: !live ? 'bad' : nAdd + nRem ? 'info' : 'ok', sumI: !live ? '!' : '✓',
         sumT: U.st !== 'Active' ? 'No access: inactive in PIL IAM' : !role ? 'No access yet: no role assigned' : role.st !== 'Active' ? 'No access: ' + role.name + ' is ' + role.st.toLowerCase() : role.name + ' · ' + (offT.length ? offT.join(', ') : 'no records'),
         sumD: U.st !== 'Active' ? 'Fix the identity in IAM. GIRS blocks every action while it is inactive.' : !role ? 'Every active GIRS user needs a role. Use Assign role to give ' + first + ' access.' : role.st !== 'Active' ? 'Assign an active role.' :
-          (nAdd + nRem ? 'Plus ' + (nAdd + nRem) + ' exception(s): ' + [nAdd ? nAdd + ' added' : '', nRem ? nRem + ' removed' : ''].filter(Boolean).join(', ') + '.' : 'Exactly the role\'s access, no exceptions.') + ' Assigned ' + (U.asgOn || '—') + '.',
+          (U.manual ? 'Registered manually, not in PIL IAM · access ends ' + v2Fmt(U.accUntil) + '. ' : '') + (nAdd + nRem ? 'Plus ' + (nAdd + nRem) + ' exception(s): ' + [nAdd ? nAdd + ' added' : '', nRem ? nRem + ' removed' : ''].filter(Boolean).join(', ') + '.' : 'Exactly the role\'s access, no exceptions.') + ' Assigned ' + (U.asgOn || '—') + '.',
         askPk: picker('v2ask', { multi: false, sel: [s.ask.f], opts: ALL_OPTS, all: ALL_OPTS, ph: 'Search an action, e.g. cancel invoice', onSel: (v) => set({ ask: Object.assign({}, s.ask, { f: v[0] }), ans: null }) }), askR: s.ask.r, onAskR: (e) => set({ ask: Object.assign({}, s.ask, { r: e.target.value }), ans: null }), askKey: (e) => { if (e.key === 'Enter') doAsk(); }, ask: doAsk,
         hasAns: !!s.ans, ansCls: s.ans ? (s.ans.ok ? 'ok' : 'bad') : '', ansT: s.ans ? (s.ans.ok ? 'Yes.' : 'No.') : '', ansD: s.ans ? s.ans.d : '',
         mods, noMods: !mods.length, noModsT: live ? 'No access granted.' : 'Nothing: ' + first + ' has no effective access.',
@@ -1467,31 +1504,64 @@ class GirsPage extends DCLogic {
     const base = (o) => Object.assign({ on: true, cls: '', hasSteps: false, steps: [], hasBack: false, hasCancel: true, cancelL: 'Cancel', hasOk: true, okCls: 'btn-primary', okDis: '', foot: '', sod: [], needAppr: false, gain: [], loss: [], who: [], roles: [], kv: [], tfOpts: [], tk: [], qd: [], cOpts: [], cRows: [], imp: [], rows: [], modes: [], rules: [], rvRows: [], pv: {} }, o);
     const newReq = (d, o) => { d.pend = d.pend || []; const id = 'REQ-' + (2600 + d.pend.length + 15); d.pend.unshift(Object.assign({ id, by: ME, on: rbNow(), st: 'Pending' }, o)); return id; };
     if (k && k.m === 'wiz') {
-      const U = userOf(k.uid), isOnb = k.mode === 'onb';
+      const U = v2Person(D, k.uid, k.man), isOnb = k.mode === 'onb';
       const STEPS = isOnb ? ['Person', 'Role', 'Confirm'] : ['New role', 'What changes', 'Confirm'];
       const st = k.step, R = roleOf(k.role), cur = roleOf(U ? U.role : '');
       const steps = STEPS.map((t, i) => ({ n: String(i + 1), t, cls: i < st ? 'done' : i === st ? 'cur' : '', cur: i === st ? 'step' : 'false' }));
       let body = {}, okL = 'Next', okDis = '', ok = () => setK({ step: st + 1 });
-      if (isOnb && st === 0) { const cand = D.users.filter((u) => u.st === 'Active' && !u.role);
-        body = { wWho: true, who: cand.map((u) => ({ ini: v2Ini(u.name), name: u.name, sub: u.id + ' · ' + (V2_TITLE[u.id] || u.title || '') + ' · ' + u.off + (u.joined ? ' · new since ' + u.joined : ''), on: k.uid === u.id ? 'true' : 'false', pick: () => setK({ uid: u.id, role: '' }) })), noWho: !cand.length };
+      if (isOnb && st === 0 && !k.mreg) {
+        const q = String(k.q || '').trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean), MAX = 25;
+        const inG = {}; D.users.forEach((u) => { inG[u.id] = u; });
+        const pool = D.users.concat(V2_DIR.filter((p) => !inG[p.id]));
+        const hits = words.length ? pool.filter((p) => { const h = (p.name + ' ' + p.id + ' ' + p.email + ' ' + p.off + ' ' + (p.title || V2_TITLE[p.id] || '')).toLowerCase(); return words.every((w) => h.includes(w)); }) : D.users.filter((u) => u.st === 'Active' && !u.role);
+        const row = (p) => { const g = inG[p.id], r = g && roleOf(g.role), inact = p.st !== 'Active', has = !!(g && g.role);
+          return { ini: v2Ini(p.name), name: p.name, sub: p.id + ' · ' + (p.title || V2_TITLE[p.id] || '') + ' · ' + p.off + ' · ' + p.email + (p.joined ? ' · new since ' + p.joined : ''), on: k.uid === p.id ? 'true' : 'false',
+            dis: inact || has ? 'true' : '', hasTag: inact || has, tag: inact ? 'Inactive in IAM' : has ? 'Has access · ' + (r ? r.name : g.role) : '', tagCls: inact ? 't-bad' : 't-neutral',
+            canOpen: has, open: () => set({ k: null, tab: 'us', usel: p.id, uq: '', hold: '', ans: null }), pick: () => { if (!inact && !has) setK({ uid: p.id, role: '' }); } }; };
+        const total = V2_DIR.length + D.users.filter((u) => !V2_DIR.some((p) => p.id === u.id)).length;
+        body = { wWho: true, wq: k.q || '', onWq: (e) => setK({ q: e.target.value }), wqPh: 'Search ' + total.toLocaleString('en-US') + ' people by name, e-mail, employee ID or office',
+          whoT: words.length ? (hits.length ? (hits.length > MAX ? 'Showing ' + MAX + ' of ' + hits.length.toLocaleString('en-US') + ' · keep typing to narrow' : hits.length + (hits.length === 1 ? ' match' : ' matches')) : '') : 'New in PIL IAM, no GIRS access yet',
+          who: hits.slice(0, MAX).map(row), noWho: !hits.length, noWhoT: words.length ? 'Nobody in PIL IAM matches “' + k.q.trim() + '”.' : 'Everyone new in IAM already has a role. Search to find anyone else.',
+          toReg: () => setK({ mreg: true, uid: '', mv: Object.assign({ email: /@/.test(k.q || '') ? k.q.trim() : '', name: '', eid: '', off: 'SIN Office', title: '', until: v2Iso(90), rsn: '' }, k.mv || {}), tried: false }) };
         okDis = k.uid ? '' : 'true'; }
+      if (isOnb && st === 0 && k.mreg) {
+        const V = k.mv || {}, setV = (o) => setK({ mv: Object.assign({}, V, o) }), em = String(V.email || '').trim().toLowerCase(), dd = v2Days(V.until);
+        const found = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em) ? (D.users.find((u) => u.email.toLowerCase() === em) || V2_DIR.find((p) => p.email.toLowerCase() === em)) : null;
+        const errs = {}; if (!em) errs.email = 'Enter the e-mail address.'; else if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(em)) errs.email = 'Enter a valid e-mail address.';
+        if (!found) { if (!String(V.name || '').trim()) errs.name = 'Enter the full name.'; if (!V.until || dd < 1) errs.until = 'Choose an end date in the future.'; else if (dd > 366) errs.until = 'Keep it within a year.'; if (!String(V.rsn || '').trim()) errs.rsn = 'Enter why this person isn\'t in IAM.'; }
+        const E = (f) => k.tried ? errs[f] || '' : '';
+        body = { wReg: true, mEmail: V.email || '', onEmail: (e) => setV({ email: e.target.value }), mName: V.name || '', onName: (e) => setV({ name: e.target.value }), mEid: V.eid || '', onEid: (e) => setV({ eid: e.target.value }),
+          mOff: V.off, onOff: (e) => setV({ off: e.target.value }), offOpts: RB_OFF.map((o) => ({ v: o[4], t: o[4] + ' · ' + o[1] })), mTitle: V.title || '', onTitle: (e) => setV({ title: e.target.value }),
+          mUntil: V.until || '', onUntil: (e) => setV({ until: e.target.value }), mRsn: V.rsn || '', onRsn2: (e) => setV({ rsn: e.target.value }),
+          eEmail: E('email'), hEmail: !!E('email'), eName: E('name'), hName: !!E('name'), eUntil: E('until'), hUntil: !!E('until'), eRsn: E('rsn'), hRsn: !!E('rsn'),
+          cEmail: E('email') ? 'bad' : '', cName: E('name') ? 'bad' : '', cUntil: E('until') ? 'bad' : '', cRsn: E('rsn') ? 'bad' : '',
+          isFound: !!found, foundT: found ? found.name + ' · ' + found.id + ' · ' + found.off + ' is already in PIL IAM' + (found.role ? ' and has access (' + ((roleOf(found.role) || {}).name || found.role) + ').' : '. Use the IAM record instead of registering manually.') : '',
+          notFound: !found, backToSearch: () => setK({ mreg: false, tried: false }) };
+        okL = found ? (found.role ? 'Open ' + found.name.split(' ')[0] : 'Use IAM record') : 'Next';
+        ok = () => { if (found) { if (found.role) return set({ k: null, tab: 'us', usel: found.id, uq: '', hold: '' }); if (found.st !== 'Active') return toast(found.name + ' is inactive in PIL IAM.'); return setK({ mreg: false, uid: found.id, step: 1, tried: false }); }
+          if (Object.keys(errs).length) return setK({ tried: true });
+          const o = RB_OFF.find((y) => y[4] === V.off) || RB_OFF[0];
+          const man = { id: 'M' + String(Date.now()).slice(-5), name: V.name.trim(), email: em, c: o[0], off: o[4], st: 'Active', title: String(V.title || '').trim(), manual: true, eid: String(V.eid || '').trim(), accUntil: V.until, mRsn: String(V.rsn || '').trim(),
+            role: '', from: '', asgOn: '', fo: [], dov: [], rsn: '', until: '' };
+          setK({ man, uid: man.id, mreg: false, step: 1, tried: false }); }; }
       if (st === 1 && isOnb || st === 0 && !isOnb) { const title = U ? (V2_TITLE[U.id] || U.title || '') : '';
         body = { wRole: true, roles: D.roles.filter((r) => r.st === 'Active').map((r) => { const rk = v2Risk(r.perm), sug = !!title && (r.name === title || (title === 'Agency Finance' && r.id === 'APR') || (title === 'Back-office Executive' && r.id === 'BKO'));
           return { t: r.name + (cur && cur.id === r.id ? ' (current)' : ''), d: r.desc, rk: rk[0] + ' risk', rkCls: rk[1], sug, why: 'IAM job title ' + title, on: k.role === r.id ? 'true' : 'false', pick: () => setK({ role: r.id }) }; }).sort((a, b) => (b.sug ? 1 : 0) - (a.sug ? 1 : 0)) };
         okDis = k.role && !(cur && cur.id === k.role) ? '' : 'true'; }
       if (!isOnb && st === 1) { const gain = [], loss = []; RB_FEATS.forEach((f) => f.acts.forEach((a) => { const b = !!cur && rbHas(cur.perm, f.id, a), n = rbHas(R.perm, f.id, a); if (n && !b) gain.push({ t: v2Verb(f.id, a) + ' · ' + rbFull(f), sens: v2Sens(f.id, a) }); if (b && !n) loss.push({ t: v2Verb(f.id, a) + ' · ' + rbFull(f) }); }));
         body = { wDiff: true, gain, loss, gainN: String(gain.length), lossN: String(loss.length), noGain: !gain.length, noLoss: !loss.length }; }
-      const needAppr = !!R && v2Risk(R.perm)[0] === 'High';
+      const needAppr = (!!R && v2Risk(R.perm)[0] === 'High') || !!(U && U.manual);
       if (st === 2) { const offs = R ? rbScopeOffices(R.scope, { off: U.off, c: U.c }) : [];
-        body = { wWhen: true, kv: [['Person', U.name + ' · ' + U.id], ['Role', R.name + ' (' + R.id + ')'], ['Records', Array.from(new Set(offs.map((o) => o.o))).join(', ') || '—'], ['Exceptions', U.fo.length + U.dov.length ? (U.fo.length + U.dov.length) + ' kept · review them after the move' : 'None']].map(([kk, v]) => ({ k: kk, v })),
+        body = { wWhen: true, kv: [['Person', U.name + ' · ' + U.id + (U.manual ? ' · ' + U.email : '')]].concat(U.manual ? [['Registered', 'Manually · not in PIL IAM · access until ' + v2Fmt(U.accUntil)]] : []).concat([['Role', R.name + ' (' + R.id + ')'], ['Records', Array.from(new Set(offs.map((o) => o.o))).join(', ') || '—'], ['Exceptions', U.fo.length + U.dov.length ? (U.fo.length + U.dov.length) + ' kept · review them after the move' : 'None']]).map(([kk, v]) => ({ k: kk, v })),
           from: k.from, onFrom: (e) => setK({ from: e.target.value }), rsn: k.rsn, onRsn: (e) => setK({ rsn: e.target.value }), needAppr };
         okL = needAppr ? 'Submit for approval' : isOnb ? 'Give access' : 'Change role';
         ok = () => { const d = clone();
-          if (needAppr) { const id = newReq(d, { kind: 'asg', target: U.id, role: R.id, from: k.from, rsn: k.rsn, t: U.name + ': assign ' + R.name }); return commit(d, { k: null, __toast: id + ' sent for approval. ' + U.name + ' gets access when it is approved.' }); }
+          if (!d.users.some((y) => y.id === U.id)) { d.users.push(JSON.parse(JSON.stringify(Object.assign({}, U, { role: '', from: '', asgOn: '' })))); if (U.manual) aud(d, [[rbNow(), ME, 'user:' + U.id, 'Registered manually (not in PIL IAM)', '—', U.email + ' · ' + U.off + ' · access until ' + v2Fmt(U.accUntil), U.mRsn || '']]); }
+          if (needAppr || U.manual) { const id = newReq(d, { kind: 'asg', target: U.id, role: R.id, from: k.from, rsn: k.rsn, t: U.name + ': assign ' + R.name + (U.manual ? ' (registered manually)' : '') }); return commit(d, { k: null, tab: 'us', usel: U.id, uq: '', hold: '', __toast: id + ' sent for approval. ' + U.name + ' gets access when it is approved.' }); }
           const x = d.users.find((y) => y.id === U.id), was = (roleOf(x.role) || {}).name || '—'; x.role = R.id; x.from = k.from; x.asgOn = rbNow().slice(0, 11);
           aud(d, [[rbNow(), ME, 'user:' + U.id, isOnb ? 'Role assigned' : 'Role changed', was, R.name + ' · from ' + v2Fmt(k.from), k.rsn || '']]); commit(d, { k: null, tab: 'us', usel: U.id, ans: null, __toast: U.name + ' now has ' + R.name + '.' }); }; }
-      dl = base(Object.assign({ title: isOnb ? 'Give someone access' : 'Change role · ' + U.name, sub: isOnb ? (U ? U.name + ' · ' + U.off : 'Pick a person from PIL IAM') : 'Currently ' + (cur ? cur.name : 'no role'), hasSteps: true, steps,
-        hasBack: st > (isOnb && k.fixed ? 1 : 0), back: () => setK({ step: st - 1 }), okL, okDis, ok, foot: 'Step ' + (st + 1) + ' of 3' }, body));
+      dl = base(Object.assign({ title: isOnb ? (k.mreg && st === 0 ? 'Register someone manually' : 'Give someone access') : 'Change role · ' + U.name, sub: isOnb ? (U && st > 0 ? U.name + ' · ' + U.off + (U.manual ? ' · registered manually' : '') : k.mreg ? 'Only for people who aren\'t in PIL IAM yet' : 'Search PIL IAM') : 'Currently ' + (cur ? cur.name : 'no role'), hasSteps: true, steps,
+        hasBack: st > (isOnb && k.fixed ? 1 : 0) || (isOnb && st === 0 && !!k.mreg), back: () => (isOnb && st === 0 && k.mreg) ? setK({ mreg: false, tried: false }) : setK({ step: st - 1, mreg: !!(k.man && st === 1) }), okL, okDis, ok, foot: 'Step ' + (st + 1) + ' of 3' }, body));
     }
     if (k && k.m === 'tmp') {
       const U = userOf(k.uid), role = roleOf(U.role), dd = v2Days(k.tu), first = U.name.split(' ')[0];
