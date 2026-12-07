@@ -1028,7 +1028,6 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
                       <div class="cf-seg" role="radiogroup" aria-labelledby="cf-ty"><sc-for list="{{cnv.modes}}" as="m" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.t}}</button></sc-for></div>
                       <span class="cf-h">{{cnv.modeHint}}</span>
                     </div>
-                    <span class="cf-chip {{cnv.apprCls}}">{{cnv.apprChip}}</span>
                   </div>
                   <table class="cn-lt cn-pt cf-lt {{cnv.fullCls}}"><thead><tr><th scope="col"><span class="sr">Select</span></th><th scope="col">Charge</th><th scope="col">Currency</th><th scope="col" class="num">Invoice amount</th><th scope="col" class="num">Credit amount</th><th scope="col">Tax</th><th scope="col" class="num">Tax reversed</th><th scope="col" class="num">Credit total</th></tr></thead>
                     <tbody><sc-for list="{{cnv.lines}}" as="l" hint-placeholder-count="3"><tr class="{{l.cls}}">
@@ -1989,7 +1988,7 @@ class GirsPage extends DCLogic {
         const totS = (k) => Object.keys(invTot).map((c) => c + ' ' + ivFmt(k === 'i' ? invTot[c].i : k === 'p' ? invTot[c].p : invTot[c].i - invTot[c].p)).join(' + ');
         const anyPrev = prevL.some((x) => x > 0);
         const crTot = tots.map((t) => t.cur + ' ' + t.tot).join(' + ') || '—';
-        cnv = { strip: [['Invoice date', di.date, ''], ['Invoice status', di.status, ''], ['B/L', di.bl || '—', ''], ['Invoice total (incl. tax)', Object.keys(invTot).map((c) => c + ' ' + ivFmt(invTot[c].g)).join(' + '), 'hi']].map(([l, v, cls]) => ({ l, v, cls })),
+        cnv = { strip: [['Invoice date', di.date, ''], ['B/L', di.bl || '—', ''], ['Invoice total (incl. tax)', Object.keys(invTot).map((c) => c + ' ' + ivFmt(invTot[c].g)).join(' + '), 'hi']].map(([l, v, cls]) => ({ l, v, cls })),
           reasons: Object.keys(R).map((k) => ({ t: k, on: f.reason === k ? 'true' : 'false', pick: () => self.setF({ reason: k, reasonErr: false, refErr: false, fileErr: false }) })),
           reasonErr: !!f.reasonErr, hasReason: !!RC, reasonHelp: RC ? RC[1] : '', needRef, refL: RC ? RC[2] : '', refPh: RC ? RC[3] : '', ref: f.ref || '', onRef: (e) => self.setF({ ref: e.target.value, refErr: false }), refErr: !!f.refErr,
           needFile, file: f.file || '', hasFile: !!f.file, noFile: !f.file, onFile: (e) => { const x = e.target.files && e.target.files[0]; if (x) self.setF({ file: x.name, fileErr: false }); }, rmFile: () => self.setF({ file: '' }), fileErr: !!f.fileErr,
