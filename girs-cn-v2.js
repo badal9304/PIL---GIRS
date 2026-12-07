@@ -38,7 +38,7 @@
       no: c.no, orig: c.orig, party: c.party || '—', src: c.src || 'Manual', reason: c.reason, ref: c.ref && c.ref !== '—' ? c.ref : '', file: c.file || '', date: c.date || '', by: c.by || ME, remark: c.remark || '',
       lines: Array.isArray(c.lines) && c.lines.length && Array.isArray(c.lines[0]) ? c.lines : [L('—', 'Invoice total', c.amount || 0, (c.taxrev || '—').split(' · ')[0], 0, c.cur || 'USD')],
       ctype: c.ctype || 'Full', gfs: c.appr === 'Approved' ? 'JV-' + String(c.no).slice(0, 2) + '-26-1186' + String(c.no).slice(-4, -2) : '', repl: c.appr === 'Approved' && c.reason === 'FCA approval' ? String(c.orig).slice(0, 7) + '2650' : '',
-      status: c.appr === 'Approved' ? 'Generated' : (c.appr || 'Pending approval'), appr: c.ctype === 'Partial' ? [['L1 · Agency Finance', 'Mei Lin Ong', 'Pending', '', ''], ['L2 · Finance Approver', 'Thushy (PIL)', 'Not reached', '', '']] : [] }));
+      status: c.appr === 'Approved' ? 'Generated' : (c.appr || 'Pending approval'), appr: Array.isArray(c.apprSteps) ? c.apprSteps : c.ctype === 'Partial' ? [['L1 · Agency Finance', 'Mei Lin Ong', 'Pending', '', ''], ['L2 · Finance Approver', 'Thushy (PIL)', 'Not reached', '', '']] : [] }));
     let local = {};
     try { local = JSON.parse(localStorage.getItem('girs.cnl.p2') || '{}') || {}; } catch (e) {}
     // Credit notes of the generated sample invoices (girs-inv.js), when the page loads it

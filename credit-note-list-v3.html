@@ -304,7 +304,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
           </a>
           <a href="credit-note-list-v3.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
           </a>
-          <a href="refund-requests.html" class="nav-item" title="Refund Requests">Refund Requests
+          <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
           </a>
             </div>
           </sc-if>
@@ -673,7 +673,7 @@ class GirsPage extends DCLogic {
       no: c.no, orig: c.orig, party: c.party || '—', src: c.src || 'Manual', reason: c.reason, ref: c.ref && c.ref !== '—' ? c.ref : '', file: c.file || '', date: c.date || '', by: c.by || ME, remark: c.remark || '',
       lines: Array.isArray(c.lines) && c.lines.length && Array.isArray(c.lines[0]) ? c.lines : [L('—', 'Invoice total', c.amount || 0, (c.taxrev || '—').split(' · ')[0], 0, c.cur || 'USD')],
       ctype: c.ctype || 'Full', gfs: c.appr === 'Approved' ? 'JV-' + String(c.no).slice(0, 2) + '-26-1186' + String(c.no).slice(-4, -2) : '', repl: c.appr === 'Approved' && c.reason === 'FCA approval' ? String(c.orig).slice(0, 7) + '2650' : '',
-      status: c.appr === 'Approved' ? 'Generated' : (c.appr || 'Pending approval'), appr: c.ctype === 'Partial' ? [['L1 · Agency Finance', 'Mei Lin Ong', 'Pending', '', ''], ['L2 · Finance Approver', 'Thushy (PIL)', 'Not reached', '', '']] : [] }));
+      status: c.appr === 'Approved' ? 'Generated' : (c.appr || 'Pending approval'), appr: Array.isArray(c.apprSteps) ? c.apprSteps : c.ctype === 'Partial' ? [['L1 · Agency Finance', 'Mei Lin Ong', 'Pending', '', ''], ['L2 · Finance Approver', 'Thushy (PIL)', 'Not reached', '', '']] : [] }));
     // Credit notes of the generated sample invoices (girs-inv.js): one per Credited invoice, plus a few in approval
     const head = fromPopup.concat(SEED), seen = new Set(head.map((r) => r.orig));
     const gen = window.GirsInv && window.GirsInv.creditNotes ? window.GirsInv.creditNotes().filter((r) => !seen.has(r.orig)) : [];
