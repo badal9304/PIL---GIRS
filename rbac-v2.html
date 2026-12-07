@@ -441,6 +441,30 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
 .v2-rsn{margin:0 0 10px;font-size:13px;color:var(--muted2);line-height:19px}.v2-rsn b{color:var(--ink)}
 .v2-tr{display:block;max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* toast sits above the unsaved-changes bar so it never covers Save */ body:has(.rb-bar) .gtoast{bottom:88px!important}
+/* searchable picker */
+.v2-ms{position:relative;width:100%}
+.v2-msb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:38px;padding:4px 6px 4px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);box-sizing:border-box;cursor:text}
+.v2-ms.is-open .v2-msb,.v2-msb:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring,rgba(0,113,183,.18))}
+.kf.bad .v2-msb{border-color:var(--bad)}
+.v2-msi{color:var(--muted);flex:none}
+.v2-msq{all:unset;flex:1 1 160px;min-width:120px;height:28px;font-size:13px;color:var(--ink)}.v2-msq::placeholder{color:var(--muted)}
+.v2-chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 4px 0 10px;border-radius:13px;background:var(--tint);color:var(--accent2);font-size:12px;font-weight:500;max-width:100%}
+.v2-chx{all:unset;cursor:pointer;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:14px;line-height:1}.v2-chx:hover{background:var(--accent);color:#fff}.v2-chx:focus-visible{outline:2px solid var(--accent)}
+.v2-msx{all:unset;cursor:pointer;font-size:12px;color:var(--muted);padding:0 6px}.v2-msx:hover{color:var(--bad)}
+.v2-mst{all:unset;cursor:pointer;width:26px;height:26px;display:grid;place-items:center;color:var(--muted);border-radius:4px;margin-inline-start:auto}.v2-mst:hover{background:var(--hover)}
+.v2-msp{margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(22,26,33,.14);overflow:hidden}
+.v2-msh{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line2);background:var(--sub)}
+.v2-msl{max-height:260px;overflow:auto;padding:4px 0}
+.v2-msgt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 4px;font-size:11.5px;font-weight:600;color:var(--muted2)}.v2-msgt .lnk{font-size:11.5px;font-weight:500}
+.v2-mso{display:flex;align-items:center;gap:10px;padding:6px 12px 6px 22px;font-size:13px;cursor:pointer;user-select:none}
+.v2-mso:hover,.v2-mso.hi{background:var(--hover)}.v2-mso.hi{box-shadow:inset 2px 0 0 var(--accent)}
+.v2-msc{flex:none;width:16px;height:16px;border-radius:4px;border:1.5px solid var(--bd);display:grid;place-items:center;color:transparent;box-sizing:border-box}
+.v2-mso.on .v2-msc{background:var(--accent);border-color:var(--accent);color:#fff}.v2-mso.on .v2-mst2{font-weight:600}
+.v2-msn{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.v2-msf{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-top:1px solid var(--line2);font-size:11.5px}
+.v2-ms .v2-risk{margin:0}
+.v2-chm{all:unset;cursor:pointer;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:600}.v2-chm:hover{background:var(--hover)}.v2-chm:focus-visible{outline:2px solid var(--accent)}
+.v2-ms.single .v2-msc{border:0;background:transparent!important;color:transparent}.v2-ms.single .v2-mso.on .v2-msc{color:var(--accent)}.v2-ms.single .v2-mso{padding-left:16px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -787,8 +811,26 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
                 </div>
                 <div class="v2-body">
                   <div class="v2-sum {{ud.sumCls}}"><span class="v2-sumi" aria-hidden="true">{{ud.sumI}}</span><div><b>{{ud.sumT}}</b><span>{{ud.sumD}}</span></div></div>
-                  <div class="v2-ask"><label class="kl" for="v2-ask-f">Can {{ud.first}}…</label>
-                    <div class="v2-askr"><span class="rb-sel" style="flex: 1 1 280px"><select id="v2-ask-f" class="select" value="{{ud.askF}}" onChange="{{ud.onAskF}}"><sc-for list="{{ud.askOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+                  <div class="v2-ask"><span class="kl" id="v2-ask-l">Can {{ud.first}}…</span>
+                    <div class="v2-askr"><div style="flex: 1 1 360px; min-width: 0"><div class="v2-ms {{ud.askPk.cls}}">
+<div class="v2-msb">
+<sc-for list="{{ud.askPk.chips}}" as="c" hint-placeholder-count="2"><span class="v2-chip">{{c.t}}<button class="v2-chx" aria-label="{{c.dl}}" onClick="{{c.del}}">×</button></span></sc-for>
+<sc-if value="{{ud.askPk.more}}" hint-placeholder-val="{{ false }}"><button class="v2-chip v2-chm" onClick="{{ud.askPk.showAll}}">{{ud.askPk.moreL}}</button></sc-if><sc-if value="{{ud.askPk.less}}" hint-placeholder-val="{{ false }}"><button class="v2-chip v2-chm" onClick="{{ud.askPk.showLess}}">Show less</button></sc-if>
+<svg class="v2-msi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input class="v2-msq" id="{{ud.askPk.qid}}" role="combobox" aria-autocomplete="list" aria-expanded="{{ud.askPk.exp}}" aria-controls="{{ud.askPk.lid}}" aria-activedescendant="{{ud.askPk.act}}" aria-labelledby="v2-ask-l" placeholder="{{ud.askPk.ph}}" value="{{ud.askPk.q}}" onInput="{{ud.askPk.onQ}}" onFocus="{{ud.askPk.onFocus}}" onKeyDown="{{ud.askPk.onKey}}">
+<sc-if value="{{ud.askPk.hasClear}}" hint-placeholder-val="{{ false }}"><button class="v2-msx" onClick="{{ud.askPk.clear}}">Clear all</button></sc-if>
+<button class="v2-mst" tabindex="-1" aria-label="Show or hide the list" onClick="{{ud.askPk.toggleOpen}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<sc-if value="{{ud.askPk.open}}" hint-placeholder-val="{{ false }}"><div class="v2-msp">
+<div class="v2-msh"><span>{{ud.askPk.cnt}}</span><sc-if value="{{ud.askPk.hasAll}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{ud.askPk.selAll}}">{{ud.askPk.allL}}</button></sc-if></div>
+<div class="v2-msl" id="{{ud.askPk.lid}}" role="listbox" aria-multiselectable="{{ud.askPk.multi}}">
+<sc-for list="{{ud.askPk.groups}}" as="g" hint-placeholder-count="3"><div class="v2-msg" role="group" aria-label="{{g.t}}"><div class="v2-msgt"><span>{{g.t}}</span><sc-if value="{{g.canAll}}" hint-placeholder-val="{{ false }}"><button class="lnk" tabindex="-1" onClick="{{g.gAll}}">{{g.gL}}</button></sc-if></div>
+<sc-for list="{{g.items}}" as="o" hint-placeholder-count="3"><div class="v2-mso {{o.cls}}" id="{{o.id}}" role="option" aria-selected="{{o.on}}" onMouseDown="{{o.pick}}"><span class="v2-msc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="v2-mst2">{{o.t}}</span><sc-if value="{{o.sens}}" hint-placeholder-val="{{ false }}"><span class="v2-risk" title="Sensitive action" aria-label="Sensitive">!</span></sc-if><span class="v2-msn">{{o.note}}</span></div></sc-for></div></sc-for>
+<sc-if value="{{ud.askPk.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{ud.askPk.noneT}}</p></sc-if>
+</div>
+<sc-if value="{{ud.askPk.multi}}" hint-placeholder-val="{{ false }}"><div class="v2-msf"><span class="mu">↑ ↓ to move · Enter to select · Esc to close</span><button class="btn btn-sm btn-primary" onClick="{{ud.askPk.done}}">Done</button></div></sc-if>
+</div></sc-if>
+</div></div>
                       <input class="input mono" style="flex: 0 1 220px" placeholder="for B/L or invoice (optional)" aria-label="B/L or invoice no." value="{{ud.askR}}" onInput="{{ud.onAskR}}" onKeyDown="{{ud.askKey}}"><button class="btn" onClick="{{ud.ask}}">Check</button></div>
                     <sc-if value="{{ud.hasAns}}" hint-placeholder-val="{{ false }}"><div class="v2-ans {{ud.ansCls}}" role="status" aria-live="polite"><b>{{ud.ansT}}</b> {{ud.ansD}}</div></sc-if>
                   </div>
@@ -914,9 +956,29 @@ td .v2-xb:first-child,li>.v2-xb:first-child{margin-inline-start:0;margin-inline-
 
         <!-- temporary access -->
         <sc-if value="{{dl.tmp}}" hint-placeholder-val="{{ false }}">
-          <div class="kf"><span class="kl" id="v2-tf">What should change</span><span class="rb-sel" style="display: block"><select class="select" aria-labelledby="v2-tf" value="{{dl.tf}}" onChange="{{dl.onTf}}"><sc-for list="{{dl.tfOpts}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div>
-          <div class="v2-row2"><div class="kf"><span class="kl" id="v2-tk">Change</span><div class="seg" role="radiogroup" aria-labelledby="v2-tk"><sc-for list="{{dl.tk}}" as="b" hint-placeholder-count="2"><button role="radio" aria-checked="{{b.on}}" onClick="{{b.pick}}">{{b.t}}</button></sc-for></div></div>
-            <div class="kf {{dl.uCls}}"><span class="kl" id="v2-tu">Ends on <span class="rb-req">*</span></span><input type="date" class="input" aria-labelledby="v2-tu" value="{{dl.tu}}" onInput="{{dl.onTu}}"><sc-if value="{{dl.uErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.uErrT}}</span></sc-if></div></div>
+          <div class="kf"><span class="kl" id="v2-tk">Change</span><div class="seg" role="radiogroup" aria-labelledby="v2-tk" style="align-self: flex-start"><sc-for list="{{dl.tk}}" as="b" hint-placeholder-count="2"><button role="radio" aria-checked="{{b.on}}" onClick="{{b.pick}}">{{b.t}}</button></sc-for></div></div>
+          <div class="kf {{dl.sCls}}"><span class="kl" id="v2-tf">Which actions <span class="rb-req">*</span> <span class="mu" style="font-weight: 400">· pick one or more</span></span>
+<div class="v2-ms {{dl.ms.cls}}">
+<div class="v2-msb">
+<sc-for list="{{dl.ms.chips}}" as="c" hint-placeholder-count="2"><span class="v2-chip">{{c.t}}<button class="v2-chx" aria-label="{{c.dl}}" onClick="{{c.del}}">×</button></span></sc-for>
+<sc-if value="{{dl.ms.more}}" hint-placeholder-val="{{ false }}"><button class="v2-chip v2-chm" onClick="{{dl.ms.showAll}}">{{dl.ms.moreL}}</button></sc-if><sc-if value="{{dl.ms.less}}" hint-placeholder-val="{{ false }}"><button class="v2-chip v2-chm" onClick="{{dl.ms.showLess}}">Show less</button></sc-if>
+<svg class="v2-msi" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+<input class="v2-msq" id="{{dl.ms.qid}}" role="combobox" aria-autocomplete="list" aria-expanded="{{dl.ms.exp}}" aria-controls="{{dl.ms.lid}}" aria-activedescendant="{{dl.ms.act}}" aria-labelledby="v2-tf" placeholder="{{dl.ms.ph}}" value="{{dl.ms.q}}" onInput="{{dl.ms.onQ}}" onFocus="{{dl.ms.onFocus}}" onKeyDown="{{dl.ms.onKey}}">
+<sc-if value="{{dl.ms.hasClear}}" hint-placeholder-val="{{ false }}"><button class="v2-msx" onClick="{{dl.ms.clear}}">Clear all</button></sc-if>
+<button class="v2-mst" tabindex="-1" aria-label="Show or hide the list" onClick="{{dl.ms.toggleOpen}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+<sc-if value="{{dl.ms.open}}" hint-placeholder-val="{{ false }}"><div class="v2-msp">
+<div class="v2-msh"><span>{{dl.ms.cnt}}</span><sc-if value="{{dl.ms.hasAll}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{dl.ms.selAll}}">{{dl.ms.allL}}</button></sc-if></div>
+<div class="v2-msl" id="{{dl.ms.lid}}" role="listbox" aria-multiselectable="{{dl.ms.multi}}">
+<sc-for list="{{dl.ms.groups}}" as="g" hint-placeholder-count="3"><div class="v2-msg" role="group" aria-label="{{g.t}}"><div class="v2-msgt"><span>{{g.t}}</span><sc-if value="{{g.canAll}}" hint-placeholder-val="{{ false }}"><button class="lnk" tabindex="-1" onClick="{{g.gAll}}">{{g.gL}}</button></sc-if></div>
+<sc-for list="{{g.items}}" as="o" hint-placeholder-count="3"><div class="v2-mso {{o.cls}}" id="{{o.id}}" role="option" aria-selected="{{o.on}}" onMouseDown="{{o.pick}}"><span class="v2-msc" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="v2-mst2">{{o.t}}</span><sc-if value="{{o.sens}}" hint-placeholder-val="{{ false }}"><span class="v2-risk" title="Sensitive action" aria-label="Sensitive">!</span></sc-if><span class="v2-msn">{{o.note}}</span></div></sc-for></div></sc-for>
+<sc-if value="{{dl.ms.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{dl.ms.noneT}}</p></sc-if>
+</div>
+<sc-if value="{{dl.ms.multi}}" hint-placeholder-val="{{ false }}"><div class="v2-msf"><span class="mu">↑ ↓ to move · Enter to select · Esc to close</span><button class="btn btn-sm btn-primary" onClick="{{dl.ms.done}}">Done</button></div></sc-if>
+</div></sc-if>
+</div>
+          <sc-if value="{{dl.sErr}}" hint-placeholder-val="{{ false }}"><span class="ke">Choose at least one action.</span></sc-if></div>
+          <div class="v2-row2"><div class="kf {{dl.uCls}}"><span class="kl" id="v2-tu">Ends on <span class="rb-req">*</span></span><input type="date" class="input" aria-labelledby="v2-tu" value="{{dl.tu}}" onInput="{{dl.onTu}}"><sc-if value="{{dl.uErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{dl.uErrT}}</span></sc-if></div></div>
           <div class="v2-quick"><span class="mu">Quick:</span><sc-for list="{{dl.qd}}" as="q" hint-placeholder-count="3"><button class="chipb" onClick="{{q.pick}}">{{q.t}}</button></sc-for></div>
           <div class="kf {{dl.rCls}}"><span class="kl" id="v2-tr">Reason <span class="rb-req">*</span></span><textarea class="input" rows="2" aria-labelledby="v2-tr" placeholder="Business reason or ticket number" value="{{dl.tr}}" onInput="{{dl.onTr}}"></textarea><sc-if value="{{dl.rErr}}" hint-placeholder-val="{{ false }}"><span class="ke">Enter a reason.</span></sc-if></div>
           <div class="v2-ans {{dl.prevCls}}" role="status"><b>{{dl.prevT}}</b> {{dl.prevD}}</div>
@@ -1147,7 +1209,8 @@ class GirsPage extends DCLogic {
     const d = v2Ensure(rbLoad()); rbStore(d);
     let tab = 'ov'; try { const h = (location.hash || '').slice(1); if (['ov', 'ro', 'us', 'ex', 'ap'].includes(h)) tab = h; } catch (e) {}
     this.state = { d, tab, rsel: 'BILL', usel: 'U10067', rq: '', uq: '', hold: '', exf: 'all', menu: false, k: null, czo: {}, dp: {}, ds: {}, ask: { f: 'inv.post|x', r: '' }, ans: null };
-    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (this.state.k || this.state.menu)) this.setState({ k: null, menu: false });
+    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target && e.target.classList && e.target.classList.contains('v2-msq') && document.querySelector('.v2-msp')) return; // Esc closes an open picker list first
+      if (e.key === 'Escape' && (this.state.k || this.state.menu)) this.setState({ k: null, menu: false });
       // keep keyboard focus inside an open dialog (Tab / Shift+Tab cycle)
       if (e.key === 'Tab' && this.state.k) { const dg = document.querySelector('.dlg'); if (!dg) return; const f = Array.from(dg.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],summary')).filter((x) => x.offsetParent !== null);
         if (!f.length) return; const first = f[0], last = f[f.length - 1];
@@ -1182,6 +1245,41 @@ class GirsPage extends DCLogic {
       let offs = rbScopeOffices(role.scope, { off: u.off, c: u.c }); u.dov.forEach((x) => { if (x.k === 'add') offs.push({ o: x.o, c: x.c, dir: x.dir }); });
       u.dov.forEach((x) => { if (x.k === 'exc') offs = offs.filter((y) => !(y.o === x.o && (x.dir === 'Both' || y.dir === x.dir || y.dir === 'Both'))); }); return offs; };
     const uSod = (u, extra) => v2Sod((f, a) => effOf(u, f, a, extra).ok);
+    // searchable picker (review 07-Dec): long action lists, type to filter, grouped by feature; multi-select with chips or single-select
+    const picker = (id, o) => {
+      const ps = (s.pk || {})[id] || {}, q = String(ps.q || '').trim().toLowerCase(), open = !!ps.open, sel = o.sel || [];
+      const setP = (x) => set({ pk: Object.assign({}, s.pk, { [id]: Object.assign({}, ps, x) }) });
+      const words = q.split(/\s+/).filter(Boolean), match = (x) => !words.length || words.every((w) => x.hay.includes(w));
+      const shown = o.opts.filter(match), flat = shown.map((x) => x.v), hi = Math.min(Math.max(0, ps.hi || 0), Math.max(0, flat.length - 1));
+      // keep typing focus in the search box after picks (the list re-renders around it)
+      const refocus = () => setTimeout(() => { try { const el = document.getElementById(id + '-q'); if (el && document.activeElement !== el) el.focus(); } catch (e) {} }, 40);
+      const onSel = (v) => { o.onSel(v); if (o.multi) refocus(); };
+      const toggle = (v) => { if (o.multi) onSel(sel.includes(v) ? sel.filter((x) => x !== v) : sel.concat([v])); else { o.onSel([v]); setP({ open: false, q: '' }); refocus(); } };
+      const groups = []; shown.forEach((x, i) => { let g = groups[groups.length - 1]; if (!g || g.t !== x.grp) { g = { t: x.grp, items: [] }; groups.push(g); } g.items.push(Object.assign({ i }, x)); });
+      const lab = (v) => (o.opts.find((x) => x.v === v) || o.all.find((x) => x.v === v) || {}).lab || v;
+      const scroll = (i) => setTimeout(() => { try { const el = document.getElementById(id + '-o' + i); if (el) el.scrollIntoView({ block: 'nearest' }); } catch (e) {} }, 20);
+      const allOn = shown.length && shown.every((x) => sel.includes(x.v));
+      return { qid: id + '-q', multi: !!o.multi, cls: (open ? 'is-open' : '') + (o.multi ? '' : ' single'), open, exp: open ? 'true' : 'false', lid: id + '-l', act: open && flat.length ? id + '-o' + hi : '',
+        q: o.multi || open ? ps.q || '' : (sel[0] ? lab(sel[0]) : ''), ph: o.multi && sel.length ? 'Search to add more' : o.ph,
+        onQ: (e) => setP({ q: e.target.value, open: true, hi: 0 }), onFocus: () => { if (!open) setP({ open: true, q: o.multi ? ps.q || '' : '', hi: 0 }); },
+        onKey: (e) => { const k = e.key;
+          if (k === 'ArrowDown' || k === 'ArrowUp') { e.preventDefault(); const n = open ? Math.min(Math.max(0, hi + (k === 'ArrowDown' ? 1 : -1)), flat.length - 1) : 0; setP({ open: true, hi: n }); scroll(n); }
+          else if (k === 'Enter') { e.preventDefault(); if (open && flat.length) toggle(flat[hi]); }
+          else if (k === 'Escape') { if (open) { e.stopPropagation(); setP({ open: false, q: o.multi ? '' : '' }); } }
+          else if (k === 'Backspace' && o.multi && !String(ps.q || '') && sel.length) onSel(sel.slice(0, -1)); },
+        chips: o.multi ? (ps.all || sel.length <= 6 ? sel : sel.slice(0, 5)).map((v) => ({ t: lab(v), del: () => onSel(sel.filter((x) => x !== v)), dl: 'Remove ' + lab(v) })) : [],
+        more: o.multi && !ps.all && sel.length > 6, moreL: '+' + (sel.length - 5) + ' more', showAll: () => setP({ all: true }), less: o.multi && ps.all && sel.length > 6, showLess: () => setP({ all: false }),
+        hasClear: o.multi && sel.length > 0, clear: () => onSel([]),
+        groups: groups.map((g) => { const gOn = g.items.every((x) => sel.includes(x.v));
+          return { t: g.t, canAll: !!o.multi && g.items.length > 1, gL: gOn ? 'Clear' : 'Select all', gAll: () => onSel(gOn ? sel.filter((v) => !g.items.some((x) => x.v === v)) : Array.from(new Set(sel.concat(g.items.map((x) => x.v))))),
+            items: g.items.map((x) => ({ id: id + '-o' + x.i, t: x.t, note: x.note || '', sens: !!x.sens, on: sel.includes(x.v) ? 'true' : 'false', cls: (x.i === hi ? 'hi' : '') + (sel.includes(x.v) ? ' on' : ''), pick: () => { toggle(x.v); setP({ hi: x.i, open: o.multi ? true : false, q: o.multi ? ps.q || '' : '' }); } })) }; }),
+        none: !shown.length, noneT: q ? 'Nothing matches “' + ps.q + '”.' : o.emptyT || 'Nothing to choose.',
+        cnt: o.multi ? sel.length + ' selected · ' + shown.length + ' shown' : shown.length + ' actions', allL: allOn ? 'Clear shown' : 'Select all shown', hasAll: !!o.multi && shown.length > 0,
+        selAll: () => onSel(allOn ? sel.filter((v) => !flat.includes(v)) : Array.from(new Set(sel.concat(flat)))),
+        done: () => setP({ open: false, q: '' }), toggleOpen: () => setP({ open: !open, q: '', hi: 0 }) }; };
+    const actOpt = (f, a, note) => ({ v: f.id + '|' + a, t: v2Verb(f.id, a), lab: v2Verb(f.id, a) + ' · ' + rbFull(f), grp: rbFull(f), sens: v2Sens(f.id, a), note: note || '',
+      hay: (rbFull(f) + ' ' + v2Verb(f.id, a) + ' ' + RB_ALBL[a]).toLowerCase() });
+    const ALL_OPTS = []; RB_FEATS.forEach((f) => f.acts.forEach((a) => ALL_OPTS.push(actOpt(f, a))));
     const pend = (D.pend || []).filter((r) => r.st === 'Pending');
     const exAll = []; D.users.forEach((u) => { u.fo.forEach((o, i) => exAll.push({ u, i, kind: 'f', o, until: o[3] || u.until || '' })); u.dov.forEach((o, i) => exAll.push({ u, i, kind: 'd', o, until: o.u || u.until || '' })); });
 
@@ -1194,7 +1292,7 @@ class GirsPage extends DCLogic {
     // ---------- dialogs openers
     const openOnboard = (uid) => set({ menu: false, k: { m: 'wiz', mode: 'onb', step: uid ? 1 : 0, fixed: !!uid, uid: uid || '', role: '', from: new Date().toISOString().slice(0, 10), rsn: '' } });
     const openMove = (u) => set({ menu: false, k: { m: 'wiz', mode: 'move', step: 0, uid: u.id, role: u.role, from: new Date().toISOString().slice(0, 10), rsn: '' } });
-    const openTemp = (u) => { set({ menu: false, k: { m: 'tmp', uid: u.id, tf: 'inv.cxl|cx', kind: effOf(u, 'inv.cxl', 'cx').ok ? 'deny' : 'allow', tu: v2Iso(30), tr: '', tried: false } }); };
+    const openTemp = (u) => { set({ menu: false, pk: Object.assign({}, s.pk, { v2tmp: null }), k: { m: 'tmp', uid: u.id, sel: [], kind: 'allow', tu: v2Iso(30), tr: '', tried: false } }); };
 
     // ================= OVERVIEW =================
     if (s.tab === 'ov') {
@@ -1281,7 +1379,6 @@ class GirsPage extends DCLogic {
       const first = U.name.split(' ')[0];
       const offs = uScope(U), byOff = {}; offs.forEach((o) => { (byOff[o.o] = byOff[o.o] || new Set()).add(o.dir); }); const offT = Object.keys(byOff).map((o) => { const ds = byOff[o]; return ds.has('Both') || (ds.has('Inbound') && ds.has('Outbound')) ? o : o + ' (' + Array.from(ds)[0].toLowerCase() + ' only)'; });
       const nAdd = U.fo.filter((o) => o[2] === 'allow').length + U.dov.filter((o) => o.k === 'add').length, nRem = U.fo.filter((o) => o[2] === 'deny').length + U.dov.filter((o) => o.k === 'exc').length;
-      const askOpts = []; RB_FEATS.forEach((f) => f.acts.forEach((a) => askOpts.push({ v: f.id + '|' + a, t: v2Verb(f.id, a) + ' · ' + rbFull(f) })));
       const [af, aa] = (s.ask.f || 'inv.post|x').split('|');
       const doAsk = () => { const ref = String(s.ask.r || '').trim().toUpperCase(), e = effOf(U, af, aa), f = RB_F[af];
         let ok = false, d = '';
@@ -1311,7 +1408,7 @@ class GirsPage extends DCLogic {
         sumT: U.st !== 'Active' ? 'No access: inactive in PIL IAM' : !role ? 'No access yet: no role assigned' : role.st !== 'Active' ? 'No access: ' + role.name + ' is ' + role.st.toLowerCase() : role.name + ' · ' + (offT.length ? offT.join(', ') : 'no records'),
         sumD: U.st !== 'Active' ? 'Fix the identity in IAM. GIRS blocks every action while it is inactive.' : !role ? 'Every active GIRS user needs a role. Use Assign role to give ' + first + ' access.' : role.st !== 'Active' ? 'Assign an active role.' :
           (nAdd + nRem ? 'Plus ' + (nAdd + nRem) + ' exception(s): ' + [nAdd ? nAdd + ' added' : '', nRem ? nRem + ' removed' : ''].filter(Boolean).join(', ') + '.' : 'Exactly the role\'s access, no exceptions.') + ' Assigned ' + (U.asgOn || '—') + '.',
-        askOpts, askF: s.ask.f, onAskF: (e) => set({ ask: Object.assign({}, s.ask, { f: e.target.value }), ans: null }), askR: s.ask.r, onAskR: (e) => set({ ask: Object.assign({}, s.ask, { r: e.target.value }), ans: null }), askKey: (e) => { if (e.key === 'Enter') doAsk(); }, ask: doAsk,
+        askPk: picker('v2ask', { multi: false, sel: [s.ask.f], opts: ALL_OPTS, all: ALL_OPTS, ph: 'Search an action, e.g. cancel invoice', onSel: (v) => set({ ask: Object.assign({}, s.ask, { f: v[0] }), ans: null }) }), askR: s.ask.r, onAskR: (e) => set({ ask: Object.assign({}, s.ask, { r: e.target.value }), ans: null }), askKey: (e) => { if (e.key === 'Enter') doAsk(); }, ask: doAsk,
         hasAns: !!s.ans, ansCls: s.ans ? (s.ans.ok ? 'ok' : 'bad') : '', ansT: s.ans ? (s.ans.ok ? 'Yes.' : 'No.') : '', ansD: s.ans ? s.ans.d : '',
         mods, noMods: !mods.length, noModsT: live ? 'No access granted.' : 'Nothing: ' + first + ' has no effective access.',
         exc: excRows, noExc: !excRows.length, exN: excRows.length ? String(excRows.length) : 'None', hasRsn: !!excRows.length, rsnT: U.rsn || 'No reason recorded. Add one when you next change these exceptions.',
@@ -1337,8 +1434,10 @@ class GirsPage extends DCLogic {
         if (r.perm || r.patch) { const np = r.perm ? r.perm : Object.assign({}, x.perm, r.patch); RB_FEATS.forEach((f) => f.acts.forEach((a) => { if (rbHas(x.perm, f.id, a) !== rbHas(np, f.id, a)) rows.push([rbNow(), ME, 'role:' + x.id, 'Capability · ' + rbFull(f) + ' · ' + v2Verb(f.id, a), rbHas(x.perm, f.id, a) ? 'Granted' : 'Not granted', rbHas(np, f.id, a) ? 'Granted' : 'Not granted', (r.rsn || '') + ' · approved (' + r.id + ', requested by ' + r.by + ')']); })); x.perm = np; }
         if (r.scope) { rows.push([rbNow(), ME, 'role:' + x.id, 'Data scope', (RB_MODES.find((m) => m[0] === x.scope.mode) || [])[1], (RB_MODES.find((m) => m[0] === r.scope.mode) || [])[1], (r.rsn || '') + ' · approved (' + r.id + ')']); x.scope = r.scope; }
         x.by = r.by; x.on = rbNow(); aud(d, rows); }
-      if (r.kind === 'exc') { const u = d.users.find((y) => y.id === r.target); const needV = r.exc[2] === 'allow' && r.exc[1] !== 'v' && RB_F[r.exc[0]].acts.includes('v') && !effOf(u, r.exc[0], 'v').ok; u.fo = u.fo.filter((o) => !(o[0] === r.exc[0] && (o[1] === r.exc[1] || (needV && o[1] === 'v')))); u.fo.push(r.exc.slice()); if (needV) u.fo.push([r.exc[0], 'v', 'allow', r.exc[3]]); if (r.rsn) u.rsn = u.rsn ? u.rsn + ' · ' + r.rsn : r.rsn;
-        aud(d, [[rbNow(), ME, 'user:' + u.id, 'Exception · ' + v2Verb(r.exc[0], r.exc[1]) + ' · ' + rbFull(RB_F[r.exc[0]]), 'Inherit', (r.exc[2] === 'allow' ? 'Allow' : 'Deny') + (r.exc[3] ? ' until ' + v2Fmt(r.exc[3]) : ''), (r.rsn || '') + ' · approved (' + r.id + ', requested by ' + r.by + ')']]); }
+      if (r.kind === 'exc') { const u = d.users.find((y) => y.id === r.target), L = r.excs || [r.exc], add = [];
+        L.forEach((x) => { add.push(x.slice()); if (x[2] === 'allow' && x[1] !== 'v' && RB_F[x[0]].acts.includes('v') && !effOf(u, x[0], 'v').ok && !L.some((z) => z[0] === x[0] && z[1] === 'v') && !add.some((z) => z[0] === x[0] && z[1] === 'v')) add.push([x[0], 'v', 'allow', x[3]]); });
+        u.fo = u.fo.filter((o) => !add.some((x) => x[0] === o[0] && x[1] === o[1])).concat(add); if (r.rsn) u.rsn = u.rsn ? u.rsn + ' · ' + r.rsn : r.rsn;
+        aud(d, add.map((x) => [rbNow(), ME, 'user:' + u.id, 'Exception · ' + v2Verb(x[0], x[1]) + ' · ' + rbFull(RB_F[x[0]]), 'Inherit', (x[2] === 'allow' ? 'Allow' : 'Deny') + (x[3] ? ' until ' + v2Fmt(x[3]) : ''), (r.rsn || '') + ' · approved (' + r.id + ', requested by ' + r.by + ')'])); }
       if (r.kind === 'asg') { const u = d.users.find((y) => y.id === r.target), was = (d.roles.find((y) => y.id === u.role) || {}).name || '—'; u.role = r.role; u.from = r.from; u.asgOn = rbNow().slice(0, 11);
         aud(d, [[rbNow(), ME, 'user:' + u.id, 'Role assigned', was, (d.roles.find((y) => y.id === r.role) || {}).name + ' · from ' + v2Fmt(r.from), (r.rsn || '') + ' · approved (' + r.id + ')']]); } };
     if (s.tab === 'ap') {
@@ -1348,8 +1447,11 @@ class GirsPage extends DCLogic {
           RB_FEATS.forEach((f) => f.acts.forEach((a) => { const b = rbHas(x.perm, f.id, a), n = rbHas(np, f.id, a); if (b !== n) ch.push({ x: n ? '+' : '−', xCls: n ? 'add' : 'rem', t: v2Verb(f.id, a) + ' · ' + rbFull(f) }); }));
           if (r.scope) ch.push({ x: '⇄', xCls: 'chg', t: 'Data scope: ' + (RB_MODES.find((m) => m[0] === x.scope.mode) || [])[1] + ' → ' + (RB_MODES.find((m) => m[0] === r.scope.mode) || [])[1] });
           imp = nUsers(x.id) + (nUsers(x.id) === 1 ? ' person' : ' people') + ' with ' + x.name + ' get this at their next sign-in.'; const c = v2Sod((f, a) => rbHas(np, f, a)).filter((z) => !v2Sod((f, a) => rbHas(x.perm, f, a)).includes(z)); if (c.length) sod = 'Creates a segregation-of-duties conflict: the role could ' + c.join(' and ') + '.'; }
-        if (r.kind === 'exc') { const u = userOf(r.target); ch = [{ x: r.exc[2] === 'allow' ? '+' : '−', xCls: r.exc[2] === 'allow' ? 'add' : 'rem', t: v2Verb(r.exc[0], r.exc[1]) + ' · ' + rbFull(RB_F[r.exc[0]]) + (r.exc[3] ? ' · until ' + v2Fmt(r.exc[3]) : '') }];
-          imp = 'Only ' + (u ? u.name : r.target) + '. Ends automatically' + (r.exc[3] ? ' on ' + v2Fmt(r.exc[3]) : '') + '.'; const c = u ? uSod(u, r.exc).filter((z) => !uSod(u).includes(z)) : []; if (c.length) sod = 'Creates a segregation-of-duties conflict: ' + u.name + ' could ' + c.join(' and ') + '.'; }
+        if (r.kind === 'exc') { const u = userOf(r.target), L = r.excs || [r.exc], e0 = L[0] || [];
+          ch = L.map((x) => ({ x: x[2] === 'allow' ? '+' : '−', xCls: x[2] === 'allow' ? 'add' : 'rem', t: v2Verb(x[0], x[1]) + ' · ' + rbFull(RB_F[x[0]]) }));
+          imp = 'Only ' + (u ? u.name : r.target) + '. Ends automatically' + (e0[3] ? ' on ' + v2Fmt(e0[3]) : '') + '.';
+          const tu = u ? Object.assign({}, u, { fo: u.fo.filter((o) => !L.some((x) => x[0] === o[0] && x[1] === o[1])).concat(L) }) : null;
+          const c = tu ? v2Sod((f, a) => effOf(tu, f, a).ok).filter((z) => !uSod(u).includes(z)) : []; if (c.length) sod = 'Creates a segregation-of-duties conflict: ' + u.name + ' could ' + c.join(' and ') + '.'; }
         if (r.kind === 'asg') { const u = userOf(r.target), x = roleOf(r.role); ch = [{ x: '+', xCls: 'add', t: 'Role ' + (x ? x.name : r.role) + ' from ' + v2Fmt(r.from) }]; imp = 'Only ' + (u ? u.name : r.target) + '.'; }
         const mine = r.by === ME, open = r.st === 'Pending';
         return { t: r.t, sub: r.id + ' · requested by ' + r.by + ' · ' + r.on, st: r.st, stCls: r.st === 'Pending' ? 't-warn' : r.st === 'Approved' ? 't-ok' : 't-bad', cls: open ? '' : 'done', ch, imp, rsn: r.rsn || '—', isSod: !!sod, sod,
@@ -1392,21 +1494,37 @@ class GirsPage extends DCLogic {
         hasBack: st > (isOnb && k.fixed ? 1 : 0), back: () => setK({ step: st - 1 }), okL, okDis, ok, foot: 'Step ' + (st + 1) + ' of 3' }, body));
     }
     if (k && k.m === 'tmp') {
-      const U = userOf(k.uid), [tf, ta] = k.tf.split('|'), role = roleOf(U.role), rp = role ? rbHas(role.perm, tf, ta) : false, dd = v2Days(k.tu);
-      const uErr = k.tried && (!k.tu || dd < 1 || dd > 366), rErr = k.tried && !String(k.tr || '').trim();
-      const ex = [tf, ta, k.kind, k.tu], after = effOf(U, tf, ta, ex), sod = uSod(U, ex).filter((c) => !uSod(U).includes(c)), needAppr = (k.kind === 'allow' && v2Sens(tf, ta)) || sod.length > 0;
-      const opts = []; RB_FEATS.forEach((f) => f.acts.forEach((a) => opts.push({ v: f.id + '|' + a, t: v2Verb(f.id, a) + ' · ' + rbFull(f) + (v2Sens(f.id, a) ? '  (sensitive)' : '') })));
-      dl = base({ tmp: true, title: 'Temporary access · ' + U.name, sub: (role ? role.name : '') + ' · ends automatically', tf: k.tf, onTf: (e) => { const [f2, a2] = e.target.value.split('|'); setK({ tf: e.target.value, kind: effOf(U, f2, a2).ok ? 'deny' : 'allow' }); }, tfOpts: opts,
-        tk: [['allow', 'Give access'], ['deny', 'Remove access']].map(([kk, t]) => ({ t, on: k.kind === kk ? 'true' : 'false', pick: () => setK({ kind: kk }) })),
+      const U = userOf(k.uid), role = roleOf(U.role), dd = v2Days(k.tu), first = U.name.split(' ')[0];
+      // only the actions this change can affect: "Give" lists what the person doesn't have yet, "Remove" what they have now
+      const can = (f, a) => effOf(U, f.id, a).ok, opts = [];
+      RB_FEATS.forEach((f) => f.acts.forEach((a) => { const has = can(f, a); if (k.kind === 'allow' ? !has : has) opts.push(actOpt(f, a, k.kind === 'deny' && ovOf(U, f.id, a) === 'allow' ? 'by exception' : '')); }));
+      const valid = new Set(opts.map((x) => x.v)), sel = (k.sel || []).filter((v) => valid.has(v));
+      const exs = sel.map((v) => { const [f, a] = v.split('|'); return [f, a, k.kind, k.tu]; });
+      // View is added with any other action on a feature the person can't view
+      const needV = k.kind === 'allow' ? Array.from(new Set(exs.filter((x) => x[1] !== 'v' && RB_F[x[0]].acts.includes('v') && !effOf(U, x[0], 'v').ok && !sel.includes(x[0] + '|v')).map((x) => x[0]))) : [];
+      const allEx = exs.concat(needV.map((f) => [f, 'v', 'allow', k.tu]));
+      const tmpU = Object.assign({}, U, { fo: U.fo.filter((o) => !allEx.some((x) => x[0] === o[0] && x[1] === o[1])).concat(allEx) });
+      const sod = v2Sod((f, a) => effOf(tmpU, f, a).ok).filter((c) => !uSod(U).includes(c)), nSens = exs.filter((x) => v2Sens(x[0], x[1])).length;
+      const needAppr = (k.kind === 'allow' && nSens > 0) || sod.length > 0;
+      const sErr = k.tried && !sel.length, uErr = k.tried && (!k.tu || dd < 1 || dd > 366), rErr = k.tried && !String(k.tr || '').trim();
+      const nF = new Set(exs.map((x) => x[0])).size;
+      dl = base({ tmp: true, title: 'Temporary access · ' + U.name, sub: (role ? role.name : '') + ' · ends automatically',
+        ms: picker('v2tmp', { multi: true, sel, opts, all: ALL_OPTS, ph: k.kind === 'allow' ? 'Search actions ' + first + ' doesn\'t have, e.g. export' : 'Search actions ' + first + ' has, e.g. post', emptyT: k.kind === 'allow' ? first + ' already has every action.' : first + ' has no access to remove.', onSel: (v) => setK({ sel: v }) }),
+        sErr, sCls: sErr ? 'bad' : '',
+        tk: [['allow', 'Give access'], ['deny', 'Remove access']].map(([kk, t]) => ({ t, on: k.kind === kk ? 'true' : 'false', pick: () => setK({ kind: kk, sel: [] }) })),
         tu: k.tu, onTu: (e) => setK({ tu: e.target.value }), uErr, uErrT: !k.tu ? 'Choose an end date.' : dd < 1 ? 'The end date must be in the future.' : 'Keep it within a year.', uCls: uErr ? 'bad' : '',
         qd: [['1 week', 7], ['1 month', 30], ['3 months', 90]].map(([t, n]) => ({ t, pick: () => setK({ tu: v2Iso(n) }) })),
         tr: k.tr, onTr: (e) => setK({ tr: e.target.value }), rErr, rCls: rErr ? 'bad' : '',
-        prevCls: after.ok ? 'ok' : 'bad', prevT: after.ok ? 'After: allowed' : 'After: not allowed', prevD: (rp ? 'The role allows it' : 'The role doesn\'t allow it') + (k.tu ? '. Back to the role on ' + v2Fmt(k.tu) + '.' : '.') + (k.kind === 'allow' && ta !== 'v' && RB_F[tf].acts.includes('v') && !effOf(U, tf, 'v').ok ? ' View on this feature is added too, for the same period.' : ''),
-        sod, needAppr, okL: needAppr ? 'Submit for approval' : 'Save', foot: 'Every exception has an end date and a reason.',
-        ok: () => { if (!k.tu || dd < 1 || dd > 366 || !String(k.tr || '').trim()) return setK({ tried: true }); const d = clone();
-          if (needAppr) { const id = newReq(d, { kind: 'exc', target: U.id, exc: ex, rsn: k.tr, t: U.name + ': temporary ' + (k.kind === 'allow' ? 'access to ' : 'removal of ') + v2Verb(tf, ta) + ' · ' + RB_F[tf].name }); return commit(d, { k: null, __toast: id + ' sent for approval.' }); }
-          const y = d.users.find((z) => z.id === U.id); y.fo = y.fo.filter((o) => !(o[0] === tf && o[1] === ta)); y.fo.push(ex); if (k.kind === 'allow' && ta !== 'v' && RB_F[tf].acts.includes('v') && !effOf(U, tf, 'v').ok) { y.fo = y.fo.filter((o) => !(o[0] === tf && o[1] === 'v')); y.fo.push([tf, 'v', 'allow', k.tu]); } y.rsn = y.rsn ? y.rsn + ' · ' + k.tr : k.tr;
-          aud(d, [[rbNow(), ME, 'user:' + U.id, 'Exception · ' + v2Verb(tf, ta) + ' · ' + rbFull(RB_F[tf]), 'Inherit (' + (rp ? 'Allow' : 'Deny') + ')', (k.kind === 'allow' ? 'Allow' : 'Deny') + ' until ' + v2Fmt(k.tu), k.tr]]); commit(d, { k: null, __toast: 'Saved · ends ' + v2Fmt(k.tu) + '.' }); } });
+        prevCls: !sel.length ? '' : k.kind === 'allow' ? 'ok' : 'bad',
+        prevT: !sel.length ? 'Nothing selected yet.' : 'After: ' + sel.length + (sel.length === 1 ? ' action' : ' actions') + (k.kind === 'allow' ? ' added for ' : ' removed from ') + first + ' on ' + nF + (nF === 1 ? ' feature.' : ' features.'),
+        prevD: !sel.length ? 'Choose one or more actions above.' : (k.tu ? 'Back to the role on ' + v2Fmt(k.tu) + '.' : '') + (needV.length ? ' View is added on ' + needV.length + (needV.length === 1 ? ' feature' : ' features') + ' too, for the same period.' : '') + (nSens && k.kind === 'allow' ? ' ' + nSens + ' sensitive.' : ''),
+        sod, needAppr, okL: needAppr ? 'Submit for approval' : sel.length > 1 ? 'Save ' + sel.length + ' changes' : 'Save', foot: 'Every exception has an end date and a reason.',
+        ok: () => { if (!sel.length || !k.tu || dd < 1 || dd > 366 || !String(k.tr || '').trim()) return setK({ tried: true }); const d = clone();
+          const what = sel.length === 1 ? v2Verb(exs[0][0], exs[0][1]) + ' · ' + RB_F[exs[0][0]].name : sel.length + ' actions on ' + nF + (nF === 1 ? ' feature' : ' features');
+          if (needAppr) { const id = newReq(d, { kind: 'exc', target: U.id, excs: exs, rsn: k.tr, t: U.name + ': temporary ' + (k.kind === 'allow' ? 'access to ' : 'removal of ') + what }); return commit(d, { k: null, __toast: id + ' sent for approval.' }); }
+          const y = d.users.find((z) => z.id === U.id); y.fo = y.fo.filter((o) => !allEx.some((x) => x[0] === o[0] && x[1] === o[1])).concat(allEx); y.rsn = y.rsn ? y.rsn + ' · ' + k.tr : k.tr;
+          aud(d, allEx.map((x) => [rbNow(), ME, 'user:' + U.id, 'Exception · ' + v2Verb(x[0], x[1]) + ' · ' + rbFull(RB_F[x[0]]), 'Inherit (' + (role && rbHas(role.perm, x[0], x[1]) ? 'Allow' : 'Deny') + ')', (x[2] === 'allow' ? 'Allow' : 'Deny') + ' until ' + v2Fmt(k.tu), k.tr]));
+          commit(d, { k: null, __toast: allEx.length + (allEx.length === 1 ? ' change' : ' changes') + ' saved for ' + U.name + ' · ends ' + v2Fmt(k.tu) + '.' }); } });
     }
     if (k && k.m === 'cmp') {
       const A = roleOf(k.a), B = roleOf(k.b), rows = [];
