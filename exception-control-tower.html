@@ -1,0 +1,1363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exception Control Tower · GIRS</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-dc-template" id="tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root,.theme{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;--selbg:#0071B7;--selfg:#FFFFFF;--selbd:#0071B7}
+.theme[data-theme=dark]{--ink:#ECEEF1;--muted:#9DA3AC;--muted2:#C5CAD1;--muted3:#C5CAD1;--muted4:#878D96;--line:#2E3135;--line2:#25272A;--bd:#43474D;--bdh:#646A72;--line3:#383B40;--bg:#0D0E0F;--sub:#202225;--hover:#26292D;--hover2:#1E2023;--hover3:#1D1F22;--neutral:#2B2E32;--canvas:#09090A;--accent:#4BA0DD;--accent2:#8FC5EC;--tint:#172636;--tintbd:#264A6B;--tint2:#152230;--ok:#5BC48A;--okbg:#122A1E;--ok2:#86D7A8;--okdot:#3DB471;--okbar:#3DB471;--okbd:#1F4B33;--okrow:#111D16;--warn:#D9A449;--warnbg:#241E13;--warn2:#E6B865;--warnbar:#C08A26;--warnbd:#4A3B18;--bad:#F07A7F;--badbg:#2E1719;--badbar:#E04B51;--bad2:#F7A1A4;--badbd:#5A2629;--badrow:#1E1415;--aibg:#231D36;--ai:#B4A2F0;--surface:#191A1C;--brand:#E31D1A;--onaccent:#0B1620;--accenth:#6CB3E6;--gold:#E2C063;--goldbg:#2A2412;--selbg:#172636;--selfg:#9CCBEE;--selbd:#4BA0DD;color-scheme:dark}
+/* dark: filled buttons keep white text on a deeper PIL blue; overlays get real depth */
+.glogo{background:#fff}.theme[data-theme=dark] .glogo{background:transparent}.theme[data-theme=dark] img[src="pil-logo.png"]{content:url(pil-logo-dark.png)}/* dark polish: one 'selected' style, true disabled state, outlined checkboxes, visible focus */.theme[data-theme=dark] .chipb[aria-pressed=true]{background:var(--selbg);border-color:var(--selbd);color:var(--selfg)}.theme[data-theme=dark] .btn:disabled,.theme[data-theme=dark] .btn[disabled],.theme[data-theme=dark] .btn-primary:disabled{opacity:1;background:#232528;border-color:#2E3135;color:#6B7079;box-shadow:none}.theme[data-theme=dark] input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:none;border:1.5px solid #8A9099;border-radius:3px;background:transparent center/12px no-repeat;box-sizing:border-box}.theme[data-theme=dark] input[type=checkbox]:hover{border-color:#C5CAD1}.theme[data-theme=dark] input[type=checkbox]:checked{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:indeterminate{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.theme[data-theme=dark] input[type=checkbox]:disabled{opacity:.35}.theme[data-theme=dark] :is(.input,.select,textarea):is(:focus,:focus-visible){box-shadow:0 0 0 3px rgba(75,160,221,.42)!important;border-color:var(--accent)!important}.theme[data-theme=dark] .select:open{box-shadow:0 0 0 3px rgba(75,160,221,.42)}.theme[data-theme=dark] :is(button,a,[tabindex]):focus-visible{outline-color:#6CB3E6}.theme[data-theme=dark] .btn-primary{background:#1B6FAE;border-color:#1B6FAE;color:#fff}.theme[data-theme=dark] .btn-primary:hover{background:#2580C3;border-color:#2580C3}.theme[data-theme=dark] .menu,.theme[data-theme=dark] .ri-sug,.theme[data-theme=dark] .ng-fly,.theme[data-theme=dark] .amenu,.gs-panel[data-theme=dark]{box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.theme[data-theme=dark] .paper,.paper{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;color-scheme:light;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:20px}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-item{position:relative;display:flex;align-items:center;height:32px;padding-inline:42px 12px;border-radius:6px;color:var(--muted2);text-decoration:none;font-size:13px;font-weight:400;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item:hover{background:var(--hover);color:var(--ink)}
+.nav-grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 8px 0 12px;border-radius:6px;color:var(--muted2);font-size:13px;font-weight:600;line-height:18px}.nav-grp .ng-ic{flex:none;width:22px;height:22px;color:var(--muted)}nav[data-c=true] .nav-grp{height:44px}.nav-grp .ng-l{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}.nav-grp .ng-ch{flex:none;color:var(--muted);transition:transform .15s}.nav-grp:hover .ng-ic,.nav-grp-on .ng-ic{color:var(--accent)}.nav-grp-on{color:var(--ink)}.ng-sub{display:flex;flex-direction:column;gap:2px}.ng-fly{position:fixed;left:68px;z-index:61;width:280px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.18);box-sizing:border-box}.ng-fly .ng-sub,.ng-fly{gap:2px}.ng-fly .nav-item{height:40px;padding-inline:14px;font-size:14px;line-height:20px;border-radius:6px}.ng-fly .nav-on::before{display:none}.ng-fh{padding:8px 14px 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ng-bd{position:fixed;top:0;right:0;bottom:0;left:64px;z-index:60}nav[data-c=true] .nav-grp[aria-expanded=true]{background:var(--hover)}nav[data-c=true] .nav-grp-on{background:var(--tint)}nav[data-c=true] .nav-grp-on .ng-ic{color:var(--accent)}
+.nav-grp:hover{background:var(--hover);color:var(--ink)}
+.nav-grp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-on,.nav-on:hover{background:var(--tint);color:var(--accent);font-weight:600}.nav-on::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+.nav-item svg{flex:none}
+.sbtoggle{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;height:44px;padding-inline:12px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.sbtoggle:hover{background:var(--hover);color:var(--ink)}
+.sbtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--bd);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--hover)}
+.btn-sm{height:32px;padding:0 12px}
+.btn-icon{width:36px;padding:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn-primary:hover{background:var(--accenth);border-color:var(--accenth)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav-item:focus-visible,.select:focus-visible,.input:focus-visible,.seg:focus-visible,.opt:focus-visible,.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.select{appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;line-height:34px;cursor:pointer;box-sizing:border-box}
+.select-sm{height:32px;line-height:30px;font-size:12px}
+.select:hover,.input:hover{border-color:var(--bdh)}
+.input{height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;box-sizing:border-box}
+.input::placeholder{color:var(--muted4)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;box-sizing:border-box}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line);box-sizing:border-box}
+.card-title{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.card-meta{font-size:12px;color:var(--muted)}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:16px;margin-bottom:6px}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;line-height:16px}
+.r{text-align:end}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:1;height:36px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sub);box-sizing:border-box}
+td{height:40px;padding:0 12px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap;text-align:start;box-sizing:border-box}
+tbody tr:hover td{background:var(--hover2)}
+th.r,td.r{text-align:end}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+input[type=range]{width:100%;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.gsearch{position:relative;flex:0 1 480px;min-width:220px}
+.gsearch .input{width:100%;padding-inline:36px 12px;background:var(--sub)}
+.grow{flex:1 1 auto}
+
+.select:focus,.select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:active{background:var(--sub)}
+.select:disabled{background:var(--bg);color:var(--muted4);border-color:var(--line);cursor:not-allowed}
+.input:focus,.input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+@supports (appearance: base-select){
+.select,.select::picker(select){appearance:base-select}
+.select{display:inline-flex;align-items:center;line-height:normal}
+.select::picker-icon{display:none}
+.select::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(22,26,33,.16);max-height:min(360px,60vh);min-width:anchor-size(width)}
+.select option{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;outline:none}
+.select option::checkmark{order:2;margin-inline-start:auto;color:var(--accent);font-weight:700}
+.select option:hover{background:var(--hover)}
+.select option:focus-visible{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.select option:active{background:var(--neutral)}
+.select option:checked{background:var(--tint);color:var(--accent2);font-weight:600}
+.select option:disabled{color:var(--muted4);cursor:not-allowed}
+.select:open{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:open + svg{transform:rotate(180deg)}
+}
+.select + svg{transition:transform .15s ease}
+.menu{position:absolute;top:44px;inset-inline-end:0;z-index:30;width:296px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.16);padding:6px;box-sizing:border-box}
+.ap-row{cursor:default}.ap-row:hover{background:transparent}.ap-seg{display:inline-flex;flex:none;margin-inline-start:auto;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}.ap-seg button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.ap-seg button:hover{color:var(--ink)}.ap-seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}.ap-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.lg-list{max-height:280px;overflow-y:auto;overscroll-behavior:contain}.menu-sep{height:1px;background:var(--line2);margin:6px 4px}
+.mi{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;text-decoration:none;text-align:start}
+.mi:hover{background:var(--hover);color:var(--ink)}
+.mi:active{background:var(--neutral)}
+.mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi[aria-checked=true]{background:var(--tint);color:var(--accent2)}
+.mi[aria-checked=true] .mi-sub{color:var(--accent2)}
+.mi svg{flex:none;color:var(--muted)}
+.mi[aria-checked=true] svg{color:var(--accent)}
+.mi-txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.mi-lbl{font-weight:500;white-space:normal}
+.mi-sub{font-size:12px;line-height:16px;color:var(--muted);white-space:normal}
+.mi-danger{color:var(--bad)}.mi-danger svg{color:var(--bad)}.mi-danger:hover{background:var(--badbg);color:var(--bad)}
+.ubtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:18px;box-sizing:border-box;transition:background .12s,border-color .12s}
+.ubtn:hover{background:var(--hover);border-color:var(--bd)}
+.ubtn:active{background:var(--neutral)}
+.ubtn[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.ubtn[aria-expanded=true] .uchev{transform:rotate(180deg)}
+.ubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uchev{transition:transform .15s ease}
+tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
+@keyframes gfound{0%,40%{background:rgba(255,190,0,.30)}100%{background:transparent}}
+.gfind{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 8px 0 14px;border-radius:8px;background:var(--tint);border:1px solid var(--tintbd);color:var(--accent2);box-sizing:border-box;flex-wrap:wrap}
+.gmenu,.gdclose,.gdctx,.gscrim{display:none !important}
+.lay{white-space:nowrap;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+.lay:hover{color:var(--ink)}
+.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.ro{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:500}
+.ph{color:var(--muted4)}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:600}
+.gbtn:hover,.cbtn:hover{background:var(--hover)}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px 0 36px;border-radius:6px;font-size:13px}
+.gbtn:focus-visible,.cbtn:focus-visible,.anc:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.anc{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:36px;line-height:36px;padding:0 12px;border-radius:6px;font-size:13px}
+.anc:hover{background:var(--hover)}
+.sect{padding:24px 0;border-bottom:1px solid var(--line2)}
+.sect:last-child{border-bottom:0}
+.sect h3{margin:0 0 16px;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.col{display:flex;flex-direction:column}
+.sech{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:12px;color:var(--muted)}
+.row .v{font-size:14px;line-height:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.g3 .l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.g3 .v{display:block;font-size:14px}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.kbar .btn{gap:6px}
+.kmore{position:relative;display:inline-flex}
+.kmorebtn[aria-expanded=true]{background:var(--hover);border-color:var(--bdh)}
+.kmback{position:fixed;inset:0;z-index:58;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.kmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:59;width:280px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16);text-align:start}
+.kmi{display:flex;align-items:flex-start;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:18px;text-align:start;cursor:pointer}
+.kmi svg{flex:none;margin-top:2px}
+.kmi:hover:not(:disabled),.kmi:focus-visible{background:var(--hover);outline:0}
+.kmt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kmt>span{font-weight:500}
+.kmt small{font-size:12px;line-height:16px;color:var(--muted);font-weight:400}
+.kmi-d{color:var(--bad)}
+.kmi-d:hover:not(:disabled){background:var(--badbg)}
+.kmi:disabled{cursor:not-allowed;color:var(--bad);opacity:.55}
+.kmenu.up{top:auto;bottom:calc(100% + 6px)}
+section:has(.kmenu.up),.card:has(.kmenu.up){overflow:visible!important;position:relative;z-index:6}
+.ksep{height:1px;margin:4px 0;background:var(--line2)}
+.fct .v{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:20px}
+.dcol .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 20px}
+table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > td{height:auto;padding-block:8px}
+.kib{width:32px;padding:0}
+.kdanger{color:var(--bad)}
+.kdanger:hover:not(:disabled){background:var(--badbg);border-color:var(--badbd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ktool{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--line2);background:var(--hover2);font-size:12px;color:var(--muted)}
+.ktbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ktbl th{height:36px;padding:0 12px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);background:var(--sub);border-bottom:1px solid var(--line)}
+.ktbl td{white-space:normal;padding:10px 12px;border-bottom:1px solid var(--line2);font-size:13px;line-height:18px;overflow-wrap:anywhere;vertical-align:top}
+.ktbl tr:first-child td{font-weight:500}
+.kfs{border:0;margin:0 0 22px;padding:0}
+.kfs legend{padding:0;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.kf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf.w{grid-column:span 2}
+.kf .kl{font-size:12px;font-weight:500;color:var(--muted2)}
+.kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
+.kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kh{font-size:12px;color:var(--muted)}
+.kf .ke{font-size:12px;color:var(--bad);font-weight:500}
+.kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
+.kbtn-danger:hover:not(:disabled){background:#8A1F23;border-color:#8A1F23;color:var(--onaccent)}
+.kbtn-danger:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+/* Company Master */
+.ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--muted2)}
+.ib:hover{background:var(--hover);color:var(--accent)}
+.ib.d:hover{background:var(--badbg);color:var(--bad)}
+.ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.lnk:hover{text-decoration:underline}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wt td{vertical-align:middle}
+.gwrap{display:flex;align-items:center;gap:2px}
+.gtg{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:40px;border-radius:6px;color:var(--muted)}
+.gtg:hover:not(:disabled){background:var(--hover)}
+.gtg:disabled{cursor:default}
+.gtg:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn.co{flex:1 1 auto;min-width:0;padding:0 10px 0 6px;gap:8px}
+.co-c{flex:none;font-weight:500;color:var(--ink)}
+.co-n{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot-off{width:7px;height:7px;border-radius:50%;background:var(--bdh)}
+.empty-t{margin:16px;font-size:13px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin:0 28px 4px;padding:14px 18px;border-radius:8px;background:var(--hover2);border:1px solid var(--line2)}
+.sx-e{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sx-e b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-pen{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;color:var(--accent)}
+.sx-pen:hover{background:var(--tint)}
+.sx-pen:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sx-in{display:flex;align-items:center;gap:6px;min-width:0}
+.sx-ib{width:32px;padding:0;flex:none;justify-content:center}
+.sx-in .input{height:32px;flex:1 1 auto;min-width:0;width:auto}
+.sx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sx span{font-size:12px;color:var(--muted)}
+.sx b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ttl h3{margin:0;font-size:14px;font-weight:600}
+.ttl .btn,.act .btn{gap:6px}
+.tw{overflow:auto}
+.wt{width:max-content;min-width:100%;border-collapse:collapse}
+.wt th,.wt td{white-space:nowrap}
+.wt td.wa,.wt th.wa{width:280px;min-width:280px;max-width:280px}
+.ct-em{max-width:240px}
+.ph-f{display:flex;gap:8px}
+.ph-cc{position:relative;flex:0 0 104px}
+.ph-cc .select{width:100%;padding-inline-end:30px}
+.ph-cc svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.ph-f .input{flex:1 1 auto;min-width:0}
+.trunc{display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.wt .act{position:sticky;inset-inline-end:0;background:var(--surface);box-shadow:inset 1px 0 0 var(--line),-10px 0 12px -10px rgba(22,26,33,.22);text-align:center;width:116px;min-width:116px;padding-inline:8px}
+.wt th.act{background:var(--sub)}
+.wt td.act{padding-block:4px;white-space:nowrap}
+.wt td.act .ibs{display:inline-flex;gap:2px;vertical-align:middle}
+.kchk{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:13px;cursor:pointer}
+.kf:has(.kchk) .kl{visibility:hidden}
+.kfile{display:inline-flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+.kfile input{position:absolute;width:1px;height:1px;opacity:0}
+.kfile:focus-within .btn{outline:2px solid var(--accent);outline-offset:2px}
+.kfn{font-size:13px;color:var(--muted)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+
+
+/* Exception Control Tower (review 07-Dec) */
+.ex-mu{color:var(--muted)}
+.ex-tabbar{display:flex;align-items:center;gap:16px;padding:0 20px}
+.ex-tabs{display:flex;gap:28px;flex:1 1 auto;min-width:0}
+.ex-tabs .tab{gap:8px}
+.ex-tn{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:10px;background:var(--badbg);color:var(--bad);font-size:11px;font-weight:600}
+.ex-asof{font-size:12px;color:var(--muted);white-space:nowrap}
+/* KPI cards */
+.ex-kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.ex-kpi{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0;padding:14px 16px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);position:relative;transition:border-color .12s,box-shadow .12s}
+.ex-kpi:hover{border-color:var(--bdh);box-shadow:0 2px 8px rgba(22,26,33,.08)}
+.ex-kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex-kpi::before{content:"";position:absolute;inset:-1px auto -1px -1px;width:4px;border-radius:8px 0 0 8px;background:transparent}
+.ex-kpi-bad::before{background:var(--badbar)}.ex-kpi-warn::before{background:var(--warnbar)}
+.ex-kl{font-size:12px;font-weight:600;color:var(--muted);line-height:16px;min-height:32px}
+.ex-kv{font-size:26px;line-height:34px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-kpi-bad .ex-kv{color:var(--bad)}.ex-kpi-warn .ex-kv{color:var(--warn)}
+.ex-ks{font-size:12px;color:var(--muted);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-kgo{display:inline-flex;align-items:center;gap:2px;margin-top:auto;padding-top:8px;font-size:12px;font-weight:600;color:var(--accent)}
+.ex-kpi:hover .ex-kgo{color:var(--accent2)}
+/* stage map */
+.ex-pipe{list-style:none;margin:0;padding:16px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0}
+.ex-pipe li{display:flex;min-width:0;position:relative}
+.ex-pipe li+li::before{content:"";position:absolute;top:50%;left:-7px;width:14px;height:14px;margin-top:-7px;border-top:2px solid var(--bd);border-right:2px solid var(--bd);transform:rotate(45deg) scale(.6);z-index:1;background:var(--surface)}
+.ex-st{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-width:0;margin:0 6px;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i n" "l l" "s s";column-gap:8px;row-gap:2px;padding:12px 14px;border-radius:8px;border:1px solid var(--line);border-top:4px solid var(--line3);background:var(--surface)}
+.ex-pipe li:first-child .ex-st{margin-inline-start:0}.ex-pipe li:last-child .ex-st{margin-inline-end:0}
+.ex-st:hover{background:var(--hover2);border-color:var(--bdh)}
+.ex-st:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex-sti{grid-area:i;align-self:center;font-size:11px;color:var(--muted)}
+.ex-stn{grid-area:n;font-size:24px;line-height:30px;font-weight:600;text-align:end}
+.ex-stl{grid-area:l;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-sts{grid-area:s;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-st.ex-st-critical{border-top-color:var(--badbar)}.ex-st-critical .ex-stn{color:var(--bad)}
+.ex-st.ex-st-high{border-top-color:var(--warnbar)}.ex-st-high .ex-stn{color:var(--warn)}
+.ex-st.ex-st-medium{border-top-color:var(--accent)}
+.ex-st.ex-st-low{border-top-color:var(--muted4)}
+.ex-st.ex-st-0 .ex-stn{color:var(--muted4);font-weight:500}
+.ex-legend{display:flex;flex-wrap:wrap;gap:16px;padding:0 16px 14px;font-size:12px;color:var(--muted2)}
+.ex-legend span{display:inline-flex;align-items:center;gap:6px}
+.ex-dot{display:inline-block;width:10px;height:10px;border-radius:2px}
+.ex-dot.ex-st-critical{background:var(--badbar)}.ex-dot.ex-st-high{background:var(--warnbar)}.ex-dot.ex-st-medium{background:var(--accent)}.ex-dot.ex-st-low{background:var(--muted4)}
+/* two-up cards */
+.ex-g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.ex-g2>.card{min-width:0;overflow:hidden}
+.card-head .card-meta{display:block}
+.card-head{padding-block:10px}
+.ex-tw{overflow:auto}
+.ex-t th,.ex-t td{padding:0 10px}
+.ex-t th:first-child,.ex-t td:first-child{padding-inline-start:16px}
+.ex-t th:last-child,.ex-t td:last-child{padding-inline-end:16px}
+.ex-t tfoot td{height:40px;font-weight:600;background:var(--sub);border-top:1px solid var(--line);border-bottom:0}
+.ex-t tbody tr:last-child td{border-bottom:0}
+.ex-t .chip{height:22px;padding:0 8px}
+.ex-c-st{max-width:180px;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:22px;vertical-align:middle}
+.ex-cut{display:inline-block;vertical-align:middle;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ex-wrap td{white-space:normal;vertical-align:top;padding-block:10px;line-height:18px;height:auto}
+.ex-wrap td .chip{vertical-align:top}
+.ex-num-bad{color:var(--bad);font-weight:600}.ex-num-warn{color:var(--warn);font-weight:600}
+.ex-bar{display:inline-block;vertical-align:middle;width:48px;height:6px;border-radius:3px;background:var(--neutral);margin-inline-end:8px;overflow:hidden}
+.ex-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.ex-bar.ex-bar-warn i{background:var(--warnbar)}.ex-bar.ex-bar-ok i{background:var(--okbar)}
+.ex-catg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.ex-catg>.ex-tw{border-inline-end:1px solid var(--line2)}
+.ex-sev{padding:14px 16px}
+.ex-sev h3{margin:0 0 10px;font-size:13px;font-weight:600}
+.ex-sev dl{margin:0;display:flex;flex-direction:column;gap:10px}
+.ex-sev dt{display:flex;align-items:center;gap:8px;font-size:12px}
+.ex-sev dd{margin:4px 0 0;font-size:12px;line-height:17px;color:var(--muted2)}
+.ex-sla-bad{color:var(--bad);font-weight:600}.ex-sla-warn{color:var(--warn);font-weight:600}.ex-sla-ok{color:var(--ok);font-weight:500}
+.ex-how{margin:0;font-size:12px;color:var(--muted)}
+.ex-foot{margin:0;padding:10px 16px;font-size:12px;color:var(--muted);border-top:1px solid var(--line2)}
+/* tools */
+.ex-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.ex-q{flex:0 1 320px}
+.ex-q .input{height:32px}
+.ex-fl{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+.ex-sel{position:relative;display:inline-block}
+.ex-sel>svg{position:absolute;inset-inline-end:8px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.ex-sel .select{max-width:220px}
+.ex-tools .chipb{height:32px}
+.ex-tg .mono{font-size:11px;color:var(--muted)}
+.ex-tg[aria-pressed=true]{background:var(--tint);border-color:var(--tintbd);color:var(--accent2)}
+.ex-tg[aria-pressed=true] .mono{color:inherit}
+.ex-tools .seg .ex-mu{font-size:11px}
+.ex-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;min-height:44px;padding:6px 16px;border-bottom:1px solid var(--line2);box-sizing:border-box}
+.ex-count{font-size:12px;font-weight:600;color:var(--muted2)}
+.ex-act{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ex-fchip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 8px 0 10px;border-radius:13px;background:var(--tint);color:var(--accent2);font-size:12px;font-weight:500}
+.ex-fchip:hover{background:var(--tintbd)}
+.ex-fchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ex-act .lnk{font-size:12px}
+.ex-bulk{display:flex;align-items:center;gap:10px;margin-inline-start:auto;padding:4px 4px 4px 12px;border-radius:6px;background:var(--tint);font-size:12px;color:var(--accent2)}
+/* workbench table */
+.ex-wtw{max-height:calc(100vh - 330px)}
+.ex-wt td{height:48px}
+.ex-wt .ex-sub,.ex-wt .ex-c1 .ex-sub{display:block;font-size:11px;line-height:14px;color:var(--muted)}
+.ex-wt .ex-c0{position:sticky;left:0;z-index:2;width:44px;background:var(--surface)}
+.ex-wt .ex-c1{position:sticky;left:44px;z-index:2;background:var(--surface);box-shadow:1px 0 0 var(--line2)}
+.ex-wt thead .ex-c0,.ex-wt thead .ex-c1{z-index:3;background:var(--sub)}
+.ex-wt tbody tr:hover td.ex-c0,.ex-wt tbody tr:hover td.ex-c1{background:var(--hover2)}
+.ex-wt tr[aria-current=true] td{background:var(--tint2)}
+.ex-blk{color:var(--bad);font-weight:600}
+/* side panel */
+.ex-panel{width:min(760px,100vw)}
+.ex-ph{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:8px}
+.ex-phr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex-ph h2{margin:0;font-size:18px;line-height:24px;font-weight:600}
+.ex-ph h2:focus{outline:none}
+.ex-slab{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:12px;padding:14px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.ex-slab>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ex-slab b{font-size:14px;line-height:20px}
+.ex-slab .ex-sub{font-size:11px;line-height:14px;color:var(--muted)}
+.ex-sl{font-size:11px;font-weight:600;color:var(--muted)}
+.ex-sla-bad-bg{border-color:var(--badbd);background:var(--badrow)}
+.ex-sla-warn-bg{border-color:var(--warnbd);background:var(--warnbg)}
+.ex-sec h3{margin:0 0 10px;font-size:13px;font-weight:600}
+.ex-msg{margin:0 0 12px;padding:10px 14px;border-radius:6px;background:var(--sub);border:1px solid var(--line);font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:13px}
+.ex-kv{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.ex-kv3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ex-kv dt{font-size:12px;color:var(--muted);line-height:16px}
+.ex-kv dd{margin:2px 0 0;font-size:13px;line-height:19px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.ex-kv>div{min-width:0}
+.ex-pp{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.ex-pp li{display:flex;flex-direction:column;gap:6px;font-size:11px;line-height:14px;color:var(--muted)}
+.ex-pp i{display:block;height:6px;border-radius:3px;background:var(--neutral)}
+.ex-pp .ex-pp-done i{background:var(--okbar)}
+.ex-pp .ex-pp-here i{background:var(--badbar)}
+.ex-pp .ex-pp-here{color:var(--bad);font-weight:600}
+.ex-rec{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;padding:12px 14px;border-radius:6px;background:var(--tint);border:1px solid var(--tintbd)}
+.ex-rec b{color:var(--accent2)}
+.ex-rec span{font-size:12px;color:var(--muted2)}
+.ex-hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.ex-hist li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line2);font-size:13px;line-height:18px}
+.ex-hist li:last-child{border-bottom:0}
+.ex-ht{font-size:12px;color:var(--muted)}
+.ex-panel .panel-f a.btn{text-decoration:none;color:var(--ink)}
+.ex-dlg .kf{display:flex;flex-direction:column;gap:5px}
+.ex-dlg .kf .kl{font-size:12px;font-weight:500;color:var(--muted2)}
+.ex-dlg .kf .kl b{color:var(--bad);margin-inline-start:2px}
+.ex-dlg .ex-sel,.ex-dlg .ex-sel .select{display:block;width:100%;max-width:none}
+.ex-dlg textarea.input{height:auto;min-height:80px;padding:8px 12px;resize:vertical;line-height:20px;width:100%}
+@media (max-width:1400px){.ex-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.ex-g2{grid-template-columns:minmax(0,1fr)}}
+.ex-t td.ex-w{white-space:normal;line-height:17px;padding-block:6px}
+.ex-thw th{white-space:normal;line-height:16px;height:auto;padding-block:8px;vertical-align:bottom}
+.ex-g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.ex-sevl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:14px 16px 16px;border-top:1px solid var(--line2)}
+.ex-sevl h3{margin:0;font-size:13px;font-weight:600}.ex-sevl>.ex-mu{font-size:12px}
+.ex-sevl dl{flex:1 0 100%;margin:8px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ex-sevl dl>div{padding:10px 12px;border-radius:6px;border:1px solid var(--line2);border-top:3px solid var(--line3);background:var(--sub)}
+.ex-sevl .ex-sv-critical{border-top-color:var(--badbar)}.ex-sevl .ex-sv-high{border-top-color:var(--warnbar)}.ex-sevl .ex-sv-medium{border-top-color:var(--accent)}.ex-sevl .ex-sv-low{border-top-color:var(--muted4)}
+.ex-sevl dt{display:flex;align-items:center;gap:8px;font-size:12px}
+.ex-sevl dd{margin:6px 0 0;font-size:12px;line-height:17px;color:var(--muted2)}
+.ex-wt th,.ex-wt td{padding:0 8px}
+.ex-wt th:first-child,.ex-wt td:first-child{padding-inline-start:16px}
+.ex-panel .panel-b>*{flex:none}
+.dlg.ex-dlg{z-index:81}.ov.ex-ov{z-index:80}
+.ex-g21{align-items:stretch}
+.ex-ban{margin:12px 16px 0}
+.ex-escm{color:var(--bad);font-weight:600;font-family:'IBM Plex Sans',system-ui,sans-serif}
+.ex-evh{margin:0 0 12px;font-size:13px;line-height:19px;color:var(--muted2)}
+.ex-evf{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.ex-evt{margin-bottom:12px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ex-evt td{height:34px}
+.ex-mfl{display:inline-block;margin-bottom:12px;font-size:12px}
+.ex-tries{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;color:var(--muted2)}
+.ex-more .kmenu.ex-pm{top:auto;bottom:calc(100% + 6px);inset-inline-start:0;inset-inline-end:auto}
+.ex-pm .kmi b{font-weight:600}
+.ex-t .ex-sub{display:block;font-size:11px;line-height:14px;color:var(--muted)}
+.ex-t .ex-sub.ex-sla-bad{color:var(--bad)}.ex-t .ex-sub.ex-sla-warn{color:var(--warn)}
+</style>
+<link rel="stylesheet" href="girs-ui.css">
+</helmet>
+<div class="theme groot" data-theme="{{shell.theme}}"  style="zoom: {{shell.zoom}}; height: {{shell.rootH}}; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif">
+  <div aria-hidden="true" style="height: 3px; background: var(--brand); flex: none"></div>
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <sc-if value="{{shell.drawerOpen}}" hint-placeholder-val="{{ false }}"><div class="gscrim" onClick="{{shell.closeDrawer}}" aria-hidden="true"></div></sc-if>
+    <aside id="gside" class="gside" data-drawer="{{shell.drawer}}" aria-label="Side panel" style="flex: none; width: {{shell.sbW}}; background: var(--surface); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; transition: width .18s ease">
+      <div style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line2); box-sizing: border-box; {{shell.logoRow}}">
+        <span class="glogo" style="display: inline-flex; border-radius: 4px; padding: 2px 4px"><img src="pil-logo.png" alt="PIL" style="display: block; {{shell.logo}}"></span>
+        <span style="width: 1px; height: 20px; background: var(--line); {{shell.hide}}"></span>
+        <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); {{shell.hide}}">GIRS</span>
+        <button class="btn btn-icon btn-sm gdclose" onClick="{{shell.closeDrawer}}" aria-label="Close menu" style="margin-inline-start: auto; width: 32px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="gdctx" style="flex: none; flex-direction: column; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line2)">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px">
+          <div style="position: relative"><label for="dhub" class="sr">Hub</label><select id="dhub" class="select select-sm" value="{{shell.hub}}" onChange="{{shell.setHub}}" style="width: 100%"><option value="SIN">Singapore · SIN</option><option value="NSA">India · NSA</option><option value="LCH">Thailand · LCH</option><option value="PKG">Malaysia · PKG</option><option value="JED">Saudi Arabia · JED</option><option value="ZLO">Mexico · ZLO</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+          <div style="position: relative"><label for="dent" class="sr">Entity</label><select id="dent" class="select select-sm" value="{{shell.ent}}" onChange="{{shell.setEnt}}" style="width: 100%"><option value="PIL">PIL</option><option value="MELL">MELL</option><option value="MSC">MSC</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span class="chip" title="Fiscal period" style="background: var(--okbg); color: var(--ok); height: 28px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--okdot)"></span>[Fiscal period] · Open</span>
+        </div>
+      </div>
+      <nav aria-label="Screens" data-c="{{shell.cA}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 16px">
+        <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-bd" onClick="{{shell.flyClose}}" aria-hidden="true"></div></sc-if>
+        <a href="index.html" class="nav-grp" title="{{shell.l.nHome}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nHome}}</span></a>
+        <a href="voyage-invoicing.html" class="nav-grp" title="{{shell.l.nVoy}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"></path><path d="M4 17l-1-5h18l-1 5"></path><path d="M6 12V7h12v5"></path><path d="M12 3v4"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nVoy}}</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"></path><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g1}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g1}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          </a>
+          <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
+          </a>
+          <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g3}}" aria-controls="ng-g3" onClick="{{shell.accT.g3}}" title="{{shell.l.g3}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g3}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g3}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g3}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g3" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g3}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g3}}</div></sc-if>
+          <a href="integration-monitor.html" class="nav-item" title="{{shell.l.nIntegrationMonitor}}">{{shell.l.nIntegrationMonitor}}
+          </a>
+          <a href="mis-reports-v2.html" class="nav-item" title="MIS Reports">MIS Reports
+          </a>
+          <a href="exception-control-tower.html" class="nav-item nav-on" aria-current="page" title="Exception Control Tower">Exception Control Tower
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g4}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g4}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g4}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g4" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g4}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g4}}</div></sc-if>
+          <a href="company-master.html" class="nav-item" title="{{shell.l.nCompanyMaster}}">{{shell.l.nCompanyMaster}}
+          </a>
+          <a href="customer-master.html" class="nav-item" title="{{shell.l.nCustomerMaster}}">{{shell.l.nCustomerMaster}}
+          </a>
+          <a href="bank-master-v1.html" class="nav-item" title="{{shell.l.nBankMaster}}">{{shell.l.nBankMaster}}
+          </a>
+          <a href="charge-master-v2c.html" class="nav-item" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
+          </a>
+          <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
+          </a>
+          <a href="business-rule-engine-v8.html" class="nav-item" title="Business Rule Engine">Business Rule Engine
+          </a>
+          <a href="accounting-configuration.html" class="nav-item" title="{{shell.l.nAccountingConfig}}">{{shell.l.nAccountingConfig}}
+          </a>
+          <a href="exchange-rate-master.html" class="nav-item" title="{{shell.l.nExchangeRate}}">{{shell.l.nExchangeRate}}
+          </a>
+          <a href="rbac.html" class="nav-item" title="Role Based Access Control">Role Based Access Control
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g5}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g5}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g5}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g5" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g5}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g5}}</div></sc-if>
+          <a href="country-master.html" class="nav-item" title="{{shell.l.nCountryMaster}}">{{shell.l.nCountryMaster}}
+          </a>
+          <a href="currency-master.html" class="nav-item" title="{{shell.l.nCurrencyMaster}}">{{shell.l.nCurrencyMaster}}
+          </a>
+          <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
+          </a>
+          <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
+          </a>
+          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="lms-sar-interface.html" class="nav-grp" title="JSON" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"></path><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"></path></svg><span class="ng-l" style="{{shell.hide}}">JSON</span></a>
+      </nav>
+      <div class="gsbfoot" style="flex: none; padding: 8px 10px; border-top: 1px solid var(--line2)">
+        <button class="sbtoggle" onClick="{{shell.toggleSb}}" aria-expanded="{{shell.sbOpen}}" aria-label="{{shell.sbLabel}}" title="{{shell.sbLabel}}" style="{{shell.item}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="{{shell.sbIcon}}"></path></svg>
+          <span style="{{shell.hide}}">Collapse side panel</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="gcontent" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-y: auto">
+      <div style="position: sticky; top: 0; z-index: 20; flex: none">
+        <div class="gtop" style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line2); box-sizing: border-box">
+          <button class="btn btn-icon gmenu" onClick="{{shell.toggleDrawer}}" aria-label="Open menu" aria-controls="gside" aria-expanded="{{shell.drawerAria}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <div class="gsearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <label for="gq" class="sr">Search</label>
+            <input id="gq" class="input" placeholder="{{shell.ph}}" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="grow"></div>
+          <sc-for list="{{shell.ctx.dds}}" as="d" hint-placeholder-count="3">
+          <div class="hdd gctx hdd-{{d.key}}">
+            <button class="{{d.btn}}" style="{{d.w}}" aria-haspopup="listbox" aria-expanded="{{d.aria}}" aria-label="{{d.name}}: {{d.label}}" title="{{d.name}}: {{d.tip}}" onClick="{{d.toggle}}"><span class="hdd-v">{{d.label}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+              <button class="hdd-scrim" tabindex="-1" aria-hidden="true" onClick="{{d.close}}"></button>
+              <div class="hdd-p" role="dialog" aria-label="Select {{d.lname}}">
+                <sc-if value="{{d.search}}" hint-placeholder-val="{{ true }}"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q" placeholder="Search {{d.lname}}" aria-label="Search {{d.lname}}" autocomplete="off" value="{{d.q}}" onInput="{{d.setQ}}" onKeyDown="{{d.key2}}"></div></sc-if>
+                <ul class="hdd-l" role="listbox" aria-label="{{d.name}}"><sc-for list="{{d.items}}" as="o" hint-placeholder-count="6"><li><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></button></li></sc-for></ul>
+                <sc-if value="{{d.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">No {{d.lname}} matches your search</div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+          </sc-for>
+          <div class="ghl">
+            <button class="{{shell.health.cls}}" aria-haspopup="dialog" aria-expanded="{{shell.health.aria}}" aria-label="{{shell.health.label}}" title="{{shell.health.label}}" onClick="{{shell.health.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+              <sc-if value="{{shell.health.hasN}}" hint-placeholder-val="{{ true }}"><span class="ghl-n">{{shell.health.n}}</span></sc-if>
+            </button>
+            <sc-if value="{{shell.health.open}}" hint-placeholder-val="{{ false }}">
+              <button class="ghl-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.health.close}}"></button>
+              <div class="ghl-p" role="dialog" aria-label="System health">
+                <div class="ghl-h"><div><b>System health</b><small>{{shell.health.upd}}</small></div><span class="{{shell.health.tone}}">{{shell.health.sum}}</span></div>
+                <ul><sc-for list="{{shell.health.items}}" as="h" hint-placeholder-count="10"><sc-if value="{{h.isHead}}" hint-placeholder-val="{{ false }}"><li class="ghl-g">{{h.head}}</li></sc-if><sc-if value="{{h.isRow}}" hint-placeholder-val="{{ true }}"><li class="ghl-r"><i class="{{h.dot}}" aria-hidden="true"></i><span class="ghl-b"><b>{{h.name}}</b><small>{{h.detail}}</small></span><span class="{{h.sc}}">{{h.state}}</span></li></sc-if></sc-for></ul>
+                <a class="ghl-f lnk" href="integration-monitor.html">Open Integration Monitor</a>
+              </div>
+            </sc-if>
+          </div>
+          <div class="gnt">
+            <button class="btn btn-icon" aria-haspopup="dialog" aria-expanded="{{shell.ctx.nt.aria}}" aria-label="Notifications" title="Notifications" onClick="{{shell.ctx.nt.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </button>
+            <sc-if value="{{shell.ctx.nt.open}}" hint-placeholder-val="{{ false }}">
+              <button class="gnt-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.ctx.nt.close}}"></button>
+              <div class="gnt-p" role="dialog" aria-label="Notifications">
+                <div class="gnt-h">Notifications</div>
+                <div class="gnt-b">Under discussion</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position: relative">
+            <button class="ubtn" onClick="{{shell.toggleUm}}" aria-expanded="{{shell.umAria}}" aria-haspopup="menu" aria-label="User menu: {{shell.curLogin}}, {{shell.curRole}}">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">{{shell.initials}}</span>
+              <span class="gutxt" style="display: flex; flex-direction: column; line-height: 14px"><span style="font-size: 12px; font-weight: 600">{{shell.curLogin}}</span><span style="font-size: 12px; color: var(--muted)">{{shell.curRole}}</span></span>
+              <svg class="gutxt uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{shell.um}}" hint-placeholder-val="{{ false }}">
+              <div aria-hidden="true" onClick="{{shell.closeUm}}" style="position: fixed; inset: 0; z-index: 29"></div>
+              <div class="menu" role="menu" aria-label="User menu">
+                <sc-if value="{{shell.menuMain}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px">
+                  <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">{{shell.initials}}</span>
+                  <span class="mi-txt"><span style="font-weight: 600; line-height: 20px">{{shell.userName}}</span><span class="mi-sub">2 logins · roles from LMS IAM</span></span>
+                </div>
+                <div class="menu-sep"></div>
+                <div class="k" style="padding: 6px 10px 4px">Switch login</div>
+                <sc-for list="{{shell.logins}}" as="g" hint-placeholder-count="2">
+                  <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span class="mi-txt"><span class="mi-lbl">{{g.label}}</span><span class="mi-sub">{{g.role}}</span></span>
+                    <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                  </button>
+                </sc-for>
+                <div class="menu-sep"></div>
+                <button class="mi" role="menuitem" aria-haspopup="true" onClick="{{shell.toggleLang}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Language</span><span class="mi-sub" translate="no">{{shell.langName}}</span></span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18" ></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Appearance</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Theme">
+                    <button role="radio" aria-checked="{{shell.lightOn}}" onClick="{{shell.setLight}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Light</span></button>
+                    <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
+                  </div>
+                </div>
+                <div class="menu-sep"></div>
+                <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
+                  <span class="mi-lbl">Sign out</span>
+                </button>
+                </sc-if>
+                <sc-if value="{{shell.langOpen}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px">
+                    <button class="btn btn-icon btn-sm" aria-label="Back to profile menu" onClick="{{shell.toggleLang}}" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                    <span style="font-weight: 600">Language</span>
+                  </div>
+                  <div style="padding: 0 6px 6px"><input class="input lg-q" style="width: 100%; height: 34px" placeholder="Search language" aria-label="Search language" autocomplete="off" value="{{shell.lgQ}}" onInput="{{shell.setLgQ}}"></div>
+                  <div class="lg-list" role="group" aria-label="Languages" translate="no">
+                    <sc-for list="{{shell.langs}}" as="g" hint-placeholder-count="4">
+                      <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                        <span class="mi-txt"><span class="mi-lbl" lang="{{g.code}}">{{g.label}}</span><span class="mi-sub">{{g.en}}</span></span>
+                        <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{shell.lgNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 10px; color: var(--muted)">No language matches “{{shell.lgQ}}”</div></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
+          <div style="min-width: 0">
+            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Exception Control Tower</h1>
+            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Exceptions across the invoice flow — voyage readiness, interface health, SLA and ownership</p>
+          </div>
+          <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
+          <span class="chip" style="background: var(--warnbg); color: var(--warn); height: 32px; border-radius: 6px">Sample values</span>
+          </div>
+        </div>
+      </div>
+      <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+        <div class="card ex-tabbar">
+          <div role="tablist" aria-label="Sections" class="ex-tabs">
+            <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button class="tab" role="tab" id="{{t.id}}" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="color: {{t.fg}}; box-shadow: inset 0 -2px 0 {{t.line}}">{{t.label}}<sc-if value="{{t.hasN}}" hint-placeholder-val="{{ true }}"><span class="ex-tn mono">{{t.n}}</span></sc-if></button></sc-for>
+          </div>
+          <span class="ex-asof">{{asOf}}</span>
+        </div>
+
+        <!-- OVERVIEW -->
+        <sc-if value="{{ov.on}}" hint-placeholder-val="{{ true }}">
+          <div class="ex-kpis" role="list" aria-label="Key figures">
+            <sc-for list="{{ov.kpis}}" as="k" hint-placeholder-count="4"><div role="listitem" style="display: flex"><button class="ex-kpi {{k.cls}}" onClick="{{k.go}}" aria-label="{{k.aria}}">
+              <span class="ex-kl">{{k.l}}</span><b class="ex-kv">{{k.v}}</b><span class="ex-ks">{{k.sub}}</span>
+              <span class="ex-kgo">{{k.link}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></span>
+            </button></div></sc-for>
+          </div>
+
+          <div class="ex-g2 ex-g21">
+            <section class="card" aria-labelledby="ex-aq-t">
+              <div class="card-head"><div><h2 class="card-title" id="ex-aq-t">Action queue</h2><span class="card-meta">Critical exceptions past their SLA — immediate ownership and next actions</span></div><button class="lnk" onClick="{{ov.goAq}}">Open owned action queue</button></div>
+              <div class="ex-tw"><table class="ex-t">
+                <thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Object</th><th scope="col">SLA</th><th scope="col">Owner</th><th scope="col" class="r">Value</th><th scope="col">Recommended action</th></tr></thead>
+                <tbody><sc-for list="{{ov.aq}}" as="r" hint-placeholder-count="4"><tr>
+                  <td><button class="lnk mono" onClick="{{r.open}}">{{r.id}}</button></td><td><span class="chip {{r.sevC}}">{{r.sev}}</span></td><td><span class="chip {{r.stC}} ex-c-st">{{r.st}}</span></td>
+                  <td class="mono">{{r.obj}}</td><td><span class="{{r.slaC}}">{{r.sla}}</span></td><td><span class="ex-cut" style="max-width: 150px">{{r.owner}}</span></td><td class="r mono">{{r.val}}</td><td class="ex-w" style="min-width: 200px">{{r.act}}</td>
+                </tr></sc-for></tbody>
+              </table>
+              <sc-if value="{{ov.noAq}}" hint-placeholder-val="{{ true }}"><p class="empty-t">No critical exception is past its SLA.</p></sc-if></div>
+            </section>
+            <section class="card" aria-labelledby="ex-cat-t">
+              <div class="card-head"><div><h2 class="card-title" id="ex-cat-t">Exception categories</h2><span class="card-meta">Open blockers and business exposure by type</span></div><button class="lnk" onClick="{{ov.goWb}}">Open full exception workbench</button></div>
+                <div class="ex-tw"><table class="ex-t">
+                  <thead><tr><th scope="col">Category</th><th scope="col" class="r">Open</th><th scope="col" class="r">Blocking</th><th scope="col" class="r">Value at risk</th></tr></thead>
+                  <tbody><sc-for list="{{ov.cats}}" as="c" hint-placeholder-count="4"><tr><td><button class="lnk" onClick="{{c.go}}" aria-label="{{c.aria}}">{{c.c}}</button></td><td class="r mono">{{c.n}}</td><td class="r mono">{{c.b}}</td><td class="r mono">{{c.v}}</td></tr></sc-for></tbody>
+                  <tfoot><tr><td>Total</td><td class="r mono">{{ov.catTot.n}}</td><td class="r mono">{{ov.catTot.b}}</td><td class="r mono">{{ov.catTot.v}}</td></tr></tfoot>
+                </table></div>
+            </section>
+          </div>
+
+          <section class="card" aria-labelledby="ex-pipe-t">
+            <div class="card-head"><h2 class="card-title" id="ex-pipe-t">Process-stage exception map</h2><span class="card-meta">Open exceptions at each stage of the invoice flow. Select a stage to open them in the workbench.</span></div>
+            <ol class="ex-pipe">
+              <sc-for list="{{ov.stages}}" as="st" hint-placeholder-count="4"><li><button class="ex-st {{st.cls}}" onClick="{{st.go}}" aria-label="{{st.aria}}"><span class="ex-sti mono">{{st.i}}</span><span class="ex-stn">{{st.n}}</span><span class="ex-stl">{{st.l}}</span><span class="ex-sts">{{st.sub}}</span></button></li></sc-for>
+            </ol>
+            <div class="ex-sevl" aria-labelledby="ex-sev-t"><h3 id="ex-sev-t">Severity and response</h3><span class="ex-mu">Stage colour shows the most severe open exception at that stage.</span>
+              <dl><sc-for list="{{ov.sevDef}}" as="d" hint-placeholder-count="4"><div class="ex-sv-{{d.cls}}"><dt><span class="chip {{d.c}}">{{d.k}}</span><span class="mono ex-mu">{{d.n}} open</span></dt><dd>{{d.t}}</dd></div></sc-for></dl>
+            </div>
+          </section>
+
+          <div class="ex-g2">
+            <section class="card" aria-labelledby="ex-vs-t">
+              <div class="card-head"><div><h2 class="card-title" id="ex-vs-t">Voyage risk snapshot</h2><span class="card-meta">Highest operational attention based on readiness and prerequisites</span></div><button class="lnk" onClick="{{ov.goVr}}">Open voyage readiness &amp; reconciliation</button></div>
+              <div class="ex-tw"><table class="ex-t">
+                <thead><tr><th scope="col">VVD</th><th scope="col">ETD / ETA</th><th scope="col" class="r">Published</th><th scope="col" class="r">Received</th><th scope="col" class="r">Accepted</th><th scope="col" class="r">Ready</th><th scope="col">Readiness</th><th scope="col">Risk</th></tr></thead>
+                <tbody><sc-for list="{{ov.vSnap}}" as="v" hint-placeholder-count="4"><tr><td><button class="lnk mono" onClick="{{v.go}}" aria-label="Open exceptions for {{v.vvd}}">{{v.vvd}}</button></td><td>{{v.eta}}</td><td class="r mono">{{v.pub}}</td><td class="r mono {{v.gapC}}">{{v.rec}}</td><td class="r mono">{{v.acc}}</td><td class="r mono">{{v.rdy}}</td>
+                  <td><span class="ex-bar"><i style="width: {{v.rdW}}"></i></span><span class="mono">{{v.rd}}</span></td><td><span class="chip {{v.riskC}}">{{v.risk}}</span></td></tr></sc-for></tbody>
+              </table></div>
+            </section>
+            <section class="card" aria-labelledby="ex-is-t">
+              <div class="card-head"><div><h2 class="card-title" id="ex-is-t">Interface health snapshot</h2><span class="card-meta">Failures, retries and overdue acknowledgements</span></div><button class="lnk" onClick="{{ov.goIh}}">Open complete interface health</button></div>
+              <div class="ex-tw"><table class="ex-t">
+                <thead><tr><th scope="col">Interface</th><th scope="col" class="r">Messages</th><th scope="col">Success</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Retrying</th><th scope="col" class="r">Ack overdue</th><th scope="col" class="r">Oldest age</th><th scope="col">Owner</th></tr></thead>
+                <tbody><sc-for list="{{ov.iSnap}}" as="r" hint-placeholder-count="4"><tr><td><button class="lnk" onClick="{{r.go}}" aria-label="{{r.aria}}">{{r.name}}</button></td><td class="r mono">{{r.msgs}}</td>
+                  <td><span class="ex-bar {{r.spC}}"><i style="width: {{r.spW}}"></i></span><span class="mono">{{r.sp}}</span></td><td class="r mono {{r.failC}}">{{r.fail}}</td><td class="r mono">{{r.retry}}</td><td class="r mono {{r.ackC}}">{{r.ack}}</td><td class="r mono">{{r.age}}</td><td class="ex-w">{{r.owner}}</td></tr></sc-for></tbody>
+              </table></div>
+            </section>
+          </div>
+          <p class="ex-how"><b>How to use:</b> start with the red cards, open the linked section, review the evidence and recommended action, then assign, retry or correct the configuration, and verify and close.</p>
+        </sc-if>
+
+        <!-- WORKBENCH -->
+        <sc-if value="{{wb.on}}" hint-placeholder-val="{{ true }}">
+          <section class="card ex-wb" aria-label="Exception workbench">
+            <div class="ex-tools">
+              <div class="search ex-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Search ID, code, error, B/L, invoice, VVD" value="{{wb.q}}" onInput="{{wb.onQ}}" aria-label="Search exceptions"></div>
+              <sc-for list="{{wb.sels}}" as="f" hint-placeholder-count="4"><label class="ex-fl"><span class="sr">{{f.l}}</span><span class="ex-sel"><select class="select select-sm" id="{{f.id}}" value="{{f.v}}" onChange="{{f.on}}" aria-label="{{f.l}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label></sc-for>
+              <sc-for list="{{wb.tg}}" as="t" hint-placeholder-count="4"><button class="chipb ex-tg" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<span class="mono">{{t.n}}</span></button></sc-for>
+              <span class="grow"></span>
+              <label class="ex-fl"><span class="ex-mu">Sort</span><span class="ex-sel"><select class="select select-sm" value="{{wb.sort}}" onChange="{{wb.onSort}}" aria-label="Sort exceptions"><sc-for list="{{wb.sorts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+            </div>
+            <div class="ex-sum">
+              <span class="ex-count" role="status">{{wb.count}}</span>
+              <sc-if value="{{wb.hasActive}}" hint-placeholder-val="{{ true }}"><div class="ex-act" role="group" aria-label="Active filters"><sc-for list="{{wb.active}}" as="a" hint-placeholder-count="4"><button class="ex-fchip" onClick="{{a.clear}}" aria-label="{{a.aria}}">{{a.t}}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-for><button class="lnk" onClick="{{wb.clearAll}}">Clear all</button></div></sc-if>
+              <sc-if value="{{wb.hasSel}}" hint-placeholder-val="{{ true }}"><div class="ex-bulk" role="group" aria-label="Selected exceptions"><b>{{wb.selN}}</b><button class="btn btn-sm" onClick="{{wb.bulkAssign}}">Assign</button><button class="lnk" onClick="{{wb.clearSel}}">Clear selection</button></div></sc-if>
+            </div>
+            <div class="ex-tw ex-wtw"><table class="ex-t ex-wt">
+              <thead><tr>
+                <th scope="col" class="ex-c0"><input type="checkbox" checked="{{wb.allOn}}" disabled="{{wb.allDis}}" onChange="{{wb.toggleAll}}" aria-label="Select all open exceptions in the list"></th>
+                <th scope="col" class="ex-c1">ID / code</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Error message</th><th scope="col">Process stage</th><th scope="col">Interface</th><th scope="col">VVD</th><th scope="col">B/L or invoice · country</th><th scope="col">SLA</th><th scope="col" class="r">Age</th><th scope="col">Owner</th><th scope="col" class="r">Value at risk</th><th scope="col">Blocking</th>
+              </tr></thead>
+              <tbody><sc-for list="{{wb.rows}}" as="r" hint-placeholder-count="4"><tr aria-current="{{r.cur}}">
+                <td class="ex-c0"><input type="checkbox" checked="{{r.chk}}" disabled="{{r.chkDis}}" onChange="{{r.onChk}}" aria-label="{{r.chkL}}"></td>
+                <td class="ex-c1"><button class="lnk mono" onClick="{{r.open}}" aria-label="{{r.aria}}">{{r.id}}</button><span class="ex-sub mono">{{r.code}}<sc-if value="{{r.esc}}" hint-placeholder-val="{{ true }}"><b class="ex-escm"> · Escalated</b></sc-if></span></td><td><span class="chip {{r.sevC}}">{{r.sev}}</span></td><td><span class="chip {{r.stC}} ex-c-st" style="max-width: 172px">{{r.st}}</span></td>
+                <td><span class="ex-cut" style="max-width: 200px">{{r.msg}}</span></td><td><span class="ex-cut" style="max-width: 104px">{{r.stage}}</span></td><td><span class="ex-cut" style="max-width: 104px">{{r.ifc}}</span></td><td>{{r.vvd}}</td><td><span class="mono">{{r.ref}}</span><span class="ex-sub">{{r.ctry}}</span></td>
+                <td><span class="{{r.slaC}}">{{r.sla}}</span><span class="ex-sub">{{r.due}}</span></td><td class="r mono">{{r.age}}</td><td><span class="ex-cut" style="max-width: 112px">{{r.owner}}</span></td><td class="r mono">{{r.val}}</td><td><span class="{{r.blkC}}">{{r.blk}}</span></td>
+              </tr></sc-for></tbody>
+            </table>
+            <sc-if value="{{wb.none}}" hint-placeholder-val="{{ true }}"><p class="empty-t">No exception matches these filters. Remove a filter or select “Clear all”.</p></sc-if></div>
+          </section>
+        </sc-if>
+
+        <!-- VOYAGE READINESS -->
+        <sc-if value="{{vr.on}}" hint-placeholder-val="{{ true }}">
+          <section class="card" aria-labelledby="ex-vr-t">
+            <div class="card-head"><div><h2 class="card-title" id="ex-vr-t">Voyage readiness — data and prerequisite control</h2><span class="card-meta">Voyage-level reconciliation: LMS published → GIRS received → accepted → invoice ready</span></div></div>
+            <sc-if value="{{roeW}}" hint-placeholder-val="{{ true }}"><div class="banner b-block ex-ban" role="status"><span><b>Exchange rate missing for {{roeWT}}.</b> Invoices for this voyage are on hold until the rate arrives. Early warning starts at ETD / ETA −3 days; generation is blocked.</span></div></sc-if>
+            <div class="ex-tools">
+              <div class="search ex-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Search VVD or owner" value="{{vr.q}}" onInput="{{vr.onQ}}" aria-label="Search voyages"></div>
+              <div class="seg" role="group" aria-label="Risk"><sc-for list="{{vr.risks}}" as="t" hint-placeholder-count="4"><button aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<span class="mono ex-mu">{{t.n}}</span></button></sc-for></div>
+              <span class="grow"></span>
+              <label class="ex-fl"><span class="ex-mu">Sort</span><span class="ex-sel"><select class="select select-sm" value="{{vr.vsort}}" onChange="{{vr.onSort}}" aria-label="Sort voyages"><sc-for list="{{vr.sorts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+            </div>
+            <div class="ex-tw"><table class="ex-t ex-thw">
+              <thead><tr><th scope="col">VVD</th><th scope="col">Direction</th><th scope="col">ETD / ETA</th><th scope="col" class="r">LMS B/L published</th><th scope="col" class="r">GIRS received</th><th scope="col" class="r">GIRS accepted</th><th scope="col" class="r">Invoice ready</th><th scope="col" class="r">Missing ROE</th><th scope="col" class="r">Tax failures</th><th scope="col" class="r">Account failures</th><th scope="col" class="r">Blocking exceptions</th><th scope="col">Readiness</th><th scope="col">Risk</th><th scope="col">Owner</th><th scope="col"><span class="sr">Drill-down</span></th></tr></thead>
+              <tbody><sc-for list="{{vr.rows}}" as="v" hint-placeholder-count="4"><tr>
+                <td class="mono">{{v.vvd}}</td><td>{{v.dir}}</td><td>{{v.eta}}<span class="ex-sub">{{v.etaIn}}</span></td><td class="r mono">{{v.pub}}</td><td class="r mono {{v.gapC}}">{{v.rec}}</td><td class="r mono">{{v.acc}}</td><td class="r mono">{{v.rdy}}</td>
+                <td class="r"><span class="mono {{v.roeC}}">{{v.roe}}</span><sc-if value="{{v.hasRoeSt}}" hint-placeholder-val="{{ true }}"><span class="ex-sub {{v.roeStC}}">{{v.roeSt}}</span></sc-if></td><td class="r mono {{v.taxC}}">{{v.tax}}</td><td class="r mono {{v.acctC}}">{{v.acct}}</td><td class="r mono">{{v.blk}}</td>
+                <td><span class="ex-bar"><i style="width: {{v.rdW}}"></i></span><span class="mono">{{v.rd}}</span></td><td><span class="chip {{v.riskC}}">{{v.risk}}</span></td><td>{{v.owner}}</td>
+                <td><sc-if value="{{v.hasNx}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{v.go}}" aria-label="Open the workbench for {{v.vvd}}">{{v.nxT}}</button></sc-if><sc-if value="{{v.noNx}}" hint-placeholder-val="{{ true }}"><span class="ex-mu">{{v.nxT}}</span></sc-if></td>
+              </tr></sc-for></tbody>
+              <tfoot><tr><td colspan="3">Total</td><td class="r mono">{{vr.tot.pub}}</td><td class="r mono">{{vr.tot.rec}}</td><td class="r mono">{{vr.tot.acc}}</td><td class="r mono">{{vr.tot.rdy}}</td><td class="r mono">{{vr.tot.roe}}</td><td class="r mono">{{vr.tot.tax}}</td><td class="r mono">{{vr.tot.acct}}</td><td class="r mono">{{vr.tot.blk}}</td><td class="mono">{{vr.tot.rd}}</td><td colspan="3"></td></tr></tfoot>
+            </table>
+            <sc-if value="{{vr.none}}" hint-placeholder-val="{{ true }}"><p class="empty-t">No voyage matches this search.</p></sc-if></div>
+            <p class="ex-foot">Readiness = invoice-ready B/Ls ÷ GIRS-accepted B/Ls. A received count lower than published (amber) is a B/L transport gap. Missing ROE, tax and account failures and blocking exceptions are counted from the open exceptions.</p>
+          </section>
+        </sc-if>
+
+        <!-- INTERFACE HEALTH -->
+        <sc-if value="{{ih.on}}" hint-placeholder-val="{{ true }}">
+          <section class="card" aria-labelledby="ex-ih-t">
+            <div class="card-head"><div><h2 class="card-title" id="ex-ih-t">Interface health — posting, acknowledgement and retry</h2><span class="card-meta">Today's activity per interface</span></div><a class="lnk" href="integration-monitor.html">Open Integration Monitor for message traces</a></div>
+            <div class="ex-tw"><table class="ex-t">
+              <thead><tr><th scope="col">Interface</th><th scope="col" class="r">Messages</th><th scope="col" class="r">Successful</th><th scope="col" class="r">Failed</th><th scope="col" class="r">Retrying</th><th scope="col" class="r">Ack overdue</th><th scope="col">Success</th><th scope="col" class="r">Oldest age</th><th scope="col">Last success</th><th scope="col">Owner</th><th scope="col">Open exceptions</th></tr></thead>
+              <tbody><sc-for list="{{ih.rows}}" as="r" hint-placeholder-count="4"><tr>
+                <td>{{r.name}}</td><td class="r mono">{{r.msgs}}</td><td class="r mono">{{r.ok}}</td><td class="r mono {{r.failC}}">{{r.fail}}</td><td class="r mono">{{r.retry}}</td><td class="r mono {{r.ackC}}">{{r.ack}}</td>
+                <td><span class="ex-bar {{r.spC}}"><i style="width: {{r.spW}}"></i></span><span class="mono">{{r.sp}}</span></td><td class="r mono">{{r.age}}</td><td>{{r.last}}</td><td>{{r.owner}}</td>
+                <td><sc-if value="{{r.hasOpen}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{r.go}}" aria-label="{{r.aria}}">View exceptions ({{r.open}})</button></sc-if><sc-if value="{{r.noOpen}}" hint-placeholder-val="{{ true }}"><span class="ex-mu">None open</span></sc-if></td>
+              </tr></sc-for></tbody>
+              <tfoot><tr><td>Total</td><td class="r mono">{{ih.tot.msgs}}</td><td class="r mono">{{ih.tot.ok}}</td><td class="r mono">{{ih.tot.fail}}</td><td class="r mono">{{ih.tot.retry}}</td><td class="r mono">{{ih.tot.ack}}</td><td class="mono">{{ih.tot.sp}}</td><td colspan="4"></td></tr></tfoot>
+            </table></div>
+          </section>
+        </sc-if>
+
+        <!-- MANDATORY FIELDS -->
+        <sc-if value="{{mf.on}}" hint-placeholder-val="{{ true }}">
+          <section class="card" aria-labelledby="ex-mf-t">
+            <div class="card-head"><div><h2 class="card-title" id="ex-mf-t">Mandatory fields for invoice generation</h2><span class="card-meta">Configuration-driven by country, agency, invoice type, import/export applicability and processing stage</span></div></div>
+            <div class="ex-tools">
+              <div class="search ex-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Search field, source or handling" value="{{mf.q}}" onInput="{{mf.onQ}}" aria-label="Search mandatory fields"></div>
+              <label class="ex-fl"><span class="sr">Validation stage</span><span class="ex-sel"><select class="select select-sm" value="{{mf.stage}}" onChange="{{mf.onStage}}" aria-label="Validation stage"><sc-for list="{{mf.stages}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+              <div class="seg" role="group" aria-label="Blocking"><sc-for list="{{mf.blks}}" as="t" hint-placeholder-count="4"><button aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<span class="mono ex-mu">{{t.n}}</span></button></sc-for></div>
+            </div>
+            <div class="ex-tw"><table class="ex-t ex-wrap">
+              <thead><tr><th scope="col" class="r" style="width: 40px">#</th><th scope="col" style="width: 220px">Field</th><th scope="col">Business purpose</th><th scope="col">Primary source / derivation</th><th scope="col" style="width: 140px">Validation stage</th><th scope="col" style="width: 110px">Blocking</th><th scope="col">Recommended exception handling</th></tr></thead>
+              <tbody><sc-for list="{{mf.rows}}" as="m" hint-placeholder-count="4"><tr><td class="r mono ex-mu">{{m.n}}</td><td><b>{{m.f}}</b></td><td>{{m.p}}</td><td>{{m.src}}</td><td>{{m.st}}</td><td><span class="chip {{m.bC}}">{{m.b}}</span></td><td>{{m.h}}</td></tr></sc-for></tbody>
+            </table>
+            <sc-if value="{{mf.none}}" hint-placeholder-val="{{ true }}"><p class="empty-t">No field matches these filters.</p></sc-if></div>
+          </section>
+        </sc-if>
+
+        <!-- KNOWLEDGE BASE -->
+        <sc-if value="{{kb.on}}" hint-placeholder-val="{{ true }}">
+          <section class="card" aria-labelledby="ex-kb-t">
+            <div class="card-head"><div><h2 class="card-title" id="ex-kb-t">Exception knowledge and action catalogue</h2><span class="card-meta">Exception codes mapped to detection rules, actions, owners and escalation guidance</span></div></div>
+            <div class="ex-tools">
+              <div class="search ex-q"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Search code, exception, rule or owner" value="{{kb.q}}" onInput="{{kb.onQ}}" aria-label="Search the knowledge base"></div>
+              <label class="ex-fl"><span class="sr">Category</span><span class="ex-sel"><select class="select select-sm" value="{{kb.cat}}" onChange="{{kb.onCat}}" aria-label="Category"><sc-for list="{{kb.cats}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+            </div>
+            <div class="ex-tw"><table class="ex-t ex-wrap">
+              <thead><tr><th scope="col" style="width: 90px">Code</th><th scope="col" style="width: 200px">Exception</th><th scope="col" style="width: 130px">Category</th><th scope="col">Detection rule</th><th scope="col">Recommended action</th><th scope="col" style="width: 160px">Primary owner</th><th scope="col">Escalation / control note</th><th scope="col" style="width: 110px">Open now</th></tr></thead>
+              <tbody><sc-for list="{{kb.rows}}" as="k" hint-placeholder-count="4"><tr><td class="mono">{{k.code}}</td><td><b>{{k.name}}</b></td><td>{{k.cat}}</td><td>{{k.rule}}</td><td>{{k.act}}</td><td>{{k.owner}}</td><td>{{k.note}}</td>
+                <td><sc-if value="{{k.hasN}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{k.go}}" aria-label="{{k.aria}}">{{k.n}}</button></sc-if><sc-if value="{{k.noN}}" hint-placeholder-val="{{ true }}"><span class="ex-mu">{{k.n}}</span></sc-if></td></tr></sc-for></tbody>
+            </table>
+            <sc-if value="{{kb.none}}" hint-placeholder-val="{{ true }}"><p class="empty-t">No code matches these filters.</p></sc-if></div>
+          </section>
+        </sc-if>
+      </main>
+    </div>
+  </div>
+
+  <sc-if value="{{det.on}}" hint-placeholder-val="{{ true }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{det.close}}"></button>
+    <aside class="panel ex-panel" role="dialog" aria-modal="true" aria-labelledby="ex-det-t">
+      <div class="panel-h">
+        <div class="ex-ph">
+          <div class="ex-phr"><span class="chip t-info mono">{{det.id}}</span><span class="mono ex-mu">{{det.code}}</span><span class="chip {{det.sevC}}">{{det.sev}}</span><span class="chip {{det.stC}}">{{det.st}}</span><sc-if value="{{det.blk}}" hint-placeholder-val="{{ true }}"><span class="chip t-bad">Blocking</span></sc-if><sc-if value="{{det.isEsc}}" hint-placeholder-val="{{ true }}"><span class="chip t-bad">Escalated</span></sc-if></div>
+          <h2 id="ex-det-t" tabindex="-1">{{det.title}}</h2>
+        </div>
+        <button class="btn btn-icon btn-sm" aria-label="Close" onClick="{{det.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="panel-b">
+        <div class="ex-slab {{det.slaC}}-bg"><div><span class="ex-sl">SLA</span><b class="{{det.slaC}}">{{det.sla}}</b><span class="ex-sub">{{det.slaLine}}</span></div>
+          <sc-for list="{{det.facts}}" as="f" hint-placeholder-count="4"><div><span class="ex-sl">{{f.l}}</span><b>{{f.v}}</b></div></sc-for></div>
+
+        <sc-if value="{{det.isEsc}}" hint-placeholder-val="{{ true }}"><div class="banner b-block" role="status"><span>{{det.escT}}</span></div></sc-if>
+        <section class="ex-sec" aria-labelledby="ex-s1"><h3 id="ex-s1">What happened</h3>
+          <p class="ex-msg">{{det.msg}}</p>
+          <sc-if value="{{det.evH}}" hint-placeholder-val="{{ true }}"><p class="ex-evh">{{det.evH}}</p></sc-if>
+          <sc-if value="{{det.hasEvF}}" hint-placeholder-val="{{ true }}"><dl class="ex-kv ex-kv3 ex-evf"><sc-for list="{{det.evF}}" as="f" hint-placeholder-count="4"><div><dt>{{f.l}}</dt><dd>{{f.v}}</dd></div></sc-for></dl></sc-if>
+          <sc-if value="{{det.hasEvT}}" hint-placeholder-val="{{ true }}"><div class="ex-evt"><table class="ex-t"><thead><tr><sc-for list="{{det.evC}}" as="c" hint-placeholder-count="4"><th scope="col">{{c}}</th></sc-for></tr></thead><tbody><sc-for list="{{det.evR}}" as="r" hint-placeholder-count="4"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td class="{{c.cls}}">{{c.c}}</td></sc-for></tr></sc-for></tbody></table></div></sc-if>
+          <sc-if value="{{det.hasMf}}" hint-placeholder-val="{{ true }}"><button class="lnk ex-mfl" onClick="{{det.goMf}}">View the mandatory-field rules</button></sc-if>
+          <dl class="ex-kv ex-kv3"><div><dt>Detection rule</dt><dd>{{det.rule}}</dd></div><div><dt>Root-cause category</dt><dd>{{det.root}}</dd></div><div><dt>Exception category</dt><dd>{{det.cat}}</dd></div></dl>
+        </section>
+
+        <section class="ex-sec" aria-labelledby="ex-s2"><h3 id="ex-s2">Where it is in the flow</h3>
+          <ol class="ex-pp"><sc-for list="{{det.pipe}}" as="p" hint-placeholder-count="4"><li class="{{p.cls}}" aria-current="{{p.cur}}"><i aria-hidden="true"></i><span>{{p.l}}</span></li></sc-for></ol>
+          <dl class="ex-kv ex-kv3"><sc-for list="{{det.where}}" as="w" hint-placeholder-count="4"><div><dt>{{w.l}}</dt><dd>{{w.v}}</dd></div></sc-for></dl>
+        </section>
+
+        <section class="ex-sec" aria-labelledby="ex-s3"><h3 id="ex-s3">Recommended action</h3>
+          <div class="ex-rec"><b>{{det.act}}</b><span>Standard action for {{det.code}}: {{det.kbAct}}</span></div>
+          <sc-if value="{{det.hasTries}}" hint-placeholder-val="{{ true }}"><p class="ex-tries"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path><path d="M21 3v5h-5"></path></svg>{{det.triesT}}</p></sc-if>
+          <dl class="ex-kv"><div><dt>Primary owner</dt><dd>{{det.kbOwner}}</dd></div><div><dt>Escalation / control note</dt><dd>{{det.kbNote}}</dd></div></dl>
+                    <sc-if value="{{det.noTries}}" hint-placeholder-val="{{ true }}"><div class="banner b-warn" role="status"><span>All automatic attempts are used. Escalate or correct the cause.</span></div></sc-if>
+          <sc-if value="{{det.isClosed}}" hint-placeholder-val="{{ true }}"><div class="banner b-ok" role="status"><span><b>Closed.</b> {{det.res}}</span></div></sc-if>
+        </section>
+
+        <section class="ex-sec" aria-labelledby="ex-s4"><h3 id="ex-s4">Activity</h3>
+          <ol class="ex-hist"><sc-for list="{{det.hist}}" as="h" hint-placeholder-count="4"><li><span class="ex-ht mono">{{h.t}}</span><span><b>{{h.who}}</b> · {{h.what}}</span></li></sc-for></ol>
+        </section>
+      </div>
+      <sc-if value="{{det.notClosed}}" hint-placeholder-val="{{ true }}">
+        <div class="panel-f">
+          <button class="btn" onClick="{{det.assign}}">Assign</button>
+          <div class="kmore ex-more"><button class="btn ex-more-b" aria-haspopup="menu" aria-expanded="{{det.pmA}}" onClick="{{det.togglePm}}">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+            <sc-if value="{{det.pm}}" hint-placeholder-val="{{ true }}"><div class="kmenu ex-pm" role="menu">
+              <sc-if value="{{det.canStart}}" hint-placeholder-val="{{ true }}"><button class="kmi" role="menuitem" onClick="{{det.start}}"><span><b>Start work</b><br><span class="ex-mu">Mark as in progress</span></span></button></sc-if>
+              <sc-if value="{{det.canEsc}}" hint-placeholder-val="{{ true }}"><button class="kmi" role="menuitem" onClick="{{det.escalate}}"><span><b>Escalate</b><br><span class="ex-mu">Record the reason; it shows on the exception and in its activity</span></span></button></sc-if>
+            </div></sc-if>
+          </div>
+          <span style="flex: 1 1 auto"></span>
+          <sc-if value="{{det.canRetry}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.retry}}">{{det.retryL}}</button></sc-if>
+          <sc-if value="{{det.hasCfg}}" hint-placeholder-val="{{ true }}"><a class="btn" href="{{det.cfgHref}}" target="_blank" rel="noopener" onClick="{{det.cfg}}">{{det.cfgL}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg><span class="sr">(opens in a new tab)</span></a></sc-if>
+          <button class="btn btn-primary" onClick="{{det.closeIt}}">Verify &amp; close</button>
+        </div>
+      </sc-if>
+    </aside>
+  </sc-if>
+  <sc-if value="{{dlg.on}}" hint-placeholder-val="{{ true }}">
+    <button class="ov ex-ov" aria-label="Close" onClick="{{dlg.cancel}}"></button>
+    <div class="dlg ex-dlg" role="dialog" aria-modal="true" aria-labelledby="ex-dlg-t">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="ex-dlg-t" style="margin: 0; font-size: 16px">{{dlg.title}}</h2><p style="margin: 4px 0 0; color: var(--muted)">{{dlg.sub}}</p></div>
+        <button class="btn btn-sm btn-icon" onClick="{{dlg.cancel}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db">
+        <sc-if value="{{dlg.isClose}}" hint-placeholder-val="{{ true }}"><div class="banner b-info"><span>{{dlg.checkT}}</span></div></sc-if>
+        <sc-if value="{{dlg.isAssign}}" hint-placeholder-val="{{ true }}"><div class="kf"><label class="kl" for="ex-own">Owner team <b>*</b></label><span class="ex-sel"><select id="ex-own" class="select" value="{{dlg.owner}}" onChange="{{dlg.onOwner}}" aria-invalid="{{dlg.hasErr}}"><sc-for list="{{dlg.owners}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div></sc-if>
+        <div class="kf"><label class="kl" for="ex-note">{{dlg.noteL}}<sc-if value="{{dlg.isClose}}" hint-placeholder-val="{{ true }}"><b>*</b></sc-if></label><textarea id="ex-note" class="input" rows="3" placeholder="{{dlg.notePh}}" value="{{dlg.note}}" onInput="{{dlg.onNote}}"></textarea></div>
+        <sc-if value="{{dlg.hasErr}}" hint-placeholder-val="{{ true }}"><span class="ke" role="alert" style="font-size: 12px; color: var(--bad); font-weight: 500">{{dlg.err}}</span></sc-if>
+      </div>
+      <div class="df"><button class="btn" onClick="{{dlg.cancel}}">Cancel</button><button class="btn btn-primary" onClick="{{dlg.ok}}">{{dlg.okL}}</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  </sc-if>
+</div>
+</script>
+<script type="text/x-dc" id="logic">
+// Exception Control Tower (review 07-Dec) — from "GIRS_Single_Page_Exception_Dashboard.xlsx" (Dashboard, Voyage Readiness,
+// Interface Health, Exception Workbench, Mandatory Fields, Knowledge Base). Figures are the sheet's illustrative values;
+// VVDs, B/L and invoice numbers are written in GIRS formats and the countries are the four GIRS offices (SIN, NSA, PKG, LCH).
+// Times are relative to when the page opens, so the SLA picture matches the sheet's snapshot.
+const EX_KEY = 'girs.exc.v1';
+const EX_STAGES = ['GIRS Received', 'Validated', 'Enriched', 'Tax / ROE Derived', 'Account Derived', 'Invoice Ready', 'Externally Posted', 'Acknowledged', 'Paid / Reconciled'];
+const EX_SEV = ['Critical', 'High', 'Medium', 'Low'];
+const EX_SEVC = { Critical: 't-bad', High: 't-warn', Medium: 't-info', Low: 't-neutral' };
+const EX_STS = ['Open', 'Assigned', 'In Progress', 'Waiting for Configuration', 'Retry Scheduled', 'Closed'];
+const EX_STC = { Open: 't-neutral', Assigned: 't-info', 'In Progress': 't-info', 'Waiting for Configuration': 't-warn', 'Retry Scheduled': 't-info', Closed: 't-ok' };
+// dashboard categories; CFG-001 is not in the sheet's category table — placed under Prerequisites (proposal)
+const EX_CATS = [['LMS Data', ['LMS']], ['Prerequisites', ['PRE', 'CFG']], ['Invoice Generation', ['INV']], ['Email', ['EML']], ['E-Invoice', ['EIN']], ['GFS', ['GFS']], ['3rd Party', ['PLT']]];
+const exCat = (code) => (EX_CATS.find((c) => c[1].includes(code.split('-')[0])) || ['—'])[0];
+const EX_SEVDEF = [['Critical', 'Statutory deadline, invoice posting or voyage readiness is already blocked.'], ['High', 'Invoice generation is blocked within the warning window.'],
+  ['Medium', 'Automatic retry is active or time remains before the business deadline.'], ['Low', 'Non-blocking data-quality or reconciliation warning.']];
+const EX_OFF = { Singapore: 'SIN', India: 'NSA', Malaysia: 'PKG', Thailand: 'LCH' };
+// [VVD, direction, ETD/ETA hours from now, LMS B/L published, GIRS received, GIRS accepted, invoice ready, missing ROE, tax failures, account failures, blocking exceptions, risk, owner]
+const EX_VOY = [
+  ['KLYG / 0124 / W', 'Export', 24, 82, 79, 77, 69, 0, 0, 0, 13, 'Medium', 'Singapore Billing'],
+  ['KCRM / 0326 / E', 'Import', 36, 64, 64, 61, 42, 1, 3, 0, 26, 'High', 'India Billing'],
+  ['KPKR / 0119 / S', 'Export', 48, 55, 55, 53, 45, 0, 0, 2, 12, 'Medium', 'Malaysia Billing'],
+  ['KHKM / 0071 / N', 'Import', 72, 70, 70, 69, 65, 0, 0, 0, 5, 'Medium', 'Thailand Billing'],
+  ['KSTR / 0088 / W', 'Import', 56, 48, 48, 46, 43, 0, 0, 0, 5, 'Medium', 'India Billing'],
+  ['KCHY / 0041 / E', 'Export', 96, 76, 76, 74, 72, 0, 1, 0, 5, 'Medium', 'Malaysia Billing'],
+  ['KSJI / 0026 / N', 'Export', 120, 61, 60, 60, 58, 0, 0, 0, 3, 'Medium', 'Singapore Billing'],
+  ['KPRD / 0055 / S', 'Import', 144, 58, 58, 57, 56, 0, 0, 0, 2, 'Medium', 'Thailand Billing']];
+// [interface, messages, successful, failed, retrying, ack overdue, oldest age (hrs), last success (minutes ago), owner, workbench interfaces]
+const EX_IF = [
+  ['LMS → GIRS', 520, 507, 7, 6, 0, 11, 9, 'Integration Support', ['LMS → GIRS']],
+  ['GIRS → LMS status', 196, 192, 2, 2, 0, 1.2, 14, 'Integration Support', ['GIRS → LMS']],
+  ['GIRS → Customer Email', 210, 203, 4, 3, 0, 4, 5, 'Customer Service', ['GIRS → Email']],
+  ['GIRS → Government Portal', 88, 82, 2, 2, 2, 6, 18, 'Tax Compliance', ['GIRS → Gov Portal']],
+  ['GIRS → GFS', 186, 178, 3, 3, 2, 12, 22, 'Finance Integration', ['GIRS → GFS', 'GIRS ↔ GFS']],
+  ['GIRS → PoP!', 52, 50, 1, 1, 0, 2, 31, 'Integration Support', []],
+  ['GIRS → Qwiik', 34, 32, 1, 1, 1, 3, 27, 'Integration Support', ['GIRS → Qwiik']],
+  ['GIRS → ODeX', 65, 61, 2, 2, 0, 2.5, 12, 'Integration Support', ['GIRS → ODeX']],
+  ['Platforms → GIRS payment', 74, 70, 1, 1, 2, 13, 44, 'Receivables', ['PoP! → GIRS']]];
+// Knowledge base: [code, exception, detection rule, recommended action, primary owner, escalation / control note]
+const EX_KB = [
+  ['LMS-001', 'Missing B/L data', 'Published B/L count exceeds GIRS received count after allowed latency', 'Check correlation IDs; auto-retry ingestion; request LMS resend', 'Integration Support', 'Use one parent exception per voyage/interface incident'],
+  ['LMS-002', 'Missing charge data', 'Accepted B/L has no accepted charge line after charge-complete event', 'Request charge resend; show LMS source status', 'LMS Operations / Billing', 'Expected charge count or completion indicator is required'],
+  ['LMS-003', 'Incomplete invoice data', 'Applicable mandatory field is null, invalid or inconsistent', 'Show field-level failure and source; correct upstream/master data', 'Billing / Data Owner', 'Rules vary by country, agency and invoice type'],
+  ['LMS-004', 'LMS status flow-back failure', 'Invoice/payment/receipt status not accepted by LMS', 'Retry and escalate where release control is affected', 'Integration Support', 'Use duplicate-safe correlation key'],
+  ['PRE-001', 'Missing exchange rate', 'No valid voyage-wise ROE for location, pair and date', 'Hold invoice; notify publisher; re-evaluate when rate arrives', 'ROE Publisher / Finance', 'Amber at ETD/ETA -3 days; red at generation'],
+  ['PRE-002', 'Tax derivation failure', 'No valid tax rule for dimensions and tax point', 'Show failed dimensions; route to Tax Configuration', 'Tax / Compliance', 'No uncontrolled manual override'],
+  ['PRE-003', 'Account-code derivation failure', 'No matching charge- or invoice-level account rule', 'Show failed rule dimensions; maintain mapping', 'Finance Master Data', 'Consider actual offload/intermediary port'],
+  ['INV-001', 'Invoice generation failure', 'Sequence, template or document generation fails', 'Retry technical fault; route configuration issue to GIRS Admin', 'GIRS Operations', 'Regeneration should be auditable'],
+  ['EML-001', 'Email delivery failure', 'SMTP reject, bounce, invalid address or retry exhaustion', 'Validate address; retry transient failure; use approved alternate path', 'Customer Service', 'Do not expose customer data in alerts'],
+  ['EIN-001', 'E-invoice submission rejected', 'Portal/provider returns validation or business rejection', 'Correct source/configuration and resubmit', 'Tax / Compliance', 'Preserve statutory response and payload reference'],
+  ['EIN-002', 'E-invoice acknowledgement overdue', 'Submission sent but clearance response absent beyond SLA', 'Poll status; prevent duplicate resubmission', 'Integration Support', 'Escalate to provider after configured threshold'],
+  ['GFS-001', 'GFS posting failed', 'GFS returns rejection or technical failure', 'Correct mapping/period/data and retry', 'Finance / Integration', 'Retain idempotency/posting reference'],
+  ['GFS-002', 'GFS acknowledgement overdue', 'Payload sent with no final posting status within SLA', 'Query by posting reference; retry only if duplicate-safe', 'Integration Support', 'Check for existing Oracle document first'],
+  ['GFS-003', 'GIRS–GFS reconciliation mismatch', 'Counts or amounts differ for reconciliation period', 'Drill to missing/duplicate documents and amounts', 'Finance Controller', 'Reconcile both count and amount'],
+  ['PLT-001', 'Third-party publication failed', 'PoP!, Qwiik or ODeX rejects document', 'Retry and show platform response', 'Integration Support', 'Group platform outage as one incident'],
+  ['PLT-002', 'Platform acknowledgement overdue', 'Document sent but acknowledgement ID not received within SLA', 'Poll or resend with idempotency key', 'Integration Support', 'Avoid duplicate publication'],
+  ['PLT-003', 'Payment confirmation overdue', 'Platform acknowledgement exists but payment confirmation is absent', 'Query platform; route receivables investigation', 'Receivables', 'Separate platform delay from unapplied cash'],
+  ['CFG-001', 'Unmapped charge code', 'Charge code is not configured for tax/account/invoice processing', 'Route to Charge Master; show impacted B/Ls', 'Master Data', 'Maker/checker approval for mapping changes']];
+const exKb = (code) => EX_KB.find((k) => k[0] === code) || [code, code, '—', '—', '—', '—'];
+// GIRS screen where a configuration exception is corrected
+const EX_CFG = { 'PRE-001': ['exchange-rate-master.html', 'Exchange Rate Master'], 'PRE-002': ['tax-setup.html', 'Tax Set-up'], 'PRE-003': ['accounting-configuration.html', 'Accounting Configuration'],
+  'GFS-001': ['accounting-configuration.html', 'Accounting Configuration'], 'CFG-001': ['charge-master-v2c.html', 'Charge Master'] };
+// Mandatory fields for invoice generation: [field, business purpose, primary source / derivation, validation stage, blocking, recommended exception handling]
+const EX_MF = [
+  ['Local Company Name & Address', 'Legal entity, registered address and statutory tax ID', 'Organisation Master', 'Pre-generation', 'Yes', 'Route missing legal entity or registration to Organisation Master'],
+  ['VVD', 'Vessel / voyage / direction identifier', 'LMS voyage data', 'Ingestion', 'Yes', 'Request corrected voyage data'],
+  ['ETA / ETD', 'ROE pinning and tax-point date', 'LMS schedule data', 'Enrichment', 'Yes', 'Block ROE/tax-point determination where required'],
+  ['Shipment / B/L Number', 'Shipment reference', 'LMS', 'Ingestion', 'Yes', 'Reject or quarantine unidentified shipment'],
+  ['POR, POL, POD & DEL', 'Routing and tax/account dimensions', 'LMS routing', 'Validation', 'Yes', 'Show exactly which routing point is missing or invalid'],
+  ['Container Number(s)', 'Equipment identifier and ISO type/size', 'LMS container data', 'Validation', 'Conditional', 'Apply to containerised shipments'],
+  ['Customer Code', 'Debtor and master-data reference', 'LMS + Customer Master', 'Enrichment', 'Yes', 'Route unknown or inactive customer to Customer Master'],
+  ['Shipper Name', 'Legal commercial shipper', 'LMS', 'Validation', 'Conditional', 'Primarily export applicability'],
+  ['Consignee Name', 'Legal receiving party', 'LMS', 'Validation', 'Conditional', 'Primarily import applicability'],
+  ['Cargo Gross Weight', 'Manifest weight in KGS', 'LMS', 'Validation', 'Yes', 'Validate positive value and unit conversion'],
+  ['Customer Reference Number', 'PO, contract or booking reference', 'LMS / customer input', 'Validation', 'Conditional', 'Distinguish missing from configured not supplied'],
+  ['Due Date', 'Payment due date', 'Credit terms + sailing date', 'Enrichment', 'Yes', 'Show missing credit terms or basis date'],
+  ['User ID / Generator Mode', 'Audit identifier', 'GIRS audit context', 'Generation', 'Yes', 'Technical exception if absent'],
+  ['Terms & Conditions Link', 'Official conditions of carriage URL', 'Invoice format configuration', 'Generation', 'Yes', 'Route to invoice-format administrator'],
+  ['Bank Remittance Details', 'Bank, account, SWIFT and local identifiers', 'Legal entity / bank setup', 'Generation', 'Yes', 'Validate applicable bank account configuration'],
+  ['Late Payment Clause', 'Legally binding overdue-payment text', 'Country invoice format', 'Generation', 'Yes', 'Route missing or expired text to configuration owner'],
+  ['Tax / Legal Text & QR', 'Statutory text and government clearance data', 'Tax setup + portal response', 'Pre/post clearance', 'Yes', 'Check legal text pre-generation; IRN/QR after clearance'],
+  ['Exchange Rate (ROE)', 'Locked rate to six decimals', 'Voyage / daily rate feed', 'Tax / ROE', 'Yes', 'Early warning at T-3 days; hard block at generation'],
+  ['Itemized Charges & Tax Breakdown', 'Charges, quantity, rate, amount and tax', 'LMS charge lines + tax engine', 'Validation', 'Yes', 'Show charge-level missing fields or derivation failure']];
+// Workbench: [id, code, severity, status, blocking, stage, interface, voyage #, B/L or invoice, country, age (hrs), SLA window (hrs), owner, value at risk USD, recommended action, error message, root cause]
+const EX_ROWS = [
+  ['EXC-1001', 'LMS-001', 'Critical', 'Open', 1, 'GIRS Received', 'LMS → GIRS', 0, 'SIN624011831', 'Singapore', 9, 6, 'Integration Support', 185000, 'Check correlation ID; request resend from LMS', 'Published B/L not received', 'Technical'],
+  ['EXC-1002', 'LMS-002', 'High', 'Assigned', 1, 'Validated', 'LMS → GIRS', 0, 'SIN624012207', 'Singapore', 7, 8, 'Billing Operations', 92000, 'Request charge resend; verify charge-complete event', 'No accepted charge lines', 'Data'],
+  ['EXC-1003', 'LMS-003', 'High', 'In Progress', 1, 'Validated', 'LMS → GIRS', 0, 'SIN624012649', 'Singapore', 5, 8, 'Billing Operations', 74000, 'Correct missing consignee and routing data', 'Mandatory fields missing: Consignee, DEL', 'Data'],
+  ['EXC-1004', 'PRE-001', 'Critical', 'Open', 1, 'Tax / ROE Derived', 'Rate Feed → GIRS', 1, 'Voyage level', 'India', 11, 6, 'Finance - ROE', 410000, 'Notify rate publisher; auto re-evaluate on receipt', 'Voyage-wise USD/INR rate not received', 'Configuration'],
+  ['EXC-1005', 'PRE-002', 'High', 'Waiting for Configuration', 1, 'Tax / ROE Derived', 'GIRS Rules', 1, 'NSA726041152', 'India', 10, 8, 'Tax Configuration', 145000, 'Maintain tax rule for charge/location/customer combination', 'Tax rule not derived for THD at Chennai', 'Rule'],
+  ['EXC-1006', 'PRE-003', 'High', 'Waiting for Configuration', 1, 'Account Derived', 'GIRS Rules', 2, 'PKG611908213', 'Malaysia', 8, 10, 'Finance Master Data', 128000, 'Add account rule for actual intermediary port', 'Account rule missing for offload port', 'Rule'],
+  ['EXC-1007', 'EML-001', 'Medium', 'Retry Scheduled', 0, 'Externally Posted', 'GIRS → Email', 0, 'SINOF2690017', 'Singapore', 4, 12, 'Customer Service', 18000, 'Validate address; retry transient delivery failure', 'SMTP 550 mailbox unavailable', 'Technical'],
+  ['EXC-1008', 'EIN-001', 'Critical', 'In Progress', 1, 'Externally Posted', 'GIRS → Gov Portal', 1, 'NSAOF2680551', 'India', 6, 5, 'Tax Compliance', 220000, 'Correct portal validation error and resubmit', 'GSTIN format rejected', 'Data'],
+  ['EXC-1009', 'EIN-002', 'High', 'Open', 1, 'Acknowledged', 'GIRS → Gov Portal', 2, 'PKGOF2671028', 'Malaysia', 3, 4, 'Integration Support', 96000, 'Poll portal status; prevent duplicate resubmission', 'Clearance acknowledgement overdue', 'Acknowledgement'],
+  ['EXC-1010', 'GFS-001', 'Critical', 'Assigned', 1, 'Externally Posted', 'GIRS → GFS', 0, 'SINOF2690021', 'Singapore', 12, 6, 'Finance Integration', 310000, 'Correct closed-period mapping and retry', 'Oracle period is closed', 'Configuration'],
+  ['EXC-1011', 'GFS-002', 'High', 'Retry Scheduled', 1, 'Acknowledged', 'GIRS → GFS', 3, 'LCHOF2660114', 'Thailand', 5, 6, 'Finance Integration', 87000, 'Query posting reference; retry only if duplicate-safe', 'Final posting acknowledgement overdue', 'Acknowledgement'],
+  ['EXC-1012', 'GFS-003', 'Medium', 'In Progress', 0, 'Acknowledged', 'GIRS ↔ GFS', 3, 'RECON', 'Thailand', 15, 24, 'Finance Controller', 52000, 'Reconcile missing and duplicate documents', 'Count difference: GIRS 186 vs GFS 184', 'Reconciliation'],
+  ['EXC-1013', 'PLT-001', 'High', 'Retry Scheduled', 0, 'Externally Posted', 'GIRS → ODeX', 4, 'NSAOF2680566', 'India', 2, 6, 'Integration Support', 39000, 'Retry using idempotency key', 'HTTP 503 service unavailable', 'Technical'],
+  ['EXC-1014', 'PLT-002', 'Medium', 'Open', 0, 'Acknowledged', 'GIRS → Qwiik', 4, 'NSAOF2680569', 'India', 3, 8, 'Integration Support', 26000, 'Poll platform acknowledgement', 'Document acknowledgement not received', 'Acknowledgement'],
+  ['EXC-1015', 'PLT-003', 'Medium', 'Assigned', 0, 'Paid / Reconciled', 'PoP! → GIRS', 3, 'LCHOF2660119', 'Thailand', 13, 24, 'Receivables', 61000, 'Query platform payment status', 'Payment confirmation overdue', 'Reconciliation'],
+  ['EXC-1016', 'CFG-001', 'High', 'Waiting for Configuration', 1, 'Enriched', 'Charge Master', 2, 'PKG611909547', 'Malaysia', 7, 8, 'Master Data', 115000, 'Map charge code to tax and account rules', 'Charge code LODF not configured', 'Configuration'],
+  ['EXC-1017', 'INV-001', 'Critical', 'In Progress', 1, 'Invoice Ready', 'GIRS Invoice Engine', 1, 'NSA726041913', 'India', 4, 3, 'GIRS Operations', 178000, 'Retry PDF generation; inspect template configuration', 'Invoice template render failed', 'Technical'],
+  ['EXC-1018', 'LMS-004', 'Medium', 'Retry Scheduled', 0, 'Acknowledged', 'GIRS → LMS', 4, 'NSAOF2680572', 'India', 1, 6, 'Integration Support', 24000, 'Retry status flow-back', 'LMS status endpoint timeout', 'Technical'],
+  ['EXC-1019', 'LMS-003', 'Low', 'Closed', 0, 'Validated', 'LMS → GIRS', 3, 'LCH607114402', 'Thailand', 18, 6, 'Billing Operations', 12000, 'Corrected upstream', 'Customer reference supplied', 'Data'],
+  ['EXC-1020', 'EML-001', 'Low', 'Closed', 0, 'Externally Posted', 'GIRS → Email', 2, 'PKGOF2671033', 'Malaysia', 16, 6, 'Customer Service', 9000, 'Address corrected; email delivered', 'Invalid recipient corrected', 'Data']];
+// Evidence shown in the exception panel — what the knowledge base says to "show" for each code (sample values).
+// f: label/value facts; t: a small table (columns, rows); mf: link to the mandatory-field rules
+const M = 60000;
+const EX_TRY0 = { 'EXC-1001': 1, 'EXC-1007': 2, 'EXC-1010': 1, 'EXC-1011': 1, 'EXC-1013': 2, 'EXC-1017': 1, 'EXC-1018': 1, 'EXC-1009': 2, 'EXC-1014': 1 };
+const EX_TRYMAX = 3;
+const EX_EVD = {
+  'EXC-1001': (x) => ({ h: '3 B/Ls published by LMS are not in GIRS after the allowed latency. One exception covers the voyage incident.', f: [['Correlation ID', 'LMS-KLYG0124W-7731'], ['Published by LMS', exDT(x.det - 40 * M)], ['Last ingestion attempt', exDT(x.det + 30 * M)]],
+    t: { c: ['B/L', 'Published in LMS', 'In GIRS'], r: [['SIN624011831', exDT(x.det - 40 * M), 'Not received'], ['SIN624011838', exDT(x.det - 40 * M), 'Not received'], ['SIN624011845', exDT(x.det - 38 * M), 'Not received']] } }),
+  'EXC-1002': (x) => ({ h: 'The B/L is accepted, and LMS sent the charge-complete event, but no charge line was accepted.', f: [['Charge-complete event', exDT(x.det - 20 * M)], ['Charge lines expected', '4'], ['Charge lines accepted', '0'], ['LMS source status', 'Charges released']] }),
+  'EXC-1003': () => ({ h: 'Field-level failures against the mandatory-field rules for Singapore export freight invoices.', mf: true,
+    t: { c: ['Field', 'Problem', 'Source', 'Validation stage'], r: [['Consignee Name', 'Missing', 'LMS', 'Validation'], ['POR, POL, POD & DEL', 'DEL missing', 'LMS routing', 'Validation']] } }),
+  'EXC-1004': (x) => ({ h: 'No valid voyage-wise ROE for this location, currency pair and date. Invoices for the voyage are on hold.', f: [['Currency pair', 'USD / INR'], ['Location', 'Nhava Sheva · INNSA'], ['Rate date (ETD / ETA)', exDT(EX_T0 + EX_VOY[1][2] * H)], ['Rate source', 'Voyage-wise rate feed'], ['Early warning (T-3 days)', 'Started ' + exDT(x.det)], ['Hard block', 'At invoice generation']] }),
+  'EXC-1005': () => ({ h: 'No tax rule matches these dimensions at the tax point.', t: { c: ['Dimension', 'Value', 'Rule match'], r: [['Charge', 'THD', 'No rule'], ['Location', 'Chennai · INMAA', 'Matched'], ['Customer tax category', 'Registered', 'Matched'], ['Tax point', 'ETA date', 'Matched']] } }),
+  'EXC-1006': () => ({ h: 'No account rule matches the actual offload port.', t: { c: ['Dimension', 'Value', 'Rule match'], r: [['Charge', 'OFT', 'Matched'], ['Planned POD', 'Port Klang · MYPKG', 'Matched'], ['Actual offload port', 'Penang · MYPEN', 'No rule'], ['Level', 'Charge level', 'Matched']] } }),
+  'EXC-1007': (x) => ({ h: 'The customer mailbox rejected the invoice email. Address shown masked.', f: [['Recipient', 'a••••@m••••••.com.sg'], ['Response', 'SMTP 550 mailbox unavailable'], ['First attempt', exDT(x.det)]] }),
+  'EXC-1008': (x) => ({ h: 'The government portal rejected the submission. Statutory response kept.', f: [['Portal response', 'Validation error · GSTIN format'], ['Field', 'Buyer GSTIN'], ['Payload reference', 'EINV-NSA-2680551-01'], ['Submitted', exDT(x.det)]] }),
+  'EXC-1009': (x) => ({ h: 'Submitted, but no clearance response within the SLA. Resubmission is blocked to avoid a duplicate.', f: [['Submitted', exDT(x.det - 30 * M)], ['Request ID', 'MYINV-PKG-71028'], ['Last status poll', exDT(x.det + 90 * M)]] }),
+  'EXC-1010': (x) => ({ h: 'GFS rejected the posting because the accounting period is closed.', f: [['GFS response', 'Oracle period is closed'], ['Period', exMon[new Date(EX_T0).getMonth() === 0 ? 11 : new Date(EX_T0).getMonth() - 1].toUpperCase() + '-' + String(new Date(EX_T0).getFullYear()).slice(-2)], ['Posting reference', 'GFS-SIN-2690021'], ['First attempt', exDT(x.det)]] }),
+  'EXC-1011': (x) => ({ h: 'Payload sent to GFS with no final posting status. Check for an existing Oracle document before any retry.', f: [['Posting reference', 'GFS-LCH-2660114'], ['Sent', exDT(x.det - 60 * M)], ['Oracle document found', 'Not yet checked']] }),
+  'EXC-1012': () => ({ h: 'Counts differ for the reconciliation period. Amounts are reconciled together with counts.', f: [['GIRS documents', '186'], ['GFS documents', '184']],
+    t: { c: ['Invoice', 'In GIRS', 'In GFS'], r: [['LCHOF2660131', 'Posted', 'Missing'], ['LCHOF2660137', 'Posted', 'Missing']] } }),
+  'EXC-1013': (x) => ({ h: 'ODeX returned a temporary error. Retries use the same idempotency key, so the document is not published twice.', f: [['Platform response', 'HTTP 503 service unavailable'], ['Idempotency key', 'ODX-NSA-2680566'], ['First attempt', exDT(x.det)]] }),
+  'EXC-1014': (x) => ({ h: 'Document sent to Qwiik, but no acknowledgement ID received within the SLA.', f: [['Sent', exDT(x.det - 20 * M)], ['Acknowledgement ID', 'Not received']] }),
+  'EXC-1015': () => ({ h: 'PoP! acknowledged the document, but payment confirmation is absent.', f: [['Platform acknowledgement', 'POP-LCH-60119'], ['Payment confirmation', 'Not received']] }),
+  'EXC-1016': () => ({ h: 'Charge code LODF has no tax or account mapping. These B/Ls are held until it is mapped (maker/checker approval).', f: [['Charge code', 'LODF'], ['Missing mapping', 'Tax rule · Account rule']],
+    t: { c: ['Impacted B/L', 'VVD', 'Charge'], r: [['PKG611909547', 'KPKR / 0119 / S', 'LODF'], ['PKG611909552', 'KPKR / 0119 / S', 'LODF'], ['PKG611909560', 'KPKR / 0119 / S', 'LODF']] } }),
+  'EXC-1017': (x) => ({ h: 'The invoice PDF did not render. Regeneration is recorded in the audit history.', f: [['Template', 'IN freight tax invoice'], ['Invoice sequence', 'Reserved · not consumed'], ['First attempt', exDT(x.det)]] }),
+  'EXC-1018': (x) => ({ h: 'LMS did not accept the invoice status. Retries use a duplicate-safe correlation key.', f: [['LMS response', 'Status endpoint timeout'], ['Correlation key', 'GIRS-NSA-2680572-ST'], ['First attempt', exDT(x.det)]] }),
+  'EXC-1019': () => ({ h: 'Customer reference was supplied upstream in LMS.', f: [['Field', 'Customer Reference Number']] }),
+  'EXC-1020': () => ({ h: 'Recipient address corrected; email delivered.', f: [['Delivery', 'Delivered']] })
+};
+const EX_OWNERS = [...new Set(EX_ROWS.map((r) => r[12]))].sort();
+const EX_T0 = Date.now();
+const H = 3600000;
+const exMon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const p2 = (n) => String(n).padStart(2, '0');
+const exDT = (t) => { const d = new Date(t); return p2(d.getDate()) + ' ' + exMon[d.getMonth()] + ' ' + d.getFullYear() + ', ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+const exD = (t) => { const d = new Date(t); return p2(d.getDate()) + ' ' + exMon[d.getMonth()] + ' ' + d.getFullYear(); };
+const exDur = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60); return h ? h + 'h ' + p2(m % 60) + 'm' : m + 'm'; };
+const usd = (n) => 'USD ' + Math.round(n).toLocaleString('en-US');
+const n0 = (n) => Number(n).toLocaleString('en-US');
+const pct = (x) => (x * 100).toFixed(1) + '%';
+// stored work on exceptions (status, owner, activity) — validated on read
+const exLoad = () => { try { const o = JSON.parse(localStorage.getItem(EX_KEY) || '{}'); if (!o || typeof o !== 'object' || Array.isArray(o)) return {};
+  const out = {}; Object.keys(o).forEach((id) => { const x = o[id]; if (!x || typeof x !== 'object') return; const r = {};
+    if (EX_STS.includes(x.st)) r.st = x.st; if (typeof x.owner === 'string' && x.owner) r.owner = x.owner; if (typeof x.res === 'string') r.res = x.res; if (typeof x.tries === 'number') r.tries = x.tries; if (typeof x.next === 'number') r.next = x.next; if (x.esc && typeof x.esc.t === 'number' && typeof x.esc.why === 'string') r.esc = { t: x.esc.t, why: x.esc.why };
+    if (Array.isArray(x.hist)) r.hist = x.hist.filter((h) => h && typeof h.t === 'number' && typeof h.who === 'string' && typeof h.what === 'string');
+    out[id] = r; }); return out; } catch (e) { return {}; } };
+const exStore = (o) => { try { localStorage.setItem(EX_KEY, JSON.stringify(o)); } catch (e) {} };
+
+class GirsPage extends DCLogic {
+  constructor(p) {
+    super(p);
+    let tab = 'ov', q0 = '';
+    try { const u = new URLSearchParams(location.search); q0 = u.get('q') || ''; const t = u.get('tab'); if (['ov', 'wb', 'vr', 'ih', 'mf', 'kb'].includes(t)) tab = t; if (q0) tab = 'wb'; } catch (e) {}
+    this.state = { tab, ov: exLoad(), f: { q: q0, sev: '', st: '', stage: '', cat: '', ctry: '', owner: '', sla: false, blk: false, ifc: null, vvd: '' }, sort: 'urg', sel: {}, det: '', k: null,
+      vq: '', vrisk: '', vsort: '', mq: '', mstage: '', mblk: '', kq: '', kcat: '' };
+    this._opener = null;
+    try { setInterval(() => this.setState({ __tick: Date.now() }), 60000); } catch (e) {}
+    try { document.addEventListener('keydown', (e) => this.onKey(e)); } catch (e) {}
+  }
+  onKey(e) {
+    const s = this.state;
+    if (e.key === 'Escape') { if (s.pm) { this.setState({ pm: false }); this.refocus('.ex-more-b'); return; } if (s.k) { this.setState({ k: null }); this.refocus('.ex-panel h2'); } else if (s.det) this.closeDet(); return; }
+    if (e.key !== 'Tab' || (!s.k && !s.det)) return;
+    const box = document.querySelector(s.k ? '.ex-dlg' : '.ex-panel'); if (!box) return;
+    const f = [...box.querySelectorAll('button:not([disabled]),a[href],input,select,textarea,[tabindex="0"]')].filter((x) => x.offsetParent !== null);
+    if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (!box.contains(document.activeElement)) { e.preventDefault(); a.focus(); } else if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  }
+  refocus(sel) { setTimeout(() => { try { const el = document.querySelector(sel); if (el) el.focus(); } catch (e) {} }, 40); }
+  closeDet() { this.setState({ det: '', k: null, pm: false }); const o = this._opener; setTimeout(() => { try { if (o && document.body.contains(o)) o.focus(); } catch (e) {} }, 40); }
+  renderVals() {
+    const s = this.state, self = this, set = (o) => self.setState(o);
+    const ME = typeof USER_NAME !== 'undefined' ? USER_NAME : 'Administrator';
+    const now = Date.now();
+    // ---------- exceptions with stored work applied
+    const X = EX_ROWS.map((r) => {
+      const o = s.ov[r[0]] || {}, v = EX_VOY[r[7]], det = EX_T0 - r[10] * H, due = det + r[11] * H, kb = exKb(r[1]);
+      const st = o.st || r[3], closed = st === 'Closed', left = due - now;
+      const seed = [{ t: det, who: 'GIRS', what: 'Detected · ' + kb[2] }];
+      if (r[3] !== 'Open') seed.push({ t: det + Math.min(H, r[10] * H / 3), who: 'GIRS', what: r[3] === 'Retry Scheduled' ? 'Automatic retry scheduled' : r[3] === 'Waiting for Configuration' ? 'Sent to ' + r[12] + ' for configuration' : r[3] === 'Closed' ? 'Closed · ' + r[14] : 'Assigned to ' + r[12] });
+      return { id: r[0], code: r[1], sev: r[2], st, blk: !!r[4], stage: r[5], ifc: r[6], vvd: v[0], ref: r[8] === 'RECON' ? 'Recon ' + exD(EX_T0) : r[8], ctry: r[9], off: EX_OFF[r[9]] || '',
+        det, due, age: (closed ? Math.min(now, det + r[10] * H) : now) - det, owner: o.owner || r[12], val: r[13], act: r[14], msg: r[15], root: r[16], cat: exCat(r[1]), kb,
+        tries: o.tries != null ? o.tries : (EX_TRY0[r[0]] || 0), next: o.next || (st === 'Retry Scheduled' ? EX_T0 + 20 * M : 0), esc: o.esc || null,
+        closed, breached: !closed && left < 0, left, res: o.res || (r[3] === 'Closed' ? r[14] : ''), hist: seed.concat(o.hist || []), sevI: EX_SEV.indexOf(r[2]) };
+    });
+    const OPEN = X.filter((x) => !x.closed);
+    const byId = (id) => X.find((x) => x.id === id);
+    const slaTxt = (x) => x.closed ? 'Closed' : x.breached ? 'Breached ' + exDur(-x.left) + ' ago' : exDur(x.left) + ' left';
+    const slaCls = (x) => x.closed ? 'ex-sla-ok' : x.breached ? 'ex-sla-bad' : x.left < H ? 'ex-sla-warn' : 'ex-sla-ok';
+    const write = (ids, fn, toast) => { const ov = Object.assign({}, s.ov); ids.forEach((id) => { const cur = Object.assign({ hist: [] }, ov[id] || {}); cur.hist = (cur.hist || []).slice(); fn(cur, byId(id)); ov[id] = cur; }); exStore(ov); return ov; };
+    const tabGo = (tab, f) => set(Object.assign({ tab, sel: {} }, f ? { f: Object.assign({ q: '', sev: '', st: '', stage: '', cat: '', ctry: '', owner: '', sla: false, blk: false, ifc: null, vvd: '' }, f) } : {}));
+    const openDet = (id) => (e) => { self._opener = e && e.currentTarget ? e.currentTarget : null; set({ det: id, k: null, pm: false }); self.refocus('.ex-panel h2'); };
+
+    // ---------- tabs
+    const ofV = (vvd, f) => OPEN.filter((x) => x.vvd === vvd && f(x)).length;
+    // missing ROE, tax / account failures and blocking exceptions are counted from the workbench, so a drill-down always matches
+    const VR = EX_VOY.map((v, i) => ({ i, vvd: v[0], dir: v[1], eta: EX_T0 + v[2] * H, pub: v[3], rec: v[4], acc: v[5], rdy: v[6], roe: ofV(v[0], (x) => x.code === 'PRE-001'), tax: ofV(v[0], (x) => x.code === 'PRE-002'),
+      acct: ofV(v[0], (x) => x.code === 'PRE-003'), blk: ofV(v[0], (x) => x.blk), nx: ofV(v[0], () => true), risk: v[11], owner: v[12], gap: v[3] - v[4], rd: v[6] / v[5] }));
+    const IF = EX_IF.map((r) => ({ name: r[0], msgs: r[1], ok: r[2], fail: r[3], retry: r[4], ack: r[5], age: r[6], last: EX_T0 - r[7] * 60000, owner: r[8], keys: r[9], sp: r[2] / r[1], open: OPEN.filter((x) => r[9].includes(x.ifc)).length }));
+    const T = [['ov', 'Overview', ''], ['wb', 'Workbench', String(OPEN.length)], ['vr', 'Voyage readiness', ''], ['ih', 'Interface health', ''], ['mf', 'Mandatory fields', ''], ['kb', 'Knowledge base', '']];
+    const tabs = T.map(([k, label, n]) => ({ id: 'ext-' + k, label, n, hasN: !!n, on: s.tab === k ? 'true' : 'false', fg: s.tab === k ? 'var(--accent)' : 'var(--muted2)', line: s.tab === k ? 'var(--accent)' : 'transparent', pick: () => set({ tab: k }) }));
+
+    // ---------- overview
+    const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+    const crit = OPEN.filter((x) => x.sev === 'Critical'), brc = OPEN.filter((x) => x.breached);
+    const hiV = VR.filter((v) => v.risk === 'High').length, gap = sum(VR, (v) => v.gap), ackOD = sum(IF, (r) => r.ack), rd = sum(VR, (v) => v.rdy) / sum(VR, (v) => v.acc);
+    const kpis = [
+      ['Open exceptions', n0(OPEN.length), sum(OPEN, (x) => x.blk ? 1 : 0) + ' blocking', 'Open workbench', '', () => tabGo('wb', {})],
+      ['Critical exceptions', n0(crit.length), 'Blocked now', 'Review critical', crit.length ? 'bad' : '', () => tabGo('wb', { sev: 'Critical' })],
+      ['SLA breached', n0(brc.length), 'Past the SLA target', 'Open breached', brc.length ? 'bad' : '', () => tabGo('wb', { sla: true })],
+      ['Value at risk (USD)', n0(sum(OPEN, (x) => x.val)), 'Open exceptions', 'Inspect exposure', '', () => { tabGo('wb', {}); set({ sort: 'val' }); }],
+      ['Voyages at high risk', n0(hiV), 'of ' + VR.length + ' voyages', 'Open voyages', hiV ? 'bad' : '', () => set({ tab: 'vr', vrisk: 'High' })],
+      ['B/L transport gap', n0(gap), 'Published, not yet in GIRS', 'Reconcile LMS → GIRS', gap ? 'warn' : '', () => set({ tab: 'vr', vrisk: '', vsort: 'gap' })],
+      ['Acknowledgements overdue', n0(ackOD), 'Across ' + IF.filter((r) => r.ack).length + ' interfaces', 'Open interface health', ackOD ? 'warn' : '', () => set({ tab: 'ih' })],
+      ['Invoice readiness', pct(rd), n0(sum(VR, (v) => v.rdy)) + ' of ' + n0(sum(VR, (v) => v.acc)) + ' accepted B/Ls', 'Review readiness', '', () => set({ tab: 'vr', vrisk: '', vsort: 'rd' })]
+    ].map(([l, v, sub, link, tone, go]) => ({ l, v, sub, link, cls: tone ? 'ex-kpi-' + tone : '', go, aria: l + ': ' + v + '. ' + link }));
+    const stages = EX_STAGES.map((st, i) => { const a = OPEN.filter((x) => x.stage === st), w = a.length ? Math.min(...a.map((x) => x.sevI)) : -1, b = a.filter((x) => x.blk).length;
+      return { l: st, n: String(a.length), i: String(i + 1), sub: !a.length ? 'No exceptions' : b ? b + ' blocking' : 'Not blocking', cls: w < 0 ? 'ex-st-0' : 'ex-st-' + EX_SEV[w].toLowerCase(),
+        aria: st + ': ' + a.length + ' open' + (b ? ', ' + b + ' blocking' : ''), go: () => tabGo('wb', { stage: st }) }; });
+    const aq = OPEN.filter((x) => x.sev === 'Critical' && x.breached).sort((a, b) => a.left - b.left).map((x) => ({ id: x.id, sev: x.sev, sevC: EX_SEVC[x.sev], st: x.st, stC: EX_STC[x.st], obj: x.ref, sla: slaTxt(x), slaC: slaCls(x), owner: x.owner, val: usd(x.val), act: x.act, open: openDet(x.id) }));
+    const cats = EX_CATS.map(([c]) => { const a = OPEN.filter((x) => x.cat === c); return { c, n: String(a.length), b: String(a.filter((x) => x.blk).length), v: usd(sum(a, (x) => x.val)), go: () => tabGo('wb', { cat: c }), aria: 'Open ' + c + ' exceptions' }; });
+    const catTot = { n: String(OPEN.length), b: String(OPEN.filter((x) => x.blk).length), v: usd(sum(OPEN, (x) => x.val)) };
+    const sevDef = EX_SEVDEF.map(([k, t]) => ({ k, t, c: EX_SEVC[k], cls: k.toLowerCase(), n: String(OPEN.filter((x) => x.sev === k).length) }));
+    const riskC = (r) => r === 'High' ? 't-bad' : r === 'Medium' ? 't-warn' : 't-ok';
+    const vRow = (v) => ({ vvd: v.vvd, dir: v.dir, eta: exDT(v.eta), etaIn: v.eta > now ? 'in ' + ((hh) => hh >= 24 ? Math.floor(hh / 24) + 'd' + (hh % 24 ? ' ' + (hh % 24) + 'h' : '') : hh ? hh + 'h' : 'under 1h')(Math.round((v.eta - now) / H)) : 'passed',
+      roeSt: !v.roe ? '' : OPEN.some((x) => x.vvd === v.vvd && x.code === 'PRE-001' && x.sev === 'Critical') ? 'Invoices on hold' : v.eta - now <= 72 * H ? 'T-3 days warning' : '', roeStC: OPEN.some((x) => x.vvd === v.vvd && x.code === 'PRE-001' && x.sev === 'Critical') ? 'ex-sla-bad' : 'ex-sla-warn', hasRoeSt: v.roe > 0 && (v.eta - now <= 72 * H || OPEN.some((x) => x.vvd === v.vvd && x.code === 'PRE-001' && x.sev === 'Critical')), nxT: v.nx ? 'Open workbench (' + v.nx + ')' : 'No open exceptions', hasNx: v.nx > 0, noNx: !v.nx, pub: n0(v.pub), rec: n0(v.rec), acc: n0(v.acc), rdy: n0(v.rdy), roe: String(v.roe), tax: String(v.tax), acct: String(v.acct), blk: String(v.blk),
+      rd: pct(v.rd), rdW: Math.round(v.rd * 100) + '%', risk: v.risk, riskC: riskC(v.risk), owner: v.owner, gap: String(v.gap), gapC: v.gap ? 'ex-num-warn' : '', roeC: v.roe ? 'ex-num-bad' : '', taxC: v.tax ? 'ex-num-bad' : '', acctC: v.acct ? 'ex-num-bad' : '',
+      go: () => tabGo('wb', { vvd: v.vvd }) });
+    const iRow = (r) => ({ name: r.name, msgs: n0(r.msgs), ok: n0(r.ok), fail: String(r.fail), retry: String(r.retry), ack: String(r.ack), ackC: r.ack ? 'ex-num-warn' : '', failC: r.fail ? 'ex-num-bad' : '', sp: pct(r.sp), spW: Math.round(r.sp * 100) + '%',
+      spC: r.sp < 0.95 ? 'ex-bar-warn' : 'ex-bar-ok', age: (r.age % 1 ? r.age.toFixed(1) : r.age) + 'h', last: exDT(r.last), owner: r.owner, open: String(r.open), hasOpen: r.open > 0, noOpen: !r.open,
+      go: () => tabGo('wb', { ifc: { name: r.name, keys: r.keys } }), aria: 'View ' + r.open + ' open exceptions for ' + r.name });
+    const roeW = VR.filter((v) => v.roe > 0);
+    const ov = { on: s.tab === 'ov', kpis, stages, aq, noAq: !aq.length, cats, catTot, sevDef,
+      vSnap: VR.slice().sort((a, b) => a.rd - b.rd).slice(0, 5).map(vRow), iSnap: IF.slice().sort((a, b) => (b.fail + b.ack) - (a.fail + a.ack) || a.sp - b.sp).slice(0, 5).map(iRow),
+      goWb: () => tabGo('wb', {}), goAq: () => tabGo('wb', { sev: 'Critical', sla: true }), goVr: () => set({ tab: 'vr', vrisk: '', vsort: '' }), goIh: () => set({ tab: 'ih' }) };
+
+    // ---------- workbench
+    const F = s.f, setF = (o) => set({ f: Object.assign({}, F, o), sel: {} });
+    const q = F.q.trim().toLowerCase();
+    const match = (x) => (!q || [x.id, x.code, x.msg, x.ref, x.vvd, x.ifc, x.owner, x.kb[1]].join(' ').toLowerCase().includes(q)) && (!F.sev || x.sev === F.sev)
+      && (F.st === 'all' ? true : F.st ? x.st === F.st : !x.closed) && (!F.stage || x.stage === F.stage) && (!F.cat || x.cat === F.cat) && (!F.ctry || x.ctry === F.ctry)
+      && (!F.owner || x.owner === F.owner) && (!F.sla || x.breached) && (!F.blk || x.blk) && (!F.ifc || F.ifc.keys.includes(x.ifc)) && (!F.vvd || x.vvd === F.vvd);
+    const SORTS = { urg: (a, b) => (b.breached - a.breached) || (a.sevI - b.sevI) || (a.left - b.left), val: (a, b) => b.val - a.val, age: (a, b) => b.age - a.age, id: (a, b) => a.id < b.id ? -1 : 1 };
+    const L = X.filter(match).sort(SORTS[s.sort] || SORTS.urg);
+    const selIds = Object.keys(s.sel).filter((id) => s.sel[id] && L.some((x) => x.id === id && !x.closed));
+    const selectable = L.filter((x) => !x.closed);
+    const allOn = selectable.length > 0 && selectable.every((x) => s.sel[x.id]);
+    const opt = (list, all) => [{ v: '', t: all }].concat(list.map((v) => ({ v, t: v })));
+    const active = [];
+    if (F.sev) active.push(['Severity: ' + F.sev, { sev: '' }]); if (F.st) active.push(['Status: ' + (F.st === 'all' ? 'All, including closed' : F.st), { st: '' }]);
+    if (F.stage) active.push(['Stage: ' + F.stage, { stage: '' }]); if (F.cat) active.push(['Category: ' + F.cat, { cat: '' }]); if (F.ctry) active.push(['Country: ' + F.ctry, { ctry: '' }]);
+    if (F.owner) active.push(['Owner: ' + F.owner, { owner: '' }]); if (F.sla) active.push(['SLA breached', { sla: false }]); if (F.blk) active.push(['Blocking', { blk: false }]);
+    if (F.ifc) active.push(['Interface: ' + F.ifc.name, { ifc: null }]); if (F.vvd) active.push(['VVD: ' + F.vvd, { vvd: '' }]); if (F.q) active.push(['Search: ' + F.q, { q: '' }]);
+    const wb = { on: s.tab === 'wb', q: F.q, onQ: (e) => setF({ q: e.target.value }),
+      sels: [['sev', 'Severity', opt(EX_SEV, 'All severities')], ['st', 'Status', [{ v: '', t: 'All open' }].concat(EX_STS.map((v) => ({ v, t: v })), [{ v: 'all', t: 'All, including closed' }])],
+        ['stage', 'Process stage', opt(EX_STAGES, 'All stages')], ['cat', 'Category', opt(EX_CATS.map((c) => c[0]), 'All categories')], ['ctry', 'Country', opt(Object.keys(EX_OFF), 'All countries')], ['owner', 'Owner', opt(EX_OWNERS, 'All owners')]]
+        .map(([k, l, opts]) => ({ k, l, id: 'exf-' + k, v: F[k], opts, on: (e) => setF({ [k]: e.target.value }) })),
+      tg: [['sla', 'SLA breached', OPEN.filter((x) => x.breached).length], ['blk', 'Blocking', OPEN.filter((x) => x.blk).length]].map(([k, t, n]) => ({ t, n: String(n), on: F[k] ? 'true' : 'false', pick: () => setF({ [k]: !F[k] }) })),
+      sort: s.sort, sorts: [['urg', 'Most urgent first'], ['val', 'Highest value at risk'], ['age', 'Oldest first'], ['id', 'Exception ID']].map(([v, t]) => ({ v, t })), onSort: (e) => set({ sort: e.target.value }),
+      active: active.map(([t, clr]) => ({ t, clear: () => setF(clr), aria: 'Remove filter ' + t })), hasActive: active.length > 0,
+      clearAll: () => setF({ q: '', sev: '', st: '', stage: '', cat: '', ctry: '', owner: '', sla: false, blk: false, ifc: null, vvd: '' }),
+      count: L.length + (L.length === 1 ? ' exception' : ' exceptions') + ' · ' + usd(sum(L.filter((x) => !x.closed), (x) => x.val)) + ' at risk',
+      allOn, allDis: !selectable.length, toggleAll: () => set({ sel: allOn ? {} : Object.fromEntries(selectable.map((x) => [x.id, true])) }),
+      hasSel: selIds.length > 0, selN: selIds.length + ' selected', bulkAssign: () => { set({ k: { kind: 'assign', ids: selIds, owner: '', note: '' } }); self.refocus('#ex-own'); }, clearSel: () => set({ sel: {} }),
+      rows: L.map((x) => ({ id: x.id, code: x.code, sev: x.sev, sevC: EX_SEVC[x.sev], st: x.st, stC: EX_STC[x.st], msg: x.msg, stage: x.stage, ifc: x.ifc, vvd: x.vvd, ref: x.ref, ctry: x.ctry,
+        sla: slaTxt(x), slaC: slaCls(x), due: exDT(x.due), age: (x.age >= H ? Math.floor(x.age / H) + 'h' : Math.round(x.age / 60000) + 'm'), owner: x.owner, val: usd(x.val), blk: x.blk ? 'Yes' : 'No', blkC: x.blk ? 'ex-blk' : 'ex-mu',
+        esc: !!x.esc && !x.closed, chk: !!s.sel[x.id], chkDis: x.closed, onChk: (e) => set({ sel: Object.assign({}, s.sel, { [x.id]: e.target.checked }) }), chkL: 'Select ' + x.id,
+        cur: s.det === x.id ? 'true' : 'false', open: openDet(x.id), aria: 'Open ' + x.id })), none: !L.length };
+
+    // ---------- voyage readiness
+    const vq = s.vq.trim().toLowerCase();
+    const VS = { gap: (a, b) => b.gap - a.gap, rd: (a, b) => a.rd - b.rd, '': (a, b) => a.eta - b.eta };
+    const VL = VR.filter((v) => (!vq || (v.vvd + ' ' + v.owner + ' ' + v.dir).toLowerCase().includes(vq)) && (!s.vrisk || v.risk === s.vrisk)).sort(VS[s.vsort] || VS['']);
+    const vr = { on: s.tab === 'vr', q: s.vq, onQ: (e) => set({ vq: e.target.value }), rows: VL.map(vRow), none: !VL.length,
+      risks: [['', 'All'], ['High', 'High'], ['Medium', 'Medium']].map(([v, t]) => ({ t, n: String(v ? VR.filter((x) => x.risk === v).length : VR.length), on: s.vrisk === v ? 'true' : 'false', pick: () => set({ vrisk: v }) })),
+      vsort: s.vsort, sorts: [['', 'ETD / ETA, soonest first'], ['rd', 'Lowest readiness first'], ['gap', 'Largest B/L gap first']].map(([v, t]) => ({ v, t })), onSort: (e) => set({ vsort: e.target.value }),
+      tot: { pub: n0(sum(VL, (v) => v.pub)), rec: n0(sum(VL, (v) => v.rec)), acc: n0(sum(VL, (v) => v.acc)), rdy: n0(sum(VL, (v) => v.rdy)), roe: String(sum(VL, (v) => v.roe)), tax: String(sum(VL, (v) => v.tax)), acct: String(sum(VL, (v) => v.acct)), blk: String(sum(VL, (v) => v.blk)),
+        rd: VL.length ? pct(sum(VL, (v) => v.rdy) / sum(VL, (v) => v.acc)) : '—' } };
+    // ---------- interface health
+    const ih = { on: s.tab === 'ih', rows: IF.map(iRow), tot: { msgs: n0(sum(IF, (r) => r.msgs)), ok: n0(sum(IF, (r) => r.ok)), fail: String(sum(IF, (r) => r.fail)), retry: String(sum(IF, (r) => r.retry)), ack: String(ackOD), sp: pct(sum(IF, (r) => r.ok) / sum(IF, (r) => r.msgs)) } };
+    // ---------- mandatory fields
+    const mq = s.mq.trim().toLowerCase();
+    const MSTAGES = [...new Set(EX_MF.map((m) => m[3]))];
+    const ML = EX_MF.map((m, i) => ({ n: String(i + 1), f: m[0], p: m[1], src: m[2], st: m[3], b: m[4], bC: m[4] === 'Yes' ? 't-bad' : 't-warn', h: m[5] }))
+      .filter((m) => (!mq || (m.f + ' ' + m.p + ' ' + m.src + ' ' + m.h).toLowerCase().includes(mq)) && (!s.mstage || m.st === s.mstage) && (!s.mblk || m.b === s.mblk));
+    const mf = { on: s.tab === 'mf', q: s.mq, onQ: (e) => set({ mq: e.target.value }), rows: ML, none: !ML.length, stage: s.mstage, stages: opt(MSTAGES, 'All validation stages'), onStage: (e) => set({ mstage: e.target.value }),
+      blks: [['', 'All'], ['Yes', 'Blocking'], ['Conditional', 'Conditional']].map(([v, t]) => ({ t, n: String(v ? EX_MF.filter((m) => m[4] === v).length : EX_MF.length), on: s.mblk === v ? 'true' : 'false', pick: () => set({ mblk: v }) })) };
+    // ---------- knowledge base
+    const kq = s.kq.trim().toLowerCase();
+    const KL = EX_KB.map((k) => { const n = OPEN.filter((x) => x.code === k[0]).length; return { code: k[0], name: k[1], cat: exCat(k[0]), rule: k[2], act: k[3], owner: k[4], note: k[5], n: n + ' open', hasN: n > 0, noN: !n, go: () => tabGo('wb', { q: k[0] }), aria: 'Open ' + n + ' ' + k[0] + ' exceptions' }; })
+      .filter((k) => (!kq || (k.code + ' ' + k.name + ' ' + k.rule + ' ' + k.act + ' ' + k.owner).toLowerCase().includes(kq)) && (!s.kcat || k.cat === s.kcat));
+    const kb = { on: s.tab === 'kb', q: s.kq, onQ: (e) => set({ kq: e.target.value }), rows: KL, none: !KL.length, cat: s.kcat, cats: opt(EX_CATS.map((c) => c[0]), 'All categories'), onCat: (e) => set({ kcat: e.target.value }) };
+
+    // ---------- exception side panel
+    const d0 = s.det ? byId(s.det) : null;
+    let det = { on: false };
+    if (d0) {
+      const x = d0, cfg = EX_CFG[x.code], tech = x.root === 'Technical' || x.root === 'Acknowledgement';
+      const si = EX_STAGES.indexOf(x.stage);
+      const ev = (EX_EVD[x.id] || (() => ({ h: '', f: [] })))(x), tryLeft = EX_TRYMAX - x.tries;
+      const act = (st, what, toast, extra) => { const ov = write([x.id], (c) => { c.st = st; c.hist.push({ t: Date.now(), who: ME, what }); if (extra) extra(c); }); set({ ov, __toast: toast }); };
+      det = { on: true, id: x.id, code: x.code, title: x.kb[1], sev: x.sev, sevC: EX_SEVC[x.sev], st: x.st, stC: EX_STC[x.st], blk: x.blk, close: () => self.closeDet(),
+        sla: slaTxt(x), slaC: slaCls(x), slaLine: x.closed ? 'Resolved' : (x.breached ? 'SLA target was ' : 'SLA target ') + exDT(x.due),
+        facts: [['Detected', exDT(x.det)], ['Age', exDur(x.age)], ['Value at risk', usd(x.val)], ['Blocking', x.blk ? 'Yes' : 'No']].map(([l, v]) => ({ l, v })),
+        msg: x.msg, rule: x.kb[2], root: x.root, cat: x.cat,
+        where: [['Interface', x.ifc], ['VVD', x.vvd], ['B/L or invoice', x.ref], ['Country', x.ctry + (x.off ? ' · ' + x.off : '')], ['Owner', x.owner]].map(([l, v]) => ({ l, v })),
+        pipe: EX_STAGES.map((st, i) => ({ l: st, cls: i < si ? 'ex-pp-done' : i === si ? (x.closed ? 'ex-pp-done' : 'ex-pp-here') : 'ex-pp-next', cur: i === si ? 'step' : 'false' })),
+        act: x.act, kbAct: x.kb[3], kbOwner: x.kb[4], kbNote: x.kb[5],
+        hist: x.hist.slice().sort((a, b) => b.t - a.t).map((h) => ({ t: exDT(h.t), who: h.who, what: h.what })),
+        evH: ev.h, evF: (ev.f || []).map(([l, v]) => ({ l, v })), hasEvF: !!(ev.f && ev.f.length), hasEvT: !!ev.t, evC: ev.t ? ev.t.c : [], evR: ev.t ? ev.t.r.map((r) => ({ cells: r.map((c) => ({ c, cls: /^(Not received|Missing|No rule|DEL missing)$/.test(c) ? 'ex-num-bad' : '' })) })) : [],
+        hasMf: !!ev.mf, goMf: () => { set({ det: '', k: null, pm: false, tab: 'mf', mq: '', mstage: '', mblk: '' }); },
+        hasTries: tech && x.tries > 0, triesT: x.tries + ' of ' + EX_TRYMAX + (x.root === 'Acknowledgement' ? ' status queries used' : ' retries used') + (x.st === 'Retry Scheduled' && !x.closed && x.next ? ' · next attempt ' + exDT(x.next).slice(-5) : ''),
+        isEsc: !!x.esc, escT: x.esc ? 'Escalated ' + exDT(x.esc.t) + ' · ' + x.esc.why : '',
+        pm: !!s.pm, pmA: s.pm ? 'true' : 'false', togglePm: () => { set({ pm: !s.pm }); if (!s.pm) self.refocus('.ex-pm .kmi'); },
+        canEsc: !x.esc, escalate: () => { set({ pm: false, k: { kind: 'esc', ids: [x.id], owner: '', note: '' } }); self.refocus('#ex-note'); },
+        isClosed: x.closed, notClosed: !x.closed, res: x.res,
+        canStart: x.st === 'Open' || x.st === 'Assigned',
+        canRetry: tech && !x.closed && x.st !== 'Retry Scheduled' && tryLeft > 0, retryL: (x.root === 'Acknowledgement' ? 'Query status' : 'Retry') + ' (' + tryLeft + ' left)', noTries: tech && !x.closed && tryLeft <= 0,
+        hasCfg: !!cfg && !x.closed, cfgL: cfg ? 'Correct in ' + cfg[1] : '', cfgHref: cfg ? cfg[0] : '#',
+        assign: () => { set({ k: { kind: 'assign', ids: [x.id], owner: x.owner, note: '' } }); self.refocus('#ex-own'); },
+        start: () => { set({ pm: false }); act('In Progress', 'Started work', x.id + ' is in progress.'); },
+        retry: () => { const nx = Date.now() + 15 * M, n = x.tries + 1, q = x.root === 'Acknowledgement';
+          act('Retry Scheduled', (q ? 'Status query ' : 'Retry ') + n + ' of ' + EX_TRYMAX + ' scheduled for ' + exDT(nx).slice(-5), (q ? 'Status query ' : 'Retry ') + n + ' of ' + EX_TRYMAX + ' scheduled for ' + x.id + ' at ' + exDT(nx).slice(-5) + '.', (c) => { c.tries = n; c.next = nx; }); },
+        cfg: () => { if (x.st !== 'Waiting for Configuration') act('Waiting for Configuration', 'Opened ' + cfg[1] + ' to correct the configuration', x.id + ' is waiting for configuration in ' + cfg[1] + '.'); },
+        closeIt: () => { set({ k: { kind: 'close', ids: [x.id], owner: '', note: '' } }); self.refocus('#ex-note'); } };
+    }
+
+    // ---------- dialogs (assign, verify & close)
+    let dlg = { on: false };
+    if (s.k) {
+      const k = s.k, setK = (o) => set({ k: Object.assign({}, k, o) }), many = k.ids.length > 1;
+      if (k.kind === 'assign') {
+        dlg = { on: true, title: many ? 'Assign ' + k.ids.length + ' exceptions' : 'Assign ' + k.ids[0], sub: many ? k.ids.join(', ') : (byId(k.ids[0]) || { msg: '' }).msg, isAssign: true, isClose: false,
+          owner: k.owner, owners: [{ v: '', t: 'Select owner team' }].concat(EX_OWNERS.map((v) => ({ v, t: v }))), onOwner: (e) => setK({ owner: e.target.value, err: '' }),
+          note: k.note, onNote: (e) => setK({ note: e.target.value }), notePh: 'What should the owner do first?', noteL: 'Note for the owner (optional)',
+          err: k.err || '', hasErr: !!k.err, okL: 'Assign',
+          ok: () => { if (!k.owner) return setK({ err: 'Select the owner team.' });
+            const ov = write(k.ids, (c, x) => { if (x.st === 'Open' || x.st === 'Assigned') c.st = 'Assigned'; c.owner = k.owner; c.hist.push({ t: Date.now(), who: ME, what: 'Assigned to ' + k.owner + (k.note.trim() ? ' · ' + k.note.trim() : '') }); });
+            set({ ov, k: null, sel: {}, __toast: (many ? k.ids.length + ' exceptions' : k.ids[0]) + ' assigned to ' + k.owner + '.' }); self.refocus(s.det ? '.ex-panel h2' : '.ex-wb .input'); } };
+      } else if (k.kind === 'esc') {
+        const x = byId(k.ids[0]) || { kb: [] };
+        dlg = { on: true, title: 'Escalate ' + k.ids[0], sub: x.msg, isAssign: false, isClose: true, note: k.note, onNote: (e) => setK({ note: e.target.value, err: '' }),
+          noteL: 'Reason for escalation', notePh: 'What is blocked, and what you need from whom', err: k.err || '', hasErr: !!k.err, okL: 'Escalate', checkT: 'Escalation note for ' + x.code + ': ' + x.kb[5] + '.',
+          ok: () => { if (!k.note.trim()) return setK({ err: 'Enter the reason for escalation.' });
+            const ov = write(k.ids, (c) => { c.esc = { t: Date.now(), why: k.note.trim() }; c.hist.push({ t: Date.now(), who: ME, what: 'Escalated · ' + k.note.trim() }); });
+            set({ ov, k: null, __toast: k.ids[0] + ' escalated. The escalation is shown on the exception and in its activity.' }); self.refocus('.ex-panel h2'); } };
+      } else {
+        const x = byId(k.ids[0]) || {};
+        dlg = { on: true, title: 'Verify and close ' + k.ids[0], sub: x.msg, isAssign: false, isClose: true, note: k.note, onNote: (e) => setK({ note: e.target.value, err: '' }),
+          noteL: 'Resolution', notePh: 'What was corrected, and how you checked it', err: k.err || '', hasErr: !!k.err, okL: 'Close exception', checkT: 'Confirm the fix worked before closing: ' + (x.kb ? x.kb[3] : '') + '.',
+          ok: () => { if (!k.note.trim()) return setK({ err: 'Enter the resolution to close the exception.' });
+            const ov = write(k.ids, (c) => { c.st = 'Closed'; c.res = k.note.trim(); c.hist.push({ t: Date.now(), who: ME, what: 'Verified and closed · ' + k.note.trim() }); });
+            set({ ov, k: null, __toast: k.ids[0] + ' closed. It stays in the workbench under “All, including closed”.' }); self.refocus('.ex-panel h2'); } };
+      }
+      dlg.cancel = () => { set({ k: null }); self.refocus(s.det ? '.ex-panel h2' : '.ex-wb .input'); };
+    }
+
+    return { tabs, ov, wb, vr, ih, mf, kb, det, dlg, asOf: 'Updated ' + exDT(now).slice(-5) + ' · SLA times refresh every minute', roeW: roeW.length > 0, roeWT: roeW.map((v) => v.vvd).join(', '), goRoe: () => set({ tab: 'vr', vrisk: '', vsort: '' }) };
+  }
+}
+
+const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
+const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
+const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];
+class Component extends GirsPage {
+  constructor(p) {
+    super(p);
+    let sb = false, th = 'light', hub = 'SIN', ent = 'PIL', lang = 'en';
+    try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
+    let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
+    const narrow = false;
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const f0 = fit();
+    try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
+    try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g3' });
+  }
+  renderVals() {
+    const v = super.renderVals();
+    const s = this.state;
+    const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual & MISC Invoice", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Company Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
+    const c = s.__sb && !s.__narrow;
+    return Object.assign({}, v, { shell: {
+      kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
+      theme: s.__th, dark: s.__th === 'dark', zoom: String(s.__z || 1), rootH: Math.round(s.__vh || 1080) + 'px',
+      drawer: s.__drawer ? 'open' : 'closed', drawerOpen: s.__drawer, drawerAria: s.__drawer ? 'true' : 'false',
+      toggleDrawer: () => this.setState({ __drawer: !s.__drawer, __um: false }), closeDrawer: () => this.setState({ __drawer: false }),
+      sbW: c ? '64px' : '240px', hide: c ? 'display:none' : '', item: c ? 'justify-content:center;padding-inline:0' : '', grp: c ? 'justify-content:center;padding:0' : '',
+      logo: c ? 'height:26px;width:30px;object-fit:cover;object-position:left center' : 'height:26px;width:auto',
+      logoRow: c ? 'justify-content:center;padding:0' : 'padding:0 20px',
+      sbLabel: c ? 'Expand side panel' : 'Collapse side panel', sbIcon: c ? 'M14 9l3 3-3 3' : 'M16 15l-3-3 3-3', sbOpen: c ? 'false' : 'true',
+      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
+      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
+      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
+      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
+      toggleSb: () => { save('girs.sb', c ? '0' : '1'); this.setState({ __sb: !c, __fly: '' }); },
+      // collapsed menu: a section icon opens its pages in a flyout beside the rail
+      cA: c ? 'true' : 'false', flyOn: !!c && !!s.__fly, flyClose: () => this.setState({ __fly: '' }), subCls: c ? 'ng-fly' : '',
+      subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
+      lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
+      lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
+      setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
+      hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },
+      ent: s.__ent, setEnt: (e) => { save('girs.ent', e.target.value); this.setState({ __ent: e.target.value }); },
+      ctx: (typeof GIRS_CTX === 'function' ? GIRS_CTX(this, s) : { dds: [], nt: { open: false, aria: 'false', toggle: () => {}, close: () => {} } }),
+      q: s.__q, setQ: (e) => this.setState({ __q: e.target.value }), goFind: () => save('girs.find', (s.__q || '').trim()), hasQ: !!s.__q, clearQ: () => this.setState({ __q: '' }),
+      pending: 10, health: (typeof GIRS_HEALTH === 'function' ? GIRS_HEALTH(this, s) : { items: [], cls: 'btn btn-icon', n: '', hasN: false, open: false, aria: 'false', label: 'System health', sum: '', toggle: () => {}, close: () => {} }), l: L, ph: s.__narrow ? 'Search anything…' : 'Search anything: invoice, B/L, customer, container, screen…  (Ctrl K)',
+      um: s.__um, umAria: s.__um ? 'true' : 'false', toggleUm: () => this.setState({ __um: !s.__um, __lgo: false, __lgq: '' }), closeUm: () => this.setState({ __um: false, __lgo: false, __lgq: '' }),
+      logins: LOGINS.map((g, i) => ({ label: g.role, role: g.agency, on: s.__lg === i ? 'true' : 'false', mark: s.__lg === i ? '✓' : '',
+        pick: () => { save('girs.lg', String(i)); this.setState({ __lg: i, __um: false, __toast: 'Switched to ' + g.role + ' · ' + g.agency + '. Screens and actions follow this login.' }); } })),
+      menuMain: !s.__lgo, langOpen: !!s.__lgo, lgQ: s.__lgq || '', setLgQ: (e) => this.setState({ __lgq: e.target.value }),
+      toggleLang: () => { this.setState({ __lgo: !s.__lgo, __lgq: '' }); if (!s.__lgo) setTimeout(() => { const i = document.querySelector('.lg-q'); if (i) i.focus(); }, 30); },
+      langName: (GIRS_LANGS.find((x) => x[0] === s.__lang) || GIRS_LANGS[0])[1],
+      lgNone: !GIRS_LANGS.some(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())),
+      langs: GIRS_LANGS.filter(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())).map(([code, label, en]) => ({ code, label, en, on: s.__lang === code ? 'true' : 'false', mark: s.__lang === code ? '✓' : '',
+        pick: () => { if (code === s.__lang) return this.setState({ __lgo: false, __um: false }); save('girs.lang', code); location.reload(); } })),
+      userName: USER_NAME, initials: USER_INITIALS, curLogin: USER_NAME, curRole: (LOGINS[s.__lg] || LOGINS[0]).role + ' · ' + (LOGINS[s.__lg] || LOGINS[0]).code,
+      exp: (e) => { const v = e.target.value; if (!v) return; e.target.value = ''; this.setState({ __toast: 'Export to ' + ({ xlsx: 'Excel', csv: 'CSV', pdf: 'PDF' })[v] + ' prepared — current filters applied.' }); },
+      hasToast: !!s.__toast, toast: s.__toast, closeToast: () => this.setState({ __toast: '' }),
+      elevate: () => this.setState({ __um: false, __toast: 'Elevated access request sent to your manager. Access is time-bound and needs MFA once approved.' }),
+      signOut: () => this.setState({ __um: false, __toast: 'Signed out of GIRS (prototype — no session is ended).' })
+    } });
+  }
+}
+
+</script>
+<script src="girs-dates.js"></script>
+<script src="runtime.js"></script>
+<script src="girs-search.js"></script>
+<script src="girs-ui.js"></script>
+<script src="girs-i18n.js"></script>
+</body>
+</html>
