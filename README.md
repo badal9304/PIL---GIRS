@@ -25,7 +25,7 @@ Clickable prototype of the GIRS Live Build UI Showcase screens. Designed for 192
 | Customer Master | `customer-master.html` |
 | Charge Master | `charge-master.html` |
 | Contract Master | `contract-master.html` |
-| Country Master | `country-master.html` |
+| Country Master (tabbed layout) | `country-master.html` |
 | Currency Master | `currency-master.html` |
 | City Master | `city-master.html` |
 | Port Master | `port-master.html` |
