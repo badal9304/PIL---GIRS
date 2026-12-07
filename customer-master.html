@@ -683,28 +683,34 @@ const CU_SECS = [
   ['1. Customer Identification', [['code', 'Customer Code'], ['reg', 'Registry Id'], ['legacy', 'Legacy Debtor Code'], ['duns', 'D-U-N-S Number'], ['coda', 'CODA Code'], ['ccd', 'CCD Code'],
     ['role', 'Customer Role'], ['ccls', 'Customer Class'], ['sub', 'Customer Sub-Class', 'sub'], ['bill', 'Bill-to-Party', 'chk'], ['cls', 'Classified As', 'cls'], ['link', 'Corresponding Corporate Office (For Branch Office)', 'link'], ['ent', 'Entity Type', 'sel:ent']]],
   ['2. Customer Name & Address', [['name', 'Legal English Name'], ['local', 'Local Language Name'], ['addr', 'Address', 'area'], ['abbr', 'Abbreviation']]],
-  ['3. Tax & Registration', [['tax', 'Tax Payer ID'], ['credit', 'Local G/S Credit Term/Day'], ['compReg', 'Company Registration ID'], ['crm', 'CRM ID']]],
-  ['4. Organization & Location', [['loc', 'Location Code'], ['admin', 'Admin Office'], ['rep', 'Sales Rep. Code'], ['ei', 'Entity/Individual', 'sel:ei'], ['ctype', 'Customer Type', 'sel:ctype'], ['grp', 'Group Customer Code'], ['glob', 'Global Account'], ['hier', 'Office Hierarchy']]],
+  ['3. Tax & Registration', [['tax', 'Tax Payer ID'], ['credit', 'Local G/S Credit Term/Day'], ['compReg', 'Company Registration ID'], ['crm', 'CRM ID'], ['custCat', 'Customer Category', 'sel:custCat'], ['taxCat', 'Customer Tax Category', 'sel:taxCat']]],
+  ['4. Organization & Location', [['loc', 'Location Code'], ['admin', 'Admin Office'], ['rep', 'Sales Rep. Code'], ['ei', 'Entity/Individual', 'sel:ei'], ['ctype', 'Customer Type', 'sel:ctype'], ['dom', 'Domestic / International', 'sel:dom'], ['grp', 'Group Customer Code'], ['glob', 'Global Account'], ['hier', 'Office Hierarchy']]],
   ['5. Sequence, Vendor & Account Controls', [['nb1', 'Need Base Seq. Class1'], ['nb2', 'Need Base Seq. Class2'], ['nb3', 'Need Base Seq. Class3'], ['vb', 'Value Base Seq. Class'], ['vendor', 'Vendor Code'], ['mta', 'Multi Trade Account', 'yn'], ['named', 'Named Customer Flag', 'yn']]],
   ['6. Key Account Management', [['ka', 'Key Account Flag', 'yn'], ['kaEff', 'Key Account Effective Date', 'date'], ['kaExp', 'Key Account Expire Date', 'date']]],
   ['7. Corporate & Financial Profile', [['found', 'Foundation Date', 'date'], ['fin', 'Finance Status', 'yn'], ['emp', 'Employees'], ['ind', 'Industry Type'], ['teu', 'Yearly Volume (TEU)'], ['listed', 'Listed Stock', 'yn'], ['cts', 'CTS No.'], ['rail', 'Priority for Rail Road', 'chk'],
     ['capCur', 'Capital Currency'], ['capAmt', 'Capital Amount'], ['remark', 'Remark', 'area']]],
   ['8. FMC & Intercompany Information', [['scac', 'Standard Carrier Alpha Code'], ['fmcOrg', 'FMC Org.(Off) No.'], ['fmcLic', 'FMC License No.'], ['ic', 'Inter Company'], ['bond', 'FMC Bond Amount'], ['bondEff', 'Bond Effective Date', 'date'], ['bondExp', 'Bond Expire Date', 'date'],
     ['gfsIc', 'GFS Inter Company'], ['iaco', 'IA CO'], ['fyw', 'FY/WDR FMC File No']]],
-  ['9. Payment & Invoice Controls', [['sde', 'Sales Delete Effective Date', 'date'], ['prl', 'Payment Request Letter'], ['spl', 'Suppress Payment Letter', 'yn'], ['prf', 'Payment Request Letter Format'], ['edi', 'Invoice EDI Level'], ['defInv', 'Default Invoice']]],
+  ['9. Payment & Invoice Controls', [['sde', 'Sales Delete Effective Date', 'date'], ['prl', 'Payment Request Letter'], ['spl', 'Suppress Payment Letter', 'yn'], ['prf', 'Payment Request Letter Format'], ['edi', 'Invoice EDI Level'], ['defInv', 'Default Invoice'], ['ddType', 'D&D Invoicing Type', 'radio:ddType'], ['crLimit', 'Credit Limit (Local Currency)', 'money'], ['crDays', 'Credit Days', 'days'], ['crFrom', 'Credit Days From', 'sel:crFrom']]],
   ['10. Compliance & Lifecycle Controls', [['cons', 'Consolidated Customer ID'], ['delf', 'Delete Flag', 'yn'], ['black', 'Black List', 'yn'], ['sanc', 'Sanction List', 'yn'], ['ibr', 'Inv Bottom Remark'], ['ibrc', 'Inv Bottom Remark Code']]]
 ];
 // Branch details (View Branch Details): kept on each branch record
 const CU_BRF = [['locName', 'Location'], ['acNo', 'Company Code (A/C Number)'], ['alias', 'Company Alias Name'], ['mob', 'Mobile', 'phone'], ['tel', 'Telephone', 'phone'], ['email', 'e-mail'], ['act', 'Active', 'yn']];
 const CU_ENT = ['Customer - Contract Party', 'Shipper', 'Consignee', 'Notify Party', 'Forwarder', 'Clearing Agent', 'Trucker'];
 const CU_SUB = ['Shipper', 'Consignee', 'Forwarder', 'Clearing Agent'];
-const CU_LISTS = { ent: CU_ENT, ei: ['ENTITY', 'INDIVIDUAL'], ctype: ['NonBCO', 'BCO'] };
+const CU_LISTS = { ent: CU_ENT, ei: ['ENTITY', 'INDIVIDUAL'], ctype: ['NonBCO', 'BCO'],
+  // review 07-Dec (PIL): customer category, tax category (picks the tax code per charge in Tax Setup), domestic / international, D&D invoicing type, credit days basis
+  custCat: ['B2B', 'B2NB'], taxCat: ['Registered', 'SEZ'], dom: ['Domestic', 'International', 'Both'], ddType: ['Container Return', 'Progressive'], crFrom: ['Invoice Date', 'Start of Next Month'] };
+// local currency of the customer's country (first two letters of the customer code), for the credit limit
+const CU_LCUR = { AU: 'AUD', HK: 'HKD', LK: 'LKR', SG: 'SGD', MY: 'MYR', IN: 'INR', TH: 'THB', CN: 'CNY', ID: 'IDR', VN: 'VND', PH: 'PHP', AE: 'AED', JP: 'JPY', KR: 'KRW' };
+const CU_NEW = { custCat: '', taxCat: '', dom: '', ddType: '', crLimit: '', crDays: '', crFrom: '' };
 const CU_ACCT = ['FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'CASH/CHEQUE DEPOSIT MACHINE/ATM'];
 const CU_INVT = ['Tax Invoice', 'Proforma Invoice'];
 // Values shared by the sheet's two detail examples (AU00355 and its branch)
 const CU_AU = { ccls: 'Customer', sub: ['Shipper', 'Consignee'], local: '', addr: '70 KENT STREET PO. BOX 811, WARRAVILLE VIC 3013 AUSTRALIA', abbr: '', credit: '', ei: 'ENTITY', ctype: 'NonBCO', grp: '', glob: '', hier: '',
   nb1: '', nb2: '', nb3: '', vb: '', vendor: '', mta: 'N', named: 'N', ka: 'N', kaEff: '', kaExp: '', found: '2001-01-31', fin: 'Y', emp: '', ind: 'Accounting', teu: '', listed: 'N', cts: '', rail: false, capCur: 'AUD', capAmt: '1', remark: '',
-  scac: '', fmcOrg: '', fmcLic: '', ic: '', bond: '', bondEff: '', bondExp: '', gfsIc: '', iaco: '', fyw: '', sde: '', prl: '', spl: 'N', prf: 'PDF', edi: 'BL', defInv: 'LC', cons: '', delf: 'N', black: 'N', sanc: 'N', ibr: '', ibrc: 'MT CCD', ccd: '', duns: '', coda: '' };
+  scac: '', fmcOrg: '', fmcLic: '', ic: '', bond: '', bondEff: '', bondExp: '', gfsIc: '', iaco: '', fyw: '', sde: '', prl: '', spl: 'N', prf: 'PDF', edi: 'BL', defInv: 'LC', cons: '', delf: 'N', black: 'N', sanc: 'N', ibr: '', ibrc: 'MT CCD', ccd: '', duns: '', coda: '',
+  custCat: 'B2B', taxCat: 'Registered', dom: 'International', ddType: 'Container Return', crLimit: '100000', crDays: '30', crFrom: 'Invoice Date' };
 const cuRec = (o) => Object.assign({}, CU_AU, o);
 // [primary, e-mail invoice types, department, salutation, first, last, phone, e-mail, address]
 const cuCt = (r) => ({ pri: r[0], inv: r[1], dept: r[2], sal: r[3], first: r[4], last: r[5], phone: r[6], email: r[7], addr: r[8] });
@@ -792,7 +798,7 @@ const CU_BKFILL = {
   if (b3 && !b3.bk.length) b3.bk.push(cuBk(['Australia', 'Brisbane', 'PIL', 'Bank of Australia', 'AUD', 'AUSTRALIA SEA FREIGHT PTY LTD-BNE', '12345712', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'SWFT12345678', '58904782981', 'AU58904782981', '240 Queen Street, Brisbane QLD 4000, Australia', '032', '004-010']));
 })();
 const CU_LS = 'girs.customer.v3';
-const cuLoad = () => { let d = null; try { d = JSON.parse(localStorage.getItem(CU_LS) || 'null'); } catch (e) {} return d && Array.isArray(d) ? d : JSON.parse(JSON.stringify(CU_SEED)); };
+const cuLoad = () => { let d = null; try { d = JSON.parse(localStorage.getItem(CU_LS) || 'null'); } catch (e) {} if (d && Array.isArray(d)) { const fill = (f) => { Object.keys(CU_NEW).forEach((k) => { if (f && f[k] === undefined) f[k] = CU_AU[k]; }); }; d.forEach((c) => { fill(c.f); (c.br || []).forEach((b) => fill(b.f)); }); return d; } return JSON.parse(JSON.stringify(CU_SEED)); };
 const cuStore = (d) => { try { localStorage.setItem(CU_LS, JSON.stringify(d)); } catch (e) {} };
 // Phone country codes (same picker as Company Master)
 const CU_CC = [['+61', 'AU'], ['+65', 'SG'], ['+60', 'MY'], ['+852', 'HK'], ['+94', 'LK'], ['+86', 'CN'], ['+62', 'ID'], ['+66', 'TH'], ['+84', 'VN'], ['+63', 'PH'], ['+91', 'IN'], ['+971', 'AE'], ['+966', 'SA'], ['+253', 'DJ'], ['+254', 'KE'], ['+228', 'TG'], ['+673', 'BN'], ['+44', 'GB'], ['+1', 'US']];
@@ -846,6 +852,8 @@ class GirsPage extends DCLogic {
       if (kind === 'chk') return v ? 'Checked' : 'Unchecked';
       if (kind === 'cls') return isBr ? 'Branch Office' : 'Corporate Office';
       if (kind === 'link') return isBr ? corp.f.code + ' · ' + corp.f.name : '—';
+      if (kind === 'money' && v !== '' && v != null) { const cc = String(F0.code || '').slice(0, 2), n = +String(v).replace(/,/g, ''); return isNaN(n) ? dash(v) : n.toLocaleString(cc === 'IN' ? 'en-IN' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (CU_LCUR[cc] || ''); }
+      if (kind === 'days' && v !== '' && v != null) return v + (String(v) === '1' ? ' Day' : ' Days');
       if (kind === 'date' && v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v); const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return m ? +m[3] + ' ' + M[+m[2] - 1] + ' ' + m[1] : v; }
       return dash(v);
     };
@@ -859,7 +867,7 @@ class GirsPage extends DCLogic {
     const closeK = () => set({ k: null });
     const k = s.k;
     const allCodes = [].concat(...D.map((c) => [c.f.code].concat(c.br.map((b) => b.f.code))));
-    const blankF = () => Object.assign({}, CU_AU, { code: '', reg: '', legacy: '', role: '', bill: false, sub: [], name: '', addr: '', tax: '', compReg: '', crm: '', loc: '', admin: '', rep: '', ent: '', found: '', ind: '', capCur: '', capAmt: '', fin: '', prf: '', edi: '', defInv: '', ibrc: '' });
+    const blankF = () => Object.assign({}, CU_AU, CU_NEW, { code: '', reg: '', legacy: '', role: '', bill: false, sub: [], name: '', addr: '', tax: '', compReg: '', crm: '', loc: '', admin: '', rep: '', ent: '', found: '', ind: '', capCur: '', capAmt: '', fin: '', prf: '', edi: '', defInv: '', ibrc: '' });
     const openRec = (mode, kind, base) => {
       const v = Object.assign({}, base ? JSON.parse(JSON.stringify(base.f)) : blankF());
       if (mode !== 'edit') { v.code = ''; v.reg = ''; }
@@ -877,6 +885,8 @@ class GirsPage extends DCLogic {
       else if (code !== k.orig && allCodes.includes(code)) errs.code = 'Customer code ' + code + ' already exists';
       if (!String(V.name || '').trim()) errs.name = 'Enter the Legal English Name';
       if (brMode && !V.link) errs.link = 'Select the corporate office';
+      if (String(V.crLimit || '').trim() && isNaN(+String(V.crLimit).replace(/,/g, ''))) errs.crLimit = 'Enter the credit limit as a number';
+      if (String(V.crDays || '').trim() && !/^\d+$/.test(String(V.crDays).trim())) errs.crDays = 'Enter the credit days as a whole number';
       // Add branch office: pick the customer by code or name; the rest fills in read-only from it (client comment, 28 Nov)
       const auto = brMode && mode === 'new';
       const src = auto ? D.find((c) => c.f.code === V.link) : null;
@@ -906,6 +916,8 @@ class GirsPage extends DCLogic {
         else if (t === 'area') f.isArea = true;
         else if (t === 'date') f.isDate = true;
         else if (t === 'yn') Object.assign(f, { isSel: true, opts: [{ v: '', t: 'Select' }, { v: 'Y', t: 'Y' }, { v: 'N', t: 'N' }] });
+        else if (t === 'money' || t === 'days') Object.assign(f, { isText: true, label: t === 'money' ? label.replace('(Local Currency)', '(' + (CU_LCUR[String(V.code || V.link || '').slice(0, 2)] || 'Local Currency') + ')') : label + ' (number of days)' });
+        else if (t.startsWith('radio:')) Object.assign(f, { isRadio: true, opts: CU_LISTS[t.slice(6)].map((x) => ({ t: x, on: V[key] === x ? 'true' : 'false', pick: () => setV({ [key]: x }) })) });
         else if (t.startsWith('sel:')) Object.assign(f, { isSel: true, opts: [{ v: '', t: 'Select' }].concat(CU_LISTS[t.slice(4)].map((x) => ({ v: x, t: x }))) });
         else if (t === 'chk') Object.assign(f, { isChk: true, v: V[key] ? 'true' : '', on: (e) => setV({ [key]: e.target.checked }) });
         else if (t === 'sub') Object.assign(f, { isChks: true, opts: CU_SUB.map((x) => { const on = (V.sub || []).includes(x); return { t: x, on: on ? 'true' : '', flip: () => setV({ sub: on ? V.sub.filter((y) => y !== x) : (V.sub || []).concat([x]) }) }; }) });
