@@ -281,8 +281,14 @@ th.num .th-s{justify-content:flex-end;width:100%}
 .cnd-h{display:flex;flex-direction:column;margin-inline-end:auto;min-width:0}.cnd-h h2{margin:0;font-size:16px;font-weight:600;line-height:22px}.cnd-h span{font-size:12px;color:var(--muted)}
 .cnd-b{flex:1 1 auto;min-height:0;overflow:auto;background:var(--surface)}.cnd-b .ri{max-width:none}
 .cnd-note{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--muted)}.cnd-rm{margin:8px 0 0;color:var(--muted2);white-space:pre-wrap}
-.cnd-two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line2)}.cnd-two .cn2-fl,.cnd-two .cn2-ap{margin-top:14px}
-.cnd-hist{margin-top:28px;padding-top:20px;border-top:1px solid var(--line2)}.ri-tbl td.cnd-wrap{white-space:normal;color:var(--muted)}
+.cnd-apr{margin-top:28px;padding-top:20px;border-top:1px solid var(--line2)}.cnd-apr .cn2-ap{margin-top:12px;max-width:640px}
+.cnd-accs{margin-top:24px}.cnd-accs .acc{border:1px solid var(--line);border-radius:8px;overflow:hidden;min-width:0}
+.cnd-accs .acc-h{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px}.cnd-accs .acc-h:hover{background:var(--hover2)}.cnd-accs .acc-h:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cnd-accs .acc-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}.cnd-accs .acc-t{font-size:14px;font-weight:600;color:var(--ink)}.cnd-accs .acc-s{font-size:12px;color:var(--muted)}.cnd-accs .acc-h[aria-expanded=true] .acc-s{display:none}
+.cnd-accs .acc-b{padding:0 16px 16px;overflow-x:auto}
+.cnd-tl{margin-top:12px}.cnd-tl .cnd-tl1{flex:1 1 auto;min-width:0;flex-direction:row!important;justify-content:space-between;gap:24px}.cnd-tl .cnd-tl1>div{display:flex;flex-direction:column;gap:1px;min-width:0}.cnd-at{flex:none;font-size:12px;color:var(--muted);white-space:nowrap;text-align:end}
+.fl-ev .cn2-mk{border-color:var(--accent);color:var(--accent);font-size:9px}.cn2-fl li.fl-ev:not(:last-child)::after{background:var(--line)}
+.ri-tbl td.cnd-wrap{white-space:normal;color:var(--muted)}
 .cnd-f{display:flex;align-items:center;gap:10px}.cnd-hint{margin-inline-end:auto;font-size:12px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
@@ -614,17 +620,18 @@ th.num .th-s{justify-content:flex-end;width:100%}
                 <div><div class="k">Remarks</div><p class="cnd-rm">{{dr.remarkT}}</p></div>
                 <div class="ri-tot"><sc-for list="{{dr.totals}}" as="t" hint-placeholder-count="3"><div class="{{t.cls}}"><span>{{t.k}}</span><span>{{t.v}}</span></div></sc-for></div>
               </div>
-              <div class="cnd-two">
-                <div><div class="k">{{dr.flowT}}</div><p class="cnd-note">{{dr.flowSub}}</p>
-                  <ol class="cn2-fl"><sc-for list="{{dr.flow}}" as="f" hint-placeholder-count="5"><li class="{{f.cls}}"><span class="cn2-mk" aria-hidden="true">{{f.mk}}</span><div><b>{{f.t}}</b><span>{{f.d}}</span></div></li></sc-for></ol></div>
-                <div><div class="k">Approval</div>
-                  <sc-if value="{{dr.isAuto}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">{{dr.autoT}}</p></sc-if>
-                  <sc-if value="{{dr.hasAppr}}" hint-placeholder-val="{{ true }}"><ol class="cn2-ap"><sc-for list="{{dr.appr}}" as="a" hint-placeholder-count="2"><li class="{{a.cls}}"><div class="cn2-ap1"><b>{{a.lvl}}</b><span class="cn2-apr">{{a.res}}</span></div><span class="dim">{{a.who}} · {{a.at}}</span><sc-if value="{{a.hasC}}" hint-placeholder-val="{{ false }}"><q>{{a.c}}</q></sc-if></li></sc-for></ol></sc-if>
-                  <sc-if value="{{dr.mineOn}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">{{dr.mineT}}</p></sc-if>
-                  <sc-if value="{{dr.didApprove}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">You approved the previous level, so another approver decides this one.</p></sc-if></div>
+              <div class="cnd-apr"><div class="k">Approval</div>
+                <sc-if value="{{dr.isAuto}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">{{dr.autoT}}</p></sc-if>
+                <sc-if value="{{dr.hasAppr}}" hint-placeholder-val="{{ true }}"><ol class="cn2-ap"><sc-for list="{{dr.appr}}" as="a" hint-placeholder-count="2"><li class="{{a.cls}}"><div class="cn2-ap1"><b>{{a.lvl}}</b><span class="cn2-apr">{{a.res}}</span></div><span class="dim">{{a.who}} · {{a.at}}</span><sc-if value="{{a.hasC}}" hint-placeholder-val="{{ false }}"><q>{{a.c}}</q></sc-if></li></sc-for></ol></sc-if>
+                <sc-if value="{{dr.mineOn}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">{{dr.mineT}}</p></sc-if>
+                <sc-if value="{{dr.didApprove}}" hint-placeholder-val="{{ false }}"><p class="cnd-note">You approved the previous level, so another approver decides this one.</p></sc-if></div>
+              <!-- review 07-Dec: flow and history as accordions (same accordion as the master screens), closed by default -->
+              <!-- review 07-Dec: flow and history merged into one timeline accordion, closed by default -->
+              <div class="cnd-accs">
+                <div class="acc"><button class="acc-h" aria-expanded="{{dr.flowA}}" aria-controls="cnd-acc-fl" onClick="{{dr.flowTg}}"><span class="acc-tx"><span class="acc-t">Progress &amp; history</span><span class="acc-s">{{dr.flowSum}}</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; transform: rotate({{dr.flowRot}}); transition: transform .15s"><path d="M6 9l6 6 6-6"></path></svg></button>
+                  <sc-if value="{{dr.flowOpen}}" hint-placeholder-val="{{ false }}"><div class="acc-b" id="cnd-acc-fl"><p class="cnd-note" style="margin-top: 0">{{dr.flowT}} · {{dr.flowSub}}</p>
+                    <ol class="cn2-fl cnd-tl"><sc-for list="{{dr.tl}}" as="f" hint-placeholder-count="5"><li class="{{f.cls}}"><span class="cn2-mk" aria-hidden="true">{{f.mk}}</span><div class="cnd-tl1"><div><b>{{f.t}}</b><span>{{f.d}}</span></div><small class="cnd-at">{{f.at}}</small></div></li></sc-for></ol></div></sc-if></div>
               </div>
-              <div class="cnd-hist"><div class="k">History &amp; audit</div>
-                <table class="ri-tbl" style="margin-top: 10px"><thead><tr><th>Date / Time</th><th>User</th><th>Action</th><th>Details</th></tr></thead><tbody><sc-for list="{{dr.hist}}" as="h" hint-placeholder-count="3"><tr><td>{{h.at}}</td><td>{{h.who}}</td><td class="w">{{h.what}}</td><td class="cnd-wrap">{{h.d}}</td></tr></sc-for></tbody></table></div>
             </section>
           </div>
           <div class="df cnd-f">
@@ -753,7 +760,7 @@ class GirsPage extends DCLogic {
         party: r.party, src: r.src, srcCls: r.src === 'Auto' ? 'src-a' : 'src-m', reason: r.reason, ctype: r.ctype === 'Partial' ? 'Partial' : 'Full', ref: r.ref || '—', refDim: r.ref ? '' : 'dim',
         tot: tt[0] || '—', tot2: tt.slice(1).join(' · '), hasTot2: tt.length > 1, stT: STL[r.status] || r.status, stCls: ST[r.status] || 'st-mu',
         gfs: r.gfs || '—', gfsDim: r.gfs ? '' : 'dim', repl: r.repl || '—', replDim: r.repl ? '' : 'dim', date: r.date || '—',
-        on: s.open === r.no ? 'true' : 'false', hl: cx && r.orig === cx.inv ? 'true' : 'false', open: () => self.setState({ open: r.no, tab: 'det', note: '' }) };
+        on: s.open === r.no ? 'true' : 'false', hl: cx && r.orig === cx.inv ? 'true' : 'false', open: () => self.setState({ open: r.no, tab: 'det', note: '', acc: {} }) };
     });
     const chips = KS.map(([k, t, v]) => ({ t, n: String(base.filter((r) => !v || r.status === v).length), on: s.st === k ? 'true' : 'false', cls: k === 'exc' ? 'chip-exc' : '', go: () => self.setState({ st: k }) }));
     // ---- drawer
@@ -812,6 +819,18 @@ class GirsPage extends DCLogic {
           .concat([['Raised by', r.by || '—'], ['Replacement Invoice', r.repl || '—'], ['GFS Posting', r.gfs || '—']]).map(([l, v]) => ({ l, v })),
         ship: (dv.ship || []).filter((x) => x && x.k), totals: (dv.tots && dv.tots.length) ? dv.tots : Object.keys(by).reduce((o, c) => o.concat([{ k: 'Credited (' + c + ')', v: fmt(by[c].a), cls: '' }, { k: 'Tax reversed (' + c + ')', v: fmt(by[c].t), cls: '' }, { k: 'Credit Note Total (' + c + ')', v: fmt(by[c].a + by[c].t) + ' ' + c, cls: 'g' }]), []), remarkT: r.remark || '—',
         mineOn: pendIdx >= 0 && r.status === 'Pending approval' && mine,
+        flowOpen: !!(s.acc || {}).flow, flowA: !!(s.acc || {}).flow ? 'true' : 'false', flowRot: !!(s.acc || {}).flow ? '180deg' : '0deg', flowTg: () => self.setState({ acc: Object.assign({}, s.acc, { flow: !(s.acc || {}).flow }) }),
+        histOpen: !!(s.acc || {}).hist, histA: !!(s.acc || {}).hist ? 'true' : 'false', histRot: !!(s.acc || {}).hist ? '180deg' : '0deg', histTg: () => self.setState({ acc: Object.assign({}, s.acc, { hist: !(s.acc || {}).hist }) }),
+        tl: (() => { // each flow step with the date, time and user from the history; other history entries (approvals, e-mails, retries…) added after
+          const H = hist.map((h) => ({ at: h[0], who: h[1], what: h[2], d: h[3], used: false })).concat((((s.local[r.no] || {}).ev) || []).map((e) => ({ at: e[0], who: e[2] || '', what: e[1], d: e[3] || '', used: false })));
+          const hit = (f) => { const t = f.t;
+            return H.find((h) => h.what === t || h.what === t + ' · failed') || (t === 'L1 approval' ? H.find((h) => /^(Approved|Rejected) · L1/.test(h.what)) : t === 'L2 approval' ? H.find((h) => /^(Approved|Rejected) · L2/.test(h.what))
+              : t === 'Requested' || t === 'Created' ? H.find((h) => /^(Requested|Created|Draft saved)$/.test(h.what)) : t === 'Credit note generated' || t === 'Posted to GFS' ? H.find((h) => h.what === 'Credit note generated and posted to GFS') : null); };
+          const rows = flowOf(r).map((f) => { const h = (f.cls === 'fl-done' || f.cls === 'fl-fail' || f.cls === 'fl-now') ? hit(f) : null; if (h) h.used = true;
+            return { t: f.t, d: f.d, cls: f.cls, mk: f.mk, at: h ? h.at + (h.who ? ' · ' + h.who : '') : (f.cls === 'fl-wait' ? 'Not started' : f.cls === 'fl-now' ? 'In progress' : '') }; });
+          return rows.concat(H.filter((h) => !h.used).map((h) => ({ t: h.what, d: h.d && h.d !== '—' ? h.d : '', cls: 'fl-ev', mk: '●', at: h.at + (h.who ? ' · ' + h.who : '') }))); })(),
+        flowSum: (() => { const f = flowOf(r), d = f.filter((x) => x.cls === 'fl-done').length, bad = f.find((x) => x.cls === 'fl-fail'); const last = hist[hist.length - 1]; return (bad ? bad.t + ' failed · ' : '') + d + ' of ' + f.length + ' steps done' + (last ? ' · last: ' + last[2] + ' · ' + last[0] : ''); })(),
+        histSum: hist.length + (hist.length === 1 ? ' entry' : ' entries') + (hist.length ? ' · last: ' + hist[hist.length - 1][2] + ' · ' + hist[hist.length - 1][0] : ''),
         hint: r.status === 'Exception' ? 'Resolve the error to complete this credit note.' : r.status === 'Pending approval' ? (mine ? 'Waiting for ' + pendWho + ' to approve.' : 'Waiting for approval · ' + pendWho) : r.status === 'Rejected' ? 'Rejected · raise a new credit note request if needed.' : r.status === 'Draft' ? 'Draft · not submitted yet.' : 'Generated and posted to GFS' + (r.gfs ? ' (' + r.gfs + ')' : '') + '.' });
     }
     // ---------------- Credit Note List v3 (review 03-Dec): same list pattern as Invoice List
@@ -872,7 +891,7 @@ class GirsPage extends DCLogic {
       const it = (label, run, dis, note, sep) => ({ label, run: dis ? () => {} : run, dis: !!dis, note: dis ? note : '', hasNote: !!(dis && note), sep: !!sep });
       return [
         it('View Credit Note', close(() => { try { window.GirsDocs.credit(docIn(r), {}); } catch (e) {} }), !pdfOk, 'No document for a ' + (STL[r.status] || '').toLowerCase() + ' credit note'),
-        it('View Credit Note Details', () => self.setState({ menu: null, open: r.no, tab: 'det', note: '' })),
+        it('View Credit Note Details', () => self.setState({ menu: null, open: r.no, tab: 'det', note: '', acc: {} })),
         it('View Invoice', close(() => { try { window.GirsDocs.invoice(invOf(r), {}); } catch (e) {} })),
         it('Download PDF / Interface file', close(() => { try { window.GirsDocs.creditPdf(docIn(r)); setTimeout(() => { try { window.GirsDocs.json('Credit-note-' + r.no, docIn(r)); } catch (e) {} }, 400); toast(r.no + ' PDF and interface file downloaded'); } catch (e) {} }), !gen, 'Files are created once the credit note is generated'),
         it('e-mail / Post', () => dlgOpen('mail', r.no, { ch: 'email', to: '', pt: [], toErr: false }), !gen, 'Available once the credit note is generated'),
@@ -883,9 +902,9 @@ class GirsPage extends DCLogic {
     const openMenu = (no, e) => { let pos = { x: 0, y: 0 }; try { const z = parseFloat(s.__z || 1) || 1, b = e.currentTarget.getBoundingClientRect(), vh = window.innerHeight / z, top = b.bottom / z + 4, h = 420; pos = { x: Math.max(8, b.right / z - 264), y: top + h > vh ? Math.max(8, b.top / z - h - 4) : top }; } catch (er) {} self.setState({ menu: s.menu && s.menu.no === no ? null : { no, pos } }); };
     const selNos = Object.keys(s.sel).filter((k) => s.sel[k] && byNo[k]);
     const rows3 = shown.map((x) => ({ no: x.no, on: !!s.sel[x.no], rowCls: 'grp' + (s.sel[x.no] ? ' on' : ''), hl: cx && x.inv === cx.inv ? 'true' : 'false',
-      toggle: () => self.setState({ sel: Object.assign({}, s.sel, { [x.no]: !s.sel[x.no] }) }), details: () => self.setState({ open: x.no, tab: 'det', note: '' }),
+      toggle: () => self.setState({ sel: Object.assign({}, s.sel, { [x.no]: !s.sel[x.no] }) }), details: () => self.setState({ open: x.no, tab: 'det', note: '', acc: {} }),
       // review 07-Dec: the credit note no. opens the credit note PDF; a credit note with no document yet (needs action / rejected) opens its details
-      pdf: () => { const ok = ['Generated', 'Pending approval', 'Draft'].includes(x.r.status); if (!ok) return self.setState({ open: x.no, tab: 'det', note: '' }); try { window.GirsDocs.credit(docIn(x.r), {}); } catch (e) {} },
+      pdf: () => { const ok = ['Generated', 'Pending approval', 'Draft'].includes(x.r.status); if (!ok) return self.setState({ open: x.no, tab: 'det', note: '', acc: {} }); try { window.GirsDocs.credit(docIn(x.r), {}); } catch (e) {} },
       pdfT: ['Generated', 'Pending approval', 'Draft'].includes(x.r.status) ? 'View Credit Note' : 'View Credit Note Details',
       menuOpen: s.menu && s.menu.no === x.no ? 'true' : 'false', openMenu: (e) => openMenu(x.no, e),
       cells: COLS.map(([k]) => { const c = { cls: '', st: '', isChip: false, isTxt: false, isDash: false, isLink: false, isStack: false, t: '', pill: '', vals: [], go: () => {} };
