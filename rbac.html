@@ -324,6 +324,9 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .rb-bar{flex:none;display:flex;align-items:center;gap:10px;padding:12px 28px;border-top:1px solid var(--line);background:var(--warnbg)}
 .rb-bar-t{display:inline-flex;align-items:center;gap:8px;margin-inline-end:auto;font-size:13px}.rb-bar-t b{color:var(--warn2)}
 .rb-pa{font-weight:500}.rb-pa.add{color:var(--ok)}.rb-pa.rem{color:var(--bad)}.rb-pa.chg{color:var(--accent2)}
+.lay{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}.lay:hover{color:var(--ink)}.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* toast sits above the unsaved-changes bar so it never covers Save */ body:has(.rb-bar) .gtoast{bottom:88px!important}
+.rb-pt th.rb-ac,.rb-pt td.rb-ac{width:64px;padding:0 4px}.rb-pt th.rb-ac{white-space:normal;line-height:14px;font-size:11px;padding-top:8px;padding-bottom:8px}.rb-pt .rb-tc{min-width:260px;position:sticky;inset-inline-start:0;z-index:1;background:var(--surface)}.rb-pt th.rb-tc{z-index:3;background:var(--sub)}.rb-pt tr.rb-m td.rb-tc{background:var(--sub)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -571,6 +574,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Roles, functional and data access, user assignments and exceptions · identities from PIL IAM</p>
           </div>
           <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
+          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="rbac.html" aria-current="page" title="As per the SRS">1</a><a class="lay" href="rbac-v2.html" title="Task-based: overview, capabilities, approvals">2</a></div></nav>
           <span class="chip" style="background: var(--warnbg); color: var(--warn); height: 32px; border-radius: 6px">Sample values</span>
           <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add role</button>
           </div>
@@ -852,33 +856,37 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 // assignment, effective access, exceptions, access test, audit). Sample roles, users and permissions are illustrative.
 // sample dates below are written around this day (girs-dates.js moves them with the real date)
 const RB_TODAY = '2026-12-07';
-const RB_ACTS = [['v', 'View'], ['a', 'Add'], ['e', 'Edit'], ['d', 'Delete'], ['ap', 'Approve'], ['x', 'Post / Execute']];
+// every kind of action found on the GIRS screens (review 07-Dec): each feature lists only the actions it really has
+const RB_ACTS = [['v', 'View'], ['a', 'Add'], ['e', 'Edit'], ['c', 'Copy'], ['d', 'Delete'], ['sb', 'Submit'], ['ap', 'Approve'], ['x', 'Post / Execute'], ['cx', 'Cancel'], ['dl', 'Download / Print'], ['ex', 'Export'], ['em', 'e-Mail / Send']];
 const RB_ALBL = Object.fromEntries(RB_ACTS);
 // Module → Function → Feature (CTA) catalogue: the GIRS screens and their actions; each feature lists the actions that apply
 const RB_CAT = [
   ['home', 'Home', [['Home', [['home.dash', 'Dashboard', 'v']]]]],
-  ['voy', 'Voyage Invoicing', [['Voyage Invoicing', [['voy.list', 'Voyages and B/Ls', 'v'], ['voy.gen', 'Generate invoices', 'v,x'], ['voy.roe', 'Enter ROE', 'v,e'], ['voy.fu', 'Send follow-up', 'v,x'], ['voy.misc', 'Misc. invoicing', 'v,a,x']]]]],
+  ['voy', 'Voyage Invoicing', [['Voyage Invoicing', [['voy.list', 'Voyages and B/Ls', 'v,ex'], ['voy.gen', 'Generate invoices (freight and D&D)', 'v,x,dl'], ['voy.chg', 'Added charges', 'v,a,d'], ['voy.roe', 'Exchange rate (ROE)', 'v,e'],
+    ['voy.fu', 'Follow-up to LMS / Treasury', 'v,em'], ['voy.misc', 'Misc. invoicing', 'v,a,x']]]]],
   ['inv', 'Invoicing', [
-    ['Invoice List', [['inv.det', 'Invoice details', 'v'], ['inv.rdy', 'Ready to invoice', 'v,x'], ['inv.post', 'Invoice posting', 'v,x'], ['inv.cxl', 'Cancel invoice', 'v,x'], ['inv.exp', 'Export', 'v,x']]],
-    ['Manual & MISC Invoice', [['man.create', 'Create invoice', 'v,a,e,x']]],
-    ['Credit Note List', [['cn.det', 'Credit note details', 'v'], ['cn.retry', 'Retry / handle manually', 'v,x'], ['cn.mail', 'e-mail / post', 'v,x']]],
-    ['Credit Note Requests', [['cnr.raise', 'Raise request', 'v,a,e,x'], ['cnr.appr', 'Approve request', 'v,ap']]]]],
+    ['Invoice List', [['inv.det', 'Invoice', 'v,dl,em,ex'], ['inv.rdy', 'Ready to invoice', 'v,a,e,x'], ['inv.post', 'Posting and distribution (GFS)', 'v,x'], ['inv.pay', 'Payment details', 'v'],
+      ['inv.aud', 'Audit trail', 'v'], ['inv.cxl', 'Cancel invoice', 'cx'], ['inv.prf', 'Proforma (convert or cancel)', 'v,x,cx'], ['inv.cnr', 'Request credit note', 'a']]],
+    ['Manual & MISC Invoice', [['man.create', 'Manual / MISC invoice', 'v,a,e,x']]],
+    ['Credit Note List', [['cn.det', 'Credit note', 'v,dl,em,ex'], ['cn.dist', 'Distribution', 'v'], ['cn.aud', 'Audit trail', 'v'], ['cn.retry', 'Exceptions (retry / handle manually)', 'v,x']]],
+    ['Credit Note Requests', [['cnr.raise', 'Raise request', 'v,a,e,sb,cx,em'], ['cnr.appr', 'Approve or reject request', 'v,ap'], ['cnr.hist', 'Request history', 'v']]]]],
   ['mon', 'Monitoring & Reports', [
-    ['Integration Monitor', [['mon.st', 'Interface status', 'v'], ['mon.retry', 'Retry interface', 'v,x']]],
-    ['MIS Reports', [['mis.view', 'Reports', 'v'], ['mis.exp', 'Export', 'v,x']]]]],
+    ['Integration Monitor', [['mon.st', 'Interface status', 'v,ex'], ['mon.retry', 'Retry interface', 'x']]],
+    ['MIS Reports', [['mis.view', 'Reports', 'v,dl,ex'], ['mis.sch', 'Scheduled reports', 'v,a,d']]]]],
   ['sys', 'System Master', [
-    ['Company Master', [['co.det', 'Company details', 'v,a,e,d'], ['co.bk', 'Bank details', 'v,a,e,d'], ['co.ct', 'Contact details', 'v,a,e,d']]],
-    ['Customer Master', [['cu.det', 'Customer details', 'v,a,e,d'], ['cu.bk', 'Bank details', 'v,a,e,d'], ['cu.ct', 'Contacts', 'v,a,e,d']]],
-    ['Bank Master', [['bk.rec', 'Bank accounts', 'v,a,e,d']]],
-    ['Charge Master', [['chg.rec', 'Charges', 'v,a,e,d']]],
-    ['Tariff Setup', [['tar.rec', 'Tariffs', 'v,a,e,d,ap']]],
-    ['Business Rule Engine', [['bre.rec', 'Rules', 'v,a,e,d,ap']]],
-    ['Accounting Configuration', [['acc.rec', 'GL mapping', 'v,a,e,d']]],
-    ['Exchange Rate Master', [['fx.rec', 'Exchange rates', 'v,a,e,d']]],
-    ['Role Based Access Control', [['rb.role', 'Roles', 'v,a,e,d'], ['rb.fa', 'Functional access', 'v,e'], ['rb.da', 'Data access', 'v,e'], ['rb.asg', 'User–role assignment', 'v,e'], ['rb.exc', 'User exceptions', 'v,e,ap'], ['rb.rev', 'Effective access review', 'v']]]]],
+    ['Company Master', [['co.det', 'Company details', 'v,a,e,c,d,ex'], ['co.bk', 'Bank details', 'v,a,e,d'], ['co.ct', 'Contact details', 'v,a,e,d']]],
+    ['Customer Master', [['cu.det', 'Customer details', 'v,a,e,c,d,ex'], ['cu.bk', 'Bank details', 'v,a,e,d'], ['cu.ct', 'Contacts', 'v,a,e,d']]],
+    ['Bank Master', [['bk.rec', 'Bank accounts', 'v,a,e,d,ex']]],
+    ['Charge Master', [['chg.rec', 'Charges', 'v,a,e,d,ex'], ['chg.al', 'Charge aliases', 'v,a,c,d']]],
+    ['Tariff Setup', [['tar.rec', 'Tariffs', 'v,a,e,d,sb,ap,ex']]],
+    ['Business Rule Engine', [['bre.rec', 'Rules', 'v,a,e,c,d,sb,ap,x,ex']]],
+    ['Accounting Configuration', [['acc.rec', 'GL mapping', 'v,e,ex']]],
+    ['Exchange Rate Master', [['fx.rec', 'Exchange rates', 'v,a,e,ex']]],
+    ['Role Based Access Control', [['rb.role', 'Roles', 'v,a,e,c,d'], ['rb.fa', 'Functional access', 'v,e'], ['rb.da', 'Data access', 'v,e'], ['rb.asg', 'User–role assignment', 'v,e'], ['rb.exc', 'User exceptions', 'v,e,ap'], ['rb.rev', 'Effective access review', 'v']]]]],
   ['ind', 'Industry Master', [
-    ['Country Master', [['ctry.rec', 'Countries', 'v,a,e,d']]], ['Currency Master', [['cur.rec', 'Currencies', 'v,a,e,d']]], ['City Master', [['city.rec', 'Cities', 'v,a,e,d']]],
-    ['Port Master', [['port.rec', 'Ports', 'v,a,e,d']]], ['Tax Setup', [['tax.rec', 'Tax rules', 'v,a,e,d']]]]]
+    ['Country Master', [['ctry.rec', 'Countries', 'v,a,e,c,dl,ex']]], ['Currency Master', [['cur.rec', 'Currencies', 'v,a,e,c,dl,ex']]], ['City Master', [['city.rec', 'Cities', 'v,a,e,c,dl,ex']]],
+    ['Port Master', [['port.rec', 'Ports', 'v,a,e,c,dl,ex']]], ['Tax Setup', [['tax.rec', 'Tax rates', 'v,a,e,d,ex'], ['tax.rule', 'Tax rules', 'v,a,e,d']]]]],
+  ['json', 'JSON', [['LMS SAR interface', [['json.view', 'Interface payloads (JSON)', 'v,c']]]]]
 ];
 const RB_FEATS = []; // flat list: { id, name, fn, mod, modId, acts: [] }
 RB_CAT.forEach(([mid, mn, fns]) => fns.forEach(([fn, fts]) => fts.forEach(([id, name, acts]) => RB_FEATS.push({ id, name, fn, mod: mn, modId: mid, acts: acts.split(',') }))));
@@ -895,31 +903,31 @@ const RB_CATG = ['Operations', 'Finance', 'Administration', 'Audit'];
 const RB_RST = { Active: 'background: var(--okbg); color: var(--ok)', Draft: 'background: var(--warnbg); color: var(--warn)', Inactive: 'background: var(--neutral); color: var(--muted2)' };
 const RB_UST = { Active: 'background: var(--okbg); color: var(--ok)', Inactive: 'background: var(--badbg); color: var(--bad)' };
 // permissions helper: { featureId: 'v,a' }
-const rbP = (spec) => { const o = {}; Object.keys(spec).forEach((k) => { const ids = k.split(' '); ids.forEach((id) => { if (RB_F[id]) o[id] = spec[k] === '*' ? RB_F[id].acts.join(',') : spec[k]; }); }); return o; };
+const rbP = (spec) => { const o = {}; Object.keys(spec).forEach((k) => { const ids = k.split(' '); ids.forEach((id) => { if (RB_F[id]) o[id] = spec[k] === '*' ? RB_F[id].acts.join(',') : spec[k] === '*-ap' ? RB_F[id].acts.filter((a) => a !== 'ap').join(',') : spec[k].split(',').filter((a) => RB_F[id].acts.includes(a)).join(','); }); }); return o; };
 const RB_VIEW_ALL = Object.fromEntries(RB_FEATS.map((f) => [f.id, 'v']));
-const RB_MASTERS = 'co.det co.bk co.ct cu.det cu.bk cu.ct bk.rec chg.rec tar.rec bre.rec acc.rec fx.rec ctry.rec cur.rec city.rec port.rec tax.rec';
+const RB_MASTERS = 'co.det co.bk co.ct cu.det cu.bk cu.ct bk.rec chg.rec chg.al tar.rec bre.rec acc.rec fx.rec ctry.rec cur.rec city.rec port.rec tax.rec tax.rule';
 const RB_SEED = {
   roles: [
     { id: 'BILL', name: 'Billing Executive', cat: 'Operations', st: 'Active', desc: 'Generates, posts and sends invoices for the home office; raises credit note requests.', by: 'Ravi Kumar', on: '02 Dec 2026 10:15',
-      perm: rbP({ 'home.dash voy.list voy.fu inv.det cn.det mis.view': 'v', 'voy.gen inv.rdy inv.post inv.exp cn.mail voy.fu': 'v,x', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,x', 'co.det cu.det cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
+      perm: rbP({ 'home.dash voy.list inv.pay inv.aud cn.dist cn.aud cnr.hist mis.view': 'v', 'voy.gen': 'v,x,dl', 'inv.post': 'v,x', 'inv.rdy': 'v,a,e,x', 'inv.det': 'v,dl,em,ex', 'cn.det': 'v,dl,em', 'voy.fu': 'v,em', 'voy.chg': 'v,a,d', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,sb,cx,em', 'inv.cnr': 'a', 'co.det cu.det cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
       scope: { mode: 'own', rules: [] } },
     { id: 'TL', name: 'Team Lead', cat: 'Operations', st: 'Active', desc: 'Billing Executive access plus ROE entry, invoice cancellation and credit note retries for the country.', by: 'Ravi Kumar', on: '02 Dec 2026 10:22',
-      perm: rbP({ 'home.dash voy.list inv.det cn.det mon.st mis.view': 'v', 'voy.gen inv.rdy inv.post inv.cxl inv.exp cn.retry cn.mail voy.fu mis.exp': 'v,x', 'voy.roe': 'v,e', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,x', 'co.det cu.det cu.bk cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
+      perm: rbP({ 'home.dash voy.list inv.pay inv.aud cn.dist cn.aud cnr.hist mon.st': 'v', 'voy.gen': 'v,x,dl', 'inv.post': 'v,x', 'inv.rdy': 'v,a,e,x', 'inv.det': 'v,dl,em,ex', 'cn.det': 'v,dl,em,ex', 'voy.fu': 'v,em', 'voy.chg': 'v,a,d', 'voy.roe': 'v,e', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,sb,cx,em', 'inv.cnr': 'a', 'inv.cxl': 'cx', 'inv.prf': 'v,x,cx', 'cn.retry': 'v,x', 'mis.view': 'v,ex', 'co.det cu.det cu.bk cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
       scope: { mode: 'ctry', rules: [{ c: 'SG', p: '*', e: 'PIL', o: '*', bu: 'All', dir: 'Both' }] } },
     { id: 'APR', name: 'CN Approver', cat: 'Finance', st: 'Active', desc: 'Agency Finance (L1) approval of partial credit note requests.', by: 'Ravi Kumar', on: '28 Nov 2026 16:40',
-      perm: rbP({ 'home.dash inv.det cn.det mis.view': 'v', 'cnr.appr': 'v,ap', 'cnr.raise': 'v' }), scope: { mode: 'own', rules: [] } },
+      perm: rbP({ 'home.dash inv.det cn.det cnr.hist mis.view cnr.raise': 'v', 'cnr.appr': 'v,ap' }), scope: { mode: 'own', rules: [] } },
     { id: 'FIN', name: 'Finance Approver', cat: 'Finance', st: 'Active', desc: 'Finance Approver (L2): credit notes, tariffs and business rules; finance reports.', by: 'Ravi Kumar', on: '28 Nov 2026 16:52',
-      perm: rbP({ 'home.dash inv.det cn.det mon.st mis.view': 'v', 'cnr.appr': 'v,ap', 'tar.rec bre.rec': 'v,ap', 'mis.exp inv.exp': 'v,x', 'acc.rec fx.rec tax.rec': 'v' }),
+      perm: rbP({ 'home.dash cn.det mon.st cnr.hist acc.rec fx.rec tax.rec': 'v', 'inv.det': 'v,ex', 'mis.view': 'v,dl,ex', 'cnr.appr': 'v,ap', 'tar.rec bre.rec': 'v,ap' }),
       scope: { mode: 'all', rules: [] } },
     { id: 'BKO', name: 'Back-office Support', cat: 'Operations', st: 'Active', desc: 'Shared-service team working across selected AR Offices (cross-office access).', by: 'Ravi Kumar', on: '01 Dec 2026 09:05',
-      perm: rbP({ 'home.dash voy.list inv.det cn.det': 'v', 'inv.rdy inv.post inv.exp': 'v,x', 'cnr.raise': 'v,a,e,x', 'man.create': 'v' }),
+      perm: rbP({ 'home.dash voy.list cn.det man.create': 'v', 'inv.det': 'v,dl,ex', 'inv.rdy': 'v,a,e,x', 'inv.post': 'v,x', 'cnr.raise': 'v,a,e,sb' }),
       scope: { mode: 'sel', rules: [{ c: 'SG', p: 'SGSIN', e: 'PIL', o: 'SIN Office', bu: 'All', dir: 'Outbound' }, { c: 'IN', p: 'INNSA', e: 'PIL', o: 'NSA Office', bu: 'All', dir: 'Inbound' }] } },
     { id: 'MDS', name: 'Master Data Steward', cat: 'Administration', st: 'Active', desc: 'Maintains company, customer, charge, tariff and industry master data.', by: 'Ravi Kumar', on: '26 Nov 2026 11:30',
-      perm: Object.assign(rbP({ 'home.dash': 'v' }), rbP({ [RB_MASTERS]: 'v,a,e,d' })), scope: { mode: 'all', rules: [] } },
+      perm: Object.assign(rbP({ 'home.dash': 'v' }), rbP({ [RB_MASTERS]: '*-ap' })), scope: { mode: 'all', rules: [] } },
     { id: 'AUD', name: 'Auditor', cat: 'Audit', st: 'Active', desc: 'Read-only access to every screen and the effective access review.', by: 'Ravi Kumar', on: '20 Nov 2026 14:00',
       perm: Object.assign({}, RB_VIEW_ALL), scope: { mode: 'all', rules: [] } },
     { id: 'ADM', name: 'GIRS Administrator', cat: 'Administration', st: 'Active', desc: 'Configures roles, data access and user assignments. No business transactions.', by: 'Ravi Kumar', on: '20 Nov 2026 13:45',
-      perm: rbP({ 'home.dash mon.st': 'v', 'rb.role': 'v,a,e,d', 'rb.fa rb.da rb.asg': 'v,e', 'rb.exc': 'v,e,ap', 'rb.rev': 'v', 'co.det cu.det': 'v' }), scope: { mode: 'all', rules: [] } },
+      perm: rbP({ 'home.dash mon.st co.det cu.det': 'v', 'rb.role': '*', 'rb.fa rb.da rb.asg': 'v,e', 'rb.exc': 'v,e,ap', 'rb.rev': 'v' }), scope: { mode: 'all', rules: [] } },
     { id: 'SSC', name: 'Shared Services (draft)', cat: 'Operations', st: 'Draft', desc: 'Proposed role for the regional shared service centre. Not active yet.', by: 'Ravi Kumar', on: '06 Dec 2026 17:20',
       perm: rbP({ 'home.dash inv.det': 'v' }), scope: { mode: 'sel', rules: [] } }
   ],
@@ -929,7 +937,7 @@ const RB_SEED = {
     { id: 'U10045', name: 'Mei Lin Ong', email: 'meilin.ong@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'APR', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10052', name: 'Rahul Mehta', email: 'rahul.mehta@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'APR', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10067', name: 'Anita Rao', email: 'anita.rao@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'BKO', from: '2026-11-15', asgOn: '15 Nov 2026',
-      fo: [['inv.exp', 'x', 'deny'], ['man.create', 'a', 'allow'], ['man.create', 'x', 'allow']], dov: [{ k: 'add', c: 'IN', o: 'NSA Office', dir: 'Outbound' }, { k: 'exc', c: 'SG', o: 'SIN Office', dir: 'Outbound' }],
+      fo: [['inv.det', 'ex', 'deny'], ['man.create', 'a', 'allow'], ['man.create', 'x', 'allow']], dov: [{ k: 'add', c: 'IN', o: 'NSA Office', dir: 'Outbound' }, { k: 'exc', c: 'SG', o: 'SIN Office', dir: 'Outbound' }],
       rsn: 'Raises manual invoices for NSA exports during the year-end peak (ticket SR-26-1184). Export of invoice lists not allowed for this user.', until: '2027-03-31' },
     { id: 'U10071', name: 'Somchai P.', email: 'somchai.p@pil.com', c: 'TH', off: 'LCH Office', st: 'Active', role: 'TL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10088', name: 'Nur Aisyah', email: 'nur.aisyah@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'BILL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
@@ -941,15 +949,15 @@ const RB_SEED = {
     { id: 'U10140', name: 'Ravi Kumar', email: 'ravi.kumar@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'ADM', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' }
   ],
   aud: [
-    ['02 Dec 2026 10:15', 'Ravi Kumar', 'role:BILL', 'Functional access · Credit Note Requests › Raise request · Post / Execute', 'Not granted', 'Granted', 'Billing executives submit credit note requests (PIL review 28 Nov).'],
+    ['02 Dec 2026 10:15', 'Ravi Kumar', 'role:BILL', 'Functional access · Credit Note Requests › Raise request · Submit', 'Not granted', 'Granted', 'Billing executives submit credit note requests (PIL review 28 Nov).'],
     ['01 Dec 2026 09:05', 'Ravi Kumar', 'role:BKO', 'Data access · scope rule added', '—', 'India · INNSA · NSA Office · Inbound', 'Shared-service team supports NSA imports.'],
     ['20 Nov 2026 13:45', 'Ravi Kumar', 'role:ADM', 'Role created', '—', 'GIRS Administrator · Active', 'Initial role catalogue.'],
-    ['15 Nov 2026 11:02', 'Ravi Kumar', 'user:U10067', 'Exception · Invoice List › Export · Post / Execute', 'Inherit (Allow)', 'Deny', 'Export of invoice lists not allowed for this user.'],
+    ['15 Nov 2026 11:02', 'Ravi Kumar', 'user:U10067', 'Exception · Invoice List › Invoice · Export', 'Inherit (Allow)', 'Deny', 'Export of invoice lists not allowed for this user.'],
     ['15 Nov 2026 11:02', 'Ravi Kumar', 'user:U10067', 'Role assigned', '—', 'Back-office Support', 'Joined the shared-service team.'],
     ['04 Dec 2026 06:00', 'PIL IAM', 'user:U10115', 'IAM status changed', 'Active', 'Inactive', 'Synchronised from PIL IAM. No access is granted while inactive.']
   ]
 };
-const RB_LS = 'girs.rbac.v1';
+const RB_LS = 'girs.rbac.v2'; // v2: full action list (12 action types)
 const rbLoad = () => { try { const d = JSON.parse(localStorage.getItem(RB_LS) || 'null'); if (d && Array.isArray(d.roles) && Array.isArray(d.users)) return d; } catch (e) {} return JSON.parse(JSON.stringify(RB_SEED)); };
 const rbStore = (d) => { try { localStorage.setItem(RB_LS, JSON.stringify(d)); } catch (e) {} };
 const rbNow = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
