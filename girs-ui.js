@@ -42,17 +42,23 @@
   function show(el) {
     var text = full(el);
     if (!text) return;
+    // light card with a small arrow pointing at the text (review 07-Dec, option A); dark theme uses the dark surface
     if (!tip) {
       tip = document.createElement('div'); tip.id = 'girs-tip'; tip.setAttribute('role', 'tooltip');
-      tip.style.cssText = 'position:fixed;z-index:2000;max-width:min(420px,calc(100vw - 24px));padding:6px 10px;border-radius:6px;background:#161A21;color:#fff;' +
-        'font:12px/17px "IBM Plex Sans",system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.22);pointer-events:none;white-space:normal;overflow-wrap:anywhere';
+      tip.innerHTML = '<span class="gt-tx"></span><span class="gt-ar" aria-hidden="true"></span>';
       document.body.appendChild(tip);
     }
-    tip.textContent = text; tip.hidden = false;
+    var dark = !!document.querySelector('.theme[data-theme=dark]'), bg = dark ? '#191A1C' : '#FFFFFF', bd = dark ? '#43474D' : '#DADDE3';
+    tip.style.cssText = 'position:fixed;z-index:2000;max-width:min(420px,calc(100vw - 24px));padding:7px 11px;border-radius:8px;background:' + bg + ';color:' + (dark ? '#ECEEF1' : '#161A21') + ';' +
+      'border:1px solid ' + bd + ';font:12px/17px "IBM Plex Sans",system-ui,sans-serif;box-shadow:' + (dark ? '0 10px 28px rgba(0,0,0,.6)' : '0 8px 24px rgba(22,26,33,.14)') + ';pointer-events:none;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box';
+    tip.firstChild.textContent = text; tip.hidden = false;
     var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-    var left = Math.max(12, Math.min(r.left, window.innerWidth - w - 12)), top = r.top - h - 6;
-    if (top < 8) top = r.bottom + 6;
+    var left = Math.max(12, Math.min(r.left - 6, window.innerWidth - w - 12)), top = r.top - h - 10, below = top < 8;
+    if (below) top = r.bottom + 10;
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
+    var ax = Math.max(10, Math.min(Math.min(r.left + 18, r.left + r.width / 2) - left - 5, w - 20));
+    tip.lastChild.style.cssText = 'position:absolute;left:' + ax + 'px;' + (below ? 'top:-6px;border-left:1px solid ' + bd + ';border-top:1px solid ' + bd : 'bottom:-6px;border-right:1px solid ' + bd + ';border-bottom:1px solid ' + bd) +
+      ';width:10px;height:10px;background:' + bg + ';transform:rotate(45deg);box-sizing:border-box';
     el.setAttribute('aria-describedby', 'girs-tip'); cur = el;
   }
   function hide() {
