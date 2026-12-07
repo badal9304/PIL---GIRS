@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role Based Access Control · GIRS</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-dc-template" id="tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root,.theme{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;--selbg:#0071B7;--selfg:#FFFFFF;--selbd:#0071B7}
+.theme[data-theme=dark]{--ink:#ECEEF1;--muted:#9DA3AC;--muted2:#C5CAD1;--muted3:#C5CAD1;--muted4:#878D96;--line:#2E3135;--line2:#25272A;--bd:#43474D;--bdh:#646A72;--line3:#383B40;--bg:#0D0E0F;--sub:#202225;--hover:#26292D;--hover2:#1E2023;--hover3:#1D1F22;--neutral:#2B2E32;--canvas:#09090A;--accent:#4BA0DD;--accent2:#8FC5EC;--tint:#172636;--tintbd:#264A6B;--tint2:#152230;--ok:#5BC48A;--okbg:#122A1E;--ok2:#86D7A8;--okdot:#3DB471;--okbar:#3DB471;--okbd:#1F4B33;--okrow:#111D16;--warn:#D9A449;--warnbg:#241E13;--warn2:#E6B865;--warnbar:#C08A26;--warnbd:#4A3B18;--bad:#F07A7F;--badbg:#2E1719;--badbar:#E04B51;--bad2:#F7A1A4;--badbd:#5A2629;--badrow:#1E1415;--aibg:#231D36;--ai:#B4A2F0;--surface:#191A1C;--brand:#E31D1A;--onaccent:#0B1620;--accenth:#6CB3E6;--gold:#E2C063;--goldbg:#2A2412;--selbg:#172636;--selfg:#9CCBEE;--selbd:#4BA0DD;color-scheme:dark}
+/* dark: filled buttons keep white text on a deeper PIL blue; overlays get real depth */
+.glogo{background:#fff}.theme[data-theme=dark] .glogo{background:transparent}.theme[data-theme=dark] img[src="pil-logo.png"]{content:url(pil-logo-dark.png)}/* dark polish: one 'selected' style, true disabled state, outlined checkboxes, visible focus */.theme[data-theme=dark] .chipb[aria-pressed=true]{background:var(--selbg);border-color:var(--selbd);color:var(--selfg)}.theme[data-theme=dark] .btn:disabled,.theme[data-theme=dark] .btn[disabled],.theme[data-theme=dark] .btn-primary:disabled{opacity:1;background:#232528;border-color:#2E3135;color:#6B7079;box-shadow:none}.theme[data-theme=dark] input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:none;border:1.5px solid #8A9099;border-radius:3px;background:transparent center/12px no-repeat;box-sizing:border-box}.theme[data-theme=dark] input[type=checkbox]:hover{border-color:#C5CAD1}.theme[data-theme=dark] input[type=checkbox]:checked{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:indeterminate{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.theme[data-theme=dark] input[type=checkbox]:disabled{opacity:.35}.theme[data-theme=dark] :is(.input,.select,textarea):is(:focus,:focus-visible){box-shadow:0 0 0 3px rgba(75,160,221,.42)!important;border-color:var(--accent)!important}.theme[data-theme=dark] .select:open{box-shadow:0 0 0 3px rgba(75,160,221,.42)}.theme[data-theme=dark] :is(button,a,[tabindex]):focus-visible{outline-color:#6CB3E6}.theme[data-theme=dark] .btn-primary{background:#1B6FAE;border-color:#1B6FAE;color:#fff}.theme[data-theme=dark] .btn-primary:hover{background:#2580C3;border-color:#2580C3}.theme[data-theme=dark] .menu,.theme[data-theme=dark] .ri-sug,.theme[data-theme=dark] .ng-fly,.theme[data-theme=dark] .amenu,.gs-panel[data-theme=dark]{box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.theme[data-theme=dark] .paper,.paper{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;color-scheme:light;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:20px}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-item{position:relative;display:flex;align-items:center;height:32px;padding-inline:42px 12px;border-radius:6px;color:var(--muted2);text-decoration:none;font-size:13px;font-weight:400;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item:hover{background:var(--hover);color:var(--ink)}
+.nav-grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 8px 0 12px;border-radius:6px;color:var(--muted2);font-size:13px;font-weight:600;line-height:18px}.nav-grp .ng-ic{flex:none;width:22px;height:22px;color:var(--muted)}nav[data-c=true] .nav-grp{height:44px}.nav-grp .ng-l{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}.nav-grp .ng-ch{flex:none;color:var(--muted);transition:transform .15s}.nav-grp:hover .ng-ic,.nav-grp-on .ng-ic{color:var(--accent)}.nav-grp-on{color:var(--ink)}.ng-sub{display:flex;flex-direction:column;gap:2px}.ng-fly{position:fixed;left:68px;z-index:61;width:280px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.18);box-sizing:border-box}.ng-fly .ng-sub,.ng-fly{gap:2px}.ng-fly .nav-item{height:40px;padding-inline:14px;font-size:14px;line-height:20px;border-radius:6px}.ng-fly .nav-on::before{display:none}.ng-fh{padding:8px 14px 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ng-bd{position:fixed;top:0;right:0;bottom:0;left:64px;z-index:60}nav[data-c=true] .nav-grp[aria-expanded=true]{background:var(--hover)}nav[data-c=true] .nav-grp-on{background:var(--tint)}nav[data-c=true] .nav-grp-on .ng-ic{color:var(--accent)}
+.nav-grp:hover{background:var(--hover);color:var(--ink)}
+.nav-grp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-on,.nav-on:hover{background:var(--tint);color:var(--accent);font-weight:600}.nav-on::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+.nav-item svg{flex:none}
+.sbtoggle{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;height:44px;padding-inline:12px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.sbtoggle:hover{background:var(--hover);color:var(--ink)}
+.sbtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--bd);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--hover)}
+.btn-sm{height:32px;padding:0 12px}
+.btn-icon{width:36px;padding:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn-primary:hover{background:var(--accenth);border-color:var(--accenth)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav-item:focus-visible,.select:focus-visible,.input:focus-visible,.seg:focus-visible,.opt:focus-visible,.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.select{appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;line-height:34px;cursor:pointer;box-sizing:border-box}
+.select-sm{height:32px;line-height:30px;font-size:12px}
+.select:hover,.input:hover{border-color:var(--bdh)}
+.input{height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;box-sizing:border-box}
+.input::placeholder{color:var(--muted4)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;box-sizing:border-box}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line);box-sizing:border-box}
+.card-title{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.card-meta{font-size:12px;color:var(--muted)}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:16px;margin-bottom:6px}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;line-height:16px}
+.r{text-align:end}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:1;height:36px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sub);box-sizing:border-box}
+td{height:40px;padding:0 12px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap;text-align:start;box-sizing:border-box}
+tbody tr:hover td{background:var(--hover2)}
+th.r,td.r{text-align:end}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+input[type=range]{width:100%;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.gsearch{position:relative;flex:0 1 480px;min-width:220px}
+.gsearch .input{width:100%;padding-inline:36px 12px;background:var(--sub)}
+.grow{flex:1 1 auto}
+
+.select:focus,.select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:active{background:var(--sub)}
+.select:disabled{background:var(--bg);color:var(--muted4);border-color:var(--line);cursor:not-allowed}
+.input:focus,.input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+@supports (appearance: base-select){
+.select,.select::picker(select){appearance:base-select}
+.select{display:inline-flex;align-items:center;line-height:normal}
+.select::picker-icon{display:none}
+.select::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(22,26,33,.16);max-height:min(360px,60vh);min-width:anchor-size(width)}
+.select option{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;outline:none}
+.select option::checkmark{order:2;margin-inline-start:auto;color:var(--accent);font-weight:700}
+.select option:hover{background:var(--hover)}
+.select option:focus-visible{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.select option:active{background:var(--neutral)}
+.select option:checked{background:var(--tint);color:var(--accent2);font-weight:600}
+.select option:disabled{color:var(--muted4);cursor:not-allowed}
+.select:open{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:open + svg{transform:rotate(180deg)}
+}
+.select + svg{transition:transform .15s ease}
+.menu{position:absolute;top:44px;inset-inline-end:0;z-index:30;width:296px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.16);padding:6px;box-sizing:border-box}
+.ap-row{cursor:default}.ap-row:hover{background:transparent}.ap-seg{display:inline-flex;flex:none;margin-inline-start:auto;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}.ap-seg button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.ap-seg button:hover{color:var(--ink)}.ap-seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}.ap-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.lg-list{max-height:280px;overflow-y:auto;overscroll-behavior:contain}.menu-sep{height:1px;background:var(--line2);margin:6px 4px}
+.mi{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;text-decoration:none;text-align:start}
+.mi:hover{background:var(--hover);color:var(--ink)}
+.mi:active{background:var(--neutral)}
+.mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi[aria-checked=true]{background:var(--tint);color:var(--accent2)}
+.mi[aria-checked=true] .mi-sub{color:var(--accent2)}
+.mi svg{flex:none;color:var(--muted)}
+.mi[aria-checked=true] svg{color:var(--accent)}
+.mi-txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.mi-lbl{font-weight:500;white-space:normal}
+.mi-sub{font-size:12px;line-height:16px;color:var(--muted);white-space:normal}
+.mi-danger{color:var(--bad)}.mi-danger svg{color:var(--bad)}.mi-danger:hover{background:var(--badbg);color:var(--bad)}
+.ubtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:18px;box-sizing:border-box;transition:background .12s,border-color .12s}
+.ubtn:hover{background:var(--hover);border-color:var(--bd)}
+.ubtn:active{background:var(--neutral)}
+.ubtn[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.ubtn[aria-expanded=true] .uchev{transform:rotate(180deg)}
+.ubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uchev{transition:transform .15s ease}
+tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
+@keyframes gfound{0%,40%{background:rgba(255,190,0,.30)}100%{background:transparent}}
+.gfind{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 8px 0 14px;border-radius:8px;background:var(--tint);border:1px solid var(--tintbd);color:var(--accent2);box-sizing:border-box;flex-wrap:wrap}
+.gmenu,.gdclose,.gdctx,.gscrim{display:none !important}
+.lay{white-space:nowrap;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+.lay:hover{color:var(--ink)}
+.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gmain{flex:1 1 0 !important;min-height:0 !important}
+.ro{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:500}
+.ph{color:var(--muted4)}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:600}
+.gbtn:hover,.cbtn:hover{background:var(--hover)}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px 0 36px;border-radius:6px;font-size:13px}
+.gbtn:focus-visible,.cbtn:focus-visible,.anc:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.anc{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:36px;line-height:36px;padding:0 12px;border-radius:6px;font-size:13px}
+.anc:hover{background:var(--hover)}
+.sect{padding:24px 0;border-bottom:1px solid var(--line2)}
+.sect:last-child{border-bottom:0}
+.sect h3{margin:0 0 16px;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.col{display:flex;flex-direction:column}
+.sech{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:12px;color:var(--muted)}
+.row .v{font-size:14px;line-height:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.g3 .l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.g3 .v{display:block;font-size:14px}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.kbar .btn{gap:6px}
+.kmore{position:relative;display:inline-flex}
+.kmorebtn[aria-expanded=true]{background:var(--hover);border-color:var(--bdh)}
+.kmback{position:fixed;inset:0;z-index:58;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.kmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:59;width:280px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16);text-align:start}
+.kmi{display:flex;align-items:flex-start;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:18px;text-align:start;cursor:pointer}
+.kmi svg{flex:none;margin-top:2px}
+.kmi:hover:not(:disabled),.kmi:focus-visible{background:var(--hover);outline:0}
+.kmt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kmt>span{font-weight:500}
+.kmt small{font-size:12px;line-height:16px;color:var(--muted);font-weight:400}
+.kmi-d{color:var(--bad)}
+.kmi-d:hover:not(:disabled){background:var(--badbg)}
+.kmi:disabled{cursor:not-allowed;color:var(--bad);opacity:.55}
+.kmenu.up{top:auto;bottom:calc(100% + 6px)}
+section:has(.kmenu.up),.card:has(.kmenu.up){overflow:visible!important;position:relative;z-index:6}
+.ksep{height:1px;margin:4px 0;background:var(--line2)}
+.fct .v{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:20px}
+.dcol .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 20px}
+table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > td{height:auto;padding-block:8px}
+.kib{width:32px;padding:0}
+.kdanger{color:var(--bad)}
+.kdanger:hover:not(:disabled){background:var(--badbg);border-color:var(--badbd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ktool{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--line2);background:var(--hover2);font-size:12px;color:var(--muted)}
+.ktbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ktbl th{height:36px;padding:0 12px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);background:var(--sub);border-bottom:1px solid var(--line)}
+.ktbl td{white-space:normal;padding:10px 12px;border-bottom:1px solid var(--line2);font-size:13px;line-height:18px;overflow-wrap:anywhere;vertical-align:top}
+.ktbl tr:first-child td{font-weight:500}
+.kfs{border:0;margin:0 0 22px;padding:0}
+.kfs legend{padding:0;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.kf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf.w{grid-column:span 2}
+.kf .kl{font-size:12px;font-weight:500;color:var(--muted2)}
+.kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
+.kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kh{font-size:12px;color:var(--muted)}
+.kf .ke{font-size:12px;color:var(--bad);font-weight:500}
+.kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
+.kbtn-danger:hover:not(:disabled){background:#8A1F23;border-color:#8A1F23;color:var(--onaccent)}
+.kbtn-danger:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+/* Company Master */
+.ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--muted2)}
+.ib:hover{background:var(--hover);color:var(--accent)}
+.ib.d:hover{background:var(--badbg);color:var(--bad)}
+.ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.lnk:hover{text-decoration:underline}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wt td{vertical-align:middle}
+.gwrap{display:flex;align-items:center;gap:2px}
+.gtg{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:40px;border-radius:6px;color:var(--muted)}
+.gtg:hover:not(:disabled){background:var(--hover)}
+.gtg:disabled{cursor:default}
+.gtg:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn.co{flex:1 1 auto;min-width:0;padding:0 10px 0 6px;gap:8px}
+.co-c{flex:none;font-weight:500;color:var(--ink)}
+.co-n{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot-off{width:7px;height:7px;border-radius:50%;background:var(--bdh)}
+.empty-t{margin:16px;font-size:13px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin:0 28px 4px;padding:14px 18px;border-radius:8px;background:var(--hover2);border:1px solid var(--line2)}
+.sx-e{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sx-e b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-pen{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;color:var(--accent)}
+.sx-pen:hover{background:var(--tint)}
+.sx-pen:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sx-in{display:flex;align-items:center;gap:6px;min-width:0}
+.sx-ib{width:32px;padding:0;flex:none;justify-content:center}
+.sx-in .input{height:32px;flex:1 1 auto;min-width:0;width:auto}
+.sx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sx span{font-size:12px;color:var(--muted)}
+.sx b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ttl h3{margin:0;font-size:14px;font-weight:600}
+.ttl .btn,.act .btn{gap:6px}
+.tw{overflow:auto}
+.wt{width:max-content;min-width:100%;border-collapse:collapse}
+.wt th,.wt td{white-space:nowrap}
+.wt td.wa,.wt th.wa{width:280px;min-width:280px;max-width:280px}
+.ct-em{max-width:240px}
+.ph-f{display:flex;gap:8px}
+.ph-cc{position:relative;flex:0 0 104px}
+.ph-cc .select{width:100%;padding-inline-end:30px}
+.ph-cc svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.ph-f .input{flex:1 1 auto;min-width:0}
+.trunc{display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.wt .act{position:sticky;inset-inline-end:0;background:var(--surface);box-shadow:inset 1px 0 0 var(--line),-10px 0 12px -10px rgba(22,26,33,.22);text-align:center;width:116px;min-width:116px;padding-inline:8px}
+.wt th.act{background:var(--sub)}
+.wt td.act{padding-block:4px;white-space:nowrap}
+.wt td.act .ibs{display:inline-flex;gap:2px;vertical-align:middle}
+.kchk{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:13px;cursor:pointer}
+.kf:has(.kchk) .kl{visibility:hidden}
+.kfile{display:inline-flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+.kfile input{position:absolute;width:1px;height:1px;opacity:0}
+.kfile:focus-within .btn{outline:2px solid var(--accent);outline-offset:2px}
+.kfn{font-size:13px;color:var(--muted)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+
+/* Role Based Access Control (review 07-Dec) — same layout as Company / Customer Master: list left, record right, tabs */
+.mu{color:var(--muted)}
+.rb-lhead{padding:16px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.rb-view{display:flex;width:100%;box-sizing:border-box}.rb-view button{flex:1 1 0;justify-content:center;gap:8px}.rb-n{font-size:11px;color:var(--muted)}
+.rb-chips{display:flex;flex-wrap:wrap;gap:6px}.rb-chips .chipb{height:26px;font-size:12px}.rb-chips .mono{color:var(--muted);font-size:11px}.rb-chips .chipb[aria-pressed=true] .mono{color:inherit;opacity:.85}
+.rb-item{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:8px;margin-top:2px}
+.rb-item:hover{background:var(--hover)}.rb-item[aria-current=page]{background:var(--tint);box-shadow:inset 3px 0 0 var(--accent)}
+.rb-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rb-ic{flex:none;width:34px;height:34px;border-radius:8px;background:var(--neutral);color:var(--muted2);display:grid;place-items:center;font-size:11px;font-weight:600}
+.rb-item[aria-current=page] .rb-ic{background:var(--surface);color:var(--accent2)}
+.rb-it{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rb-t1{display:flex;align-items:center;gap:6px;min-width:0}.rb-t1 b{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-t2{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rb-st{flex:none;height:20px;font-size:11px;padding:0 8px}
+.rb-dirty{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warnbar);display:inline-block}
+.rb-av{width:48px;height:48px;border-radius:10px;background:var(--tint);color:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:0 0 auto}
+.rb-iam{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:11px;background:var(--neutral);color:var(--muted2);font-size:11.5px;font-weight:500}
+.rb-ban{margin:0 28px 14px}
+.rb-panel{flex:1 1 auto;overflow:auto;padding:20px 28px 24px}
+.rb-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}
+.rb-search{width:300px;flex:none}
+.rb-fl{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted2)}
+.rb-sel{position:relative;display:inline-block}.rb-sel select{padding-inline-end:30px;width:100%}.rb-sel svg{position:absolute;inset-inline-end:9px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.rb-fl .rb-sel{min-width:170px}
+.rb-tw{overflow:auto}
+.rb-pt{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.rb-pt th{position:sticky;top:0;z-index:2;background:var(--sub);text-align:left;font-size:12px;font-weight:600;color:var(--muted2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rb-pt td{padding:0 12px;height:38px;border-bottom:1px solid var(--line2);white-space:nowrap}
+.rb-pt th.rb-ac,.rb-pt td.rb-ac{text-align:center;width:96px;padding:0 6px}
+.rb-pt .rb-tc{min-width:320px}
+.rb-tn{display:flex;align-items:center;gap:6px}
+.rb-tg{all:unset;cursor:pointer;width:22px;height:22px;border-radius:4px;display:grid;place-items:center;color:var(--muted);flex:none}.rb-tg:hover{background:var(--hover);color:var(--ink)}.rb-tg:focus-visible{outline:2px solid var(--accent)}
+.rb-lf{width:22px;flex:none}
+.rb-pt tr.rb-m td{background:var(--sub);height:40px}.rb-pt tr.rb-m .rb-nm{font-weight:600}
+.rb-pt tr.rb-fn .rb-nm{font-weight:500}
+.rb-pt tr.rb-f:hover td{background:var(--hover2)}
+.rb-pt tr.rb-chg td:first-child{box-shadow:inset 3px 0 0 var(--warnbar)}
+.rb-sum{margin-inline-start:8px;font-size:12px;color:var(--muted);font-weight:400}
+.rb-cb{all:unset;box-sizing:border-box;cursor:pointer;width:20px;height:20px;border-radius:4px;border:1.5px solid var(--bd);background:var(--surface);display:inline-grid;place-items:center;color:#fff;position:relative;vertical-align:middle}
+.rb-cb svg{opacity:0}.rb-cb:hover{border-color:var(--accent)}
+.rb-cb[aria-checked=true],.rb-cb[aria-checked=mixed]{background:var(--accent);border-color:var(--accent)}.rb-cb[aria-checked=true] svg,.rb-cb[aria-checked=mixed] svg{opacity:1}
+.rb-cb.grp[aria-checked=true],.rb-cb.grp[aria-checked=mixed]{background:var(--accent2);border-color:var(--accent2)}
+.rb-cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rb-cb.chg::after{content:'';position:absolute;top:-5px;inset-inline-end:-5px;width:7px;height:7px;border-radius:50%;background:var(--warnbar);border:1.5px solid var(--surface)}
+.rb-mini{width:16px;height:16px;cursor:default}
+.rb-na{color:var(--line3);font-weight:500}
+.rb-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:12px;font-size:12px;color:var(--muted2)}.rb-legend>span{display:inline-flex;align-items:center;gap:6px}
+.rb-lnote{flex-basis:100%;color:var(--muted)}
+.rb-chg-d{width:8px;height:8px;border-radius:50%;background:var(--warnbar);display:inline-block}
+.rb-help{margin:8px 0 0;font-size:12px;line-height:17px;color:var(--muted)}
+.rb-da{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.rb-blk{margin-bottom:22px}.rb-blk .kl{display:block;margin-bottom:8px}
+.rb-sr{table-layout:fixed;width:100%}.rb-sr td{vertical-align:middle;padding-inline:8px}.rb-sr th{padding-inline:8px}.rb-sr th.act,.rb-sr td.act{width:48px}.rb-sr .rb-sel{min-width:0;display:block}.rb-sr select{min-width:0}
+.rb-sr tr.rb-bad td{background:var(--badrow)}.rb-err-r td{padding-top:0!important;background:var(--badrow)}
+.rb-prev{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--sub)}
+.rb-prev .kl{display:block}
+.rb-pn{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.rb-pn>div{background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.rb-pn b{font-size:18px;line-height:24px}.rb-pn span{font-size:12px;color:var(--muted)}
+.rb-offs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rb-dsm{margin:6px 0 0;font-size:13px;font-weight:500}
+.rb-asg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:20px}
+.rb-asg-f{display:flex;flex-direction:column;gap:6px}.rb-asg-f .rb-sel{width:300px}.rb-asg-f input{width:180px}
+.rb-asg-b{display:flex;gap:10px;margin-inline-start:auto}.rb-asg-n{flex-basis:100%;margin:0}
+.rb-eff{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.rb-ro td{height:34px}
+.rb-ef{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font-size:13px;font-weight:700}
+.rb-ef.ok{background:var(--okbg);color:var(--ok)}.rb-ef.add{background:var(--tint);color:var(--accent2);box-shadow:inset 0 0 0 1.5px var(--accent)}.rb-ef.deny{background:var(--badbg);color:var(--bad)}
+.rb-ef.blk{background:var(--neutral);color:var(--muted);text-decoration:line-through}.rb-ef.na{color:var(--line3);font-weight:500}.rb-ef.off,.rb-ef.none{background:transparent}
+.rb-src{font-size:12px;color:var(--muted)}.rb-src.ex{color:var(--accent2);font-weight:500}
+.seg-sm button{height:26px;padding:0 10px;font-size:12px}
+.rb-ov td{vertical-align:middle}
+.rb-addrow{display:flex;gap:10px;align-items:center;padding:12px;border-top:1px solid var(--line2);background:var(--sub)}
+.rb-rsn{display:flex;gap:16px;margin-top:22px;align-items:flex-start}.rb-rsn textarea{width:100%;box-sizing:border-box}.rb-req{color:var(--bad)}
+.rb-test{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+.rb-test-f{display:flex;flex-direction:column;gap:14px}.rb-test-f .rb-sel{display:block}
+.rb-res{border:1px solid var(--line);border-radius:10px;padding:20px;min-height:150px;background:var(--sub)}
+.rb-res.ok{background:var(--okrow);border-color:var(--okbd)}.rb-res.bad{background:var(--badrow);border-color:var(--badbd)}
+.rb-res-h{display:flex;align-items:center;gap:12px}.rb-res-h b{font-size:18px;letter-spacing:.04em}
+.rb-res-i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px}
+.rb-res.ok .rb-res-i{background:var(--okdot)}.rb-res.ok .rb-res-h b{color:var(--ok)}.rb-res.bad .rb-res-i{background:var(--badbar)}.rb-res.bad .rb-res-h b{color:var(--bad)}
+.rb-res p{margin:12px 0 0;font-size:13px;line-height:19px}
+.rb-res-kv{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px}.rb-res-kv>div{display:contents}.rb-res-kv dt{color:var(--muted)}.rb-res-kv dd{margin:0}
+.rb-bar{flex:none;display:flex;align-items:center;gap:10px;padding:12px 28px;border-top:1px solid var(--line);background:var(--warnbg)}
+.rb-bar-t{display:inline-flex;align-items:center;gap:8px;margin-inline-end:auto;font-size:13px}.rb-bar-t b{color:var(--warn2)}
+.rb-pa{font-weight:500}.rb-pa.add{color:var(--ok)}.rb-pa.rem{color:var(--bad)}.rb-pa.chg{color:var(--accent2)}
+</style>
+<link rel="stylesheet" href="girs-ui.css">
+</helmet>
+<div class="theme groot" data-theme="{{shell.theme}}"  style="zoom: {{shell.zoom}}; height: {{shell.rootH}}; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif">
+  <div aria-hidden="true" style="height: 3px; background: var(--brand); flex: none"></div>
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <sc-if value="{{shell.drawerOpen}}" hint-placeholder-val="{{ false }}"><div class="gscrim" onClick="{{shell.closeDrawer}}" aria-hidden="true"></div></sc-if>
+    <aside id="gside" class="gside" data-drawer="{{shell.drawer}}" aria-label="Side panel" style="flex: none; width: {{shell.sbW}}; background: var(--surface); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; transition: width .18s ease">
+      <div style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line2); box-sizing: border-box; {{shell.logoRow}}">
+        <span class="glogo" style="display: inline-flex; border-radius: 4px; padding: 2px 4px"><img src="pil-logo.png" alt="PIL" style="display: block; {{shell.logo}}"></span>
+        <span style="width: 1px; height: 20px; background: var(--line); {{shell.hide}}"></span>
+        <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); {{shell.hide}}">GIRS</span>
+        <button class="btn btn-icon btn-sm gdclose" onClick="{{shell.closeDrawer}}" aria-label="Close menu" style="margin-inline-start: auto; width: 32px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="gdctx" style="flex: none; flex-direction: column; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line2)">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px">
+          <div style="position: relative"><label for="dhub" class="sr">Hub</label><select id="dhub" class="select select-sm" value="{{shell.hub}}" onChange="{{shell.setHub}}" style="width: 100%"><option value="SIN">Singapore · SIN</option><option value="NSA">India · NSA</option><option value="LCH">Thailand · LCH</option><option value="PKG">Malaysia · PKG</option><option value="JED">Saudi Arabia · JED</option><option value="ZLO">Mexico · ZLO</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+          <div style="position: relative"><label for="dent" class="sr">Entity</label><select id="dent" class="select select-sm" value="{{shell.ent}}" onChange="{{shell.setEnt}}" style="width: 100%"><option value="PIL">PIL</option><option value="MELL">MELL</option><option value="MSC">MSC</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span class="chip" title="Fiscal period" style="background: var(--okbg); color: var(--ok); height: 28px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--okdot)"></span>[Fiscal period] · Open</span>
+        </div>
+      </div>
+      <nav aria-label="Screens" data-c="{{shell.cA}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 16px">
+        <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-bd" onClick="{{shell.flyClose}}" aria-hidden="true"></div></sc-if>
+        <a href="index.html" class="nav-grp" title="{{shell.l.nHome}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nHome}}</span></a>
+        <a href="voyage-invoicing.html" class="nav-grp" title="{{shell.l.nVoy}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"></path><path d="M4 17l-1-5h18l-1 5"></path><path d="M6 12V7h12v5"></path><path d="M12 3v4"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nVoy}}</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"></path><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g1}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g1}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          </a>
+          <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
+          </a>
+          <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g3}}" aria-controls="ng-g3" onClick="{{shell.accT.g3}}" title="{{shell.l.g3}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g3}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g3}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g3}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g3" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g3}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g3}}</div></sc-if>
+          <a href="integration-monitor.html" class="nav-item" title="{{shell.l.nIntegrationMonitor}}">{{shell.l.nIntegrationMonitor}}
+          </a>
+          <a href="mis-reports-v2.html" class="nav-item" title="MIS Reports">MIS Reports
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g4}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g4}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g4}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g4" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g4}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g4}}</div></sc-if>
+          <a href="company-master.html" class="nav-item" title="{{shell.l.nCompanyMaster}}">{{shell.l.nCompanyMaster}}
+          </a>
+          <a href="customer-master.html" class="nav-item" title="{{shell.l.nCustomerMaster}}">{{shell.l.nCustomerMaster}}
+          </a>
+          <a href="bank-master-v1.html" class="nav-item" title="{{shell.l.nBankMaster}}">{{shell.l.nBankMaster}}
+          </a>
+          <a href="charge-master-v2c.html" class="nav-item" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
+          </a>
+          <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
+          </a>
+          <a href="business-rule-engine-v8.html" class="nav-item" title="Business Rule Engine">Business Rule Engine
+          </a>
+          <a href="accounting-configuration.html" class="nav-item" title="{{shell.l.nAccountingConfig}}">{{shell.l.nAccountingConfig}}
+          </a>
+          <a href="exchange-rate-master.html" class="nav-item" title="{{shell.l.nExchangeRate}}">{{shell.l.nExchangeRate}}
+          </a>
+          <a href="rbac.html" class="nav-item nav-on" aria-current="page" title="Role Based Access Control">Role Based Access Control
+          </a>
+          <a href="rbac.html" class="nav-item" title="Role Based Access Control">Role Based Access Control
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g5}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g5}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g5}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g5" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g5}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g5}}</div></sc-if>
+          <a href="country-master.html" class="nav-item" title="{{shell.l.nCountryMaster}}">{{shell.l.nCountryMaster}}
+          </a>
+          <a href="currency-master.html" class="nav-item" title="{{shell.l.nCurrencyMaster}}">{{shell.l.nCurrencyMaster}}
+          </a>
+          <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
+          </a>
+          <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
+          </a>
+          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="lms-sar-interface.html" class="nav-grp" title="JSON" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"></path><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"></path></svg><span class="ng-l" style="{{shell.hide}}">JSON</span></a>
+      </nav>
+      <div class="gsbfoot" style="flex: none; padding: 8px 10px; border-top: 1px solid var(--line2)">
+        <button class="sbtoggle" onClick="{{shell.toggleSb}}" aria-expanded="{{shell.sbOpen}}" aria-label="{{shell.sbLabel}}" title="{{shell.sbLabel}}" style="{{shell.item}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="{{shell.sbIcon}}"></path></svg>
+          <span style="{{shell.hide}}">Collapse side panel</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="gcontent" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-y: auto">
+      <div style="position: sticky; top: 0; z-index: 20; flex: none">
+        <div class="gtop" style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line2); box-sizing: border-box">
+          <button class="btn btn-icon gmenu" onClick="{{shell.toggleDrawer}}" aria-label="Open menu" aria-controls="gside" aria-expanded="{{shell.drawerAria}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <div class="gsearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <label for="gq" class="sr">Search</label>
+            <input id="gq" class="input" placeholder="{{shell.ph}}" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="grow"></div>
+          <sc-for list="{{shell.ctx.dds}}" as="d" hint-placeholder-count="3">
+          <div class="hdd gctx hdd-{{d.key}}">
+            <button class="{{d.btn}}" style="{{d.w}}" aria-haspopup="listbox" aria-expanded="{{d.aria}}" aria-label="{{d.name}}: {{d.label}}" title="{{d.name}}: {{d.tip}}" onClick="{{d.toggle}}"><span class="hdd-v">{{d.label}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+              <button class="hdd-scrim" tabindex="-1" aria-hidden="true" onClick="{{d.close}}"></button>
+              <div class="hdd-p" role="dialog" aria-label="Select {{d.lname}}">
+                <sc-if value="{{d.search}}" hint-placeholder-val="{{ true }}"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q" placeholder="Search {{d.lname}}" aria-label="Search {{d.lname}}" autocomplete="off" value="{{d.q}}" onInput="{{d.setQ}}" onKeyDown="{{d.key2}}"></div></sc-if>
+                <ul class="hdd-l" role="listbox" aria-label="{{d.name}}"><sc-for list="{{d.items}}" as="o" hint-placeholder-count="6"><li><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></button></li></sc-for></ul>
+                <sc-if value="{{d.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">No {{d.lname}} matches your search</div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+          </sc-for>
+          <div class="ghl">
+            <button class="{{shell.health.cls}}" aria-haspopup="dialog" aria-expanded="{{shell.health.aria}}" aria-label="{{shell.health.label}}" title="{{shell.health.label}}" onClick="{{shell.health.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+              <sc-if value="{{shell.health.hasN}}" hint-placeholder-val="{{ true }}"><span class="ghl-n">{{shell.health.n}}</span></sc-if>
+            </button>
+            <sc-if value="{{shell.health.open}}" hint-placeholder-val="{{ false }}">
+              <button class="ghl-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.health.close}}"></button>
+              <div class="ghl-p" role="dialog" aria-label="System health">
+                <div class="ghl-h"><div><b>System health</b><small>{{shell.health.upd}}</small></div><span class="{{shell.health.tone}}">{{shell.health.sum}}</span></div>
+                <ul><sc-for list="{{shell.health.items}}" as="h" hint-placeholder-count="10"><sc-if value="{{h.isHead}}" hint-placeholder-val="{{ false }}"><li class="ghl-g">{{h.head}}</li></sc-if><sc-if value="{{h.isRow}}" hint-placeholder-val="{{ true }}"><li class="ghl-r"><i class="{{h.dot}}" aria-hidden="true"></i><span class="ghl-b"><b>{{h.name}}</b><small>{{h.detail}}</small></span><span class="{{h.sc}}">{{h.state}}</span></li></sc-if></sc-for></ul>
+                <a class="ghl-f lnk" href="integration-monitor.html">Open Integration Monitor</a>
+              </div>
+            </sc-if>
+          </div>
+          <div class="gnt">
+            <button class="btn btn-icon" aria-haspopup="dialog" aria-expanded="{{shell.ctx.nt.aria}}" aria-label="Notifications" title="Notifications" onClick="{{shell.ctx.nt.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </button>
+            <sc-if value="{{shell.ctx.nt.open}}" hint-placeholder-val="{{ false }}">
+              <button class="gnt-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.ctx.nt.close}}"></button>
+              <div class="gnt-p" role="dialog" aria-label="Notifications">
+                <div class="gnt-h">Notifications</div>
+                <div class="gnt-b">Under discussion</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position: relative">
+            <button class="ubtn" onClick="{{shell.toggleUm}}" aria-expanded="{{shell.umAria}}" aria-haspopup="menu" aria-label="User menu: {{shell.curLogin}}, {{shell.curRole}}">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">{{shell.initials}}</span>
+              <span class="gutxt" style="display: flex; flex-direction: column; line-height: 14px"><span style="font-size: 12px; font-weight: 600">{{shell.curLogin}}</span><span style="font-size: 12px; color: var(--muted)">{{shell.curRole}}</span></span>
+              <svg class="gutxt uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{shell.um}}" hint-placeholder-val="{{ false }}">
+              <div aria-hidden="true" onClick="{{shell.closeUm}}" style="position: fixed; inset: 0; z-index: 29"></div>
+              <div class="menu" role="menu" aria-label="User menu">
+                <sc-if value="{{shell.menuMain}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px">
+                  <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">{{shell.initials}}</span>
+                  <span class="mi-txt"><span style="font-weight: 600; line-height: 20px">{{shell.userName}}</span><span class="mi-sub">2 logins · roles from LMS IAM</span></span>
+                </div>
+                <div class="menu-sep"></div>
+                <div class="k" style="padding: 6px 10px 4px">Switch login</div>
+                <sc-for list="{{shell.logins}}" as="g" hint-placeholder-count="2">
+                  <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span class="mi-txt"><span class="mi-lbl">{{g.label}}</span><span class="mi-sub">{{g.role}}</span></span>
+                    <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                  </button>
+                </sc-for>
+                <div class="menu-sep"></div>
+                <button class="mi" role="menuitem" aria-haspopup="true" onClick="{{shell.toggleLang}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Language</span><span class="mi-sub" translate="no">{{shell.langName}}</span></span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18" ></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Appearance</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Theme">
+                    <button role="radio" aria-checked="{{shell.lightOn}}" onClick="{{shell.setLight}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Light</span></button>
+                    <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
+                  </div>
+                </div>
+                <div class="menu-sep"></div>
+                <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
+                  <span class="mi-lbl">Sign out</span>
+                </button>
+                </sc-if>
+                <sc-if value="{{shell.langOpen}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px">
+                    <button class="btn btn-icon btn-sm" aria-label="Back to profile menu" onClick="{{shell.toggleLang}}" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                    <span style="font-weight: 600">Language</span>
+                  </div>
+                  <div style="padding: 0 6px 6px"><input class="input lg-q" style="width: 100%; height: 34px" placeholder="Search language" aria-label="Search language" autocomplete="off" value="{{shell.lgQ}}" onInput="{{shell.setLgQ}}"></div>
+                  <div class="lg-list" role="group" aria-label="Languages" translate="no">
+                    <sc-for list="{{shell.langs}}" as="g" hint-placeholder-count="4">
+                      <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                        <span class="mi-txt"><span class="mi-lbl" lang="{{g.code}}">{{g.label}}</span><span class="mi-sub">{{g.en}}</span></span>
+                        <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{shell.lgNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 10px; color: var(--muted)">No language matches “{{shell.lgQ}}”</div></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
+          <div style="min-width: 0">
+            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Role Based Access Control</h1>
+            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Roles, functional and data access, user assignments and exceptions · identities from PIL IAM</p>
+          </div>
+          <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
+          <span class="chip" style="background: var(--warnbg); color: var(--warn); height: 32px; border-radius: 6px">Sample values</span>
+          <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add role</button>
+          </div>
+        </div>
+      </div>
+      <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+        <div class="r-wrap" style="flex: 1 1 auto; min-height: 0; display: flex; gap: 16px; align-items: stretch">
+          <!-- left: Roles | Users list (same pattern as Company / Customer Master) -->
+          <section class="card r-col" style="flex: 0 0 340px; min-width: 0; overflow: hidden; display: flex; flex-direction: column">
+            <div class="rb-lhead">
+              <div class="seg rb-view" role="tablist" aria-label="Show"><sc-for list="{{views}}" as="t" hint-placeholder-count="2"><button role="tab" aria-selected="{{t.on}}" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.t}}<span class="mono rb-n">{{t.n}}</span></button></sc-for></div>
+              <input class="input" style="width: 100%" placeholder="{{lq.ph}}" value="{{lq.q}}" onInput="{{lq.onQ}}" aria-label="{{lq.ph}}">
+              <div class="rb-chips" role="group" aria-label="Status"><sc-for list="{{lq.chips}}" as="c" hint-placeholder-count="4"><button class="chipb" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.t}} <span class="mono">{{c.n}}</span></button></sc-for></div>
+            </div>
+            <nav aria-label="{{lq.aria}}" style="flex: 1 1 auto; overflow: auto; padding: 6px 8px 12px">
+              <sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+                <button class="rb-item" aria-current="{{it.cur}}" onClick="{{it.pick}}">
+                  <span class="rb-ic mono" aria-hidden="true">{{it.ini}}</span>
+                  <span class="rb-it"><span class="rb-t1"><b>{{it.t}}</b><sc-if value="{{it.dirty}}" hint-placeholder-val="{{ false }}"><span class="rb-dirty" title="Unsaved changes" aria-label="Unsaved changes"></span></sc-if></span><span class="rb-t2"><span class="mono">{{it.id}}</span> · {{it.sub}}</span></span>
+                  <span class="chip rb-st" style="{{it.stSt}}">{{it.st}}</span>
+                </button>
+              </sc-for>
+              <sc-if value="{{noItems}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{noItemsT}}</p></sc-if>
+            </nav>
+          </section>
+
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+            <section class="card" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden">
+              <div class="r-wrap" style="padding: 20px 28px 18px; display: flex; align-items: center; gap: 16px">
+                <div aria-hidden="true" class="rb-av mono">{{h.ini}}</div>
+                <div style="flex: 1 1 auto; min-width: 0">
+                  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><h2 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 28px">{{h.name}}</h2><span class="chip" style="{{h.stSt}}">{{h.st}}</span><sc-if value="{{h.hasSrc}}" hint-placeholder-val="{{ false }}"><span class="rb-iam"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Identity from PIL IAM · read-only</span></sc-if></div>
+                  <div style="margin-top: 2px; font-size: 13px; color: var(--muted)">{{h.meta}}</div>
+                </div>
+                <sc-if value="{{h.isRole}}" hint-placeholder-val="{{ true }}">
+                  <span class="kbar" role="group" aria-label="Role actions">
+                    <button class="btn btn-sm btn-primary" onClick="{{h.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit role</button>
+                    <span class="kmore"><button class="btn btn-sm kmorebtn" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                      <sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}"><button class="kmback" tabindex="-1" aria-label="Close menu" onClick="{{closeMenu}}"></button><div class="kmenu" role="menu" aria-label="More actions">
+                        <button class="kmi" role="menuitem" onClick="{{h.copy}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span class="kmt"><span>Copy role</span></span></button>
+                        <div class="ksep" role="separator"></div>
+                        <button class="kmi {{h.togCls}}" role="menuitem" onClick="{{h.tog}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg><span class="kmt"><span>{{h.togL}}</span></span></button>
+                      </div></sc-if>
+                    </span>
+                  </span>
+                </sc-if>
+              </div>
+              <div class="strip" role="group" aria-label="Summary">
+                <sc-for list="{{h.strip}}" as="x" hint-placeholder-count="6"><div class="sx"><span>{{x.l}}</span><b class="{{x.c}}">{{x.v}}</b></div></sc-for>
+              </div>
+              <sc-if value="{{h.hasBan}}" hint-placeholder-val="{{ false }}"><div class="banner {{h.banCls}} rb-ban" role="status">{{h.ban}}</div></sc-if>
+              <div class="r-wrap" role="tablist" aria-label="Sections" style="display: flex; gap: 28px; padding: 0 28px; border-bottom: 1px solid var(--line)">
+                <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+                  <button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="color: {{t.fg}}; box-shadow: inset 0 -2px 0 {{t.line}}">{{t.label}}<span class="mono" style="font-size: 12px; color: var(--muted)">{{t.count}}</span></button>
+                </sc-for>
+              </div>
+              <div role="tabpanel" class="rb-panel">
+
+                <!-- ROLE · Functional access (RBAC-02) -->
+                <sc-if value="{{fa.on}}" hint-placeholder-val="{{ true }}">
+                  <div class="rb-tools">
+                    <div class="search rb-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" style="width: 100%" placeholder="Search function or feature" value="{{fa.q}}" onInput="{{fa.onQ}}" aria-label="Search function or feature"></div>
+                    <label class="rb-fl"><span>Module</span><span class="rb-sel"><select class="select select-sm" value="{{fa.mod}}" onChange="{{fa.onMod}}"><sc-for list="{{fa.mods}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+                    <label class="rb-fl"><span>Show</span><span class="rb-sel"><select class="select select-sm" value="{{fa.show}}" onChange="{{fa.onShow}}"><sc-for list="{{fa.shows}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label>
+                    <span style="flex: 1 1 auto"></span>
+                    <button class="btn btn-sm" onClick="{{fa.expAll}}">Expand all</button><button class="btn btn-sm" onClick="{{fa.colAll}}">Collapse all</button>
+                  </div>
+                  <div class="card rb-tw">
+                    <table class="rb-pt">
+                      <thead><tr><th scope="col" class="rb-tc">Module / Function / Feature</th><sc-for list="{{acts}}" as="a" hint-placeholder-count="6"><th scope="col" class="rb-ac">{{a.t}}</th></sc-for></tr></thead>
+                      <tbody><sc-for list="{{fa.rows}}" as="r" hint-placeholder-count="12"><tr class="{{r.cls}}">
+                        <td class="rb-tc"><span class="rb-tn" style="padding-inline-start: {{r.pad}}"><sc-if value="{{r.canTg}}" hint-placeholder-val="{{ true }}"><button class="rb-tg" aria-expanded="{{r.open}}" aria-label="{{r.tgL}}" onClick="{{r.toggle}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate({{r.rot}}); transition: transform .15s"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if><sc-if value="{{r.leaf}}" hint-placeholder-val="{{ false }}"><span class="rb-lf" aria-hidden="true"></span></sc-if><span class="rb-nm">{{r.name}}</span><sc-if value="{{r.hasSum}}" hint-placeholder-val="{{ false }}"><span class="rb-sum">{{r.sum}}</span></sc-if></span></td>
+                        <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><td class="rb-ac"><sc-if value="{{c.na}}" hint-placeholder-val="{{ false }}"><span class="rb-na" title="Not applicable" aria-label="Not applicable">—</span></sc-if><sc-if value="{{c.ok}}" hint-placeholder-val="{{ true }}"><button class="rb-cb {{c.cls}}" role="checkbox" aria-checked="{{c.st}}" aria-label="{{c.lab}}" title="{{c.tip}}" onClick="{{c.flip}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.ic}}"></path></svg></button></sc-if></td></sc-for>
+                      </tr></sc-for></tbody>
+                    </table>
+                    <sc-if value="{{fa.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No function or feature matches these filters.</p></sc-if>
+                  </div>
+                  <div class="rb-legend"><span><span class="rb-cb rb-mini" aria-checked="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>Granted</span><span><span class="rb-cb rb-mini" aria-checked="false"></span>Not granted</span><span><span class="rb-na">—</span>Not applicable</span><span><span class="rb-chg-d"></span>Changed, not saved</span><span class="rb-lnote">Ticking an action also ticks View · unticking View removes the other actions on that feature · a module or function row ticks all of its features.</span></div>
+                </sc-if>
+
+                <!-- ROLE · Data access (RBAC-03) -->
+                <sc-if value="{{da.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="rb-da">
+                    <div class="rb-da-l">
+                      <div class="rb-blk"><span class="kl" id="rb-mode-l">Access mode</span>
+                        <div class="seg" role="radiogroup" aria-labelledby="rb-mode-l"><sc-for list="{{da.modes}}" as="m" hint-placeholder-count="4"><button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.t}}</button></sc-for></div>
+                        <p class="rb-help">{{da.modeHelp}}</p></div>
+                      <sc-if value="{{da.hasRules}}" hint-placeholder-val="{{ true }}">
+                        <div class="rb-blk">
+                          <div class="ttl" style="margin: 0 0 10px"><h3>Scope rules</h3><button class="btn btn-sm" onClick="{{da.add}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add scope rule</button></div>
+                          <div class="card tw"><table class="wt rb-sr"><thead><tr><sc-for list="{{da.cols}}" as="c" hint-placeholder-count="6"><th>{{c}}</th></sc-for><th class="act"><span class="sr">Remove</span></th></tr></thead>
+                            <tbody><sc-for list="{{da.rules}}" as="r" hint-placeholder-count="2"><tr class="{{r.cls}}"><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><td><sc-if value="{{c.isSel}}" hint-placeholder-val="{{ true }}"><span class="rb-sel"><select class="select select-sm" aria-label="{{c.lab}}" value="{{c.v}}" onChange="{{c.on}}"><sc-for list="{{c.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></sc-if><sc-if value="{{c.isTxt}}" hint-placeholder-val="{{ false }}"><span class="mu">{{c.v}}</span></sc-if></td></sc-for>
+                              <td class="act"><button class="ib" onClick="{{r.del}}" aria-label="Remove rule {{r.n}}" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></td></tr>
+                              <sc-if value="{{r.hasErr}}" hint-placeholder-val="{{ false }}"><tr class="rb-err-r"><td colspan="7"><span class="ke">{{r.err}}</span></td></tr></sc-if></sc-for></tbody></table>
+                            <sc-if value="{{da.noRules}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No scope rules yet. Add at least one rule, or the role sees no records.</p></sc-if></div>
+                          <p class="rb-help">All conditions in a row must match (AND). A record is visible when any row matches (OR). Proposed rule, pending PIL confirmation.</p>
+                        </div>
+                      </sc-if>
+                    </div>
+                    <aside class="rb-prev" aria-label="Scope preview">
+                      <div class="kl">Records in scope · sample data</div>
+                      <div class="rb-pn"><div><b class="mono">{{da.pv.voy}}</b><span>Voyages</span></div><div><b class="mono">{{da.pv.bl}}</b><span>B/Ls</span></div><div><b class="mono">{{da.pv.inv}}</b><span>Invoices</span></div></div>
+                      <div class="kl" style="margin-top: 16px">AR Offices</div>
+                      <div class="rb-offs"><sc-for list="{{da.pv.offs}}" as="o" hint-placeholder-count="2"><span class="chip t-info">{{o}}</span></sc-for></div>
+                      <p class="rb-help">{{da.pv.note}}</p>
+                    </aside>
+                  </div>
+                </sc-if>
+
+                <!-- ROLE · Assigned users -->
+                <sc-if value="{{au.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="card tw"><table class="wt"><thead><tr><th>IAM User ID</th><th>Name</th><th>e-mail</th><th>Home office</th><th>IAM status</th><th>Assigned on</th><th>Exceptions</th></tr></thead>
+                    <tbody><sc-for list="{{au.rows}}" as="u" hint-placeholder-count="3"><tr><td><button class="lnk mono" onClick="{{u.open}}">{{u.id}}</button></td><td>{{u.name}}</td><td>{{u.email}}</td><td>{{u.office}}</td><td><span class="chip" style="{{u.stSt}}">{{u.st}}</span></td><td>{{u.on}}</td><td>{{u.exc}}</td></tr></sc-for></tbody></table>
+                    <sc-if value="{{au.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No users have this role. Assign it from the Users view.</p></sc-if></div>
+                </sc-if>
+
+                <!-- USER · Role & effective access (RBAC-04 + RBAC-06) -->
+                <sc-if value="{{ua.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="rb-asg">
+                    <div class="rb-asg-f"><span class="kl" id="rb-role-l">Assigned role</span><span class="rb-sel"><select class="select" aria-labelledby="rb-role-l" value="{{ua.role}}" onChange="{{ua.onRole}}" disabled="{{ua.dis}}"><sc-for list="{{ua.roles}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+                    <div class="rb-asg-f"><span class="kl" id="rb-eff-l">Effective from</span><input type="date" class="input" aria-labelledby="rb-eff-l" value="{{ua.from}}" onInput="{{ua.onFrom}}" disabled="{{ua.dis}}"></div>
+                    <div class="rb-asg-b"><button class="btn" onClick="{{ua.remove}}" disabled="{{ua.remDis}}">Remove assignment</button><button class="btn btn-primary" onClick="{{ua.save}}" disabled="{{ua.saveDis}}">Save assignment</button></div>
+                    <p class="rb-help rb-asg-n">One active role per user (proposed baseline · multiple roles is an open point for PIL). Only active roles can be assigned.</p>
+                  </div>
+                  <div class="rb-eff">
+                    <div class="rb-eff-l">
+                      <div class="ttl" style="margin: 0 0 10px"><h3>Effective access</h3><label class="rb-fl"><span>Show</span><span class="rb-sel"><select class="select select-sm" value="{{ua.show}}" onChange="{{ua.onShow}}"><option value="g">Granted only</option><option value="all">All features</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label></div>
+                      <div class="card rb-tw"><table class="rb-pt rb-ro"><thead><tr><th scope="col" class="rb-tc">Module / Function / Feature</th><sc-for list="{{acts}}" as="a" hint-placeholder-count="6"><th scope="col" class="rb-ac">{{a.t}}</th></sc-for><th scope="col">Source</th></tr></thead>
+                        <tbody><sc-for list="{{ua.rows}}" as="r" hint-placeholder-count="10"><tr class="{{r.cls}}"><td class="rb-tc"><span class="rb-tn" style="padding-inline-start: {{r.pad}}"><span class="rb-nm">{{r.name}}</span></span></td>
+                          <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="6"><td class="rb-ac"><span class="rb-ef {{c.cls}}" title="{{c.tip}}" aria-label="{{c.tip}}">{{c.t}}</span></td></sc-for><td><span class="rb-src {{r.srcCls}}">{{r.src}}</span></td></tr></sc-for></tbody></table>
+                        <sc-if value="{{ua.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{ua.noneT}}</p></sc-if></div>
+                      <div class="rb-legend"><span><span class="rb-ef ok">✓</span>Allowed by role</span><span><span class="rb-ef add">✓</span>Allowed by user exception</span><span><span class="rb-ef deny">✕</span>Denied by user exception</span><span><span class="rb-ef blk">✓</span>Blocked: no View on the feature</span><span><span class="rb-na">—</span>Not applicable</span></div>
+                    </div>
+                    <aside class="rb-prev" aria-label="Authorized data scope">
+                      <div class="kl">Authorized data scope</div>
+                      <p class="rb-dsm">{{ua.scopeT}}</p>
+                      <div class="rb-offs"><sc-for list="{{ua.scope}}" as="o" hint-placeholder-count="2"><span class="chip {{o.cls}}">{{o.t}}</span></sc-for></div>
+                      <div class="rb-pn" style="margin-top: 14px"><div><b class="mono">{{ua.pv.voy}}</b><span>Voyages</span></div><div><b class="mono">{{ua.pv.bl}}</b><span>B/Ls</span></div><div><b class="mono">{{ua.pv.inv}}</b><span>Invoices</span></div></div>
+                      <p class="rb-help">Counts from sample data. Functional access and data scope are checked separately: an action needs both.</p>
+                    </aside>
+                  </div>
+                </sc-if>
+
+                <!-- USER · Exceptions (RBAC-05) -->
+                <sc-if value="{{ux.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="banner b-warn" role="note" style="margin-bottom: 16px">Exceptions change one user's access only. Deny always wins over Allow. Whether Allow may go beyond the role is pending PIL approval (BR-RBAC-08 / 09).</div>
+                  <div class="ttl" style="margin: 0 0 10px"><h3>Functional exceptions</h3></div>
+                  <div class="card tw"><table class="wt rb-ov"><thead><tr><th>Permission</th><th>Action</th><th>Role</th><th>Exception</th><th>Effective</th><th class="act"><span class="sr">Remove</span></th></tr></thead>
+                    <tbody><sc-for list="{{ux.fo}}" as="o" hint-placeholder-count="2"><tr><td>{{o.perm}}</td><td>{{o.act}}</td><td><span class="chip {{o.roleCls}}">{{o.role}}</span></td><td><div class="seg seg-sm" role="radiogroup" aria-label="Exception for {{o.perm}} {{o.act}}"><sc-for list="{{o.opts}}" as="b" hint-placeholder-count="3"><button role="radio" aria-checked="{{b.on}}" onClick="{{b.pick}}">{{b.t}}</button></sc-for></div></td><td><span class="chip {{o.effCls}}">{{o.eff}}</span></td><td class="act"><button class="ib" onClick="{{o.del}}" aria-label="Remove exception" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></td></tr></sc-for></tbody></table>
+                    <sc-if value="{{ux.noFo}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No functional exceptions. The user has exactly the role's access.</p></sc-if>
+                    <div class="rb-addrow"><span class="rb-sel" style="flex: 1 1 320px"><select class="select select-sm" aria-label="Feature" value="{{ux.nf}}" onChange="{{ux.onNf}}"><sc-for list="{{ux.feats}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><span class="rb-sel" style="flex: 0 0 170px"><select class="select select-sm" aria-label="Action" value="{{ux.na}}" onChange="{{ux.onNa}}"><sc-for list="{{ux.nacts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><button class="btn btn-sm" onClick="{{ux.addFo}}" disabled="{{ux.addDis}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add exception</button></div></div>
+
+                  <div class="ttl" style="margin: 24px 0 10px"><h3>Data scope exceptions</h3><button class="btn btn-sm" onClick="{{ux.addDo}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add scope exception</button></div>
+                  <div class="card tw"><table class="wt rb-sr"><thead><tr><th>Change</th><th>Country</th><th>AR Office</th><th>Direction</th><th class="act"><span class="sr">Remove</span></th></tr></thead>
+                    <tbody><sc-for list="{{ux.dov}}" as="r" hint-placeholder-count="2"><tr><td><div class="seg seg-sm" role="radiogroup" aria-label="Add or exclude"><sc-for list="{{r.kinds}}" as="b" hint-placeholder-count="2"><button role="radio" aria-checked="{{b.on}}" onClick="{{b.pick}}">{{b.t}}</button></sc-for></div></td>
+                      <sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><td><span class="rb-sel"><select class="select select-sm" aria-label="{{c.lab}}" value="{{c.v}}" onChange="{{c.on}}"><sc-for list="{{c.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></td></sc-for>
+                      <td class="act"><button class="ib" onClick="{{r.del}}" aria-label="Remove scope exception" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></td></tr></sc-for></tbody></table>
+                    <sc-if value="{{ux.noDo}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No data scope exceptions. The user sees the role's scope.</p></sc-if></div>
+
+                  <div class="rb-rsn">
+                    <div class="kf {{ux.rsnCls}}" style="flex: 1 1 auto"><span class="kl" id="rb-rsn-l">Reason <span class="rb-req">*</span></span><textarea class="input" rows="2" aria-labelledby="rb-rsn-l" aria-invalid="{{ux.rsnBad}}" placeholder="Why does this user need different access? e.g. business request, ticket number" value="{{ux.rsn}}" onInput="{{ux.onRsn}}"></textarea><sc-if value="{{ux.rsnErr}}" hint-placeholder-val="{{ false }}"><span class="ke">Enter a reason to save exceptions.</span></sc-if></div>
+                    <div class="kf" style="flex: 0 0 200px"><span class="kl" id="rb-exp-l">Valid until (optional)</span><input type="date" class="input" aria-labelledby="rb-exp-l" value="{{ux.until}}" onInput="{{ux.onUntil}}"></div>
+                  </div>
+                </sc-if>
+
+                <!-- USER · Access test (RBAC-06) -->
+                <sc-if value="{{at.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="rb-test">
+                    <div class="rb-test-f">
+                      <div class="kf"><span class="kl" id="rb-t-f">Function / feature</span><span class="rb-sel"><select class="select" aria-labelledby="rb-t-f" value="{{at.f}}" onChange="{{at.onF}}"><sc-for list="{{at.feats}}" as="o" hint-placeholder-count="6"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+                      <div class="kf"><span class="kl" id="rb-t-a">Action</span><span class="rb-sel"><select class="select" aria-labelledby="rb-t-a" value="{{at.a}}" onChange="{{at.onA}}"><sc-for list="{{at.acts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></div>
+                      <div class="kf"><span class="kl" id="rb-t-r">B/L or invoice no. (optional)</span><input class="input mono" aria-labelledby="rb-t-r" placeholder="{{at.ph}}" value="{{at.ref}}" onInput="{{at.onRef}}" onKeyDown="{{at.onKey}}"></div>
+                      <div><button class="btn btn-primary" onClick="{{at.run}}">Evaluate</button></div>
+                      <p class="rb-help">Read-only test. Nothing is executed and the user is not impersonated. Examples from sample data: <button class="lnk mono" onClick="{{at.ex1}}">{{at.ex1T}}</button> (in scope), <button class="lnk mono" onClick="{{at.ex2}}">{{at.ex2T}}</button> (other office).</p>
+                    </div>
+                    <div class="rb-res {{at.resCls}}" role="status" aria-live="polite">
+                      <sc-if value="{{at.has}}" hint-placeholder-val="{{ false }}">
+                        <div class="rb-res-h"><span class="rb-res-i" aria-hidden="true">{{at.icon}}</span><b>{{at.verdict}}</b></div>
+                        <p>{{at.reason}}</p>
+                        <dl class="rb-res-kv"><sc-for list="{{at.kv}}" as="x" hint-placeholder-count="4"><div><dt>{{x.k}}</dt><dd>{{x.v}}</dd></div></sc-for></dl>
+                      </sc-if>
+                      <sc-if value="{{at.none}}" hint-placeholder-val="{{ true }}"><p class="mu" style="margin: 0">Choose a function, action and (optionally) a B/L or invoice, then Evaluate.</p></sc-if>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <!-- Audit history (roles and users) -->
+                <sc-if value="{{ah.on}}" hint-placeholder-val="{{ false }}">
+                  <div class="card tw"><table class="wt"><thead><tr><th>Date / Time</th><th>Changed by</th><th>Change</th><th>Before</th><th>After</th><th class="wa">Reason</th></tr></thead>
+                    <tbody><sc-for list="{{ah.rows}}" as="a" hint-placeholder-count="3"><tr><td class="mono">{{a.at}}</td><td>{{a.who}}</td><td>{{a.what}}</td><td class="mu">{{a.b}}</td><td>{{a.a}}</td><td class="wa mu" style="white-space: normal">{{a.r}}</td></tr></sc-for></tbody></table>
+                    <sc-if value="{{ah.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No changes recorded yet.</p></sc-if></div>
+                  <p class="rb-help">Every saved change records who, when, the previous and new value and the reason (AC-07). Read-only.</p>
+                </sc-if>
+              </div>
+
+              <!-- unsaved changes bar -->
+              <sc-if value="{{bar.on}}" hint-placeholder-val="{{ false }}">
+                <div class="rb-bar" role="region" aria-label="Unsaved changes">
+                  <span class="rb-bar-t"><span class="rb-dirty" aria-hidden="true"></span><b>{{bar.n}}</b><span class="mu">{{bar.sub}}</span></span>
+                  <sc-if value="{{bar.hasReset}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{bar.reset}}">Reset to inherit</button></sc-if>
+                  <button class="btn" onClick="{{bar.discard}}">Discard</button>
+                  <button class="btn" onClick="{{bar.preview}}">Preview changes</button>
+                  <button class="btn btn-primary" onClick="{{bar.save}}">Save</button>
+                </div>
+              </sc-if>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <sc-if value="{{form.on}}" hint-placeholder-val="{{ false }}">
+    <button class="ov" aria-label="Close" onClick="{{closeK}}"></button>
+    <aside class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="cform-t">
+      <div class="dh">
+        <div style="flex: 1 1 auto; min-width: 0"><h2 id="cform-t">{{form.title}}</h2><p>{{form.sub}}</p></div>
+        <button class="btn btn-sm kib" onClick="{{closeK}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="db">
+        <sc-if value="{{form.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{form.errText}}</div></sc-if>
+        <div class="kgrid">
+          <sc-for list="{{form.fields}}" as="f" hint-placeholder-count="10">
+            <div class="{{f.cls}}"><span class="kl" id="{{f.id}}">{{f.label}}</span>
+              <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}"></sc-if>
+              <sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}"><textarea class="input" rows="2" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}"></textarea></sc-if>
+              <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: block"><select class="select" aria-labelledby="{{f.id}}" value="{{f.v}}" onChange="{{f.on}}" disabled="{{f.dis}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></span></sc-if>
+              <sc-if value="{{f.isPhone}}" hint-placeholder-val="{{ false }}"><div class="ph-f"><span class="ph-cc"><select class="select" aria-label="Country code" value="{{f.cc}}" onChange="{{f.onCc}}"><sc-for list="{{f.ccOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><input class="input mono" aria-labelledby="{{f.id}}" value="{{f.num}}" onInput="{{f.onNum}}" placeholder="Phone number" aria-invalid="{{f.bad}}" inputmode="tel" autocomplete="off"></div></sc-if>
+              <sc-if value="{{f.isRadio}}" hint-placeholder-val="{{ false }}"><div class="seg" role="radiogroup" aria-labelledby="{{f.id}}" style="align-self: flex-start"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div></sc-if>
+              <sc-if value="{{f.isChk}}" hint-placeholder-val="{{ false }}"><label class="kchk"><input type="checkbox" class="cbx" checked="{{f.v}}" onChange="{{f.on}}"><span>{{f.label}}</span></label></sc-if>
+              <sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}"><label class="kfile"><input type="file" accept="image/*" onChange="{{f.on}}"><span class="btn btn-sm">Browse</span><span class="kfn">{{f.v}}</span></label></sc-if>
+              <sc-if value="{{f.isRO}}" hint-placeholder-val="{{ false }}"><span class="kro">{{f.v}}</span></sc-if>
+              <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{f.err}}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div class="df">
+        <span style="flex: 1 1 auto"></span>
+        <button class="btn" onClick="{{closeK}}">Cancel</button>
+        <button class="btn btn-primary" onClick="{{form.save}}">{{form.okL}}</button>
+      </div>
+    </aside>
+  </sc-if>
+  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="ov" aria-label="Close" onClick="{{closeK}}"></button>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cconf-t">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cconf-t">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
+      <div class="df">
+        <button class="btn" onClick="{{closeK}}">Cancel</button>
+        <button class="btn {{conf.okCls}}" onClick="{{conf.ok}}">{{conf.okL}}</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{prev.on}}" hint-placeholder-val="{{ false }}">
+    <button class="ov" aria-label="Close" onClick="{{closeK}}"></button>
+    <aside class="dlg wide" role="dialog" aria-modal="true" aria-labelledby="rbp-t">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="rbp-t">{{prev.title}}</h2><p>{{prev.sub}}</p></div>
+        <button class="btn btn-sm kib" onClick="{{closeK}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db">
+        <div class="card tw"><table class="wt rb-pv"><thead><tr><th>Change</th><th>Action</th><th>Before</th><th>After</th></tr></thead>
+          <tbody><sc-for list="{{prev.rows}}" as="r" hint-placeholder-count="3"><tr><td style="white-space: normal">{{r.what}}</td><td>{{r.act}}</td><td class="mu" style="white-space: normal">{{r.b}}</td><td style="white-space: normal"><span class="rb-pa {{r.cls}}">{{r.a}}</span></td></tr></sc-for></tbody></table>
+          <sc-if value="{{prev.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No changes.</p></sc-if></div>
+        <sc-if value="{{prev.isRole}}" hint-placeholder-val="{{ true }}"><div class="kf"><span class="kl" id="rbp-r">Reason for change (optional)</span><input class="input" aria-labelledby="rbp-r" placeholder="e.g. PIL review 07 Dec, ticket number" value="{{prev.rsn}}" onInput="{{prev.onRsn}}"></div></sc-if>
+        <p class="rb-help" style="margin: 0">Saving records each change in the audit history with your name, the time, the old and new value and the reason. Users get the new access at their next sign-in.</p>
+      </div>
+      <div class="df"><span style="flex: 1 1 auto"></span><button class="btn" onClick="{{closeK}}">Back to editing</button><button class="btn btn-primary" onClick="{{prev.save}}">Save changes</button></div>
+    </aside>
+  </sc-if>
+  <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  </sc-if>
+</div>
+</script>
+<script type="text/x-dc" id="logic">
+// Role Based Access Control (review 07-Dec) — from "PIL_GIRS_RBAC_SRS_Detailed_All_Screens_Updated" (RBAC-01 … RBAC-06).
+// One screen: Roles (role management, functional access, data access, assigned users, audit) and Users (IAM user, role
+// assignment, effective access, exceptions, access test, audit). Sample roles, users and permissions are illustrative.
+// sample dates below are written around this day (girs-dates.js moves them with the real date)
+const RB_TODAY = '2026-12-07';
+const RB_ACTS = [['v', 'View'], ['a', 'Add'], ['e', 'Edit'], ['d', 'Delete'], ['ap', 'Approve'], ['x', 'Post / Execute']];
+const RB_ALBL = Object.fromEntries(RB_ACTS);
+// Module → Function → Feature (CTA) catalogue: the GIRS screens and their actions; each feature lists the actions that apply
+const RB_CAT = [
+  ['home', 'Home', [['Home', [['home.dash', 'Dashboard', 'v']]]]],
+  ['voy', 'Voyage Invoicing', [['Voyage Invoicing', [['voy.list', 'Voyages and B/Ls', 'v'], ['voy.gen', 'Generate invoices', 'v,x'], ['voy.roe', 'Enter ROE', 'v,e'], ['voy.fu', 'Send follow-up', 'v,x'], ['voy.misc', 'Misc. invoicing', 'v,a,x']]]]],
+  ['inv', 'Invoicing', [
+    ['Invoice List', [['inv.det', 'Invoice details', 'v'], ['inv.rdy', 'Ready to invoice', 'v,x'], ['inv.post', 'Invoice posting', 'v,x'], ['inv.cxl', 'Cancel invoice', 'v,x'], ['inv.exp', 'Export', 'v,x']]],
+    ['Manual & MISC Invoice', [['man.create', 'Create invoice', 'v,a,e,x']]],
+    ['Credit Note List', [['cn.det', 'Credit note details', 'v'], ['cn.retry', 'Retry / handle manually', 'v,x'], ['cn.mail', 'e-mail / post', 'v,x']]],
+    ['Credit Note Requests', [['cnr.raise', 'Raise request', 'v,a,e,x'], ['cnr.appr', 'Approve request', 'v,ap']]]]],
+  ['mon', 'Monitoring & Reports', [
+    ['Integration Monitor', [['mon.st', 'Interface status', 'v'], ['mon.retry', 'Retry interface', 'v,x']]],
+    ['MIS Reports', [['mis.view', 'Reports', 'v'], ['mis.exp', 'Export', 'v,x']]]]],
+  ['sys', 'System Master', [
+    ['Company Master', [['co.det', 'Company details', 'v,a,e,d'], ['co.bk', 'Bank details', 'v,a,e,d'], ['co.ct', 'Contact details', 'v,a,e,d']]],
+    ['Customer Master', [['cu.det', 'Customer details', 'v,a,e,d'], ['cu.bk', 'Bank details', 'v,a,e,d'], ['cu.ct', 'Contacts', 'v,a,e,d']]],
+    ['Bank Master', [['bk.rec', 'Bank accounts', 'v,a,e,d']]],
+    ['Charge Master', [['chg.rec', 'Charges', 'v,a,e,d']]],
+    ['Tariff Setup', [['tar.rec', 'Tariffs', 'v,a,e,d,ap']]],
+    ['Business Rule Engine', [['bre.rec', 'Rules', 'v,a,e,d,ap']]],
+    ['Accounting Configuration', [['acc.rec', 'GL mapping', 'v,a,e,d']]],
+    ['Exchange Rate Master', [['fx.rec', 'Exchange rates', 'v,a,e,d']]],
+    ['Role Based Access Control', [['rb.role', 'Roles', 'v,a,e,d'], ['rb.fa', 'Functional access', 'v,e'], ['rb.da', 'Data access', 'v,e'], ['rb.asg', 'User–role assignment', 'v,e'], ['rb.exc', 'User exceptions', 'v,e,ap'], ['rb.rev', 'Effective access review', 'v']]]]],
+  ['ind', 'Industry Master', [
+    ['Country Master', [['ctry.rec', 'Countries', 'v,a,e,d']]], ['Currency Master', [['cur.rec', 'Currencies', 'v,a,e,d']]], ['City Master', [['city.rec', 'Cities', 'v,a,e,d']]],
+    ['Port Master', [['port.rec', 'Ports', 'v,a,e,d']]], ['Tax Setup', [['tax.rec', 'Tax rules', 'v,a,e,d']]]]]
+];
+const RB_FEATS = []; // flat list: { id, name, fn, mod, modId, acts: [] }
+RB_CAT.forEach(([mid, mn, fns]) => fns.forEach(([fn, fts]) => fts.forEach(([id, name, acts]) => RB_FEATS.push({ id, name, fn, mod: mn, modId: mid, acts: acts.split(',') }))));
+const RB_F = Object.fromEntries(RB_FEATS.map((f) => [f.id, f]));
+const rbFull = (f) => f.fn === f.mod ? f.fn + ' › ' + f.name : f.mod + ' › ' + f.fn + ' › ' + f.name;
+// organisational reference data (Company Master offices; ports from Port Master)
+const RB_OFF = [['SG', 'Singapore', 'SGSIN', 'PIL', 'SIN Office'], ['IN', 'India', 'INNSA', 'PIL', 'NSA Office'], ['MY', 'Malaysia', 'MYPKG', 'PIL', 'PKG Office'], ['TH', 'Thailand', 'THLCH', 'PIL', 'LCH Office']];
+const RB_CTRY = RB_OFF.map((o) => [o[0], o[1]]);
+const RB_BU = ['All', 'Freight', 'D&D'];
+const RB_DIR = ['Both', 'Outbound', 'Inbound'];
+const RB_MODES = [['own', 'Own office', 'Users see records of their own home office (from IAM).'], ['sel', 'Selected AR Offices', 'Users see records of the AR Offices in the scope rules, even if their home office is different (cross-office access).'],
+  ['ctry', 'Country-wide', 'Users see records of every AR Office in the selected countries.'], ['all', 'All offices', 'Users see records of every AR Office. Use only for central support, audit or administration roles.']];
+const RB_CATG = ['Operations', 'Finance', 'Administration', 'Audit'];
+const RB_RST = { Active: 'background: var(--okbg); color: var(--ok)', Draft: 'background: var(--warnbg); color: var(--warn)', Inactive: 'background: var(--neutral); color: var(--muted2)' };
+const RB_UST = { Active: 'background: var(--okbg); color: var(--ok)', Inactive: 'background: var(--badbg); color: var(--bad)' };
+// permissions helper: { featureId: 'v,a' }
+const rbP = (spec) => { const o = {}; Object.keys(spec).forEach((k) => { const ids = k.split(' '); ids.forEach((id) => { if (RB_F[id]) o[id] = spec[k] === '*' ? RB_F[id].acts.join(',') : spec[k]; }); }); return o; };
+const RB_VIEW_ALL = Object.fromEntries(RB_FEATS.map((f) => [f.id, 'v']));
+const RB_MASTERS = 'co.det co.bk co.ct cu.det cu.bk cu.ct bk.rec chg.rec tar.rec bre.rec acc.rec fx.rec ctry.rec cur.rec city.rec port.rec tax.rec';
+const RB_SEED = {
+  roles: [
+    { id: 'BILL', name: 'Billing Executive', cat: 'Operations', st: 'Active', desc: 'Generates, posts and sends invoices for the home office; raises credit note requests.', by: 'Ravi Kumar', on: '02 Dec 2026 10:15',
+      perm: rbP({ 'home.dash voy.list voy.fu inv.det cn.det mis.view': 'v', 'voy.gen inv.rdy inv.post inv.exp cn.mail voy.fu': 'v,x', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,x', 'co.det cu.det cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
+      scope: { mode: 'own', rules: [] } },
+    { id: 'TL', name: 'Team Lead', cat: 'Operations', st: 'Active', desc: 'Billing Executive access plus ROE entry, invoice cancellation and credit note retries for the country.', by: 'Ravi Kumar', on: '02 Dec 2026 10:22',
+      perm: rbP({ 'home.dash voy.list inv.det cn.det mon.st mis.view': 'v', 'voy.gen inv.rdy inv.post inv.cxl inv.exp cn.retry cn.mail voy.fu mis.exp': 'v,x', 'voy.roe': 'v,e', 'voy.misc': 'v,a,x', 'man.create': 'v,a,e,x', 'cnr.raise': 'v,a,e,x', 'co.det cu.det cu.bk cu.ct chg.rec fx.rec port.rec tax.rec': 'v' }),
+      scope: { mode: 'ctry', rules: [{ c: 'SG', p: '*', e: 'PIL', o: '*', bu: 'All', dir: 'Both' }] } },
+    { id: 'APR', name: 'CN Approver', cat: 'Finance', st: 'Active', desc: 'Agency Finance (L1) approval of partial credit note requests.', by: 'Ravi Kumar', on: '28 Nov 2026 16:40',
+      perm: rbP({ 'home.dash inv.det cn.det mis.view': 'v', 'cnr.appr': 'v,ap', 'cnr.raise': 'v' }), scope: { mode: 'own', rules: [] } },
+    { id: 'FIN', name: 'Finance Approver', cat: 'Finance', st: 'Active', desc: 'Finance Approver (L2): credit notes, tariffs and business rules; finance reports.', by: 'Ravi Kumar', on: '28 Nov 2026 16:52',
+      perm: rbP({ 'home.dash inv.det cn.det mon.st mis.view': 'v', 'cnr.appr': 'v,ap', 'tar.rec bre.rec': 'v,ap', 'mis.exp inv.exp': 'v,x', 'acc.rec fx.rec tax.rec': 'v' }),
+      scope: { mode: 'all', rules: [] } },
+    { id: 'BKO', name: 'Back-office Support', cat: 'Operations', st: 'Active', desc: 'Shared-service team working across selected AR Offices (cross-office access).', by: 'Ravi Kumar', on: '01 Dec 2026 09:05',
+      perm: rbP({ 'home.dash voy.list inv.det cn.det': 'v', 'inv.rdy inv.post inv.exp': 'v,x', 'cnr.raise': 'v,a,e,x', 'man.create': 'v' }),
+      scope: { mode: 'sel', rules: [{ c: 'SG', p: 'SGSIN', e: 'PIL', o: 'SIN Office', bu: 'All', dir: 'Outbound' }, { c: 'IN', p: 'INNSA', e: 'PIL', o: 'NSA Office', bu: 'All', dir: 'Inbound' }] } },
+    { id: 'MDS', name: 'Master Data Steward', cat: 'Administration', st: 'Active', desc: 'Maintains company, customer, charge, tariff and industry master data.', by: 'Ravi Kumar', on: '26 Nov 2026 11:30',
+      perm: Object.assign(rbP({ 'home.dash': 'v' }), rbP({ [RB_MASTERS]: 'v,a,e,d' })), scope: { mode: 'all', rules: [] } },
+    { id: 'AUD', name: 'Auditor', cat: 'Audit', st: 'Active', desc: 'Read-only access to every screen and the effective access review.', by: 'Ravi Kumar', on: '20 Nov 2026 14:00',
+      perm: Object.assign({}, RB_VIEW_ALL), scope: { mode: 'all', rules: [] } },
+    { id: 'ADM', name: 'GIRS Administrator', cat: 'Administration', st: 'Active', desc: 'Configures roles, data access and user assignments. No business transactions.', by: 'Ravi Kumar', on: '20 Nov 2026 13:45',
+      perm: rbP({ 'home.dash mon.st': 'v', 'rb.role': 'v,a,e,d', 'rb.fa rb.da rb.asg': 'v,e', 'rb.exc': 'v,e,ap', 'rb.rev': 'v', 'co.det cu.det': 'v' }), scope: { mode: 'all', rules: [] } },
+    { id: 'SSC', name: 'Shared Services (draft)', cat: 'Operations', st: 'Draft', desc: 'Proposed role for the regional shared service centre. Not active yet.', by: 'Ravi Kumar', on: '06 Dec 2026 17:20',
+      perm: rbP({ 'home.dash inv.det': 'v' }), scope: { mode: 'sel', rules: [] } }
+  ],
+  users: [
+    { id: 'U10021', name: 'Daniel Tan', email: 'daniel.tan@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'BILL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10034', name: 'Priya Nair', email: 'priya.nair@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'BILL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10045', name: 'Mei Lin Ong', email: 'meilin.ong@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'APR', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10052', name: 'Rahul Mehta', email: 'rahul.mehta@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'APR', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10067', name: 'Anita Rao', email: 'anita.rao@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'BKO', from: '2026-11-15', asgOn: '15 Nov 2026',
+      fo: [['inv.exp', 'x', 'deny'], ['man.create', 'a', 'allow'], ['man.create', 'x', 'allow']], dov: [{ k: 'add', c: 'IN', o: 'NSA Office', dir: 'Outbound' }, { k: 'exc', c: 'SG', o: 'SIN Office', dir: 'Outbound' }],
+      rsn: 'Raises manual invoices for NSA exports during the year-end peak (ticket SR-26-1184). Export of invoice lists not allowed for this user.', until: '2027-03-31' },
+    { id: 'U10071', name: 'Somchai P.', email: 'somchai.p@pil.com', c: 'TH', off: 'LCH Office', st: 'Active', role: 'TL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10088', name: 'Nur Aisyah', email: 'nur.aisyah@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'BILL', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10093', name: 'Kumar S.', email: 'kumar.s@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'MDS', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10102', name: 'Thushy', email: 'thushy@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'FIN', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10115', name: 'Niran K.', email: 'niran.k@pil.com', c: 'TH', off: 'LCH Office', st: 'Inactive', role: 'APR', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10120', name: 'Wei Jie Lim', email: 'weijie.lim@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: '', from: '', asgOn: '', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10133', name: 'Siti Rahman', email: 'siti.rahman@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'AUD', from: '2026-11-20', asgOn: '20 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
+    { id: 'U10140', name: 'Ravi Kumar', email: 'ravi.kumar@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'ADM', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' }
+  ],
+  aud: [
+    ['02 Dec 2026 10:15', 'Ravi Kumar', 'role:BILL', 'Functional access · Credit Note Requests › Raise request · Post / Execute', 'Not granted', 'Granted', 'Billing executives submit credit note requests (PIL review 28 Nov).'],
+    ['01 Dec 2026 09:05', 'Ravi Kumar', 'role:BKO', 'Data access · scope rule added', '—', 'India · INNSA · NSA Office · Inbound', 'Shared-service team supports NSA imports.'],
+    ['20 Nov 2026 13:45', 'Ravi Kumar', 'role:ADM', 'Role created', '—', 'GIRS Administrator · Active', 'Initial role catalogue.'],
+    ['15 Nov 2026 11:02', 'Ravi Kumar', 'user:U10067', 'Exception · Invoice List › Export · Post / Execute', 'Inherit (Allow)', 'Deny', 'Export of invoice lists not allowed for this user.'],
+    ['15 Nov 2026 11:02', 'Ravi Kumar', 'user:U10067', 'Role assigned', '—', 'Back-office Support', 'Joined the shared-service team.'],
+    ['04 Dec 2026 06:00', 'PIL IAM', 'user:U10115', 'IAM status changed', 'Active', 'Inactive', 'Synchronised from PIL IAM. No access is granted while inactive.']
+  ]
+};
+const RB_LS = 'girs.rbac.v1';
+const rbLoad = () => { try { const d = JSON.parse(localStorage.getItem(RB_LS) || 'null'); if (d && Array.isArray(d.roles) && Array.isArray(d.users)) return d; } catch (e) {} return JSON.parse(JSON.stringify(RB_SEED)); };
+const rbStore = (d) => { try { localStorage.setItem(RB_LS, JSON.stringify(d)); } catch (e) {} };
+const rbNow = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getFullYear() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const rbHas = (perm, fid, a) => String((perm || {})[fid] || '').split(',').includes(a);
+const rbSet = (perm, fid, a, on) => { const f = RB_F[fid]; let cur = String(perm[fid] || '').split(',').filter(Boolean);
+  if (on) { if (!cur.includes(a)) cur.push(a); if (a !== 'v' && f.acts.includes('v') && !cur.includes('v')) cur.push('v'); }
+  else { cur = a === 'v' ? [] : cur.filter((x) => x !== a); }
+  cur = f.acts.filter((x) => cur.includes(x)); if (cur.length) perm[fid] = cur.join(','); else delete perm[fid]; };
+// offices covered by a data scope (home office used for "Own office")
+const rbScopeOffices = (scope, home) => {
+  if (!scope) return [];
+  if (scope.mode === 'all') return RB_OFF.map((o) => ({ o: o[4], c: o[0], dir: 'Both' }));
+  if (scope.mode === 'own') return home ? [{ o: home.off, c: home.c, dir: 'Both' }] : [];
+  const out = [];
+  (scope.rules || []).forEach((r) => { RB_OFF.forEach((o) => { if (r.c !== '*' && r.c !== o[0]) return; if (scope.mode === 'sel' && r.p !== '*' && r.p !== o[2]) return; if (scope.mode === 'sel' && r.o !== '*' && r.o !== o[4]) return; out.push({ o: o[4], c: o[0], dir: r.dir || 'Both' }); }); });
+  return out;
+};
+const rbPortOf = (off) => (RB_OFF.find((o) => o[4] === off) || [])[2];
+const rbCount = (offs) => { const ports = new Set(offs.map((x) => rbPortOf(x.o))); let all = []; try { all = window.GirsInv ? window.GirsInv.all() : []; } catch (e) {}
+  const inv = all.filter((i) => ports.has(i.port)); return { voy: new Set(inv.map((i) => i.vvd)).size.toLocaleString('en-US'), bl: new Set(inv.map((i) => i.bl)).size.toLocaleString('en-US'), inv: inv.length.toLocaleString('en-US') }; };
+
+class GirsPage extends DCLogic {
+  constructor(p) {
+    super(p);
+    let q0 = ''; try { q0 = new URLSearchParams(location.search).get('q') || ''; } catch (e) {}
+    const d = rbLoad();
+    this.state = { d, view: 'roles', q: q0, fst: 'all', sel: 'BILL', usel: 'U10067', tab: 'fa', utab: 'ua', menu: false, k: null, open: {}, fq: '', fmod: '', fshow: 'all',
+      dp: {}, ds: {}, du: {}, ua: {}, ushow: 'g', test: { f: 'inv.post', a: 'x', ref: '' }, res: null, nf: '', na: '', tried: false };
+    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (this.state.k || this.state.menu)) this.setState({ k: null, menu: false }); }); } catch (e) {}
+    if (!window.GirsInv) { try { const sc = document.createElement('script'); sc.src = 'girs-inv.js'; sc.onload = () => this.setState({}); document.head.appendChild(sc); } catch (e) {} }
+  }
+  renderVals() {
+    const s = this.state, self = this, D = s.d, set = (o) => self.setState(o);
+    const ME = typeof USER_NAME !== 'undefined' ? USER_NAME : 'Administrator'; // signed-in user records the changes
+    const toast = (m) => set({ __toast: m });
+    const roleOf = (id) => D.roles.find((r) => r.id === id);
+    const nUsers = (rid) => D.users.filter((u) => u.role === rid).length;
+    const isRoles = s.view === 'roles';
+
+    // ---------- left list
+    const q = s.q.trim().toLowerCase();
+    const RL = D.roles.filter((r) => (!q || (r.id + ' ' + r.name + ' ' + r.cat).toLowerCase().includes(q)));
+    const UL = D.users.filter((u) => (!q || (u.id + ' ' + u.name + ' ' + u.email + ' ' + u.off + ' ' + ((roleOf(u.role) || {}).name || '')).toLowerCase().includes(q)));
+    const rChips = [['all', 'All'], ['Active', 'Active'], ['Draft', 'Draft'], ['Inactive', 'Inactive']];
+    const uChips = [['all', 'All'], ['Active', 'Active'], ['Inactive', 'IAM inactive'], ['norole', 'No role']];
+    const uMatch = (u, k) => k === 'all' || (k === 'norole' ? !u.role : u.st === k);
+    const chips = (isRoles ? rChips : uChips).map(([k, t]) => ({ t, n: String(isRoles ? RL.filter((r) => k === 'all' || r.st === k).length : UL.filter((u) => uMatch(u, k)).length), on: s.fst === k ? 'true' : 'false', pick: () => set({ fst: k }) }));
+    const dirtyRole = (rid) => !!(s.dp[rid] || s.ds[rid]);
+    const items = isRoles
+      ? RL.filter((r) => s.fst === 'all' || r.st === s.fst).map((r) => ({ id: r.id, t: r.name, sub: r.cat + ' · ' + nUsers(r.id) + (nUsers(r.id) === 1 ? ' user' : ' users'), ini: r.id.slice(0, 3), st: r.st, stSt: RB_RST[r.st], cur: s.sel === r.id ? 'page' : 'false', dirty: dirtyRole(r.id), pick: () => set({ sel: r.id, menu: false }) }))
+      : UL.filter((u) => uMatch(u, s.fst)).map((u) => ({ id: u.id, t: u.name, sub: u.off + ' · ' + ((roleOf(u.role) || {}).name || 'No role'), ini: u.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(), st: !u.role && u.st === 'Active' ? 'No role' : u.st === 'Inactive' ? 'IAM inactive' : 'Active',
+        stSt: !u.role && u.st === 'Active' ? RB_RST.Draft : RB_UST[u.st], cur: s.usel === u.id ? 'page' : 'false', dirty: !!(s.du[u.id] || s.ua[u.id]), pick: () => set({ usel: u.id, res: null, tried: false }) }));
+    const views = [['roles', 'Roles', D.roles.length], ['users', 'Users', D.users.length]].map(([k, t, n]) => ({ t, n: String(n), on: s.view === k ? 'true' : 'false', pick: () => set({ view: k, q: '', fst: 'all', menu: false }) }));
+    const lq = { q: s.q, onQ: (e) => set({ q: e.target.value }), ph: isRoles ? 'Search role ID or name' : 'Search IAM user ID, name or office', chips, aria: isRoles ? 'Roles' : 'Users' };
+
+    const acts = RB_ACTS.map(([k, t]) => ({ k, t }));
+    const off = { on: false };
+    let h = { strip: [] }, tabs = [], fa = off, da = off, au = off, ua = off, ux = off, at = off, ah = off, bar = off;
+    const audRows = (key) => D.aud.filter((a) => a[2] === key).map((a) => ({ at: a[0], who: a[1], what: a[3], b: a[4], a: a[5], r: a[6] || '—' }));
+    const tabDef = (T, cur, key) => T.map(([k, label, count]) => { const on = cur === k; return { label, count: count == null ? '' : String(count), on: on ? 'true' : 'false', fg: on ? 'var(--accent)' : 'var(--muted)', line: on ? 'var(--accent)' : 'transparent', pick: () => set({ [key]: k, menu: false }) }; });
+
+    // ======================= ROLES =======================
+    const R = isRoles ? (roleOf(s.sel) || D.roles[0]) : null;
+    if (R) {
+      const perm = s.dp[R.id] || R.perm, scope = s.ds[R.id] || R.scope, nU = nUsers(R.id);
+      const nFeat = Object.keys(perm).length;
+      const audKey = 'role:' + R.id;
+      h = { isRole: true, hasSrc: false, ini: R.id.slice(0, 3), name: R.name, st: R.st, stSt: RB_RST[R.st], meta: R.id + ' · ' + R.cat + ' · ' + R.desc,
+        strip: [['Role ID', R.id, 'mono'], ['Category', R.cat], ['Status', R.st], ['Assigned users', String(nU), 'mono'], ['Features granted', nFeat + ' of ' + RB_FEATS.length, 'mono'], ['Data scope', (RB_MODES.find((m) => m[0] === scope.mode) || [])[1]], ['Last modified', R.by + ' · ' + R.on]].map(([l, v, c]) => ({ l, v, c: c || '' })),
+        hasBan: R.st !== 'Active', banCls: R.st === 'Draft' ? 'b-warn' : 'b-info', ban: R.st === 'Draft' ? 'Draft role: configure functional and data access, then activate it (More › Activate role). Draft roles can\'t be assigned to users.' : 'Inactive role: its ' + nU + ' assigned user(s) have no access through it (BR-RBAC-10). Enable it to restore access.',
+        edit: () => openRole('edit', R), copy: () => openRole('copy', R),
+        togL: R.st === 'Active' ? 'Disable role' : R.st === 'Draft' ? 'Activate role' : 'Enable role', togCls: R.st === 'Active' ? 'kdanger' : '',
+        tog: () => { set({ menu: false });
+          if (R.st === 'Active') return set({ menu: false, k: { m: 'conf', title: 'Disable role ' + R.id + '?', sub: R.name, ok: 'Disable role', danger: true,
+            text: nU ? nU + ' user(s) have this role. They lose all access through it at their next sign-in, until the role is enabled again or they get another role.' : 'No users have this role. It can\'t be assigned while disabled.',
+            run: () => toggleSt(R, 'Inactive') } });
+          if (R.st === 'Draft' && !Object.keys(R.perm).length) return toast('Grant at least one feature in Functional access before activating ' + R.id + '.');
+          if (dirtyRole(R.id)) return toast('Save or discard the unsaved changes before you ' + (R.st === 'Draft' ? 'activate' : 'enable') + ' ' + R.id + '.');
+          toggleSt(R, 'Active'); } };
+      const tab = ['fa', 'da', 'au', 'ah'].includes(s.tab) ? s.tab : 'fa';
+      tabs = tabDef([['fa', 'Functional access', nFeat], ['da', 'Data access', null], ['au', 'Assigned users', nU], ['ah', 'Audit history', audRows(audKey).length]], tab, 'tab');
+
+      // ---- functional access tree
+      if (tab === 'fa') {
+        const fq = s.fq.trim().toLowerCase(), base = R.perm;
+        const chg = (fid, a) => rbHas(perm, fid, a) !== rbHas(base, fid, a);
+        const setPerm = (fn) => { const p = JSON.parse(JSON.stringify(perm)); fn(p); const same = JSON.stringify(Object.keys(p).sort().map((k) => [k, p[k]])) === JSON.stringify(Object.keys(base).sort().map((k) => [k, base[k]]));
+          set({ dp: Object.assign({}, s.dp, { [R.id]: same ? null : p }) }); };
+        const featOk = (f) => (!s.fmod || f.modId === s.fmod) && (!fq || (f.mod + ' ' + f.fn + ' ' + f.name).toLowerCase().includes(fq)) &&
+          (s.fshow === 'all' || (s.fshow === 'g' ? !!perm[f.id] : f.acts.some((a) => chg(f.id, a))));
+        const cellFor = (list, a, label) => { const app = list.filter((f) => f.acts.includes(a));
+          if (!app.length) return { na: true, ok: false };
+          const n = app.filter((f) => rbHas(perm, f.id, a)).length, st = n === 0 ? 'false' : n === app.length ? 'true' : 'mixed', anyChg = app.some((f) => chg(f.id, a));
+          return { na: false, ok: true, st, ic: st === 'mixed' ? 'M6 12h12' : 'M5 12l5 5 9-10', cls: (anyChg ? 'chg' : '') + (list.length > 1 ? ' grp' : ''), lab: RB_ALBL[a] + ' · ' + label, tip: RB_ALBL[a] + ' · ' + label + (list.length > 1 ? ' (' + n + ' of ' + app.length + ' features)' : ''),
+            flip: () => setPerm((p) => app.forEach((f) => rbSet(p, f.id, a, st !== 'true'))) }; };
+        const rows = [];
+        const openOf = (k, dflt) => s.open[k] == null ? dflt : s.open[k];
+        const filt = !!(fq || s.fshow !== 'all');
+        RB_CAT.forEach(([mid, mn, fns]) => {
+          const mf = RB_FEATS.filter((f) => f.modId === mid && featOk(f)); if (!mf.length) return;
+          const mo = filt || openOf('m:' + mid, mid === 'inv'), mg = RB_FEATS.filter((f) => f.modId === mid && perm[f.id]).length, mt = RB_FEATS.filter((f) => f.modId === mid).length;
+          rows.push({ cls: 'rb-m', pad: '0px', canTg: true, leaf: false, open: mo ? 'true' : 'false', rot: mo ? '90deg' : '0deg', tgL: (mo ? 'Collapse ' : 'Expand ') + mn, toggle: () => set({ open: Object.assign({}, s.open, { ['m:' + mid]: !mo }) }),
+            name: mn, hasSum: true, sum: mg + ' of ' + mt + ' features', cells: RB_ACTS.map(([a]) => cellFor(mf, a, mn)) });
+          if (!mo) return;
+          fns.forEach(([fn]) => { const ff = mf.filter((f) => f.fn === fn); if (!ff.length) return;
+            const single = ff.length === 1 && RB_FEATS.filter((f) => f.modId === mid && f.fn === fn).length === 1;
+            if (single) { const f = ff[0]; rows.push({ cls: 'rb-f' + (f.acts.some((a) => chg(f.id, a)) ? ' rb-chg' : ''), pad: '22px', canTg: false, leaf: true, name: fn === f.name ? f.name : fn + ' · ' + f.name, hasSum: false, cells: RB_ACTS.map(([a]) => cellFor([f], a, rbFull(f))) }); return; }
+            const fo = filt || openOf('f:' + mid + fn, true);
+            rows.push({ cls: 'rb-fn', pad: '22px', canTg: true, leaf: false, open: fo ? 'true' : 'false', rot: fo ? '90deg' : '0deg', tgL: (fo ? 'Collapse ' : 'Expand ') + fn, toggle: () => set({ open: Object.assign({}, s.open, { ['f:' + mid + fn]: !fo }) }),
+              name: fn, hasSum: false, cells: RB_ACTS.map(([a]) => cellFor(ff, a, fn)) });
+            if (fo) ff.forEach((f) => rows.push({ cls: 'rb-f' + (f.acts.some((a) => chg(f.id, a)) ? ' rb-chg' : ''), pad: '46px', canTg: false, leaf: true, name: f.name, hasSum: false, cells: RB_ACTS.map(([a]) => cellFor([f], a, rbFull(f))) }));
+          });
+        });
+        const allKeys = {}; RB_CAT.forEach(([mid, , fns]) => { allKeys['m:' + mid] = true; fns.forEach(([fn]) => { allKeys['f:' + mid + fn] = true; }); });
+        fa = { on: true, q: s.fq, onQ: (e) => set({ fq: e.target.value }), mod: s.fmod, onMod: (e) => set({ fmod: e.target.value }), mods: [{ v: '', t: 'All modules' }].concat(RB_CAT.map(([v, t]) => ({ v, t }))),
+          show: s.fshow, onShow: (e) => set({ fshow: e.target.value }), shows: [{ v: 'all', t: 'All permissions' }, { v: 'g', t: 'Granted only' }, { v: 'chg', t: 'Changed only' }],
+          expAll: () => set({ open: allKeys }), colAll: () => set({ open: Object.fromEntries(Object.keys(allKeys).map((k) => [k, false])) }), rows, none: !rows.length };
+      }
+      // ---- data access
+      if (tab === 'da') {
+        const setScope = (fn) => { const sc = JSON.parse(JSON.stringify(scope)); fn(sc); set({ ds: Object.assign({}, s.ds, { [R.id]: JSON.stringify(sc) === JSON.stringify(R.scope) ? null : sc }) }); };
+        const isCtry = scope.mode === 'ctry';
+        const sel = (lab, v, opts, on) => ({ isSel: true, isTxt: false, lab, v, opts, on });
+        const keyOf = (r) => [r.c, isCtry ? '*' : r.p, r.e, isCtry ? '*' : r.o, r.bu, r.dir].join('|');
+        const rules = (scope.rules || []).map((r, i) => {
+          const ports = RB_OFF.filter((o) => r.c === '*' || o[0] === r.c), offs = RB_OFF.filter((o) => (r.c === '*' || o[0] === r.c) && (r.p === '*' || o[2] === r.p));
+          const up = (o) => setScope((sc) => Object.assign(sc.rules[i], o));
+          const dup = (scope.rules || []).findIndex((x) => keyOf(x) === keyOf(r)) !== i;
+          const bad = !isCtry && r.p !== '*' && r.c !== '*' && !RB_OFF.some((o) => o[0] === r.c && o[2] === r.p);
+          const cells = [sel('Country', r.c, RB_CTRY.map(([v, t]) => ({ v, t: t })), (e) => up({ c: e.target.value, p: '*', o: '*' }))]
+            .concat(isCtry ? [{ isSel: false, isTxt: true, v: 'All ports' }] : [sel('Port', r.p, [{ v: '*', t: 'All ports' }].concat(ports.map((o) => ({ v: o[2], t: o[2] }))), (e) => up({ p: e.target.value, o: '*' }))])
+            .concat([sel('Entity', r.e, [{ v: 'PIL', t: 'PIL' }], (e) => up({ e: e.target.value }))])
+            .concat(isCtry ? [{ isSel: false, isTxt: true, v: 'All AR Offices' }] : [sel('AR Office', r.o, [{ v: '*', t: 'All AR Offices' }].concat(offs.map((o) => ({ v: o[4], t: o[4] }))), (e) => up({ o: e.target.value }))])
+            .concat([sel('Business unit', r.bu, RB_BU.map((x) => ({ v: x, t: x === 'All' ? 'All permitted' : x })), (e) => up({ bu: e.target.value })), sel('Direction', r.dir, RB_DIR.map((x) => ({ v: x, t: x })), (e) => up({ dir: e.target.value }))]);
+          return { n: String(i + 1), cells, cls: dup || bad ? 'rb-bad' : '', hasErr: dup || bad, err: dup ? 'Duplicate rule: the same combination is already in row ' + ((scope.rules || []).findIndex((x) => keyOf(x) === keyOf(r)) + 1) + '.' : bad ? 'Port ' + r.p + ' is not in the selected country.' : '',
+            del: () => setScope((sc) => sc.rules.splice(i, 1)) };
+        });
+        const offs = rbScopeOffices(scope, null), pv = rbCount(offs);
+        const offNames = Array.from(new Set(offs.map((o) => o.o + (o.dir !== 'Both' ? ' · ' + o.dir : ''))));
+        da = { on: true, modes: RB_MODES.map(([k, t]) => ({ t, on: scope.mode === k ? 'true' : 'false', pick: () => setScope((sc) => { sc.mode = k; if ((k === 'sel' || k === 'ctry') && !(sc.rules || []).length) sc.rules = [{ c: 'SG', p: k === 'sel' ? 'SGSIN' : '*', e: 'PIL', o: k === 'sel' ? 'SIN Office' : '*', bu: 'All', dir: 'Both' }]; if (k === 'own' || k === 'all') sc.rules = []; }) })),
+          modeHelp: (RB_MODES.find((m) => m[0] === scope.mode) || [])[2], hasRules: scope.mode === 'sel' || isCtry,
+          cols: ['Country', 'Port', 'Entity', 'AR Office', 'Business unit', 'Direction'], rules, noRules: !rules.length,
+          add: () => setScope((sc) => { sc.rules = (sc.rules || []).concat([{ c: 'SG', p: isCtry ? '*' : 'SGSIN', e: 'PIL', o: isCtry ? '*' : 'SIN Office', bu: 'All', dir: 'Both' }]); }),
+          pv: scope.mode === 'own' ? { voy: '—', bl: '—', inv: '—', offs: ['Each user\'s home office'], note: 'Depends on each user\'s home office from IAM. Open a user to see their records in scope.' }
+            : Object.assign({}, pv, { offs: offNames.length ? offNames : ['None'], note: 'Counts by issuing AR Office in the sample data. Restricted records are never listed here, only counted.' }) };
+      }
+      if (tab === 'au') {
+        au = { on: true, rows: D.users.filter((u) => u.role === R.id).map((u) => ({ id: u.id, name: u.name, email: u.email, office: u.off, st: u.st === 'Inactive' ? 'IAM inactive' : 'Active', stSt: RB_UST[u.st], on: u.asgOn || '—',
+          exc: (u.fo.length + u.dov.length) ? (u.fo.length + u.dov.length) + ' exception(s)' : '—', open: () => set({ view: 'users', usel: u.id, utab: 'ua', q: '', fst: 'all' }) })) };
+        au.none = !au.rows.length;
+      }
+      if (tab === 'ah') { const rows = audRows(audKey); ah = { on: true, rows, none: !rows.length }; }
+
+      // ---- unsaved changes (functional + data access)
+      const pc = s.dp[R.id] ? RB_FEATS.reduce((n, f) => n + f.acts.filter((a) => rbHas(s.dp[R.id], f.id, a) !== rbHas(R.perm, f.id, a)).length, 0) : 0;
+      const sc = s.ds[R.id] ? 1 : 0;
+      if (pc || sc) bar = { on: true, n: (pc + sc) + (pc + sc === 1 ? ' unsaved change' : ' unsaved changes'), sub: [pc ? pc + ' in Functional access' : '', sc ? 'Data access' : ''].filter(Boolean).join(' · '), hasReset: false,
+        discard: () => set({ dp: Object.assign({}, s.dp, { [R.id]: null }), ds: Object.assign({}, s.ds, { [R.id]: null }) }), preview: () => set({ k: { m: 'prev', kind: 'role', id: R.id, rsn: '' } }), save: () => set({ k: { m: 'prev', kind: 'role', id: R.id, rsn: '' } }) };
+    }
+
+    // ======================= USERS =======================
+    const U = !isRoles ? (D.users.find((u) => u.id === s.usel) || D.users[0]) : null;
+    let effOf = null;
+    if (U) {
+      const ex = s.du[U.id] || { fo: U.fo, dov: U.dov, rsn: U.rsn, until: U.until };
+      const asg = s.ua[U.id] || { role: U.role, from: U.from };
+      const role = roleOf(U.role), roleOn = role && role.st === 'Active', iamOn = U.st === 'Active';
+      const live = iamOn && roleOn;
+      const ovOf = (fid, a) => (ex.fo.find((o) => o[0] === fid && o[1] === a) || [])[2] || 'inherit';
+      // effective permission: Deny wins, Allow adds, otherwise the role; no View on the feature blocks the other actions
+      effOf = (fid, a) => { if (!live) return { ok: false, src: !iamOn ? 'IAM inactive' : 'No active role' };
+        const o = ovOf(fid, a), rp = rbHas(role.perm, fid, a);
+        let ok = o === 'deny' ? false : o === 'allow' ? true : rp; const src = o === 'deny' ? 'deny' : o === 'allow' ? 'allow' : 'role';
+        if (ok && a !== 'v' && RB_F[fid].acts.includes('v') && !effOf(fid, 'v').ok) return { ok: false, src: 'blocked', blk: true };
+        return { ok, src }; };
+      const home = { off: U.off, c: U.c };
+      const effScope = () => { let offs = live ? rbScopeOffices(role.scope, home) : [];
+        ex.dov.forEach((d) => { if (d.k === 'add' && live) offs.push({ o: d.o, c: d.c, dir: d.dir }); });
+        ex.dov.forEach((d) => { if (d.k === 'exc') offs = offs.filter((x) => !(x.o === d.o && (d.dir === 'Both' || x.dir === d.dir || x.dir === 'Both'))); });
+        return offs; };
+      const uOffs = effScope();
+      const audKey = 'user:' + U.id;
+      h = { isRole: false, hasSrc: true, ini: U.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(), name: U.name, st: U.st === 'Inactive' ? 'IAM inactive' : 'Active', stSt: RB_UST[U.st],
+        meta: U.id + ' · ' + U.email + ' · ' + (role ? role.name : 'No role assigned'),
+        strip: [['IAM User ID', U.id, 'mono'], ['e-mail', U.email], ['IAM status', U.st], ['Home country / office', (RB_CTRY.find((c) => c[0] === U.c) || [, U.c])[1] + ' · ' + U.off], ['Assigned role', role ? role.name + ' (' + role.id + ')' : '—'], ['Last synced from IAM', '07 Dec 2026 06:00']].map(([l, v, c]) => ({ l, v, c: c || '' })),
+        hasBan: !live, banCls: 'b-block', ban: !iamOn ? 'Inactive in PIL IAM: no access to GIRS, even though a role is assigned (BR-RBAC-10 / AC-05). Fix the identity in IAM, not here.' : !role ? 'No role assigned: every active GIRS user must have a valid role (BR-RBAC-01). Assign one below.' : 'Role ' + role.id + ' is ' + role.st.toLowerCase() + ': the user has no access through it until the role is active.' };
+      const tab = ['ua', 'ux', 'at', 'ah'].includes(s.utab) ? s.utab : 'ua';
+      tabs = tabDef([['ua', 'Role & effective access', null], ['ux', 'Exceptions', ex.fo.length + ex.dov.length], ['at', 'Access test', null], ['ah', 'Audit history', audRows(audKey).length]], tab, 'utab');
+
+      if (tab === 'ua') {
+        const rows = [];
+        const showAll = s.ushow === 'all';
+        RB_CAT.forEach(([mid, mn, fns]) => { const fl = RB_FEATS.filter((f) => f.modId === mid && (showAll || f.acts.some((a) => effOf(f.id, a).ok || ovOf(f.id, a) !== 'inherit'))); if (!fl.length) return;
+          rows.push({ cls: 'rb-m', pad: '0px', name: mn, cells: RB_ACTS.map(() => ({ t: '', cls: 'none', tip: '' })), src: '', srcCls: '' });
+          fl.forEach((f) => { const cells = RB_ACTS.map(([a]) => { if (!f.acts.includes(a)) return { t: '—', cls: 'na', tip: 'Not applicable' };
+              const e = effOf(f.id, a);
+              if (e.blk) return { t: '✓', cls: 'blk', tip: RB_ALBL[a] + ': allowed but blocked, no View on this feature' };
+              if (e.src === 'deny') return { t: '✕', cls: 'deny', tip: RB_ALBL[a] + ': denied by user exception' };
+              if (!e.ok) return { t: '', cls: 'off', tip: RB_ALBL[a] + ': not allowed' };
+              return { t: '✓', cls: e.src === 'allow' ? 'add' : 'ok', tip: RB_ALBL[a] + (e.src === 'allow' ? ': allowed by user exception' : ': allowed by role') }; });
+            const hasOv = f.acts.some((a) => ovOf(f.id, a) !== 'inherit');
+            rows.push({ cls: 'rb-f', pad: '22px', name: (f.fn === f.mod ? '' : f.fn + ' · ') + f.name, cells, src: hasOv ? 'Role + user exception' : 'Role', srcCls: hasOv ? 'ex' : '' }); }); });
+        const asgDirty = asg.role !== U.role || asg.from !== U.from;
+        ua = { on: true, role: asg.role, onRole: (e) => set({ ua: Object.assign({}, s.ua, { [U.id]: { role: e.target.value, from: asg.from || new Date().toISOString().slice(0, 10) } }) }),
+          roles: [{ v: '', t: 'Select role' }].concat(D.roles.filter((r) => r.st === 'Active' || r.id === U.role).map((r) => ({ v: r.id, t: r.name + ' (' + r.id + ')' + (r.st !== 'Active' ? ' · ' + r.st : '') }))),
+          from: asg.from, onFrom: (e) => set({ ua: Object.assign({}, s.ua, { [U.id]: { role: asg.role, from: e.target.value } }) }), dis: !iamOn ? 'true' : '',
+          saveDis: !asgDirty || !asg.role || !iamOn ? 'true' : '', remDis: !U.role || !iamOn ? 'true' : '',
+          save: () => { const r = roleOf(asg.role); if (!r || r.st !== 'Active') return toast('Select an active role.'); saveAssign(U, asg.role, asg.from); },
+          remove: () => set({ k: { m: 'conf', title: 'Remove role from ' + U.name + '?', sub: U.id + ' · ' + (role ? role.name : ''), ok: 'Remove assignment', danger: true, text: 'The user keeps their IAM identity but has no access to GIRS until another role is assigned (BR-RBAC-01).', run: () => saveAssign(U, '', '') } }),
+          show: s.ushow, onShow: (e) => set({ ushow: e.target.value }), rows, none: !rows.length, noneT: live ? 'No permissions granted.' : 'No effective access: ' + (!iamOn ? 'the IAM identity is inactive.' : 'no active role.'),
+          scopeT: !live ? 'No records: the user has no effective access.' : role.scope.mode === 'own' ? 'Own office (' + U.off + ')' + (ex.dov.length ? ', with user exceptions' : '') : (RB_MODES.find((m) => m[0] === role.scope.mode) || [])[1] + (ex.dov.length ? ', with user exceptions' : ''),
+          scope: uOffs.length ? Array.from(new Set(uOffs.map((o) => o.o + (o.dir !== 'Both' ? ' · ' + o.dir : '')))).map((t) => ({ t, cls: 't-info' })) : [{ t: 'None', cls: 't-neutral' }],
+          pv: live ? rbCount(uOffs) : { voy: '0', bl: '0', inv: '0' } };
+        if (asgDirty) bar = { on: true, n: '1 unsaved change', sub: 'Role assignment', hasReset: false, discard: () => set({ ua: Object.assign({}, s.ua, { [U.id]: null }) }), preview: () => ua.save(), save: () => ua.save() };
+      }
+      if (tab === 'ux') {
+        const setEx = (fn) => { const x = JSON.parse(JSON.stringify(ex)); fn(x); const same = JSON.stringify(x) === JSON.stringify({ fo: U.fo, dov: U.dov, rsn: U.rsn, until: U.until }); set({ du: Object.assign({}, s.du, { [U.id]: same ? null : x }) }); };
+        const featOpts = [{ v: '', t: 'Choose a function or feature…' }].concat(RB_FEATS.map((f) => ({ v: f.id, t: rbFull(f) })));
+        const nf = s.nf && RB_F[s.nf] ? s.nf : '', nacts = nf ? RB_F[nf].acts : [];
+        const na = nacts.includes(s.na) ? s.na : nacts[0] || '';
+        const fo = ex.fo.map((o, i) => { const f = RB_F[o[0]], rp = role ? rbHas(role.perm, o[0], o[1]) : false, e = effOf ? (() => { const save = ex; return null; })() : null;
+          const effOk = !live ? false : o[2] === 'deny' ? false : o[2] === 'allow' ? true : rp;
+          return { perm: rbFull(f), act: RB_ALBL[o[1]], role: rp ? 'Allow' : 'Deny', roleCls: rp ? 't-ok' : 't-neutral', eff: effOk ? 'Allow' : 'Deny', effCls: effOk ? 't-ok' : 't-bad',
+            opts: [['inherit', 'Inherit'], ['allow', 'Allow'], ['deny', 'Deny']].map(([k, t]) => ({ t, on: o[2] === k ? 'true' : 'false', pick: () => setEx((x) => { x.fo[i][2] = k; }) })),
+            del: () => setEx((x) => x.fo.splice(i, 1)) }; });
+        const exists = nf && na && ex.fo.some((o) => o[0] === nf && o[1] === na);
+        const dov = ex.dov.map((d, i) => { const up = (o) => setEx((x) => Object.assign(x.dov[i], o)); const offs = RB_OFF.filter((o) => o[0] === d.c);
+          return { kinds: [['add', 'Add'], ['exc', 'Exclude']].map(([k, t]) => ({ t, on: d.k === k ? 'true' : 'false', pick: () => up({ k }) })),
+            cells: [{ lab: 'Country', v: d.c, opts: RB_CTRY.map(([v, t]) => ({ v, t })), on: (e) => { const o = RB_OFF.find((x) => x[0] === e.target.value); up({ c: e.target.value, o: o ? o[4] : '' }); } },
+              { lab: 'AR Office', v: d.o, opts: offs.map((o) => ({ v: o[4], t: o[4] })), on: (e) => up({ o: e.target.value }) },
+              { lab: 'Direction', v: d.dir, opts: RB_DIR.map((x) => ({ v: x, t: x })), on: (e) => up({ dir: e.target.value }) }],
+            del: () => setEx((x) => x.dov.splice(i, 1)) }; });
+        const needR = (ex.fo.length || ex.dov.length) && !String(ex.rsn || '').trim();
+        ux = { on: true, fo, noFo: !fo.length, dov, noDo: !dov.length, feats: featOpts, nf, onNf: (e) => set({ nf: e.target.value, na: '' }), na, onNa: (e) => set({ na: e.target.value }), nacts: nacts.length ? nacts.map((a) => ({ v: a, t: RB_ALBL[a] })) : [{ v: '', t: 'Action' }],
+          addDis: !nf || !na || exists ? 'true' : '', addFo: () => { setEx((x) => { x.fo.push([nf, na, role && rbHas(role.perm, nf, na) ? 'deny' : 'allow']); }); set({ nf: '', na: '' }); },
+          addDo: () => setEx((x) => { x.dov.push({ k: 'add', c: 'SG', o: 'SIN Office', dir: 'Both' }); }),
+          rsn: ex.rsn, onRsn: (e) => setEx((x) => { x.rsn = e.target.value; }), until: ex.until, onUntil: (e) => setEx((x) => { x.until = e.target.value; }),
+          rsnErr: s.tried && needR, rsnBad: s.tried && needR ? 'true' : 'false', rsnCls: s.tried && needR ? 'bad' : '' };
+        if (s.du[U.id]) {
+          const n = (() => { let c = 0; const a = U.fo, b = ex.fo; b.forEach((o) => { const p = a.find((x) => x[0] === o[0] && x[1] === o[1]); if (!p || p[2] !== o[2]) c++; }); a.forEach((o) => { if (!b.find((x) => x[0] === o[0] && x[1] === o[1])) c++; });
+            if (JSON.stringify(U.dov) !== JSON.stringify(ex.dov)) c++; if ((U.rsn || '') !== (ex.rsn || '') || (U.until || '') !== (ex.until || '')) c++; return c || 1; })();
+          const trySave = () => { if (needR) return set({ tried: true }); set({ k: { m: 'prev', kind: 'user', id: U.id, rsn: '' }, tried: false }); };
+          bar = { on: true, n: n + (n === 1 ? ' unsaved change' : ' unsaved changes'), sub: 'Exceptions', hasReset: !!(ex.fo.length || ex.dov.length),
+            reset: () => setEx((x) => { x.fo = []; x.dov = []; }), discard: () => set({ du: Object.assign({}, s.du, { [U.id]: null }), tried: false }), preview: trySave, save: trySave };
+        } else if (ex.fo.length || ex.dov.length) {
+          bar = { on: false };
+        }
+      }
+      if (tab === 'at') {
+        const t = s.test, f = RB_F[t.f] || RB_F['inv.post'], acts0 = f.acts, a = acts0.includes(t.a) ? t.a : acts0[0];
+        let all = []; try { all = window.GirsInv ? window.GirsInv.all() : []; } catch (e) {}
+        const ports = new Set(uOffs.map((o) => rbPortOf(o.o)));
+        const exIn = all.find((i) => ports.has(i.port)), exOut = all.find((i) => !ports.has(i.port));
+        const setT = (o) => set({ test: Object.assign({}, t, o), res: null });
+        const run = () => {
+          const ref = String(t.ref || '').trim().toUpperCase(), e = effOf(f.id, a);
+          const kv = [['User', U.name + ' · ' + U.id], ['Role', role ? role.name + ' (' + role.st + ')' : '—'], ['Function', rbFull(f) + ' · ' + RB_ALBL[a]]];
+          let ok = false, why = '', rule = '';
+          if (!iamOn) { why = 'Denied: the user is inactive in PIL IAM, so GIRS grants no access.'; rule = 'BR-RBAC-10'; }
+          else if (!role) { why = 'Denied: the user has no assigned role.'; rule = 'BR-RBAC-01'; }
+          else if (role.st !== 'Active') { why = 'Denied: role ' + role.id + ' is ' + role.st.toLowerCase() + '.'; rule = 'BR-RBAC-10'; }
+          else if (!e.ok) { why = e.src === 'deny' ? 'Denied: a user exception denies ' + RB_ALBL[a] + ' on this feature.' : e.blk ? 'Denied: the user has no View on this feature, which blocks ' + RB_ALBL[a] + '.' : 'Denied: role ' + role.id + ' does not grant ' + RB_ALBL[a] + ' on this feature.'; rule = e.src === 'deny' ? 'User exception (Deny precedence, BR-RBAC-09)' : 'Functional access · ' + role.id; }
+          else if (ref) {
+            const rec = all.find((i) => i.no === ref || i.bl === ref || i.bkg === ref);
+            if (!rec) { why = 'Functional access is allowed, but ' + ref + ' was not found, so record scope can\'t be checked.'; rule = 'Record lookup'; ok = false; kv.push(['Reference', ref + ' · not found']); }
+            else { const offName = (RB_OFF.find((o) => o[2] === rec.port) || [])[4] || rec.port; const inS = ports.has(rec.port);
+              kv.push(['Reference', ref + ' · ' + (inS ? offName : 'outside the user\'s scope')]);
+              if (inS) { ok = true; why = 'Allowed: the function is permitted and the record is in the user\'s data scope.'; rule = (e.src === 'allow' ? 'User exception (Allow)' : 'Role ' + role.id) + ' + data scope'; }
+              else { why = 'Denied: the function is permitted, but the record belongs to an AR Office outside the user\'s data scope. Record details are not shown.'; rule = 'Data access (BR-RBAC-04)'; } }
+          } else { ok = true; why = 'Allowed: the function is permitted. Enter a B/L or invoice no. to check record scope as well.'; rule = e.src === 'allow' ? 'User exception (Allow)' : 'Role ' + role.id; }
+          kv.push(['Decided by', rule]);
+          const ev = [rbNow(), ME, audKey, 'Access test · ' + rbFull(f) + ' · ' + RB_ALBL[a] + (ref ? ' · ' + ref : ''), '—', ok ? 'Allowed' : 'Denied', 'Read-only test'];
+          const d = JSON.parse(JSON.stringify(D)); d.aud.unshift(ev); rbStore(d);
+          set({ d, res: { ok, why, kv } }); };
+        at = { on: true, f: f.id, onF: (e) => setT({ f: e.target.value }), feats: RB_FEATS.map((x) => ({ v: x.id, t: rbFull(x) })), a, onA: (e) => setT({ a: e.target.value }), acts: acts0.map((x) => ({ v: x, t: RB_ALBL[x] })),
+          ref: t.ref, onRef: (e) => setT({ ref: e.target.value }), onKey: (e) => { if (e.key === 'Enter') run(); }, run, ph: exIn ? 'e.g. ' + exIn.bl : 'e.g. SIN600000000',
+          ex1T: exIn ? exIn.bl : '—', ex1: () => setT({ ref: exIn ? exIn.bl : '' }), ex2T: exOut ? exOut.bl : '—', ex2: () => setT({ ref: exOut ? exOut.bl : '' }),
+          has: !!s.res, none: !s.res, resCls: s.res ? (s.res.ok ? 'ok' : 'bad') : '', icon: s.res ? (s.res.ok ? '✓' : '✕') : '', verdict: s.res ? (s.res.ok ? 'ALLOWED' : 'DENIED') : '', reason: s.res ? s.res.why : '', kv: s.res ? s.res.kv.map(([k, v]) => ({ k, v })) : [] };
+      }
+      if (tab === 'ah') { const rows = audRows(audKey); ah = { on: true, rows, none: !rows.length }; }
+    }
+
+    // ---------- save helpers
+    const audPush = (d, rows) => { d.aud = rows.concat(d.aud); };
+    const toggleSt = (r, st) => { const d = JSON.parse(JSON.stringify(D)), x = d.roles.find((y) => y.id === r.id); const was = x.st; x.st = st; x.by = ME; x.on = rbNow();
+      audPush(d, [[rbNow(), ME, 'role:' + r.id, 'Role status', was, st, st === 'Inactive' ? 'Disabled by administrator' : 'Activated by administrator']]); rbStore(d);
+      set({ d, k: null, menu: false, __toast: 'Role ' + r.id + ' ' + (st === 'Inactive' ? 'disabled' : 'activated') + '.' }); };
+    const saveAssign = (u, rid, from) => { const d = JSON.parse(JSON.stringify(D)), x = d.users.find((y) => y.id === u.id); const was = (roleOf(x.role) || {}).name || '—';
+      x.role = rid; x.from = from; x.asgOn = rid ? rbNow().slice(0, 11) : '';
+      audPush(d, [[rbNow(), ME, 'user:' + u.id, rid ? 'Role assigned' : 'Role removed', was, rid ? (roleOf(rid) || {}).name + (from ? ' · from ' + from : '') : '—', '']]); rbStore(d);
+      set({ d, k: null, ua: Object.assign({}, s.ua, { [u.id]: null }), __toast: rid ? (roleOf(rid) || {}).name + ' assigned to ' + u.name + '.' : 'Role removed from ' + u.name + '.' }); };
+
+    // ---------- dialogs: role form, confirm, preview
+    const k = s.k;
+    const openRole = (mode, base) => set({ menu: false, tried: false, k: { m: 'role', mode, v: mode === 'new' ? { id: '', name: '', desc: '', cat: 'Operations', st: 'Draft' } : { id: mode === 'copy' ? '' : base.id, name: mode === 'copy' ? 'Copy of ' + base.name : base.name, desc: base.desc, cat: base.cat, st: mode === 'copy' ? 'Draft' : base.st }, from: base ? base.id : '' } });
+    let form = { on: false }, conf = { on: false }, prev = { on: false };
+    if (k && k.m === 'role') {
+      const V = k.v, setV = (o) => set({ k: Object.assign({}, k, { v: Object.assign({}, V, o) }) }), errs = {};
+      const id = String(V.id || '').trim().toUpperCase();
+      if (k.mode !== 'edit') { if (!id) errs.id = 'Enter a role ID'; else if (!/^[A-Z0-9-]{2,12}$/.test(id)) errs.id = 'Use 2–12 letters, numbers or hyphens'; else if (D.roles.some((r) => r.id === id)) errs.id = 'Role ID ' + id + ' already exists. Role IDs are never reused.'; }
+      if (!String(V.name || '').trim()) errs.name = 'Enter the role name';
+      let i = 0;
+      const F = (key, label, o) => { o = o || {}; const err = s.tried ? errs[key] || '' : ''; const t = o.t || 'text';
+        return { id: 'rbf' + i++, label, cls: 'kf' + (o.w ? ' w' : '') + (err ? ' bad' : ''), isText: t === 'text', isArea: t === 'area', isSel: t === 'sel', isRadio: t === 'radio', isRO: t === 'ro', isChk: false, isFile: false, isPhone: false,
+          v: t === 'ro' ? V[key] : V[key] == null ? '' : V[key], opts: o.opts || [], dis: false, bad: err ? 'true' : 'false', err, hasErr: !!err, on: (e) => setV({ [key]: e.target.value }) }; };
+      const fields = [k.mode === 'edit' ? F('id', 'Role ID (can\'t be changed)', { t: 'ro' }) : F('id', 'Role ID'), F('name', 'Role name'), F('desc', 'Description', { t: 'area', w: true }),
+        F('cat', 'Role category', { t: 'sel', opts: RB_CATG.map((x) => ({ v: x, t: x })) }),
+        Object.assign(F('st', 'Status', { t: k.mode === 'edit' ? 'ro' : 'radio' }), k.mode === 'edit' ? { v: V.st + ' · change it from More' } : { opts: ['Draft', 'Active'].map((x) => ({ t: x, on: V.st === x ? 'true' : 'false', pick: () => setV({ st: x }) })) })];
+      const nErr = Object.keys(errs).length;
+      form = { on: true, title: k.mode === 'edit' ? 'Edit role · ' + k.from : k.mode === 'copy' ? 'Copy role' : 'Add role', sub: k.mode === 'copy' ? 'From ' + k.from + ' · functional and data access are copied' : k.mode === 'edit' ? V.name : 'Role Based Access Control',
+        fields, hasErr: s.tried && nErr > 0, errText: nErr === 1 ? '1 field needs attention.' : nErr + ' fields need attention.', okL: k.mode === 'edit' ? 'Save' : 'Save and configure access',
+        save: () => { if (nErr) return set({ tried: true });
+          const d = JSON.parse(JSON.stringify(D)), now = rbNow();
+          if (k.mode === 'edit') { const x = d.roles.find((r) => r.id === k.from); const was = x.name + ' · ' + x.cat; Object.assign(x, { name: V.name.trim(), desc: V.desc, cat: V.cat, by: ME, on: now });
+            audPush(d, [[now, ME, 'role:' + x.id, 'Role details', was, x.name + ' · ' + x.cat, '']]); rbStore(d); return set({ d, k: null, tried: false, __toast: 'Role ' + x.id + ' saved.' }); }
+          const src = k.mode === 'copy' ? d.roles.find((r) => r.id === k.from) : null;
+          const st = V.st === 'Active' && !(src && Object.keys(src.perm).length) ? 'Draft' : V.st;
+          const nr = { id, name: V.name.trim(), desc: V.desc, cat: V.cat, st, by: ME, on: now, perm: src ? JSON.parse(JSON.stringify(src.perm)) : {}, scope: src ? JSON.parse(JSON.stringify(src.scope)) : { mode: 'own', rules: [] } };
+          d.roles.push(nr); audPush(d, [[now, ME, 'role:' + id, k.mode === 'copy' ? 'Role copied from ' + k.from : 'Role created', '—', nr.name + ' · ' + st, '']]); rbStore(d);
+          set({ d, k: null, tried: false, view: 'roles', sel: id, tab: 'fa', q: '', fst: 'all', __toast: 'Role ' + id + ' created' + (st !== V.st ? ' as Draft: grant functional access, then activate it' : '') + '. Configure its functional and data access.' }); } };
+    }
+    if (k && k.m === 'conf') conf = { on: true, title: k.title, sub: k.sub, text: k.text, okL: k.ok, okCls: k.danger ? 'kbtn-danger' : 'btn-primary', ok: () => k.run() };
+    if (k && k.m === 'prev') {
+      const rows = []; let title = '', sub = '', doSave = null;
+      if (k.kind === 'role') { const r = roleOf(k.id), p = s.dp[r.id], sc = s.ds[r.id];
+        if (p) RB_FEATS.forEach((f) => f.acts.forEach((a) => { const b = rbHas(r.perm, f.id, a), n = rbHas(p, f.id, a); if (b !== n) rows.push({ what: rbFull(f), act: RB_ALBL[a], b: b ? 'Granted' : 'Not granted', a: n ? 'Granted' : 'Not granted', cls: n ? 'add' : 'rem' }); }));
+        const descS = (x) => { const m = (RB_MODES.find((y) => y[0] === x.mode) || [])[1]; return m + ((x.rules || []).length ? ' · ' + x.rules.map((y) => [(RB_CTRY.find((c) => c[0] === y.c) || [, y.c])[1], y.p === '*' ? '' : y.p, y.o === '*' ? '' : y.o, y.bu === 'All' ? '' : y.bu, y.dir].filter(Boolean).join(' ')).join('; ') : ''); };
+        if (sc) rows.push({ what: 'Data access', act: 'Scope', b: descS(r.scope), a: descS(sc), cls: 'chg' });
+        const scErr = sc && (() => { const keyOf = (x) => [x.c, sc.mode === 'ctry' ? '*' : x.p, x.e, sc.mode === 'ctry' ? '*' : x.o, x.bu, x.dir].join('|'); const ks = sc.rules.map(keyOf); return new Set(ks).size !== ks.length || ((sc.mode === 'sel' || sc.mode === 'ctry') && !sc.rules.length); })();
+        title = 'Preview changes · ' + r.id; sub = r.name + ' · ' + nUsers(r.id) + ' user(s) affected at their next sign-in';
+        doSave = () => { if (scErr) return toast('Fix the data access rules first: remove duplicates and keep at least one rule.');
+          const d = JSON.parse(JSON.stringify(D)), x = d.roles.find((y) => y.id === r.id), now = rbNow();
+          if (p) x.perm = p; if (sc) x.scope = sc; x.by = ME; x.on = now;
+          audPush(d, rows.map((c) => [now, ME, 'role:' + r.id, (c.what === 'Data access' ? 'Data access' : 'Functional access · ' + c.what + ' · ' + c.act), c.b, c.a, k.rsn || '']));
+          rbStore(d); set({ d, k: null, dp: Object.assign({}, s.dp, { [r.id]: null }), ds: Object.assign({}, s.ds, { [r.id]: null }), __toast: rows.length + (rows.length === 1 ? ' change' : ' changes') + ' saved for ' + r.id + ' · recorded in the audit history.' }); };
+      }
+      if (k.kind === 'user') { const u = D.users.find((y) => y.id === k.id), x = s.du[u.id], role = roleOf(u.role);
+        const lbl = (o) => o ? (o[2] === 'allow' ? 'Allow' : o[2] === 'deny' ? 'Deny' : 'Inherit') : 'Inherit';
+        const keys = {}; u.fo.concat(x.fo).forEach((o) => { keys[o[0] + '|' + o[1]] = 1; });
+        Object.keys(keys).forEach((kk) => { const [fid, a] = kk.split('|'), b = u.fo.find((o) => o[0] === fid && o[1] === a), n = x.fo.find((o) => o[0] === fid && o[1] === a);
+          if (lbl(b) !== lbl(n)) rows.push({ what: rbFull(RB_F[fid]), act: RB_ALBL[a], b: lbl(b) + (role ? ' (role: ' + (rbHas(role.perm, fid, a) ? 'Allow' : 'Deny') + ')' : ''), a: lbl(n), cls: lbl(n) === 'Deny' ? 'rem' : lbl(n) === 'Allow' ? 'add' : 'chg' }); });
+        const ds = (l) => l.length ? l.map((d) => (d.k === 'add' ? 'Add ' : 'Exclude ') + d.o + ' · ' + d.dir).join('; ') : 'None';
+        if (JSON.stringify(u.dov) !== JSON.stringify(x.dov)) rows.push({ what: 'Data scope exceptions', act: 'Scope', b: ds(u.dov), a: ds(x.dov), cls: 'chg' });
+        if ((u.until || '') !== (x.until || '')) rows.push({ what: 'Valid until', act: '—', b: u.until || '—', a: x.until || '—', cls: 'chg' });
+        title = 'Preview changes · ' + u.name; sub = u.id + ' · ' + (role ? role.name : 'No role');
+        doSave = () => { const d = JSON.parse(JSON.stringify(D)), y = d.users.find((z) => z.id === u.id), now = rbNow(); Object.assign(y, { fo: x.fo, dov: x.dov, rsn: x.rsn, until: x.until });
+          audPush(d, rows.map((c) => [now, ME, 'user:' + u.id, 'Exception · ' + c.what + (c.act !== '—' && c.act !== 'Scope' ? ' · ' + c.act : ''), c.b, c.a, x.rsn || ''])); rbStore(d);
+          set({ d, k: null, du: Object.assign({}, s.du, { [u.id]: null }), __toast: 'Exceptions saved for ' + u.name + ' · recorded in the audit history.' }); };
+      }
+      prev = { on: true, title, sub, rows, none: !rows.length, rsn: k.rsn || '', isRole: k.kind === 'role', onRsn: (e) => set({ k: Object.assign({}, k, { rsn: e.target.value }) }), save: () => doSave() };
+    }
+
+    return { views, lq, items, noItems: !items.length, noItemsT: isRoles ? 'No role matches these filters.' : 'No user matches these filters.',
+      h, tabs, acts, fa, da, au, ua, ux, at, ah, bar, form, conf, prev,
+      menuOn: s.menu, menuOpen: s.menu ? 'true' : 'false', toggleMenu: () => set({ menu: !s.menu }), closeMenu: () => set({ menu: false }),
+      closeK: () => set({ k: null, tried: false }), create: () => openRole('new', null), createL: 'Add role' };
+  }
+}
+
+const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
+const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
+const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];
+class Component extends GirsPage {
+  constructor(p) {
+    super(p);
+    let sb = false, th = 'light', hub = 'SIN', ent = 'PIL', lang = 'en';
+    try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
+    let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
+    const narrow = false;
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const f0 = fit();
+    try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
+    try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g4' });
+  }
+  renderVals() {
+    const v = super.renderVals();
+    const s = this.state;
+    const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual & MISC Invoice", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Company Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
+    const c = s.__sb && !s.__narrow;
+    return Object.assign({}, v, { shell: {
+      kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
+      theme: s.__th, dark: s.__th === 'dark', zoom: String(s.__z || 1), rootH: Math.round(s.__vh || 1080) + 'px',
+      drawer: s.__drawer ? 'open' : 'closed', drawerOpen: s.__drawer, drawerAria: s.__drawer ? 'true' : 'false',
+      toggleDrawer: () => this.setState({ __drawer: !s.__drawer, __um: false }), closeDrawer: () => this.setState({ __drawer: false }),
+      sbW: c ? '64px' : '240px', hide: c ? 'display:none' : '', item: c ? 'justify-content:center;padding-inline:0' : '', grp: c ? 'justify-content:center;padding:0' : '',
+      logo: c ? 'height:26px;width:30px;object-fit:cover;object-position:left center' : 'height:26px;width:auto',
+      logoRow: c ? 'justify-content:center;padding:0' : 'padding:0 20px',
+      sbLabel: c ? 'Expand side panel' : 'Collapse side panel', sbIcon: c ? 'M14 9l3 3-3 3' : 'M16 15l-3-3 3-3', sbOpen: c ? 'false' : 'true',
+      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
+      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
+      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
+      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
+      toggleSb: () => { save('girs.sb', c ? '0' : '1'); this.setState({ __sb: !c, __fly: '' }); },
+      // collapsed menu: a section icon opens its pages in a flyout beside the rail
+      cA: c ? 'true' : 'false', flyOn: !!c && !!s.__fly, flyClose: () => this.setState({ __fly: '' }), subCls: c ? 'ng-fly' : '',
+      subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
+      lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
+      lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
+      setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
+      hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },
+      ent: s.__ent, setEnt: (e) => { save('girs.ent', e.target.value); this.setState({ __ent: e.target.value }); },
+      ctx: (typeof GIRS_CTX === 'function' ? GIRS_CTX(this, s) : { dds: [], nt: { open: false, aria: 'false', toggle: () => {}, close: () => {} } }),
+      q: s.__q, setQ: (e) => this.setState({ __q: e.target.value }), goFind: () => save('girs.find', (s.__q || '').trim()), hasQ: !!s.__q, clearQ: () => this.setState({ __q: '' }),
+      pending: 10, health: (typeof GIRS_HEALTH === 'function' ? GIRS_HEALTH(this, s) : { items: [], cls: 'btn btn-icon', n: '', hasN: false, open: false, aria: 'false', label: 'System health', sum: '', toggle: () => {}, close: () => {} }), l: L, ph: s.__narrow ? 'Search anything…' : 'Search anything: invoice, B/L, customer, container, screen…  (Ctrl K)',
+      um: s.__um, umAria: s.__um ? 'true' : 'false', toggleUm: () => this.setState({ __um: !s.__um, __lgo: false, __lgq: '' }), closeUm: () => this.setState({ __um: false, __lgo: false, __lgq: '' }),
+      logins: LOGINS.map((g, i) => ({ label: g.role, role: g.agency, on: s.__lg === i ? 'true' : 'false', mark: s.__lg === i ? '✓' : '',
+        pick: () => { save('girs.lg', String(i)); this.setState({ __lg: i, __um: false, __toast: 'Switched to ' + g.role + ' · ' + g.agency + '. Screens and actions follow this login.' }); } })),
+      menuMain: !s.__lgo, langOpen: !!s.__lgo, lgQ: s.__lgq || '', setLgQ: (e) => this.setState({ __lgq: e.target.value }),
+      toggleLang: () => { this.setState({ __lgo: !s.__lgo, __lgq: '' }); if (!s.__lgo) setTimeout(() => { const i = document.querySelector('.lg-q'); if (i) i.focus(); }, 30); },
+      langName: (GIRS_LANGS.find((x) => x[0] === s.__lang) || GIRS_LANGS[0])[1],
+      lgNone: !GIRS_LANGS.some(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())),
+      langs: GIRS_LANGS.filter(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())).map(([code, label, en]) => ({ code, label, en, on: s.__lang === code ? 'true' : 'false', mark: s.__lang === code ? '✓' : '',
+        pick: () => { if (code === s.__lang) return this.setState({ __lgo: false, __um: false }); save('girs.lang', code); location.reload(); } })),
+      userName: USER_NAME, initials: USER_INITIALS, curLogin: USER_NAME, curRole: (LOGINS[s.__lg] || LOGINS[0]).role + ' · ' + (LOGINS[s.__lg] || LOGINS[0]).code,
+      exp: (e) => { const v = e.target.value; if (!v) return; e.target.value = ''; this.setState({ __toast: 'Export to ' + ({ xlsx: 'Excel', csv: 'CSV', pdf: 'PDF' })[v] + ' prepared — current filters applied.' }); },
+      hasToast: !!s.__toast, toast: s.__toast, closeToast: () => this.setState({ __toast: '' }),
+      elevate: () => this.setState({ __um: false, __toast: 'Elevated access request sent to your manager. Access is time-bound and needs MFA once approved.' }),
+      signOut: () => this.setState({ __um: false, __toast: 'Signed out of GIRS (prototype — no session is ended).' })
+    } });
+  }
+}
+
+</script>
+<script src="girs-dates.js"></script>
+<script src="runtime.js"></script>
+<script src="girs-search.js"></script>
+<script src="girs-ui.js"></script>
+<script src="girs-inv.js"></script>
+<script src="girs-i18n.js"></script>
+</body>
+</html>
