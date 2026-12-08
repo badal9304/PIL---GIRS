@@ -225,7 +225,7 @@
       picker('cty', 'Country', 120, cc[1], C.map(function (c) { return { v: c[0], label: c[1], sub: c[0] }; }), function (v) {
         put('girs.cty', v); comp.setState(Object.assign({ __cty: v, __dd: '', __ddq: '' }, setPort(byCode[v][2][0][0])));
       }),
-      picker('port', 'Port', 196, pn[1] + ' · ' + cur.port, cc[2].map(function (p) { return { v: p[0], label: p[1], sub: p[0] }; }), function (v) {
+      picker('port', 'Port', 164, pn[1] + ' · ' + cur.port, cc[2].map(function (p) { return { v: p[0], label: p[1], sub: p[0] }; }), function (v) {
         comp.setState(Object.assign({ __dd: '', __ddq: '' }, setPort(v)));
       }),
       picker('ent', 'Entity', 72, cur.ent, ENT.map(function (e) { return { v: e[0], label: e[0], sub: e[1] }; }), function (v) {
