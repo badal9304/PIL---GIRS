@@ -425,6 +425,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           </a>
           <a href="charge-master-v2c.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
           </a>
+          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
           <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
           </a>
           <a href="business-rule-engine-v8.html" class="nav-item" title="Business Rule Engine">Business Rule Engine
@@ -454,8 +456,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
           </a>
           <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
-          </a>
-          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
           </a>
             </div>
           </sc-if>
@@ -812,6 +812,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 // Charge Master (revamp) — built from PIL_Invoicing_WFMST_PA_Charge_Master sheet.
 // OFT values are the sheet's example; the other charges are sample data in the same format.
+const CM_GRP = ['Freight', 'D&D', 'Others'];
+const cmGrp = (t) => t === 'DT' ? 'D&D' : t === 'MS' ? 'Others' : 'Freight';
 const CM_TYPE = { TF: 'Trunk Freight', SC: 'Surcharge', OC: 'Origin Charge', DC: 'Destination Charge', DT: 'Demurrage & Detention', MS: 'Miscellaneous' };
 const CM_APPLY = { 1: 'Per B/L', 2: 'Ocean Root', 3: 'Per Container', 4: 'Origin Port', 5: 'Destination Port' };
 const CM_PAY = { O: 'By OFT Team', P: 'Prepaid', C: 'Collect' };
@@ -821,6 +823,7 @@ const CM_SVC = [['', 'Blank / Not Provided'], ['Y', 'Y'], ['N', 'N']];
 const CM_RD = [['cy', 'CY'], ['cfs', 'CFS'], ['door', 'Door'], ['tackle', 'Tackle'], ['na', 'Not Applicable']];
 // Description / Purpose column of the sheet (shown as field help)
 const CM_HELP = {
+  grp: 'Generic charge group (Freight, D&D, Others) used by Tax Set-up to group charge codes in Charge Mapping. Not country-specific.',
   code: 'Unique code used to identify the charge within the charge master and downstream billing, rating and invoicing processes.',
   name: 'Business-readable name or description of the charge code displayed to users and used for charge identification.',
   type: 'Classifies the charge according to its business type/category and supports charge-processing rules and reporting.',
@@ -871,20 +874,20 @@ const CM_SEED = [
 ];
 const CM_ALIAS = { OFT: [['CN', 'SHN', 'China Ocean Freight']], BAF: [['CN', 'SHN', 'China Bunker Surcharge']], THO: [['SG', 'SIN', 'Terminal Handling Charge']], DOC: [['IN', 'NSA', 'Documentation Charges']] };
 const cmBuild = () => CM_SEED.map((r, i) => ({
-  code: r[0], name: r[1], type: r[2], rev: r[3], app: r[4], pay: r[5], rep: r[6], own: r[7], gl: r[8], auto: r[9],
+  code: r[0], name: r[1], type: r[2], grp: cmGrp(r[2]), rev: r[3], app: r[4], pay: r[5], rep: r[6], own: r[7], gl: r[8], auto: r[9],
   alias: (CM_ALIAS[r[0]] || []).map((a) => a.slice()), manual: r[0] === 'OFT', svc: '',
   rd: r[2] === 'OC' || r[2] === 'DC' || r[2] === 'DT' ? { cy: true, cfs: true, door: false, tackle: false, na: false } : { cy: true, cfs: true, door: true, tackle: true, na: true },
   local: r[7] === 'LOC' ? 'Y' : 'N', office: r[7] === 'LOC' ? 'SIN' : 'N/AP', vvd1: r[7] === 'TRD' ? 'Y' : 'N', vvd2: r[7] === 'TRD' ? 'Y' : 'N',
   seq: String(i + 1), del: 'N'
 }));
 // Table columns the user can show or hide (Charge Code and Action are always shown)
-const CM_COLS = [['name', 'Charge Name'], ['type', 'Charge Type'], ['rev', 'Charge Rev Type'], ['app', 'Charge Applying Type'], ['pay', 'Payment Term'], ['rep', 'Rep. Charge'], ['own', 'Ownership'], ['gl', 'Account (G/L)'], ['auto', 'Auto Rating Flag']];
+const CM_COLS = [['name', 'Charge Name'], ['type', 'Charge Type'], ['grp', 'Charge Group'], ['rev', 'Charge Rev Type'], ['app', 'Charge Applying Type'], ['pay', 'Payment Term'], ['rep', 'Rep. Charge'], ['own', 'Ownership'], ['gl', 'Account (G/L)'], ['auto', 'Auto Rating Flag']];
 const CM_COLS_DEF = CM_COLS.map((c) => c[0]);
 const cmColsLoad = () => { try { const v = JSON.parse(localStorage.getItem('girs.cm.cols') || 'null'); if (Array.isArray(v)) return v.filter((k) => CM_COLS.some((c) => c[0] === k)); } catch (e) {} return CM_COLS_DEF.slice(); };
 const cmColsSave = (arr) => { const v = CM_COLS.map((c) => c[0]).filter((k) => arr.includes(k)); try { localStorage.setItem('girs.cm.cols', JSON.stringify(v)); } catch (e) {} return v; };
 const CM_DESC = { type: CM_TYPE, app: CM_APPLY, pay: CM_PAY };
 const CM_CRIT = [
-  ['code', 'Charge Code', 'pick'], ['name', 'Charge Name', 'pick'], ['type', 'Charge Type', 'sel', Object.keys(CM_TYPE)], ['rev', 'Charge Rev Type', 'sel', CM_REV], ['app', 'Charge Applying Type', 'sel', Object.keys(CM_APPLY)],
+  ['code', 'Charge Code', 'pick'], ['name', 'Charge Name', 'pick'], ['type', 'Charge Type', 'sel', Object.keys(CM_TYPE)], ['grp', 'Charge Group', 'sel', CM_GRP], ['rev', 'Charge Rev Type', 'sel', CM_REV], ['app', 'Charge Applying Type', 'sel', Object.keys(CM_APPLY)],
   ['pay', 'Payment Term', 'sel', Object.keys(CM_PAY)], ['rep', 'Rep. Charge', 'text'], ['own', 'Ownership', 'sel', CM_OWN], ['gl', 'Account (G/L)', 'text'], ['auto', 'Auto Rating Flag', 'sel', ['Y', 'N']]
 ];
 
@@ -897,7 +900,7 @@ class GirsPage extends DCLogic {
     const crit = {}; CM_CRIT.forEach(([k, , kind]) => { crit[k] = kind === 'text' ? '' : []; });
     if (q) crit.code = [q.toUpperCase()];
     try { document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (this.state.op || this.state.colsOpen) return this.setState({ op: '', opQ: '', colsOpen: false, colsDraft: null }); if (this.state.tab === 'detail' && !document.querySelector('.menu')) this.setState({ tab: 'search', draft: null }); }); } catch (e) {}
-    this.state = { op: '', cols: cmColsLoad(), colsOpen: false, colsDraft: null, colsQ: '', tab: 'search', crit, applied: JSON.parse(JSON.stringify(crit)), pg: 1, psz: 25, sel: null, mode: 'view', draft: null, recs: Array.isArray(recs) && recs.length ? recs : cmBuild() };
+    this.state = { op: '', cols: cmColsLoad(), colsOpen: false, colsDraft: null, colsQ: '', tab: 'search', crit, applied: JSON.parse(JSON.stringify(crit)), pg: 1, psz: 25, sel: null, mode: 'view', draft: null, recs: Array.isArray(recs) && recs.length ? recs.map((r) => r.grp ? r : Object.assign({}, r, { grp: cmGrp(r.type) })) : cmBuild() };
   }
   renderVals() {
     const s = this.state, self = this;
@@ -976,8 +979,8 @@ class GirsPage extends DCLogic {
       empty: !list.length, p: pgr,
       exportXl: () => {
         const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const head = ['Charge Code', 'Charge Name', 'Charge Type', 'Charge Rev Type', 'Charge Applying Type', 'Payment Term', 'Rep. Charge', 'Ownership', 'Account (G/L)', 'Auto Rating Flag'];
-        const body = list.map((r) => [r.code, r.name, CM_TYPE[r.type] || r.type, r.rev, CM_APPLY[r.app] || r.app, CM_PAY[r.pay] || r.pay, r.rep, r.own, r.gl, r.auto]);
+        const head = ['Charge Code', 'Charge Name', 'Charge Type', 'Charge Group', 'Charge Rev Type', 'Charge Applying Type', 'Payment Term', 'Rep. Charge', 'Ownership', 'Account (G/L)', 'Auto Rating Flag'];
+        const body = list.map((r) => [r.code, r.name, CM_TYPE[r.type] || r.type, r.grp, r.rev, CM_APPLY[r.app] || r.app, CM_PAY[r.pay] || r.pay, r.rep, r.own, r.gl, r.auto]);
         const html = '<html><head><meta charset="utf-8"></head><body><table border="1"><tr>' + head.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr>' + body.map((b) => '<tr>' + b.map((v) => '<td style="mso-number-format:\'\\@\'">' + esc(v) + '</td>').join('') + '</tr>').join('') + '</table></body></html>';
         try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'application/vnd.ms-excel' })); a.download = 'Charge-Master.xls'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
         self.setState({ __toast: 'Exported ' + list.length + (list.length === 1 ? ' charge' : ' charges') + ' to Excel.' });
@@ -1001,7 +1004,7 @@ class GirsPage extends DCLogic {
     const setAlias = (a) => put({ alias: a });
     const blankAlias = ['', '', ''];
     const secs = [
-      [txt('code', 'Charge Code', { ro: true }), txt('name', 'Charge Name', { span: 'grid-column: span 2' }), sel('type', 'Charge Type', coded(CM_TYPE)), sel('app', 'Charge Applying Type', coded(CM_APPLY)), sel('own', 'Ownership', plain(CM_OWN))],
+      [txt('code', 'Charge Code', { ro: true }), txt('name', 'Charge Name', { span: 'grid-column: span 2' }), sel('type', 'Charge Type', coded(CM_TYPE)), sel('grp', 'Charge Group', plain(CM_GRP)), sel('app', 'Charge Applying Type', coded(CM_APPLY)), sel('own', 'Ownership', plain(CM_OWN))],
       [sel('rev', 'Charge Rev Type', plain(CM_REV)), txt('gl', 'Account (G/L)')],
       [sel('pay', 'Payment Term', coded(CM_PAY)), sel('svc', 'Applying Service Mode Flag', CM_SVC.map(([v, l]) => ({ v, l }))),
         { id: 'cm2-d-rd', lid: 'cm2-l-rd', label: 'Apply on R/D Term', help: '', isChecks: true, ro, span: 'grid-column: span 2',

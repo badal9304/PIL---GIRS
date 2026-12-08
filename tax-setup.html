@@ -345,6 +345,22 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .dlg .cm2-grid{align-items:start}
 .cmc-crit .cmc-act{grid-column:-3 / -1}
 .tx-req{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.tx-row2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.tx-refs{display:flex;flex-direction:column;gap:6px;margin-top:12px}.tx-refs .lbl{font-size:12px;font-weight:500;color:var(--muted2)}
+.tx-rl{display:flex;flex-wrap:wrap;gap:6px}
+.tx-rc{all:unset;box-sizing:border-box;cursor:pointer;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:26px;color:var(--muted2);background:var(--surface)}
+.tx-rc[aria-pressed=true]{background:var(--tint);border-color:var(--tintbd);color:var(--accent2);font-weight:600}.tx-rc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.tx-rc[disabled]{cursor:default}
+.tx-notes{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.tx-note{margin:0;font-size:12px;line-height:17px;color:var(--ink)}.tx-note.mu{color:var(--muted)}.tx-note.w{color:var(--warn);font-weight:500}
+.tx-vs{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.tx-vs.active{background:var(--okbg);color:var(--ok)}.tx-vs.draft{background:var(--warnbg);color:var(--warn)}.tx-vs.superseded{background:var(--neutral);color:var(--muted2)}
+.tx-loc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}.tx-loc .cm2-lr{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.tx-ms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tx-msi{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:var(--neutral);font-size:12px;color:var(--muted2)}.tx-msi b{font-weight:600}
+.tx-msi[aria-current=true]{background:var(--tint);color:var(--accent2)}
+.tx-simt .num{text-align:end}.tx-simt tr.tx-me td{background:var(--tint2)}.tx-cap{display:block;font-size:11px;color:var(--warn);font-weight:500}
+.tx-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tx-tot div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:6px}.tx-tot span{font-size:12px;color:var(--muted)}.tx-tot b{font-size:16px}
 .lst td.tx-sys{color:var(--muted2)}
 .lay.rec{gap:5px}.recst{color:#C77700;font-size:12px;line-height:1}
 .tx-err{font-size:12px;color:var(--bad);font-weight:500}
@@ -451,6 +467,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           </a>
           <a href="charge-master-v2c.html" class="nav-item" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
           </a>
+          <a href="tax-setup.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
           <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
           </a>
           <a href="business-rule-engine-v8.html" class="nav-item" title="Business Rule Engine">Business Rule Engine
@@ -480,8 +498,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
           </a>
           <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
-          </a>
-          <a href="tax-setup.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
           </a>
             </div>
           </sc-if>
@@ -657,7 +673,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                   <tr class="{{r.cls}} cmc-row" onClick="{{r.view}}">
                     <td class="c-no"><button class="lnk mono" onClick="{{r.view}}" title="View tax {{r.code}}">{{r.code}}</button></td>
                     <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="9"><td class="{{x.c}}"><sc-if value="{{x.chip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chipC}}">{{x.v}}</span></sc-if><sc-if value="{{x.plain}}" hint-placeholder-val="{{ true }}"><span class="cm-tr" title="{{x.v}}">{{x.v}}</span></sc-if></td></sc-for>
-                    <td class="c-act"><span class="cm-acts"><button class="cm-ib" onClick="{{r.view}}" aria-label="View tax {{r.code}}" title="View"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="cm-ib" onClick="{{r.upd}}" aria-label="Update tax {{r.code}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib d" onClick="{{r.del}}" aria-label="Delete tax {{r.code}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td>
+                    <td class="c-act"><span class="cm-acts"><button class="cm-ib" onClick="{{r.view}}" aria-label="View tax {{r.code}}" title="View"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><sc-if value="{{r.isDraft}}" hint-placeholder-val="{{ false }}"><button class="cm-ib" onClick="{{r.upd}}" aria-label="Edit draft {{r.code}}" title="Edit draft"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button></sc-if><sc-if value="{{r.canNew}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{r.nv}}" aria-label="New version of {{r.code}}" title="New version"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"></rect><path d="M4 16V5a1 1 0 0 1 1-1h11"></path><path d="M14.5 11.5v6M11.5 14.5h6"></path></svg></button></sc-if><button class="cm-ib" onClick="{{r.hist}}" aria-label="Version history of {{r.code}}" title="History"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l3 2"></path></svg></button><sc-if value="{{r.isDraft}}" hint-placeholder-val="{{ false }}"><button class="cm-ib d" onClick="{{r.del}}" aria-label="Discard draft {{r.code}}" title="Discard draft"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"></path></svg></button></sc-if></span></td>
                   </tr>
                 </sc-for>
               </tbody>
@@ -678,7 +694,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       <div class="dh">
         <sc-if value="{{det.hasCode}}" hint-placeholder-val="{{ true }}"><span class="cm2-code">{{det.code}}</span></sc-if>
         <h2 id="tx-mt">{{det.name}}</h2>
-        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><span class="{{det.stC}}" style="margin-inline-start: 4px">{{det.st}}</span></sc-if>
+        <span class="{{det.verC}}" style="margin-inline-start: 4px">{{det.verT}}</span><sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><span class="{{det.stC}}" style="margin-inline-start: 4px">{{det.st}}</span></sc-if>
         <button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{det.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
       <div class="db">
@@ -699,6 +715,43 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               </sc-for>
             </div>
           </section>
+          <div class="tx-row2">
+            <section class="card cm2-sec" aria-labelledby="tx-s4">
+              <div class="cm2-sh"><h3 id="tx-s4">Tax Calculation</h3><p>How the tax amount is worked out: per charge line or on the invoice total, with limits, basis and order.</p></div>
+              <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{det.calcF}}" as="f" hint-placeholder-count="7">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
+                    </div>
+</sc-for>
+              </div>
+              <sc-if value="{{det.refs.show}}" hint-placeholder-val="{{ false }}"><div class="tx-refs"><span class="lbl">Referenced Tax Codes<b class="tx-req" aria-hidden="true">*</b></span>
+                <div class="tx-rl" role="group" aria-label="Referenced tax codes"><sc-for list="{{det.refs.list}}" as="x" hint-placeholder-count="3"><button type="button" class="tx-rc" aria-pressed="{{x.on}}" disabled="{{x.dis}}" onClick="{{x.pick}}">{{x.c}}</button></sc-for><sc-if value="{{det.refs.none}}" hint-placeholder-val="{{ false }}"><span class="tx-hint" style="margin: 0">No other active tax for this country.</span></sc-if></div>
+                <sc-if value="{{det.refs.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{det.refs.err}}</span></sc-if></div></sc-if>
+              <div class="tx-notes"><sc-if value="{{det.fixed}}" hint-placeholder-val="{{ false }}"><p class="tx-note w">{{det.fixedT}}</p></sc-if><sc-if value="{{det.isWht}}" hint-placeholder-val="{{ false }}"><p class="tx-note">{{det.whtT}}</p></sc-if><p class="tx-note mu">For a fixed tax, set the minimum equal to the maximum. Min / Max are applied after the percentage.</p></div>
+            </section>
+            <section class="card cm2-sec" aria-labelledby="tx-s5">
+              <div class="cm2-sh"><h3 id="tx-s5">Version &amp; Validity</h3><p>Applicability, calculation and charge mapping are versioned together.</p></div>
+              <div class="cm2-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+<sc-for list="{{det.verF}}" as="f" hint-placeholder-count="5">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
+                    </div>
+</sc-for>
+              </div>
+              <p class="tx-note mu" style="margin-top: 12px">Active versions can't overlap. Activating a version ends the current one the day before it starts. Used versions are kept.</p>
+            </section>
+          </div>
           <section class="card cmc-alias" aria-labelledby="tx-s2">
             <div class="cm2-alias cmc-at">
               <div class="cm2-ah tx-ah"><span id="tx-s2">Tax Applicability</span><small>Which rate applies, and from when?</small></div>
@@ -731,13 +784,13 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                 <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" style="margin-inline-start: auto" onClick="{{det.addRule}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add rule</button></sc-if></div>
               <div class="cm2-atw">
                 <table class="lst">
-                  <thead><tr><th scope="col">Country</th><th scope="col">Port</th><th scope="col">POL</th><th scope="col">POD</th><th scope="col">Domestic / International</th><th scope="col">Customer Category</th><th scope="col">Customer Tax Category</th><th scope="col">Customer Code / Name</th><th scope="col">Charge Code</th><th scope="col">Currency</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
+                  <thead><tr><th scope="col">Country</th><th scope="col">Port</th><th scope="col">POL</th><th scope="col">POD</th><th scope="col">Domestic / International</th><th scope="col">Customer Category</th><th scope="col">Customer Tax Category</th><th scope="col">Customer Code / Name</th><th scope="col">B/L Category</th><th scope="col">Shipment Direction</th><th scope="col">Invoice Type</th><th scope="col">State Condition</th><th scope="col">Charge Code</th><th scope="col">Currency</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
                   <tbody>
                     <sc-for list="{{det.rules}}" as="r" hint-placeholder-count="2">
-                      <tr><td>{{r.cty}}</td><td>{{r.port}}</td><td class="mono">{{r.pol}}</td><td class="mono">{{r.pod}}</td><td>{{r.dom}}</td><td>{{r.ccat}}</td><td>{{r.ctax}}</td><td>{{r.cust}}</td><td class="tx-chg">{{r.chg}}</td><td class="mono">{{r.cur}}</td>
+                      <tr><td>{{r.cty}}</td><td>{{r.port}}</td><td class="mono">{{r.pol}}</td><td class="mono">{{r.pod}}</td><td>{{r.dom}}</td><td>{{r.ccat}}</td><td>{{r.ctax}}</td><td>{{r.cust}}</td><td>{{r.blc}}</td><td>{{r.dir}}</td><td>{{r.ityp}}</td><td>{{r.match}}</td><td class="tx-chg">{{r.chg}}</td><td class="mono">{{r.cur}}</td>
                         <td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><span class="cm-acts"><button class="cm-ib" onClick="{{r.copy}}" aria-label="Copy rule {{r.n}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib" onClick="{{r.upd}}" aria-label="Update rule {{r.n}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib d" onClick="{{r.del}}" aria-label="Delete rule {{r.n}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></sc-if></td></tr>
                     </sc-for>
-                    <sc-if value="{{det.noRules}}" hint-placeholder-val="{{ false }}"><tr><td colspan="11" class="empty" style="text-align: start">No rule yet. Select Add rule to say when this tax applies.</td></tr></sc-if>
+                    <sc-if value="{{det.noRules}}" hint-placeholder-val="{{ false }}"><tr><td colspan="15" class="empty" style="text-align: start">No rule yet. Select Add rule to say when this tax applies.</td></tr></sc-if>
                   </tbody>
                 </table>
               </div>
@@ -747,9 +800,13 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       </div>
       <div class="df">
         <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.clear}}">Clear</button><span style="flex: 1 1 auto"></span></sc-if>
+        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{det.hist}}">History</button><span style="flex: 1 1 auto"></span></sc-if>
         <button class="btn" onClick="{{det.cancel}}">Cancel</button>
-        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.toEdit}}">Update</button></sc-if>
-        <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{det.save}}">Save</button></sc-if>
+        <button class="btn" onClick="{{det.simulate}}">Simulate</button>
+        <sc-if value="{{det.isDraftRO}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.toEdit}}">Edit draft</button></sc-if>
+        <sc-if value="{{det.canNewRO}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.newVer}}">New version</button></sc-if>
+        <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.save}}">Save Draft</button></sc-if>
+        <sc-if value="{{det.canAct}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{det.activate}}">Activate</button></sc-if>
       </div>
     </div>
   </sc-if>
@@ -773,6 +830,23 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                       <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
                     </div>
           </sc-for>
+        </div>
+        <div class="tx-loc">
+          <div class="cm2-lr"><span class="lbl">Customer / Service Location Conditions</span><span class="tx-hint" style="margin: 0">Used to choose between CGST + SGST, IGST and CGST + UTGST (India).</span></div>
+          <div class="cm2-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<sc-for list="{{rf.locF}}" as="f" hint-placeholder-count="3">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
+                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
+                    </div>
+</sc-for>
+          </div>
+          <div class="tx-ms"><sc-for list="{{rf.matchSets}}" as="m" hint-placeholder-count="3"><span class="tx-msi" aria-current="{{m.on}}"><b>{{m.m}}</b> → {{m.t}}</span></sc-for></div>
+          <p class="tx-hint" style="margin: 6px 0 0">{{rf.matchT}}</p>
         </div>
         <div class="tx-cc">
           <div class="cm2-lr"><span class="lbl">Charge Code</span></div>
@@ -801,8 +875,33 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
       <div class="df">
         <button class="btn" onClick="{{conf.cancel}}">Cancel</button>
-        <button class="btn btn-danger" onClick="{{conf.ok}}">Delete</button>
+        <button class="btn btn-danger" onClick="{{conf.ok}}">{{conf.okL}}</button>
       </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{hist.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{hist.close}}" style="z-index: 205"></button>
+    <div class="dlg wide dim" role="dialog" aria-modal="true" aria-labelledby="tx-ht" style="width: min(1080px, 94vw); z-index: 210">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-ht">{{hist.title}}</h2><p>{{hist.sub}}</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{hist.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db" style="padding: 0">
+        <table class="lst"><thead><tr><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Start Date</th><th scope="col">End Date</th><th scope="col">Tax %</th><th scope="col">Calculation</th><th scope="col">Change Reason</th><th scope="col">Changed By</th><th scope="col">Changed On</th><th scope="col"><span class="sr">View</span></th></tr></thead>
+          <tbody><sc-for list="{{hist.rows}}" as="h" hint-placeholder-count="2"><tr><td class="mono"><b>{{h.ver}}</b></td><td><span class="{{h.stC}}">{{h.st}}</span></td><td>{{h.from}}</td><td>{{h.to}}</td><td class="mono">{{h.rate}}</td><td>{{h.calc}}</td><td style="white-space: normal; max-width: 260px">{{h.reason}}</td><td>{{h.by}}</td><td>{{h.on}}</td><td><button class="lnk" onClick="{{h.view}}">View</button></td></tr></sc-for></tbody></table>
+      </div>
+      <div class="df"><span style="flex: 1 1 auto; font-size: 12px; color: var(--muted)">Used versions are kept; a change creates a new version.</span><button class="btn" onClick="{{hist.close}}">Close</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{sim.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{sim.close}}" style="z-index: 205"></button>
+    <div class="dlg wide dim" role="dialog" aria-modal="true" aria-labelledby="tx-smt" style="z-index: 210">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-smt">{{sim.title}}</h2><p>Validation &amp; calculation preview</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{sim.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db">
+        <div class="cm2-f" style="max-width: 260px; margin-bottom: 14px"><label class="lbl" for="tx-sb">Base amount ({{sim.cur}})</label><input class="input mono" id="tx-sb" inputmode="decimal" value="{{sim.base}}" onInput="{{sim.onBase}}"></div>
+        <table class="lst tx-simt"><thead><tr><th scope="col">Tax</th><th scope="col">Calculated on</th><th scope="col" class="num">Basis amount</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Tax amount</th><th scope="col">Treatment</th></tr></thead>
+          <tbody><sc-for list="{{sim.rows}}" as="r" hint-placeholder-count="2"><tr class="{{r.cls}}"><td class="mono">{{r.code}}</td><td>{{r.basis}}</td><td class="num mono">{{r.on}}</td><td class="num mono">{{r.rate}}</td><td class="num mono"><b>{{r.amt}}</b><sc-if value="{{r.capped}}" hint-placeholder-val="{{ false }}"><span class="tx-cap">{{r.capT}}</span></sc-if></td><td>{{r.kind}}</td></tr></sc-for></tbody></table>
+        <div class="tx-tot"><sc-for list="{{sim.tot}}" as="t" hint-placeholder-count="4"><div><span>{{t.l}}</span><b class="mono">{{t.v}}</b></div></sc-for></div>
+        <div class="banner b-info" style="margin-top: 14px">{{sim.note}}</div>
+      </div>
+      <div class="df"><button class="btn btn-primary" onClick="{{sim.close}}">Close</button></div>
     </div>
   </sc-if>
   <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
@@ -813,15 +912,28 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 // Tax Set-up — from the client sheet "Tax Config." (2. PIL GIRS Function List): Search Tax, Create / Edit Tax, Charge Mapping.
 // Rule criteria added on request: Country, Port, Customer Category (B2B / B2NB), Customer Code, Charge Code, POL / POD, Domestic / International, Currency.
-const TX_KEY = 'girs.tax.e.v1';
+// Review 08-Dec (Tax Set-up revised SRS screens): calculation level, Min / Max, tax-on-tax basis and sequence, withholding,
+// version and validity, B/L Category, Shipment Direction, Invoice Type, Customer Tax Category (EPZ / NGO), customer / service state conditions, simulation.
+const TX_KEY = 'girs.tax.e.v2';
 const CTY = [['SG', 'Singapore'], ['MY', 'Malaysia'], ['IN', 'India'], ['TH', 'Thailand']];
 const CITY = { SG: ['Singapore'], MY: ['Port Klang', 'Penang'], IN: ['Mumbai', 'Chennai'], TH: ['Laem Chabang', 'Bangkok'] };
 const PORTS = { SG: ['Tanjong Pagar', 'Keppel', 'Brani', 'Pasir Panjang', 'Tuas Port'], MY: ['Port Klang', 'Penang'], IN: ['Nhava Sheva', 'Chennai'], TH: ['Laem Chabang', 'Bangkok'] };
 const LOCODE = ['SGSIN', 'MYPKG', 'MYPEN', 'INNSA', 'INMAA', 'THLCH', 'THBKK', 'CNSHA', 'HKHKG', 'AEJEA', 'NLRTM'];
 const TCAT = ['Standard (Percentage)', 'Zero Rated (Percentage)', 'Exempt', 'Withholding (Percentage)', 'Fixed Amount'];
-const TTYPE = ['GST', 'IGST', 'CGST + SGST', 'SST', 'VAT', 'WHT'];
+const TTYPE = ['GST', 'IGST', 'CGST + SGST', 'CGST + UTGST', 'SST', 'VAT', 'WHT'];
 const CCAT = ['FORALL', 'B2B · Business-to-Business', 'B2NB · Business-to-non Business'];
-const CTAX = ['FORALL', 'Registered', 'Unregistered', 'SEZ', 'Exempt'];
+const CTAX = ['FORALL', 'Registered', 'Unregistered', 'SEZ', 'EPZ', 'NGO'];
+const BLC = ['FORALL', 'Local', 'Transit', 'ICD', 'Gateway'];
+const SDIR = ['FORALL', 'Outbound', 'Inbound', 'Transit'];
+const ITYP = ['FORALL', 'Export', 'Import', 'Misc.'];
+const CSS_SRC = ['Customer tax address', 'Customer billing address'];
+const SSS_SRC = ['Charge service location', 'Port of loading / discharge'];
+const MATCH = ['Any', 'Same State', 'Different State', 'Same State-UT'];
+const MATCH_T = { Any: 'No state condition', 'Same State': 'CGST + SGST', 'Different State': 'IGST', 'Same State-UT': 'CGST + UTGST' };
+const BASIS = ['Base Amount', 'Base + Tax', 'Base − Withholding'];
+const CALC = ['Charge', 'Invoice'];
+const VST = ['Draft', 'Active', 'Superseded'];
+const CCUR = { SG: 'SGD', MY: 'MYR', IN: 'INR', TH: 'THB' };
 const CUST = ['FORALL', 'SG0001 - SG Exports', 'IN0098 - IN Imports', 'AU00355 - Australia Sea Freight Pty Ltd', 'HK00288 - Hongkong Yu Fa International', 'LK09287 - Salota International (Pvt) Ltd'];
 const DOM = ['FORALL', 'Domestic', 'International'];
 const CURS = ['FORALL', 'SGD', 'USD', 'MYR', 'INR', 'THB'];
@@ -830,7 +942,8 @@ const CHG = [['Freight', [['OFT', 'Basic Ocean Freight'], ['BAF', 'Bunker Adjust
   ['D&D', [['DEM', 'Demurrage'], ['DET', 'Detention'], ['PLG', 'Reefer Plug-in Charge']]],
   ['Others', [['BLF', 'B/L Amendment Fee'], ['ENS', 'ENS Filing Fee'], ['AMS', 'AMS Filing Fee'], ['MSC', 'Miscellaneous Charge']]]];
 const ALLC = CHG.reduce((a, g) => a.concat(g[1].map((c) => c[0])), []);
-const R = (o) => Object.assign({ cc: 'SG', port: 'FORALL', pol: 'FORALL', pod: 'FORALL', dom: 'FORALL', ccat: 'FORALL', ctax: 'FORALL', cust: 'FORALL', mode: 'forall', sel: [], exc: [], cur: 'FORALL', rate: '0', from: '2026-01-01' }, o);
+const R = (o) => Object.assign({ cc: 'SG', port: 'FORALL', pol: 'FORALL', pod: 'FORALL', dom: 'FORALL', ccat: 'FORALL', ctax: 'FORALL', cust: 'FORALL', mode: 'forall', sel: [], exc: [], cur: 'FORALL', rate: '0', from: '2026-01-01',
+  blc: 'FORALL', dir: 'FORALL', ityp: 'FORALL', css: CSS_SRC[0], sss: SSS_SRC[0], match: 'Any' }, o);
 const TX_SEED = [
   { id: 't1', cc: 'SG', city: 'Singapore', port: 'Tanjong Pagar', cat: 'Standard (Percentage)', type: 'GST', code: 'SG-GST9', name: '9 % Singapore Tax', gfs: 'SG_GST_9', gfsName: '9% Singapore Tax', acct: '220150', active: true,
     rates: [{ pct: '9', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'SG_GST_9' }, { pct: '5', amt: '0', from: '2025-01-01', to: '2025-12-31', act: false, gfs: 'SG_GST_9' }],
@@ -840,13 +953,13 @@ const TX_SEED = [
     rates: [{ pct: '5', amt: '0', from: '2025-01-01', to: '2025-12-31', act: false, gfs: 'SG_GST_9' }], rules: [] },
   { id: 't3', cc: 'SG', city: 'Singapore', port: 'FORALL', cat: 'Zero Rated (Percentage)', type: 'GST', code: 'SG-GST0', name: '0 % Zero-rated (International)', gfs: 'SG_GST_0', gfsName: '0% Singapore Zero-rated', acct: '220150', active: true,
     rates: [{ pct: '0', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'SG_GST_0' }],
-    rules: [R({ cc: 'SG', dom: 'International', mode: 'choose', sel: ['OFT', 'BAF', 'LSS', 'CAF', 'PSS', 'EBS', 'WRS', 'THD'], rate: '0' })] },
+    rules: [R({ cc: 'SG', dom: 'International', dir: 'Outbound', ityp: 'Export', mode: 'choose', sel: ['OFT', 'BAF', 'LSS', 'CAF', 'PSS', 'EBS', 'WRS', 'THD'], rate: '0' })] },
   { id: 't4', cc: 'MY', city: 'Port Klang', port: 'Port Klang', cat: 'Standard (Percentage)', type: 'SST', code: 'MY-SST6', name: '6 % Service Tax', gfs: 'MY_SST_6', gfsName: '6% Malaysia Service Tax', acct: '220210', active: true,
     rates: [{ pct: '6', amt: '0', from: '2024-03-01', to: '', act: true, gfs: 'MY_SST_6' }],
-    rules: [R({ cc: 'MY', port: 'Port Klang', pol: 'MYPKG', dom: 'Domestic', ccat: 'B2B · Business-to-Business', mode: 'choose', sel: ['THO', 'DOC', 'DEM', 'DET'], cur: 'MYR', rate: '6' })] },
+    rules: [R({ cc: 'MY', port: 'Port Klang', pol: 'MYPKG', dom: 'Domestic', blc: 'Local', ccat: 'B2B · Business-to-Business', mode: 'choose', sel: ['THO', 'DOC', 'DEM', 'DET'], cur: 'MYR', rate: '6' })] },
   { id: 't5', cc: 'IN', city: 'Mumbai', port: 'Nhava Sheva', cat: 'Standard (Percentage)', type: 'IGST', code: 'IN-IGST18', name: '18 % IGST (inter-state)', gfs: 'IN_IGST_18', gfsName: '18% India IGST', acct: '220310', active: true,
     rates: [{ pct: '18', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'IN_IGST_18' }],
-    rules: [R({ cc: 'IN', port: 'Nhava Sheva', ccat: 'B2B · Business-to-Business', ctax: 'Registered', dom: 'International', mode: 'forall', exc: ['DEM', 'DET'], cur: 'FORALL', rate: '18' })] },
+    rules: [R({ cc: 'IN', port: 'Nhava Sheva', ccat: 'B2B · Business-to-Business', ctax: 'Registered', dom: 'International', mode: 'forall', exc: ['DEM', 'DET'], cur: 'FORALL', rate: '18', match: 'Different State' })] },
   { id: 't6', cc: 'IN', city: 'Mumbai', port: 'Nhava Sheva', cat: 'Zero Rated (Percentage)', type: 'GST', code: 'IN-GST0', name: '0 % GST (SEZ)', gfs: 'IN_GST_0', gfsName: '0% India GST SEZ', acct: '220310', active: true,
     rates: [{ pct: '0', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'IN_GST_0' }],
     rules: [R({ cc: 'IN', ccat: 'B2B · Business-to-Business', ctax: 'SEZ', cust: 'IN0098 - IN Imports', mode: 'choose', sel: ['OFT', 'THD', 'DOC'], rate: '0' })] },
@@ -855,21 +968,32 @@ const TX_SEED = [
     rules: [R({ cc: 'TH', port: 'Laem Chabang', pol: 'THLCH', dom: 'Domestic', mode: 'forall', exc: ['OFT'], cur: 'THB', rate: '7' })] },
   { id: 't8', cc: 'TH', city: 'Bangkok', port: 'Bangkok', cat: 'Withholding (Percentage)', type: 'WHT', code: 'TH-WHT1', name: '1 % Withholding Tax (transport)', gfs: 'TH_WHT_1', gfsName: '1% Thailand WHT', acct: '220420', active: true,
     rates: [{ pct: '1', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'TH_WHT_1' }],
-    rules: [R({ cc: 'TH', ccat: 'B2B · Business-to-Business', ctax: 'Registered', mode: 'choose', sel: ['OFT', 'BAF', 'LSS'], cur: 'FORALL', rate: '1' })] }
+    rules: [R({ cc: 'TH', ccat: 'B2B · Business-to-Business', ctax: 'Registered', mode: 'choose', sel: ['OFT', 'BAF', 'LSS'], cur: 'FORALL', rate: '1' })],
+    calc: 'Invoice', wht: true, seq: '2' },
+  { id: 't9', cc: 'IN', city: 'Mumbai', port: 'Nhava Sheva', cat: 'Standard (Percentage)', type: 'CGST + SGST', code: 'IN-GST18', name: '18 % CGST + SGST (intra-state)', gfs: 'IN_GST_18', gfsName: '18% India CGST + SGST', acct: '220310', active: true,
+    rates: [{ pct: '18', amt: '0', from: '2026-01-01', to: '', act: true, gfs: 'IN_GST_18' }],
+    rules: [R({ cc: 'IN', port: 'Nhava Sheva', ccat: 'B2B · Business-to-Business', ctax: 'Registered', dom: 'Domestic', mode: 'forall', exc: ['DEM', 'DET'], cur: 'INR', rate: '18', match: 'Same State' })] }
 ];
+// every tax row is one version: applicability, calculation and charge mapping are versioned together
+const TXD = (t) => Object.assign({ ver: 1, vst: 'Active', vfrom: ((t.rates || []).find((r) => r.act) || (t.rates || [])[0] || {}).from || '', vto: '', reason: 'Initial version', by: 'Daniel Tan', on: '2025-12-15',
+  calc: 'Charge', min: '', max: '', lcur: CCUR[t.cc] || '', wht: false, basis: 'Base Amount', refs: [], seq: '1' }, t);
+(() => { const a = TX_SEED.map(TXD); const g = a.find((t) => t.code === 'SG-GST9');
+  a.splice(1, 0, Object.assign(JSON.parse(JSON.stringify(g)), { id: 't1v2', ver: 2, vst: 'Draft', vfrom: '2027-01-01', vto: '', reason: 'Rate update and rule alignment', on: '2026-12-05',
+    rates: [{ pct: '9', amt: '0', from: '2027-01-01', to: '', act: true, gfs: 'SG_GST_9' }] }));
+  g.vst = 'Active'; TX_SEED.length = 0; a.forEach((t) => TX_SEED.push(t)); })();
 const ctyT = (cc) => { if (cc === 'FORALL') return 'FORALL'; const c = CTY.find((x) => x[0] === cc); return c ? c[0] + ' | ' + c[1] : cc; };
 const dmy = (d) => { if (!d) return '—'; const p = String(d).split('-'); if (p.length !== 3) return d; return p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; };
 const curFrom = (t) => { const r = (t.rates || []).filter((x) => x.act).sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0] || (t.rates || [])[0]; return r ? r.from : ''; };
 const chgText = (r) => r.mode === 'forall' ? 'FORALL' + (r.exc.length ? ' except ' + r.exc.join(', ') : '') : (r.sel.length ? r.sel.join(', ') : '—');
-const EMPTY_Q = { cc: '', city: '', port: '', cat: '', type: '', code: '', on: '', gfs: '', gfsName: '' };
+const EMPTY_Q = { cc: '', city: '', port: '', cat: '', type: '', code: '', on: '', gfs: '', gfsName: '', calc: '', wht: '', vst: '' };
 const SIZES = ['10', '25', '50'];
-const COLS = [['cty', 'Country Code | Country Name'], ['city', 'City'], ['port', 'Port'], ['cat', 'Tax Category'], ['type', 'Tax Type'], ['from', 'Effective From'], ['gfs', 'GFS Tax Code'], ['gfsName', 'GFS Tax Name'], ['st', 'Status']];
+const COLS = [['cty', 'Country Code | Country Name'], ['city', 'City'], ['port', 'Port'], ['cat', 'Tax Category'], ['type', 'Tax Type'], ['calc', 'Calculation Level'], ['wht', 'Withholding'], ['ver', 'Version'], ['from', 'Effective From'], ['to', 'Effective To'], ['gfs', 'GFS Tax Code'], ['gfsName', 'GFS Tax Name'], ['st', 'Status']];
 
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    let D = null; try { D = JSON.parse(localStorage.getItem(TX_KEY) || 'null'); } catch (e) {}
-    this.state = { D: D || TX_SEED, q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]), colsDraft: null, colsQ: '', det: null, rf: null, conf: null };
+    let D = null; try { D = JSON.parse(localStorage.getItem(TX_KEY) || 'null'); if (!Array.isArray(D)) D = null; else D = D.filter((t) => t && t.code).map((t) => Object.assign(TXD(t), { rules: (t.rules || []).map(R) })); } catch (e) { D = null; }
+    this.state = { D: D || TX_SEED, q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]).filter((k) => k !== 'city' && k !== 'gfsName'), colsDraft: null, colsQ: '', det: null, rf: null, conf: null, hist: null, sim: null };
   }
   renderVals() {
     const s = this.state, D = s.D, set = (o) => this.setState(o);
@@ -893,26 +1017,42 @@ class GirsPage extends DCLogic {
       T('Tax Code', q.code, setQ('code')),
       Dt('Effective On', q.on, setQ('on')),
       T('GFS Tax Code', q.gfs, setQ('gfs')),
-      T('GFS Tax Name', q.gfsName, setQ('gfsName'))],
+      T('GFS Tax Name', q.gfsName, setQ('gfsName')),
+      S('Calculation Level', q.calc, setQ('calc'), opt(CALC, 'All')),
+      S('Withholding', q.wht, setQ('wht'), opt([['Y', 'Yes'], ['N', 'No']], 'All')),
+      S('Version Status', q.vst, setQ('vst'), opt(VST, 'All'))],
       submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ qa: Object.assign({}, q), pg: 0 }); },
       clear: () => set({ q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0 }) };
     const has = (a, b) => !b || String(a || '').toLowerCase().indexOf(String(b).toLowerCase()) >= 0;
     const effOn = (t, d) => !d || (t.rates || []).some((r) => r.act && (!r.from || r.from <= d) && (!r.to || r.to >= d));
     const list = D.filter((t) => (!qa.cc || t.cc === qa.cc) && (!qa.city || t.city === qa.city) && (!qa.port || t.port === qa.port || t.port === 'FORALL') && (!qa.cat || t.cat === qa.cat) && (!qa.type || t.type === qa.type)
-      && has(t.code, qa.code) && has(t.gfs, qa.gfs) && has(t.gfsName, qa.gfsName) && effOn(t, qa.on));
+      && has(t.code, qa.code) && has(t.gfs, qa.gfs) && has(t.gfsName, qa.gfsName) && effOn(t, qa.on)
+      && (!qa.calc || t.calc === qa.calc) && (!qa.wht || (qa.wht === 'Y') === !!t.wht) && (!qa.vst || t.vst === qa.vst))
+      .sort((a, b) => a.code.localeCompare(b.code) || b.ver - a.ver);
 
     // ---- Search Results
     const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1);
     const shown = COLS.filter((c) => s.cols.indexOf(c[0]) >= 0);
-    const openDet = (t, ro) => set({ det: { v: JSON.parse(JSON.stringify(t)), ro, tried: false, isNew: false } });
-    const delTax = (t) => set({ conf: { title: 'Delete tax ' + t.code + '?', sub: ctyT(t.cc) + ' · ' + t.port, text: 'The tax, its ' + t.rates.length + ' rate row(s) and ' + t.rules.length + ' charge mapping rule(s) will be removed. Invoices already issued keep the tax they were raised with.',
-      ok: () => save(D.filter((x) => x.id !== t.id), { conf: null, det: null, __toast: 'Tax ' + t.code + ' deleted.' }) } });
+    const openDet = (t, ro) => set({ det: { v: JSON.parse(JSON.stringify(t)), ro, tried: false, isNew: false }, hist: null });
+    const vers = (code) => D.filter((x) => x.code === code).sort((a, b) => b.ver - a.ver);
+    const hasDraft = (code) => D.some((x) => x.code === code && x.vst === 'Draft');
+    const newVer = (t) => { const d0 = vers(t.code).find((x) => x.vst === 'Draft'); if (d0) return openDet(d0, false);
+      const nv = Object.assign(JSON.parse(JSON.stringify(t)), { id: 't' + Date.now(), ver: Math.max.apply(null, vers(t.code).map((x) => x.ver)) + 1, vst: 'Draft', vfrom: '', vto: '', reason: '', by: 'Daniel Tan', on: new Date().toISOString().slice(0, 10) });
+      set({ det: { v: nv, ro: false, tried: false, isNew: true, isVer: true }, hist: null }); };
+    const openHist = (t) => set({ hist: { code: t.code } });
+    const delTax = (t) => set({ conf: { title: 'Discard draft ' + t.code + ' V' + t.ver + '?', sub: ctyT(t.cc) + ' · ' + t.port, okL: 'Discard draft', text: 'The draft version and its changes will be removed. Active and earlier versions are kept.',
+      ok: () => save(D.filter((x) => x.id !== t.id), { conf: null, det: null, __toast: 'Draft ' + t.code + ' V' + t.ver + ' discarded.' }) } });
     const cellOf = (t, k) => k === 'st' ? { v: t.active ? 'Active' : 'In-Active', chip: true, plain: false, chipC: 'cm-yn ' + (t.active ? 'y' : 'n'), c: '' }
-      : { v: ({ cty: ctyT(t.cc), city: t.city, port: t.port, cat: t.cat, type: t.type, from: dmy(curFrom(t)), gfs: t.gfs, gfsName: t.gfsName })[k] || '—', chip: false, plain: true, chipC: '', c: k === 'gfs' ? 'mono' : '' };
+      : k === 'ver' ? { v: 'V' + t.ver + ' · ' + t.vst, chip: true, plain: false, chipC: 'tx-vs ' + t.vst.toLowerCase(), c: '' }
+      : { v: ({ cty: ctyT(t.cc), city: t.city, port: t.port, cat: t.cat, type: t.type, calc: t.calc, wht: t.wht ? 'Yes' : 'No', from: dmy(t.vfrom || curFrom(t)), to: dmy(t.vto), gfs: t.gfs, gfsName: t.gfsName })[k] || '—', chip: false, plain: true, chipC: '', c: k === 'gfs' ? 'mono' : '' };
     const res = { found: list.length + ' Records', empty: !list.length,
       cols: [{ l: 'Tax Code', cls: 'c-no' }].concat(shown.map((c) => ({ l: c[1], cls: '' }))).concat([{ l: 'Action', cls: 'c-act' }]),
       rows: list.slice(pg * size, pg * size + size).map((t) => ({ code: t.code, cls: t.active ? '' : 'cm-off', cells: shown.map((c) => cellOf(t, c[0])),
-        view: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, true); }, upd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, false); },
+        view: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, true); },
+        isDraft: t.vst === 'Draft', canNew: t.vst === 'Active' && !hasDraft(t.code),
+        upd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, false); },
+        nv: (e) => { if (e && e.stopPropagation) e.stopPropagation(); newVer(t); },
+        hist: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openHist(t); },
         del: (e) => { if (e && e.stopPropagation) e.stopPropagation(); delTax(t); } })),
       exportXl: () => set({ __toast: 'Export to Excel prepared: ' + list.length + ' tax record(s) with the current criteria.' }),
       p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: SIZES, onSize: (e) => set({ size: e.target.value, pg: 0 }),
@@ -939,10 +1079,20 @@ class GirsPage extends DCLogic {
       const errs = {};
       // Mandatory per the sheet (yellow cells): Country, Tax Category, Tax Code, GFS Tax Code, Tax Percentage, Effective From
       if (!ed.cc) errs.cc = 'Select the country'; if (!ed.cat) errs.cat = 'Select the tax category';
-      if (!String(ed.code || '').trim()) errs.code = 'Enter the tax code'; else if (D.some((t) => t.id !== ed.id && t.code.toLowerCase() === ed.code.trim().toLowerCase())) errs.code = 'Tax code already exists';
+      if (!String(ed.code || '').trim()) errs.code = 'Enter the tax code'; else if (dd.isNew && !dd.isVer && D.some((t) => t.id !== ed.id && t.code.toLowerCase() === ed.code.trim().toLowerCase())) errs.code = 'Tax code already exists';
       if (!String(ed.gfs || '').trim()) errs.gfs = 'Enter the GFS tax code';
       if (!ed.rates.length) errs.rates = 'Add at least one tax rate.';
       ed.rates.forEach((r, i) => { if (r.pct === '' || isNaN(+r.pct)) errs.rates = 'Tax Applicability row ' + (i + 1) + ': enter the tax percentage.'; else if (!r.from) errs.rates = 'Tax Applicability row ' + (i + 1) + ': enter Effective From.'; else if (r.to && r.to < r.from) errs.rates = 'Tax Applicability row ' + (i + 1) + ': Effective To is before Effective From.'; });
+      // calculation (review 08-Dec)
+      const num = (x) => x === '' || x == null ? null : +String(x).replace(/,/g, '');
+      if (ed.min !== '' && isNaN(num(ed.min))) errs.min = 'Enter a number'; if (ed.max !== '' && isNaN(num(ed.max))) errs.max = 'Enter a number';
+      if (!errs.min && !errs.max && num(ed.min) != null && num(ed.max) != null && num(ed.max) < num(ed.min)) errs.max = 'Maximum is below the minimum';
+      if (ed.basis !== 'Base Amount' && !(ed.refs || []).length) errs.refs = 'Select the tax codes this tax is calculated on';
+      // version and validity
+      if (!ed.vfrom) errs.vfrom = 'Enter the start date'; if (ed.vto && ed.vfrom && ed.vto < ed.vfrom) errs.vto = 'End date is before the start date';
+      if (ed.ver > 1 && !String(ed.reason || '').trim()) errs.reason = 'Enter why this version is needed';
+      const act0 = D.find((t) => t.code === ed.code && t.vst === 'Active' && t.id !== ed.id);
+      if (act0 && ed.vfrom && act0.vfrom && ed.vfrom <= act0.vfrom) errs.vfrom = 'Must start after V' + act0.ver + ' (' + dmy(act0.vfrom) + ')';
       const nErr = Object.keys(errs).length, E = (f, k) => (dd.tried && errs[k] ? bad(f, errs[k]) : f);
       const RO = { ro }, RQ = { ro, req: !ro };
       const fields = [
@@ -951,7 +1101,7 @@ class GirsPage extends DCLogic {
         S('Port', ed.port, on('port'), opt(['FORALL'].concat(ed.cc ? PORTS[ed.cc] : []), 'Select'), RO),
         E(S('Tax Category', ed.cat, on('cat'), opt(TCAT, 'Select'), RQ), 'cat'),
         S('Tax Type', ed.type, on('type'), opt(TTYPE, 'Select'), RO),
-        E(T('Tax Code', ed.code, on('code'), RQ), 'code'),
+        E(T('Tax Code', ed.code, on('code'), { ro: ro || !dd.isNew || !!dd.isVer, req: !ro }), 'code'),
         T('Tax Name', ed.name, on('name'), RO),
         E(T('GFS Tax Code', ed.gfs, on('gfs'), RQ), 'gfs'),
         T('GFS Tax Name', ed.gfsName, on('gfsName'), RO),
@@ -963,24 +1113,52 @@ class GirsPage extends DCLogic {
       const openRule = (i, copy) => { const a = ed.rates.find((x) => x.act) || ed.rates[0] || { pct: '0', from: '' };
         const r = i == null ? R({ cc: ed.cc || 'FORALL', rate: a.pct || '0', from: a.from || '2026-01-01' }) : JSON.parse(JSON.stringify(ed.rules[i]));
         set({ rf: { i: copy ? null : i, v: r, tried: false, copy: !!copy } }); };
-      const commit = (extra) => { if (nErr) return setD({ tried: true });
-        const rec = Object.assign({}, ed, { code: ed.code.trim(), rates: ed.rates.map((r) => Object.assign({}, r, { gfs: ed.gfs.trim() })) }), d = dd.isNew ? D.concat([rec]) : D.map((t) => t.id === rec.id ? rec : t);
-        save(d, Object.assign({ det: null, __toast: 'Tax ' + rec.code + (dd.isNew ? ' created.' : ' saved.') }, extra || {})); };
-      det = { on: true, ro, rw: !ro, hasCode: !dd.isNew, code: ed.code, name: dd.isNew ? 'Create Tax' : (ed.name || ed.code), st: ed.active ? 'Active' : 'In-Active', stC: 'cm-yn ' + (ed.active ? 'y' : 'n'),
+      const commit = (activate) => { if (nErr) return setD({ tried: true });
+        const rec = Object.assign({}, ed, { code: ed.code.trim(), rates: ed.rates.map((r) => Object.assign({}, r, { gfs: ed.gfs.trim() })), vst: activate ? 'Active' : ed.vst, on: new Date().toISOString().slice(0, 10), by: 'Daniel Tan' });
+        let d = dd.isNew ? D.concat([rec]) : D.map((t) => t.id === rec.id ? rec : t), msg = 'Draft ' + rec.code + ' V' + rec.ver + ' saved.';
+        if (activate) { const dayB = (() => { const x = new Date(rec.vfrom + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() - 1); return x.toISOString().slice(0, 10); })();
+          d = d.map((t) => t.code === rec.code && t.id !== rec.id && t.vst === 'Active' ? Object.assign({}, t, { vst: 'Superseded', vto: !t.vto || t.vto >= rec.vfrom ? dayB : t.vto }) : t);
+          msg = rec.code + ' V' + rec.ver + ' activated from ' + dmy(rec.vfrom) + (act0 ? '. V' + act0.ver + ' ends ' + dmy(dayB) + '.' : '.'); }
+        save(d, { det: null, __toast: msg }); };
+      // calculation fields
+      const setK = (k, v) => setE({ [k]: v });
+      const otherCodes = D.filter((t) => t.cc === ed.cc && t.code !== ed.code && t.vst === 'Active').map((t) => t.code).filter((c, i, a) => a.indexOf(c) === i);
+      const calcF = [
+        F('Calculation Level', '', null, { isYN: true, ro, req: !ro, opts: CALC.map((c) => ({ l: c, on: ed.calc === c ? 'true' : 'false', pick: () => setK('calc', c) })) }),
+        E(T('Minimum Amount', ed.min, on('min'), RO), 'min'),
+        E(T('Maximum Amount', ed.max, on('max'), RO), 'max'),
+        S('Limit Currency', ed.lcur, on('lcur'), opt(CURS.filter((c) => c !== 'FORALL'), 'Select'), RO),
+        F('Withholding', '', null, { isYN: true, ro, req: !ro, opts: [['Y', true], ['N', false]].map(([l, v]) => ({ l, on: !!ed.wht === v ? 'true' : 'false', pick: () => setK('wht', v) })) }),
+        S('Calculation Basis', ed.basis, (e) => setE({ basis: e.target.value, refs: e.target.value === 'Base Amount' ? [] : ed.refs }), opt(BASIS), RQ),
+        S('Apply Sequence', ed.seq, on('seq'), opt(['1', '2', '3', '4', '5']), RQ)];
+      const refs = { show: ed.basis !== 'Base Amount', none: !otherCodes.length, err: dd.tried && errs.refs ? errs.refs : '', hasErr: !!(dd.tried && errs.refs),
+        list: otherCodes.map((c) => { const onR = (ed.refs || []).indexOf(c) >= 0; return { c, on: onR ? 'true' : 'false', dis: ro, pick: () => setE({ refs: onR ? ed.refs.filter((x) => x !== c) : (ed.refs || []).concat([c]) }) }; }) };
+      const fixed = num(ed.min) != null && num(ed.min) === num(ed.max);
+      const verF = [
+        T('Version', 'V' + ed.ver, null, { ro: true }),
+        T('Version Status', ed.vst, null, { ro: true }),
+        E(Dt('Start Date', ed.vfrom, on('vfrom'), RQ), 'vfrom'),
+        E(Dt('End Date', ed.vto, on('vto'), RO), 'vto'),
+        E(T('Change Reason', ed.reason, on('reason'), { ro, req: !ro && ed.ver > 1, span: 'grid-column: span 2' }), 'reason')];
+      det = { on: true, ro, rw: !ro, hasCode: !dd.isNew || !!dd.isVer, code: ed.code, name: (dd.isNew && !dd.isVer ? 'Create Tax' : (ed.name || ed.code)), st: ed.active ? 'Active' : 'In-Active', stC: 'cm-yn ' + (ed.active ? 'y' : 'n'),
+        verT: 'V' + ed.ver + ' · ' + ed.vst, verC: 'tx-vs ' + ed.vst.toLowerCase(), calcF, refs, verF, fixed, fixedT: 'Fixed tax: the minimum equals the maximum, so the tax is ' + (ed.lcur || '') + ' ' + (ed.min || '') + ' whatever the percentage.',
+        whtT: 'Withholding is shown separately on the invoice and is not added to the invoice amount.', isWht: !!ed.wht,
+        canAct: !ro && (ed.vst === 'Draft'), isDraftRO: ro && ed.vst === 'Draft', canNewRO: ro && ed.vst === 'Active' && !hasDraft(ed.code),
+        newVer: () => newVer(ed), hist: () => set({ hist: { code: ed.code } }), simulate: () => set({ sim: { base: '1,000.00' } }), activate: () => commit(true),
         hasErr: dd.tried && nErr > 0, errText: nErr === 1 && errs.rates ? errs.rates : 'Fix the highlighted fields before saving.' + (errs.rates ? ' ' + errs.rates : ''),
         fields, noRates: !ed.rates.length, noRules: !ed.rules.length,
         rates: ed.rates.map((r, i) => ({ n: String(i + 1), pct: r.pct, amt: r.amt, from: r.from, to: r.to, act: !!r.act, gfs: ed.gfs || '—',
           onPct: setR(i, 'pct'), onAmt: setR(i, 'amt'), onFrom: setR(i, 'from'), onTo: setR(i, 'to'), onAct: setR(i, 'act', true), onGfs: setR(i, 'gfs'),
           copy: () => putRate(i, Object.assign({}, r)), add: () => putRate(i, newRate()), del: () => setE({ rates: ed.rates.filter((x, j) => j !== i) }) })),
         addRate: () => setE({ rates: [newRate()] }),
-        rules: ed.rules.map((r, i) => ({ n: String(i + 1), cty: ctyT(r.cc), port: r.port, pol: r.pol, pod: r.pod, dom: r.dom, ccat: r.ccat.split(' · ')[0], ctax: r.ctax, cust: r.cust, chg: chgText(r), cur: r.cur, rate: (+r.rate || 0).toFixed(2) + ' %', from: dmy(r.from),
+        rules: ed.rules.map((r, i) => ({ n: String(i + 1), cty: ctyT(r.cc), port: r.port, pol: r.pol, pod: r.pod, dom: r.dom, ccat: r.ccat.split(' · ')[0], ctax: r.ctax, cust: r.cust, chg: chgText(r), cur: r.cur, blc: r.blc || 'FORALL', dir: r.dir || 'FORALL', ityp: r.ityp || 'FORALL', match: r.match && r.match !== 'Any' ? r.match : 'Any', rate: (+r.rate || 0).toFixed(2) + ' %', from: dmy(r.from),
           upd: () => openRule(i), copy: () => openRule(i, true),
           del: () => set({ conf: { title: 'Delete rule ' + (i + 1) + '?', sub: ed.code, text: (ed.code || 'This tax') + ' will no longer apply to: ' + [ctyT(r.cc), r.port, r.ccat.split(' · ')[0], r.cust, chgText(r)].join(' · ') + '. The change is kept when you save the tax.',
             ok: () => set({ conf: null, det: Object.assign({}, dd, { v: Object.assign({}, ed, { rules: ed.rules.filter((x, j) => j !== i) }) }) }) } }) })),
         addRule: () => openRule(null), applyRule: () => openRule(null),
         toEdit: () => setD({ ro: false }), cancel: () => set({ det: null, rf: null }),
         clear: () => setD({ tried: false, v: dd.isNew ? Object.assign({}, ed, { cc: '', city: '', port: '', type: '', code: '', name: '', gfs: '', gfsName: '', acct: '', rates: [newRate()], rules: [] }) : JSON.parse(JSON.stringify(D.find((t) => t.id === ed.id) || ed)) }),
-        save: () => commit() };
+        save: () => commit(false) };
     }
 
     // ---- Add / Update rule (Charge Mapping)
@@ -1002,7 +1180,16 @@ class GirsPage extends DCLogic {
           S('Currency', v.cur, on('cur'), opt(CURS)),
           S('Customer Category', v.ccat, on('ccat'), opt(CCAT)),
           S('Customer Tax Category', v.ctax, on('ctax'), opt(CTAX)),
-          S('Customer Code / Name', v.cust, on('cust'), opt(CUST))],
+          S('Customer Code / Name', v.cust, on('cust'), opt(CUST)),
+          S('B/L Category', v.blc, on('blc'), opt(BLC)),
+          S('Shipment Direction', v.dir, on('dir'), opt(SDIR)),
+          S('Invoice Type', v.ityp, on('ityp'), opt(ITYP))],
+        locF: [
+          S('Customer State Source', v.css, on('css'), opt(CSS_SRC)),
+          S('Service State Source', v.sss, on('sss'), opt(SSS_SRC)),
+          S('Match Condition', v.match, on('match'), opt(MATCH))],
+        matchT: v.match === 'Any' ? 'No state condition: the rule applies whatever the customer and service states.' : v.match + ': applies when the customer state and the service state are ' + ({ 'Same State': 'the same state', 'Different State': 'different states', 'Same State-UT': 'the same union territory' })[v.match] + ' → ' + MATCH_T[v.match] + '.',
+        matchSets: MATCH.slice(1).map((m) => ({ m, t: MATCH_T[m], on: v.match === m ? 'true' : 'false' })),
         modes: [['choose', 'Choose'], ['forall', 'FORALL with exceptions']].map(([k, t]) => ({ t, on: v.mode === k ? 'true' : 'false', pick: () => setV({ mode: k }) })),
         modeHint: v.mode === 'forall' ? 'The tax applies to every charge code. Tick the codes it must not apply to.' : 'The tax applies only to the charge codes you tick.',
         groups: CHG.map(([g, items]) => { const codes = items.map((c) => c[0]), n = codes.filter((c) => pick.indexOf(c) >= 0).length;
@@ -1016,9 +1203,33 @@ class GirsPage extends DCLogic {
         } };
     }
 
-    return { crit, res, cols, det, rf,
-      conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', ok: () => {}, cancel: () => {} },
-      create: () => set({ det: { isNew: true, ro: false, tried: false, v: { id: 't' + Date.now(), cc: '', city: '', port: '', cat: 'Standard (Percentage)', type: '', code: '', name: '', gfs: '', gfsName: '', acct: '', active: true, rates: [{ pct: '', amt: '0', from: '', to: '', act: true, gfs: '' }], rules: [] } } }) };
+    // ---- Version history
+    let hist = { on: false };
+    if (s.hist) { const hv = D.filter((x) => x.code === s.hist.code).sort((a, b) => b.ver - a.ver);
+      hist = { on: true, title: 'Version history · ' + s.hist.code, sub: (hv[0] ? ctyT(hv[0].cc) + ' · ' + hv[0].name : ''), close: () => set({ hist: null }),
+        rows: hv.map((t) => ({ ver: 'V' + t.ver, st: t.vst, stC: 'tx-vs ' + t.vst.toLowerCase(), from: dmy(t.vfrom), to: dmy(t.vto), reason: t.reason || '—', by: t.by || '—', on: dmy(t.on), rate: ((t.rates.find((r) => r.act) || t.rates[0] || {}).pct || '0') + ' %',
+          calc: t.calc + (t.wht ? ' · Withholding' : ''), view: () => openDet(t, true) })) }; }
+    // ---- Simulation (review 08-Dec: preview of tax components and invoice totals)
+    let sim = { on: false };
+    if (s.sim && dd) { const ed = dd.v, n2 = (x) => Math.round(x * 100) / 100, f2 = (x) => n2(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const base = +String(s.sim.base).replace(/,/g, '') || 0, cur = ed.lcur || CCUR[ed.cc] || '';
+      const rateOf = (t) => +(((t.rates || []).find((r) => r.act) || (t.rates || [])[0] || {}).pct || 0);
+      const clamp = (v, t) => { let x = v; const mn = t.min === '' || t.min == null ? null : +t.min, mx = t.max === '' || t.max == null ? null : +t.max; if (mn != null && x < mn) x = mn; if (mx != null && x > mx) x = mx; return x; };
+      const refT = (ed.basis === 'Base Amount' ? [] : (ed.refs || []).map((c) => D.find((t) => t.code === c && t.vst === 'Active')).filter(Boolean)).sort((a, b) => (+a.seq) - (+b.seq));
+      const rows = refT.map((t) => { const amt = n2(clamp(base * rateOf(t) / 100, t)); return { code: t.code, basis: 'Base', on: f2(base), rate: rateOf(t) + ' %', amt, wht: !!t.wht }; });
+      const sumNon = rows.filter((r) => !r.wht).reduce((a, r) => a + r.amt, 0), sumW = rows.filter((r) => r.wht).reduce((a, r) => a + r.amt, 0);
+      const myBase = ed.basis === 'Base + Tax' ? base + sumNon : ed.basis === 'Base − Withholding' ? base - sumW : base;
+      const raw = myBase * (+((ed.rates.find((r) => r.act) || ed.rates[0] || {}).pct || 0)) / 100, mine = n2(clamp(raw, ed));
+      rows.push({ code: (ed.code || 'This tax') + ' (this tax)', basis: ed.basis, on: f2(myBase), rate: ((ed.rates.find((r) => r.act) || ed.rates[0] || {}).pct || '0') + ' %', amt: mine, wht: !!ed.wht, me: true, capped: n2(raw) !== mine });
+      const invTax = rows.filter((r) => !r.wht).reduce((a, r) => a + r.amt, 0), w = rows.filter((r) => r.wht).reduce((a, r) => a + r.amt, 0);
+      sim = { on: true, title: 'Simulate · ' + (ed.code || 'new tax') + ' V' + ed.ver, cur, base: s.sim.base, onBase: (e) => set({ sim: { base: e.target.value } }), close: () => set({ sim: null }),
+        rows: rows.map((r) => ({ code: r.code, basis: r.basis, on: r.on, rate: r.rate, amt: f2(r.amt), kind: r.wht ? 'Withholding · separate' : 'Added to invoice', cls: r.me ? 'tx-me' : '', capT: r.capped ? 'Min / Max applied' : '', capped: !!r.capped })),
+        tot: [['Base', f2(base)], ['Tax added to invoice', f2(invTax)], ['Invoice amount', f2(base + invTax)], ['Withholding (separate)', f2(w)]].map(([l, v]) => ({ l, v })),
+        note: 'Simulation only. Order: taxes on the base first (by apply sequence), then taxes on Base + Tax or Base − Withholding; Min / Max are applied after the percentage.' }; }
+
+    return { crit, res, cols, det, rf, hist, sim,
+      conf: s.conf ? Object.assign({ on: true, okL: 'Delete', cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: 'Delete', ok: () => {}, cancel: () => {} },
+      create: () => set({ det: { isNew: true, ro: false, tried: false, v: TXD({ id: 't' + Date.now(), cc: '', city: '', port: '', cat: 'Standard (Percentage)', type: '', code: '', name: '', gfs: '', gfsName: '', acct: '', active: true, rates: [{ pct: '', amt: '0', from: '', to: '', act: true, gfs: '' }], rules: [], vst: 'Draft', reason: '', on: new Date().toISOString().slice(0, 10) }) } }) };
   }
 }
 
@@ -1036,7 +1247,7 @@ class Component extends GirsPage {
     const f0 = fit();
     try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
     try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
-    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g5' });
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g4' });
   }
   renderVals() {
     const v = super.renderVals();
