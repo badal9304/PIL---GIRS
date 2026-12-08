@@ -590,7 +590,7 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
           <a href="invoice-list-v3.html" class="nav-item nav-on" aria-current="page" title="Invoice List">Invoice List
           </a>
-          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          <a href="manual-invoice-v2.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
           </a>
           <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
           </a>
@@ -1178,7 +1178,7 @@ function ivCnMap(storeCn, all) {
 }
 const IV_CHECKS = ["Customer", "Billing Party", "Charges", "Currency/ROE", "Tax Configuration", "B/L Data"];
 const IV_LINK = { 'CreditNoteList.dc.html': 'credit-note-list-v3.html',
-  'ManualInvoice.dc.html': 'manual-invoice.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
+  'ManualInvoice.dc.html': 'manual-invoice-v2.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
   'InvoiceListB.dc.html': 'invoice-list-b.html', 'InvoiceListC.dc.html': 'invoice-list-c.html', 'InvoiceListD.dc.html': 'invoice-list-d.html', 'InvoiceList.dc.html': 'invoice-list-v3.html' };
 const IV_TONE = { 'Draft': 'var(--muted)', 'Pending validation': 'var(--warn)', 'Generated': 'var(--accent2)', 'Sent': 'var(--accent2)', 'Accepted': 'var(--ok)', 'Paid': 'var(--ok)',
   'Rejected': 'var(--bad)', 'Credited': 'var(--ai)', 'Cancelled': 'var(--muted)' };
@@ -1602,8 +1602,7 @@ class GirsPage extends DCLogic {
         it('e-Mail / Post', () => self.dlg('mail', i, { ch: 'email', to: (IV_CUST[i.cust] || {}).mail || '', msg: '' }), !live, 'Available once the invoice is generated', { sep: true }),
         it('Request credit note', () => self.dlg('cn', i, { full: true, amt: {}, sel: {}, reason: '', ref: '', file: '', remark: '' }), !cnOk || hasCn, st === 'Credited' ? 'Already credited' : hasCn ? 'A credit note already exists for this invoice' : 'Only for generated, sent, accepted or paid invoices'),
         it('View Payment Details', () => self.dlg('pay', i), !paid, 'No payment received yet'),
-        it('Create Manual Invoice', () => self.dlg('manual', i, { reason: i.status === 'Draft' && i.manual ? i.manual.reason : '', add: [] }), false, '', { sep: true }),
-        it('View audit trail', () => self.dlg('audit', i)),
+        it('View audit trail', () => self.dlg('audit', i), false, '', { sep: true }),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
         it('Cancel invoice', () => self.dlg('cancel', i, { why: '' }), !cancelOk, st === 'Cancelled' ? 'Already cancelled' : (st === 'Accepted' ? 'E-invoice accepted · raise a credit note instead' : 'Paid or credited invoices are reversed by credit note'), { cls: 'd', sep: true })

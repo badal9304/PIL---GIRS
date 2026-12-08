@@ -11,7 +11,7 @@
   // extra words people use for a screen, so "tax", "gst", "fx" or "aging" find the right page
   var ALIAS = { 'tax-setup.html': 'gst vat tax code rate', 'exchange-rate-master.html': 'fx roe rate of exchange currency rate',
     'credit-note-list-v3.html': 'cn credit note refund', 'refund-requests.html': 'refund request rr credit note approval',
-    'invoice-list-v3.html': 'invoices ready to invoice generate', 'exception-control-tower.html': 'exception exceptions error errors sla breach breached workbench readiness interface health acknowledgement ack retry knowledge base mandatory fields control tower', 'rbac.html': 'rbac role roles permission permissions access user users iam security', 'manual-invoice.html': 'manual misc invoice' };
+    'invoice-list-v3.html': 'invoices ready to invoice generate', 'exception-control-tower.html': 'exception exceptions error errors sla breach breached workbench readiness interface health acknowledgement ack retry knowledge base mandatory fields control tower', 'rbac.html': 'rbac role roles permission permissions access user users iam security', 'manual-invoice-v2.html': 'manual misc invoice' };
   var ICON = {
     screen: '<path d="M4 5h16v14H4z"/><path d="M4 9h16"/>', inv: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
     cn: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 15h6"/>', rdy: '<path d="M5 12l4 4 10-10"/>', cust: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
