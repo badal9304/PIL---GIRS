@@ -167,6 +167,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .step.cur{color:var(--accent)}.step.cur .dot{background:var(--accent);color:var(--onaccent)}
 .sline{flex:1 1 auto;height:1px;background:var(--line);min-width:24px}
 .kv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}
+.mn-intro{margin:0 0 12px;font-size:13px;color:var(--muted)}.mn-ed .fld .req{color:var(--bad)}.mn-ed .mn-bl{display:flex;flex-direction:row;align-items:center;gap:8px}.mn-bl .input{flex:1 1 auto;min-width:0}.mn-bl .btn{flex:none}
 .kv3 div{display:flex;flex-direction:column;gap:3px;min-width:0}
 .kv3 .l,.rv .l{font-size:12px;color:var(--muted)}
 .kv3 .v{font-size:14px;font-weight:500}
@@ -1045,8 +1046,14 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
                 </sc-if>
                 <sc-if value="{{dMan}}" hint-placeholder-val="{{ false }}">
                   <sc-if value="{{man.isDraft}}" hint-placeholder-val="{{ false }}"><div class="banner b-info" role="status"><span><b>Draft.</b> {{man.draftNote}}</span></div></sc-if>
-                  <div class="kv3"><sc-for list="{{man.ctx}}" as="f" hint-placeholder-count="7"><div><span class="l">{{f.k}}</span><span class="v" style="{{f.st}}">{{f.v}}</span></div></sc-for></div>
-                  <div class="mn-h"><div><h3>Charges</h3><span class="mu">Charge lines as received from LMS</span></div><button class="btn btn-sm" onClick="{{man.addCharge}}">Add Charges</button></div>
+                  <p class="mn-intro">Enter the invoice attributes. GIRS fetches the charge lines for the B/L from LMS.</p>
+                  <div class="kv3 mn-ed">
+                    <sc-for list="{{man.sels}}" as="f" hint-placeholder-count="4"><label class="fld">{{f.k}}<div style="position: relative"><select class="select" style="width: 100%" value="{{f.v}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></label></sc-for>
+                    <label class="fld">Booking No.<input class="input mono" value="{{man.bkg}}" onInput="{{man.onBkg}}" placeholder="e.g. SIN819205348"></label>
+                    <label class="fld"><span>B/L No. <span class="req">*</span></span><div class="mn-bl"><input class="input mono {{man.blCls}}" value="{{man.bl}}" onInput="{{man.onBl}}" onKeyDown="{{man.blKey}}" aria-invalid="{{man.blBad}}" placeholder="e.g. SIN819205348"><button class="btn" onClick="{{man.fetch}}">Fetch from LMS</button></div><sc-if value="{{man.blErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{man.blErrT}}</span></sc-if><sc-if value="{{man.blOk}}" hint-placeholder-val="{{ false }}"><span class="hint">{{man.blOkT}}</span></sc-if></label>
+                    <label class="fld">VVD No.<input class="input mono" value="{{man.vvd}}" onInput="{{man.onVvd}}" placeholder="e.g. KCRM / 0582 / N"></label>
+                  </div>
+                  <div class="mn-h"><div><h3>Charges</h3><span class="mu">{{man.chgSub}}</span></div><button class="btn btn-sm" onClick="{{man.addCharge}}">Add Charges</button></div>
                   <table class="cn-lt mn-lt"><thead><tr><th scope="col">Charge Description</th><th scope="col" class="num">Quantity</th><th scope="col">UOM</th><th scope="col" class="num">Unit Price</th><th scope="col">Currency</th><th scope="col" class="num">Total exc. tax</th><th scope="col" class="num">Tax applicability</th><th scope="col" class="num">Tax Amount</th><th scope="col" class="num">Total Inc. Tax</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
                     <tbody><sc-for list="{{man.lines}}" as="l" hint-placeholder-count="3"><tr><td><b>{{l.name}}</b> <span class="mono mu">{{l.code}}</span><sc-if value="{{l.added}}" hint-placeholder-val="{{ false }}"> <span class="chip" style="height: 20px; font-size: 11px; background: var(--tint); color: var(--accent2)">Added</span></sc-if></td><td class="num mono">{{l.qty}}</td><td>{{l.uom}}</td><td class="num mono">{{l.unit}}</td><td class="mono">{{l.cur}}</td><td class="num mono">{{l.ex}}</td><td class="num mono">{{l.rate}}</td><td class="num mono">{{l.tx}}</td><td class="num mono">{{l.inc}}</td><td></td></tr></sc-for>
                       <sc-for list="{{man.adds}}" as="a" hint-placeholder-count="1"><tr class="mn-add"><td><div style="position: relative; min-width: 240px"><select class="select select-sm" style="width: 100%" aria-label="Added charge {{a.n}}" aria-invalid="{{a.bad}}" value="{{a.chg}}" onChange="{{a.onChg}}"><option value="">Select charge</option><sc-for list="{{man.chgs}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{a.bad}}" hint-placeholder-val="{{ false }}"><span class="err">{{a.badT}}</span></sc-if></td>
@@ -1913,13 +1920,32 @@ class GirsPage extends DCLogic {
           const pre = di.no.slice(0, 3), CC = { SIN: ['Singapore', 'Singapore · SIN'], NSA: ['India', 'India · NSA'], PKG: ['Malaysia', 'Malaysia · PKG'], LCH: ['Thailand', 'Thailand · LCH'] }[pre] || ['—', '—'];
           const TYP = { Freight: 'Freight', 'DET / DEM': 'D&D', MISC: 'Misc.', Proforma: 'Freight' }[di.type] || di.type;
           const UOM = (c) => c === 'DOC' ? 'BL' : 'CNTR', f2 = (n) => ivFmt(Math.round((+n || 0) * 100) / 100), num = (v) => parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
-          man.ctx = [['Country', CC[0]], ['Entity', s.__ent || 'PIL'], ['AR Office', CC[1]], ['Invoice Type', TYP], ['Booking No.', di.bkg], ['B/L No.', di.bl], ['VVD No.', di.vvd]].map(([k, v]) => ({ k, v, st: ['Booking No.', 'B/L No.', 'VVD No.'].includes(k) ? 'font-family: monospace' : '' }));
+          // review 08-Dec: the attributes are editable; GIRS fetches the charge lines for the B/L from LMS
+          const ARO = { Singapore: ['Singapore · SIN'], India: ['India · NSA'], Malaysia: ['Malaysia · PKG'], Thailand: ['Thailand · LCH'] };
+          const mh = Object.assign({ cty: CC[0], ent: s.__ent || 'PIL', ar: CC[1], typ: TYP, bkg: di.bkg, bl: di.bl, vvd: di.vvd }, f.mh || {});
+          const sv = (f.src && byNo[f.src]) || di, setMh = (o) => self.setF({ mh: Object.assign({}, mh, o), blErr: '' });
+          const blStale = mh.bl.trim() !== sv.bl;
+          man.sels = [['Country', 'cty', Object.keys(ARO)], ['Entity', 'ent', ['PIL']], ['AR Office', 'ar', ARO[mh.cty] || [mh.ar]], ['Invoice Type', 'typ', ['Freight', 'D&D', 'Misc.']]]
+            .map(([k, key, opts]) => ({ k, v: mh[key], opts, on: (e) => setMh(key === 'cty' ? { cty: e.target.value, ar: (ARO[e.target.value] || [''])[0] } : { [key]: e.target.value }) }));
+          man.bkg = mh.bkg; man.bl = mh.bl; man.vvd = mh.vvd;
+          man.onBkg = (e) => setMh({ bkg: e.target.value }); man.onVvd = (e) => setMh({ vvd: e.target.value }); man.onBl = (e) => setMh({ bl: e.target.value });
+          const fetchL = () => { const v = mh.bl.trim().toUpperCase(); if (!v) return self.setF({ blErr: 'Enter the B/L number' });
+            const hit = INV.find((x) => x.bl === v && x.status !== 'Draft') || INV.find((x) => x.bkg === v && x.status !== 'Draft');
+            if (!hit) return self.setF({ blErr: 'No charge lines found in LMS for ' + v });
+            const C2 = { SIN: 'Singapore', NSA: 'India', PKG: 'Malaysia', LCH: 'Thailand' }[hit.no.slice(0, 3)] || mh.cty;
+            self.setF({ src: hit.no, add: [], blErr: '', mh: Object.assign({}, mh, { bl: hit.bl, bkg: hit.bkg, vvd: hit.vvd, cty: C2, ar: (ARO[C2] || [mh.ar])[0], typ: ({ Freight: 'Freight', 'DET / DEM': 'D&D', MISC: 'Misc.', Proforma: 'Freight' })[hit.type] || mh.typ }), __fetched: hit.no }); };
+          man.fetch = fetchL; man.blKey = (e) => { if (e.key === 'Enter') { e.preventDefault(); fetchL(); } };
+          man.blErr = !!f.blErr || (!!f.blTry && blStale); man.blErrT = f.blErr || 'Fetch the charge lines for this B/L from LMS before you continue';
+          man.blBad = man.blErr ? 'true' : 'false'; man.blCls = man.blErr ? 'bad' : '';
+          man.blOk = !man.blErr && !blStale; man.blOkT = sv.lines.length + ' charge line' + (sv.lines.length === 1 ? '' : 's') + ' fetched from LMS for ' + sv.bl;
+          man.chgSub = 'Charge lines as received from LMS for ' + sv.bl;
+          if (!isDraft) dlgSub = 'From ' + sv.no + ' · ' + sv.party + ' · charge lines as received from LMS';
           const by = {}, tot = (cur, ex, tx) => { const b = by[cur] || (by[cur] = { ex: 0, tx: 0 }); b.ex += ex; b.tx += tx; };
-          const mr = (() => { try { return window.GirsDocs.model(ivDocData(di)).v2.rows || []; } catch (e) { return []; } })();
-          man.lines = di.lines.map((l, n) => { const rate = ivRate(l[4]), ex = l[1], tx = Math.round(ex * rate) / 100, r0 = mr[n] || {}; tot(l[2], ex, tx);
-            const aq = isDraft && n >= (di.manual.lms || di.lines.length) ? (di.manual.aq || [])[n - (di.manual.lms || di.lines.length)] : null;
-            return { added: isDraft && n >= (di.manual.lms || di.lines.length), name: IV_CHG[l[0]] || l[0], code: l[0], qty: aq ? String(aq[0]) : (r0.qty || '1'), uom: aq ? aq[1] : (r0.uom || UOM(l[0])), unit: aq ? f2(ex / (aq[0] || 1)) : (r0.unit || f2(ex)), cur: l[2], ex: f2(ex), rate: rate + '%', tx: f2(tx), inc: f2(ex + tx) }; });
-          const adds = f.add || [], taxCode = di.lines[0][4], rate0 = ivRate(taxCode), setAdd = (n, o) => self.setF({ add: adds.map((a, k) => k === n ? Object.assign({}, a, o) : a), addErr: false });
+          const mr = (() => { try { return window.GirsDocs.model(ivDocData(sv)).v2.rows || []; } catch (e) { return []; } })();
+          man.lines = sv.lines.map((l, n) => { const rate = ivRate(l[4]), ex = l[1], tx = Math.round(ex * rate) / 100, r0 = mr[n] || {}; tot(l[2], ex, tx);
+            const aq = isDraft && n >= (di.manual.lms || sv.lines.length) ? (di.manual.aq || [])[n - (di.manual.lms || sv.lines.length)] : null;
+            return { added: isDraft && n >= (di.manual.lms || sv.lines.length), name: IV_CHG[l[0]] || l[0], code: l[0], qty: aq ? String(aq[0]) : (r0.qty || '1'), uom: aq ? aq[1] : (r0.uom || UOM(l[0])), unit: aq ? f2(ex / (aq[0] || 1)) : (r0.unit || f2(ex)), cur: l[2], ex: f2(ex), rate: rate + '%', tx: f2(tx), inc: f2(ex + tx) }; });
+          const adds = f.add || [], taxCode = sv.lines[0][4], rate0 = ivRate(taxCode), setAdd = (n, o) => self.setF({ add: adds.map((a, k) => k === n ? Object.assign({}, a, o) : a), addErr: false });
           man.adds = adds.map((a, n) => { const q = num(a.qty), u = num(a.unit), ok = q > 0 && u > 0, ex = ok ? q * u : 0, tx = Math.round(ex * rate0) / 100; if (ok) tot(a.cur, ex, tx);
             const bad = !!f.addErr && (!a.chg || !(q > 0) || !(u > 0));
             return { n: String(n + 1), chg: a.chg, qty: a.qty, uom: a.uom, unit: a.unit, cur: a.cur, ex: ok ? f2(ex) : '—', rate: rate0 + '%', tx: ok ? f2(tx) : '—', inc: ok ? f2(ex + tx) : '—', bad, badT: 'Choose a charge and enter a quantity and unit price',
@@ -1927,29 +1953,30 @@ class GirsPage extends DCLogic {
               remove: () => self.setF({ add: adds.filter((x, k) => k !== n), addErr: false }) }; });
           man.tots = Object.keys(by).map((c) => ({ cur: c, ex: f2(by[c].ex), tx: f2(by[c].tx), inc: f2(by[c].ex + by[c].tx) }));
           man.chgs = Object.keys(IV_CHG).map((k) => ({ v: k, label: k + ' · ' + IV_CHG[k] }));
-          man.curs = uniq(di.lines.map((l) => l[2]).concat(['USD']));
+          man.curs = uniq(sv.lines.map((l) => l[2]).concat(['USD']));
           man.uoms = ['D5', 'BL', 'Day'];
           man.reasons = ['Ancillary (MISC) charges', 'Single invoice outside the batch', 'Cancelled booking with applicable charges', 'Replacement after approved Credit Note Request'];
           man.reason = f.reason || ''; man.reasonErr = !!f.reasonErr; man.reasonCls = f.reasonErr ? 'bad' : '';
           man.onReason = (e) => self.setF({ reason: e.target.value, reasonErr: false });
-          man.addCharge = () => self.setF({ add: adds.concat([{ chg: '', qty: '1', uom: 'D5', unit: '', cur: di.lines[0][2] }]), addErr: false });
-          const draftObj = (no) => ({ manual: { from: isDraft ? di.manual.from : di.no, reason: f.reason, saved: ivStamp(), by: 'Daniel Tan', lms: isDraft ? (di.manual.lms || di.lines.length) : di.lines.length, aq: (isDraft ? (di.manual.aq || []) : []).concat(adds.map((a) => [num(a.qty), a.uom])) }, no, type: di.type, bkg: di.bkg, bl: di.bl, cntr: di.cntr, vvd: di.vvd, party: di.party, cust: di.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: di.port,
-            lines: di.lines.map((l) => l.slice()).concat(adds.map((a, k) => [a.chg, Math.round(num(a.qty) * num(a.unit) * 100) / 100, a.cur, a.cur === 'USD' ? di.lines[0][3] : '—', taxCode, 'AUD-26-' + String(107000 + k)])) });
-          const check = () => { const err = { reasonErr: !f.reason, addErr: adds.some((a) => !a.chg || !(num(a.qty) > 0) || !(num(a.unit) > 0)) }; if (err.reasonErr || err.addErr) { self.setF(err); return false; } return true; };
-          man.preview = () => { if (!check()) return; try { const dd = ivDocData(draftObj('[Draft] ' + di.bl)), base = di.lines.length; dd.lines = dd.lines.map((l, k) => { if (k < base) { const r0 = mr[k] || {}, aq = isDraft && k >= (di.manual.lms || base) ? (di.manual.aq || [])[k - (di.manual.lms || base)] : null; return Object.assign({}, l, aq ? { qty: aq[0], uom: aq[1] } : { qty: +r0.qty || 0, uom: r0.uom }); } const a = adds[k - base]; return Object.assign({}, l, { qty: num(a.qty), uom: a.uom }); }); window.GirsDocs.invoice(dd, {}); } catch (e) {} };
+          man.addCharge = () => self.setF({ add: adds.concat([{ chg: '', qty: '1', uom: 'D5', unit: '', cur: sv.lines[0][2] }]), addErr: false });
+          const mtype = ({ Freight: 'Freight', 'D&D': 'DET / DEM', 'Misc.': 'MISC' })[mh.typ] || di.type;
+          const draftObj = (no) => ({ manual: { from: isDraft ? di.manual.from : sv.no, reason: f.reason, saved: ivStamp(), by: 'Daniel Tan', lms: isDraft ? (di.manual.lms || sv.lines.length) : sv.lines.length, aq: (isDraft ? (di.manual.aq || []) : []).concat(adds.map((a) => [num(a.qty), a.uom])) }, no, type: mtype, bkg: mh.bkg.trim() || sv.bkg, bl: sv.bl, cntr: sv.cntr, vvd: mh.vvd.trim() || sv.vvd, party: sv.party, cust: sv.cust, status: 'Draft', due: '—', gov: '—', files: '—', date: ivToday(), port: sv.port,
+            lines: sv.lines.map((l) => l.slice()).concat(adds.map((a, k) => [a.chg, Math.round(num(a.qty) * num(a.unit) * 100) / 100, a.cur, a.cur === 'USD' ? sv.lines[0][3] : '—', taxCode, 'AUD-26-' + String(107000 + k)])) });
+          const check = () => { if (blStale) { self.setF({ blTry: true }); return false; } const err = { reasonErr: !f.reason, addErr: adds.some((a) => !a.chg || !(num(a.qty) > 0) || !(num(a.unit) > 0)) }; if (err.reasonErr || err.addErr) { self.setF(err); return false; } return true; };
+          man.preview = () => { if (!check()) return; try { const dd = ivDocData(draftObj('[Draft] ' + sv.bl)), base = sv.lines.length; dd.lines = dd.lines.map((l, k) => { if (k < base) { const r0 = mr[k] || {}, aq = isDraft && k >= (di.manual.lms || base) ? (di.manual.aq || [])[k - (di.manual.lms || base)] : null; return Object.assign({}, l, aq ? { qty: aq[0], uom: aq[1] } : { qty: +r0.qty || 0, uom: r0.uom }); } const a = adds[k - base]; return Object.assign({}, l, { qty: num(a.qty), uom: a.uom }); }); window.GirsDocs.invoice(dd, {}); } catch (e) {} };
           const upd = (status) => { self.put((x) => { x.gen = x.gen || []; const k = x.gen.findIndex((g) => g.no === di.no); const o = Object.assign(draftObj(di.no), status === 'Generated' ? { status, due: ivPlus(14), files: 'PDF · JSON' } : {}); if (k >= 0) x.gen[k] = o; else x.gen.unshift(o);
               self.ev(x, di.no, status === 'Generated' ? 'Manual invoice generated from draft · ' + f.reason : 'Draft updated' + (adds.length ? ' · ' + adds.length + ' charge' + (adds.length > 1 ? 's' : '') + ' added' : '') + ' · ' + f.reason); },
-              () => ({ dlg: null, __toast: status === 'Generated' ? di.no + ' generated · manual invoice for ' + di.bl : 'Draft ' + di.no + ' updated' })); };
+              () => ({ dlg: null, __toast: status === 'Generated' ? di.no + ' generated · manual invoice for ' + sv.bl : 'Draft ' + di.no + ' updated' })); };
           man.save = () => { if (!check()) return; if (isDraft) return upd('Draft'); let newNo = '';
-            self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
+            self.put((x) => { x.gen = x.gen || []; const code = mtype === 'DET / DEM' ? 'OD' : (mtype === 'MISC' ? 'MI' : 'OF');
               newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(draftObj(newNo));
               self.ev(x, newNo, 'Manual invoice raised as draft from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
               () => ({ dlg: null, __toast: newNo + ' saved as a draft manual invoice' })); };
           man.generate = () => { if (!check()) return; if (isDraft) return upd('Generated'); let newNo = '';
-            self.put((x) => { x.gen = x.gen || []; const code = di.type === 'DET / DEM' ? 'OD' : (di.type === 'MISC' ? 'MI' : 'OF');
+            self.put((x) => { x.gen = x.gen || []; const code = mtype === 'DET / DEM' ? 'OD' : (mtype === 'MISC' ? 'MI' : 'OF');
               newNo = pre + code + String(2609500 + (x.gen.length + 1) * 7).slice(-7); x.gen.unshift(Object.assign(draftObj(newNo), { status: 'Generated', due: ivPlus(14), files: 'PDF · JSON' }));
               self.ev(x, newNo, 'Manual invoice generated from ' + di.no + ' (charge lines from LMS' + (adds.length ? ' + ' + adds.length + ' added charge' + (adds.length > 1 ? 's' : '') : '') + ') · ' + f.reason); },
-              () => ({ dlg: null, __toast: newNo + ' generated · manual invoice for ' + di.bl })); };
+              () => ({ dlg: null, __toast: newNo + ' generated · manual invoice for ' + sv.bl })); };
           man.close = () => self.setState({ dlg: null });
         }
         gen.hasKv = gen.kv.length > 0; gen.hasForm = gen.fields.length > 0; gen.hasTbl = gen.rows.length > 0; gen.hasNote = !!gen.note;
@@ -1974,7 +2001,7 @@ class GirsPage extends DCLogic {
         const prevL = di.lines.map((l, n) => prevC.reduce((t, c) => t + (c.lines ? (c.lines.find((x) => x.i === n) || { a: 0 }).a : (c.ctype === 'Full' || n === 0 ? Math.min(c.ctype === 'Full' ? l[1] : c.amount, l[1]) : 0)), 0));
         const rem = (n) => Math.max(0, Math.round((di.lines[n][1] - prevL[n]) * 100) / 100);
         const full = f.full !== false, sel = f.sel || {}, amt = f.amt || {};
-        okLabel = full ? 'Create credit note' : 'Submit for approval';
+        okLabel = 'Submit for approval';
         const num = (v) => parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
         const credit = (n) => full ? rem(n) : (sel[n] ? (amt[n] == null ? rem(n) : num(amt[n])) : 0);
         const R = { 'FCA approval': ['none', 'Freight Correction Advice approved for this invoice.'], 'DAR waiver': ['none', 'Waiver approved through a Dispute & Approval Request.'],
@@ -1997,12 +2024,12 @@ class GirsPage extends DCLogic {
           reasonErr: !!f.reasonErr, hasReason: !!RC, reasonHelp: RC ? RC[1] : '', needRef, refL: RC ? RC[2] : '', refPh: RC ? RC[3] : '', ref: f.ref || '', onRef: (e) => self.setF({ ref: e.target.value, refErr: false }), refErr: !!f.refErr,
           needFile, file: f.file || '', hasFile: !!f.file, noFile: !f.file, onFile: (e) => { const x = e.target.files && e.target.files[0]; if (x) self.setF({ file: x.name, fileErr: false }); }, rmFile: () => self.setF({ file: '' }), fileErr: !!f.fileErr,
           repl: f.reason === 'FCA approval',
-          modes: [['full', 'Full invoice', 'Credit everything still open · no approval needed'], ['part', 'Selected lines', 'Choose lines and amounts · needs approval']].map(([k, t, d0]) => ({ t, d: d0, on: (k === 'full') === full ? 'true' : 'false', pick: () => self.setF({ full: k === 'full', sel: k === 'full' ? {} : sel, linesErr: false }) })),
-          isPart: !full, isFull: full, fullCls: full ? 'cf-full' : '', apprT: full ? 'generated and posted to GFS when you create it' : 'approved by Agency Finance (L1), then Finance Approver (L2)',
+          modes: [['full', 'Full invoice', 'Credit everything still open · needs approval'], ['part', 'Selected lines', 'Choose lines and amounts · needs approval']].map(([k, t, d0]) => ({ t, d: d0, on: (k === 'full') === full ? 'true' : 'false', pick: () => self.setF({ full: k === 'full', sel: k === 'full' ? {} : sel, linesErr: false }) })),
+          isPart: !full, isFull: full, fullCls: full ? 'cf-full' : '', apprT: 'sent to Credit Note Requests; the credit note is generated and posted to GFS when it is approved',
           reason: f.reason || '', setReason: (e) => self.setF({ reason: e.target.value, reasonErr: false, refErr: false, fileErr: false }),
-          modeHint: full ? 'Every line is credited in full' : 'Tick the lines and enter the amounts', apprChip: full ? 'Full credit · no approval needed' : 'Partial credit · needs L1 → L2 approval', apprCls: full ? 'ok' : 'warn',
-          ftots: Object.keys(invTot).map((c) => { const t = tots.find((x) => x.cur === c); return { cur: c, inv: ivFmt(invTot[c].i), cr: t ? t.c : '—', tax: t ? t.t : '—', tot: t ? c + ' ' + t.tot : '—' }; }), crTot, afterL: full ? 'On create' : 'After approval',
-          replT: (full ? 'When the credit note is created' : 'After approval') + ' the original invoice is cancelled and a replacement invoice is generated with the corrected charges (rule BR-CRN-003).', lines, tots, hasTots: tots.length > 0, noTots: !tots.length, linesErr: !!f.linesErr, linesErrT: f.linesErrT || '',
+          modeHint: full ? 'Every line is credited in full' : 'Tick the lines and enter the amounts', apprChip: 'Needs approval in Credit Note Requests', apprCls: 'warn',
+          ftots: Object.keys(invTot).map((c) => { const t = tots.find((x) => x.cur === c); return { cur: c, inv: ivFmt(invTot[c].i), cr: t ? t.c : '—', tax: t ? t.t : '—', tot: t ? c + ' ' + t.tot : '—' }; }), crTot, afterL: 'After approval',
+          replT: 'After approval the original invoice is cancelled and a replacement invoice is generated with the corrected charges (rule BR-CRN-003).', lines, tots, hasTots: tots.length > 0, noTots: !tots.length, linesErr: !!f.linesErr, linesErrT: f.linesErrT || '',
           remark: f.remark || '', onRemark: (e) => self.setF({ remark: e.target.value.slice(0, 500) }), remN: String((f.remark || '').length) + ' / 500',
           docDate: ivToday() };
         dlgOk = () => {
@@ -2011,14 +2038,20 @@ class GirsPage extends DCLogic {
           if (!picked.length) { err.linesErr = true; err.linesErrT = full ? 'Nothing left to credit on this invoice' : 'Select at least one line and enter an amount'; }
           if (!full && di.lines.some((l, n) => sel[n] && (!(credit(n) > 0) || credit(n) > rem(n) + 0.001))) { err.linesErr = true; err.linesErrT = 'Fix the highlighted amounts. A line can\'t be credited above what is still open.'; }
           if (err.reasonErr || err.refErr || err.fileErr || err.linesErr) { self.setF(err); return; }
-          const cnNo = di.no.slice(0, 5) + '260' + String(1000 + Math.floor(Math.random() * 8999)) + 'CR';
-          const main = di.lines[0][2], camt = picked.filter((x) => di.lines[x.i][2] === main).reduce((t, x) => t + x.a, 0), ttax = picked.filter((x) => di.lines[x.i][2] === main).reduce((t, x) => t + x.a * (TR[di.lines[x.i][4]] || 0) / 100, 0);
-          const allOpen = di.lines.every((l, n) => Math.abs(credit(n) - rem(n)) < 0.005);
-          const cn = { no: cnNo, orig: di.no, ctype: full ? 'Full' : 'Partial', ref: (f.ref || '').trim() || '—', reason: f.reason, amount: camt, cur: main,
-            taxrev: di.lines[0][4] + ' · ' + main + ' ' + ivFmt(ttax), appr: full ? 'Approved' : 'Pending approval', repl: f.reason === 'FCA approval' ? (full ? 'Generated' : 'After approval') : '—', gov: '—', audit: 'AUD-26-' + String(105000 + Math.floor(Math.random() * 900)),
-            lines: picked.map((x) => { const l = di.lines[x.i]; return [l[0], IV_CHG[l[0]] || l[0], x.a, l[4], TR[l[4]] || 0, l[2], l[1]]; }), party: di.party, src: 'Manual', remark: (f.remark || '').trim(), date: ivToday(), by: 'Daniel Tan' };
-          self.put((x) => { x.cn = (x.cn || []).concat([cn]); self.ev(x, di.no, 'Credit note ' + cnNo + ' requested · ' + f.reason + ((f.remark || '').trim() ? ' · ' + f.remark.trim() : '')); }, { dlg: null, __toast: full ? cnNo + ' created and posted to GFS · see Credit Note List' : cnNo + ' submitted for approval · see Credit Note List' });
-          try { const all = JSON.parse(localStorage.getItem('girs.cn.p2') || '[]'); all.unshift(cn); localStorage.setItem('girs.cn.p2', JSON.stringify(all)); } catch (e) {}
+          // review 08-Dec: every credit note raised by a user needs approval, full or partial; one request per currency goes to Credit Note Requests
+          let rq = []; try { rq = JSON.parse(localStorage.getItem('girs.rr.new') || '[]'); if (!Array.isArray(rq)) rq = []; } catch (e) { rq = []; }
+          const p3 = di.no.slice(0, 3), t0 = new Date(), stamp = t0.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][t0.getMonth()] + ' ' + t0.getFullYear() + ' ' + String(t0.getHours()).padStart(2, '0') + ':' + String(t0.getMinutes()).padStart(2, '0');
+          const curs = uniq(picked.map((x) => di.lines[x.i][2])), nos = [];
+          curs.forEach((cu) => {
+            const rrNo = 'RR-' + p3 + '-26-' + String(13 + rq.filter((r) => r.no.indexOf('RR-' + p3) === 0).length).padStart(4, '0');
+            const rlines = di.lines.map((l, n) => { if (l[2] !== cu) return null; const qty = l[6] || 1, a = credit(n), pct = l[1] ? Math.round(a / l[1] * 1e8) / 1e6 : 0;
+              return [l[0], IV_CHG[l[0]] || l[0], qty, l[7] || '—', Math.round(l[1] / qty * 100) / 100, TR[l[4]] || 0, pct, null, '', '', pct ? f.reason : '']; }).filter(Boolean);
+            rq.unshift({ no: rrNo, inv: di.no, invDate: di.date, party: di.party, cur: cu, pol: di.port || '—', pod: '—', bl: di.bl || '—', wt: '—', rate: '—', mode: 'Manual', amode: 'Manual', by: 'Daniel Tan', on: stamp,
+              status: 'Requested', ctype: full ? 'Full invoice' : 'Selected lines', rrem: (f.reason + ((f.remark || '').trim() ? ' · ' + f.remark.trim() : '')), doc: f.file || '', lines: rlines });
+            nos.push(rrNo); });
+          try { localStorage.setItem('girs.rr.new', JSON.stringify(rq)); } catch (e) {}
+          const nt = nos.join(', ');
+          self.put((x) => self.ev(x, di.no, 'Credit note request ' + nt + ' submitted for approval (' + (full ? 'full invoice' : 'selected lines') + ') · ' + f.reason + ((f.remark || '').trim() ? ' · ' + f.remark.trim() : '')), { dlg: null, __toast: nt + ' submitted for approval · see Credit Note Requests' });
         };
       } else if (d.kind === 'cancel' && di) {
         dlgTitle = 'Cancel invoice ' + di.no + '?'; dlgSub = di.party; okLabel = 'Cancel invoice'; okCls = 'dbtn-danger';

@@ -206,7 +206,7 @@
     function picker(key, name, w, label, opts, pickFn) {
       var open = dd === key, list = open ? opts.filter(function (o) { return match(o.label + ' ' + o.sub); }) : [];
       return {
-        key: key, name: name, lname: name.toLowerCase(), label: label, tip: key === 'port' ? label + ' (' + cur.port + ')' : label, search: key !== 'ent', w: 'width:' + w + 'px', open: open, aria: open ? 'true' : 'false',
+        key: key, name: name, lname: name.toLowerCase(), label: label, tip: label, search: key !== 'ent', w: 'width:' + w + 'px', open: open, aria: open ? 'true' : 'false',
         btn: 'hdd-b' + (open ? ' on' : ''), q: open ? (s.__ddq || '') : '', none: open && !list.length,
         toggle: function () { comp.setState({ __dd: open ? '' : key, __ddq: '', __um: false, __hl: false, __nt: false }); if (!open) setTimeout(function () { var i = document.querySelector('.hdd-q') || document.querySelector('.hdd-o.on') || document.querySelector('.hdd-o'); if (i) i.focus(); }, 30); },
         setQ: function (e) { comp.setState({ __ddq: e.target.value }); },
@@ -220,7 +220,7 @@
       picker('cty', 'Country', 120, cc[1], C.map(function (c) { return { v: c[0], label: c[1], sub: c[0] }; }), function (v) {
         put('girs.cty', v); comp.setState(Object.assign({ __cty: v, __dd: '', __ddq: '' }, setPort(byCode[v][2][0][0])));
       }),
-      picker('port', 'Port', 140, pn[1], cc[2].map(function (p) { return { v: p[0], label: p[1], sub: p[0] }; }), function (v) {
+      picker('port', 'Port', 196, pn[1] + ' · ' + cur.port, cc[2].map(function (p) { return { v: p[0], label: p[1], sub: p[0] }; }), function (v) {
         comp.setState(Object.assign({ __dd: '', __ddq: '' }, setPort(v)));
       }),
       picker('ent', 'Entity', 72, cur.ent, ENT.map(function (e) { return { v: e[0], label: e[0], sub: e[1] }; }), function (v) {

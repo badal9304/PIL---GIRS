@@ -573,7 +573,7 @@ a.btn-primary,a.btn-primary:hover,a.btn-primary:focus-visible{color:#fff!importa
   <div><span class="lbl">Requester Remarks</span><p>{{d.rrem}}</p></div>
   <div><sc-if value="{{d.canAct}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="rr-arem">Approver Remarks</label><input id="rr-arem" class="input {{d.aremC}}" style="width: 100%" aria-invalid="{{d.aRej}}" value="{{d.aremD}}" onInput="{{d.onArem}}"><sc-if value="{{d.aRej}}" hint-placeholder-val="{{ false }}"><span class="rr-err">Enter approver remarks to reject.</span></sc-if></sc-if><sc-if value="{{d.readOnly}}" hint-placeholder-val="{{ true }}"><span class="lbl">Approver Remarks</span><p>{{d.arem}}</p></sc-if></div>
 </div>
-<div class="rr-docs"><span class="lbl">Supporting Documents</span><div class="rr-doc"><span>{{d.doc}}</span><button class="lnk" onClick="{{d.viewDoc}}">View</button></div><sc-if value="{{d.canAct}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{d.upload}}">+ Upload Documents (Optional)</button></sc-if></div>
+<div class="rr-docs"><span class="lbl">Supporting Documents</span><sc-if value="{{d.hasDoc}}" hint-placeholder-val="{{ true }}"><div class="rr-doc"><span>{{d.doc}}</span><button class="lnk" onClick="{{d.viewDoc}}">View</button></div></sc-if><sc-if value="{{d.noDoc}}" hint-placeholder-val="{{ false }}"><span class="rr-doc" style="color: var(--muted)">None attached</span></sc-if><sc-if value="{{d.canAct}}" hint-placeholder-val="{{ false }}"><button class="lnk" onClick="{{d.upload}}">+ Upload Documents (Optional)</button></sc-if></div>
 </div>
         <div class="panel-f"><button class="btn" style="margin-inline-end: auto" onClick="{{d.viewDetails}}">View Details</button>
 <sc-if value="{{d.canHist}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{d.hist}}">View History</button></sc-if>
@@ -635,11 +635,11 @@ class GirsPage extends DCLogic {
         mode: 'Manual', amode: 'Manual', by: 'Daniel Tan', on: '21 Nov 2026 10:42', status: 'Requested', rrem: 'Contract rate revised from 1 Nov. Please refund the difference on freight and BAF.', doc: 'Refund-request-letter.pdf',
         lines: [['OFT', 'Ocean Freight', 2, 'D20', 1250, 0, 50, null, '', '', 'New contract rate'], ['BAF', 'Bunker Adjustment Factor', 2, 'D20', 180, 0, 50, null, '', '', 'New contract rate'], ['THC-O', 'Origin THC', 2, 'D20', 230, 9, 0, null, '', '', ''], ['DOC', 'Documentation', 1, 'Shipment', 70, 9, 0, null, '', '', '']] },
       { no: 'RR-NSA-26-0007', inv: 'NSAOF2601019', invDate: '06 Nov 2026 11:05', party: 'Orchid Lane Polymers (IN)', cur: 'INR', pol: 'INNSA', pod: 'AEJEA', bl: 'NSA683183119', wt: '21,600 KG', rate: '68,500.00 INR / D40',
-        mode: 'Auto', amode: 'e-mail', by: 'GIRS · revised charge lines from LMS', on: '22 Nov 2026 06:04', status: 'Requested', rrem: 'Revised charge lines received from LMS for NSA683183119: Origin THC reduced.', doc: 'LMS-revision-NSA683183119.json',
-        lines: [['OFT', 'Ocean Freight', 1, 'D40', 68500, 18, 0, null, '', '', ''], ['THC-O', 'Origin THC', 1, 'D40', 14500, 18, 40, null, '', '', 'Revised by LMS'], ['DOC', 'Documentation', 1, 'Shipment', 2500, 18, 0, null, '', '', '']] },
+        mode: 'Auto', amode: 'Auto', by: 'GIRS · revised charge lines from LMS', on: '22 Nov 2026 06:04', status: 'Approved', apBy: 'GIRS · auto-approved', apOn: '22 Nov 2026 06:04', cn: 'NSAOF2600362CR', gfs: 'JV-IN-26-204118', fnOn: '22 Nov 2026 06:04', arem: 'Approved automatically: raised by the system from revised LMS charge lines.', rrem: 'Revised charge lines received from LMS for NSA683183119: Origin THC reduced.', doc: 'LMS-revision-NSA683183119.json',
+        lines: [['OFT', 'Ocean Freight', 1, 'D40', 68500, 18, 0, 0, '', '', ''], ['THC-O', 'Origin THC', 1, 'D40', 14500, 18, 40, 40, 'Revised by LMS', '', 'Revised by LMS'], ['DOC', 'Documentation', 1, 'Shipment', 2500, 18, 0, 0, '', '', '']] },
       { no: 'RR-LCH-26-0003', inv: 'LCHOD2600198', invDate: '04 Nov 2026 09:20', party: 'Andaman Bay Traders (TH)', cur: 'THB', pol: 'THLCH', pod: 'CNSHA', bl: 'LCH797124366', wt: '24,800 KG', rate: '1,800.00 THB / Day',
-        mode: 'Auto', amode: 'Manual', by: 'GIRS · revised charge lines from LMS', on: '23 Nov 2026 06:02', status: 'Requested', rrem: 'Revised charge lines received from LMS: free days extended from 5 to 8.', doc: 'LMS-revision-LCH797124366.json',
-        lines: [['DET', 'Detention', 8, 'Days', 1800, 7, 37.5, null, '', '', 'Free days extended'], ['DOC', 'Documentation', 1, 'Shipment', 950, 7, 0, null, '', '', '']] },
+        mode: 'Auto', amode: 'Auto', by: 'GIRS · revised charge lines from LMS', on: '23 Nov 2026 06:02', status: 'Approved', apBy: 'GIRS · auto-approved', apOn: '23 Nov 2026 06:02', cn: 'LCHOD2600363CR', gfs: 'JV-TH-26-090412', fnOn: '23 Nov 2026 06:02', arem: 'Approved automatically: raised by the system from revised LMS charge lines.', rrem: 'Revised charge lines received from LMS: free days extended from 5 to 8.', doc: 'LMS-revision-LCH797124366.json',
+        lines: [['DET', 'Detention', 8, 'Days', 1800, 7, 37.5, 37.5, 'Revised by LMS', '', 'Free days extended'], ['DOC', 'Documentation', 1, 'Shipment', 950, 7, 0, 0, '', '', '']] },
       { no: 'RR-SIN-26-0009', inv: 'SINOF2602405', invDate: '14 Nov 2026 16:10', party: 'Meridian Agro Exports (SG)', cur: 'SGD', pol: 'SGSIN', pod: 'INNSA', bl: 'SIN644446331', wt: '19,200 KG', rate: '980.00 SGD / D20',
         mode: 'Manual', amode: 'Manual', by: 'Daniel Tan', on: '19 Nov 2026 09:15', status: 'Approved', apBy: 'Mei Lin Ong', apOn: '24 Nov 2026 15:10', cn: 'SINOF2600365CR', gfs: 'JV-SG-26-118471', fnOn: '24 Nov 2026 15:10', rrem: 'Customer disputes freight; quotation rate was lower.', arem: 'Approved at the quotation difference only.', doc: 'Customer-dispute-email.pdf',
         lines: [['OFT', 'Ocean Freight', 3, 'D20', 980, 0, 30, 25, 'Pricing correction', 'Quotation difference is 25%', 'Quotation rate lower'], ['THC-O', 'Origin THC', 3, 'D20', 230, 9, 0, 0, '', '', ''], ['DOC', 'Documentation', 1, 'Shipment', 70, 9, 0, 0, '', '', '']] },
@@ -651,7 +651,9 @@ class GirsPage extends DCLogic {
         lines: [['OFT', 'Ocean Freight', 1, 'D40', 7450, 8, 10, 0, '', 'Rate matches quotation', 'Discount requested'], ['THC-O', 'Origin THC', 1, 'D40', 1100, 8, 0, 0, '', '', '']] }
     ];
     const RSNS = ['FCA approval', 'DAR waiver', 'Pricing correction', 'Invoice amendment'];
-    const ALL = SEED.map((r) => { const o = s.local[r.no]; return o ? Object.assign({}, r, o) : r; });
+    // requests raised from Invoice List › Request credit note › Selected lines
+    let NEW = []; try { NEW = (JSON.parse(localStorage.getItem('girs.rr.new') || '[]') || []).filter((x) => x && typeof x.no === 'string' && Array.isArray(x.lines)); } catch (e) { NEW = []; }
+    const ALL = NEW.concat(SEED).map((r) => { const o = s.local[r.no]; return o ? Object.assign({}, r, o) : r; });
     const autoHide = () => { try { clearTimeout(self._tt); self._tt = setTimeout(() => self.setState({ __toast: '' }), 4000); } catch (e) {} };
     const saveLocal = (no, patch, ev, extra) => { const lc = s.local[no] || {}; const nl = Object.assign({}, s.local, { [no]: Object.assign({}, lc, patch, { ev: (lc.ev || []).concat(ev ? [ev] : []) }) }); try { localStorage.setItem('girs.rr.p1', JSON.stringify(nl)); } catch (e) {} self.setState(Object.assign({ local: nl }, extra || {})); if (extra && extra.__toast) autoHide(); };
     const calc = (r, d) => r.lines.map((l, i) => { const excl = r2(l[2] * l[4]), tx = l[5], incl = r2(excl * (1 + tx / 100)), rq = r2(excl * l[6] / 100), rqI = r2(rq * (1 + tx / 100));
@@ -716,7 +718,7 @@ class GirsPage extends DCLogic {
       const setD = (o) => self.setState({ draft: Object.assign({}, s.draft, { [r.no]: Object.assign({}, dr, o) }), alert: '' });
       const c = calc(r, canAct ? dr : null), t = totals(r);
       const over = c.some((x) => x.ap > x.rq + 0.004);
-      const lineSt = (x) => r.status === 'Rejected' ? 'Rejected' : r.status === 'Cancelled' ? 'Cancelled' : decided(r) && x.ap > 0 ? 'Approved' : 'Pending';
+      const lineSt = (x) => r.status === 'Rejected' ? 'Rejected' : r.status === 'Cancelled' ? 'Cancelled' : decided(r) && x.ap > 0 ? 'Approved' : decided(r) ? 'Not credited' : 'Pending';
       const lines = c.map((x) => { const st = lineSt(x);
         const onPct = (e) => { const p = Math.max(0, parseFloat(e.target.value) || 0); const v = Object.assign({}, dr.v || {}); v[x.i] = { pct: p, amt: r2(x.excl * p / 100) }; setD({ v }); };
         const onAmt = (e) => { const a = Math.max(0, parseFloat(String(e.target.value).replace(/,/g, '')) || 0); const v = Object.assign({}, dr.v || {}); v[x.i] = { pct: x.excl ? r2(a / x.excl * 100) : 0, amt: a }; setD({ v }); };
@@ -729,7 +731,7 @@ class GirsPage extends DCLogic {
       const cTot = { incl: c.reduce((a, x) => a + x.incl, 0), excl: c.reduce((a, x) => a + x.excl, 0), rq: c.reduce((a, x) => a + x.rq, 0), rqI: c.reduce((a, x) => a + x.rqI, 0), ap: c.reduce((a, x) => a + x.ap, 0), apI: c.reduce((a, x) => a + x.apI, 0) };
       const refundI = canAct ? cTot.apI : decided(r) ? t.apI : r.status === 'Rejected' || r.status === 'Cancelled' ? 0 : t.rqI;
       const kvReq = [['B/L No.', r.bl], ['POL > POD', r.pol + ' > ' + r.pod], ['Chargeable Wt.', r.wt], ['Contractual Rate', r.rate], ['Requested By', r.by], ['Requested On', r.on]];
-      const kvApp = [['B/L No.', r.bl], ['POL > POD', r.pol + ' > ' + r.pod], ['Chargeable Wt.', r.wt], ['Invoice No.', r.inv], ['Invoice Amount', fmt(t.paid) + ' ' + r.cur], ['Credit Note No.', r.cn || '—'], ['Requested By', r.by], ['Requested On', r.on], ['Credit Note Amount', r.cn ? fmt(t.apI) + ' ' + r.cur : '—'], ['Credit Note Request', r.no], ['Sub-Credit Note Request Number', '—'], ['Request Mode (Manual / Auto)', r.mode], ['Approver Mode (Manual / e-mail)', r.amode]];
+      const kvApp = [['B/L No.', r.bl], ['POL > POD', r.pol + ' > ' + r.pod], ['Chargeable Wt.', r.wt], ['Invoice No.', r.inv], ['Invoice Amount', fmt(t.paid) + ' ' + r.cur], ['Credit Note No.', r.cn || '—'], ['Requested By', r.by], ['Requested On', r.on], ['Credit Note Amount', r.cn ? fmt(t.apI) + ' ' + r.cur : '—'], ['Credit Note Request', r.no], ['Sub-Credit Note Request Number', '—'], ['Request Mode (Manual / Auto)', r.mode], ['Approver Mode (Manual / e-mail / Auto)', r.amode]];
 
 
 
@@ -744,7 +746,7 @@ class GirsPage extends DCLogic {
       d = { on: true, no: r.no, party: r.party, isReq: !isAppr, isAppr, st: STT[r.status], stCls: stCls(r.status), stChip: stCls(r.status), aremC: s.alert === 'rejrem' ? 'bad' : '', showCn: !!r.cn && s.alert !== 'final', pend: r.status === 'Requested', fwd: r.fwd ? 'Forwarded to ' + r.fwd : '', hasFwd: !!r.fwd && r.status === 'Requested',
         kv: (isAppr ? kvApp : kvReq).map(([l, v]) => ({ l, v })), cur: r.cur, paid: fmt(t.paid), refund: refundI > 0 ? fmt(refundI) : '-', lines,
         tot: { excl: fmt(cTot.excl), incl: fmt(cTot.incl), rq: fmt(cTot.rq), rqI: fmt(cTot.rqI), ap: decided(r) || canAct ? fmt(cTot.ap) : '—' }, totTxt: 'Total refund amount - ' + r.cur + ' ' + fmt(refundI),
-        rrem: r.rrem || '—', arem: r.arem || '—', doc: r.doc, viewDoc: () => toast(r.doc + ' opened (sample file)'),
+        rrem: r.rrem || '—', arem: r.arem || '—', doc: r.doc, hasDoc: !!r.doc, noDoc: !r.doc, viewDoc: () => toast(r.doc + ' opened (sample file)'),
         canAct, readOnly: !canAct, edit, notEdit: !edit, chg: !!dr.chg, onChg: () => setD({ chg: !dr.chg, v: dr.chg ? {} : dr.v }), aremD: dr.arem || '', onArem: (e) => setD({ arem: e.target.value }),
         rsns: RSNS, upload: () => toast('Choose a file to upload (sample)'), viewDetails: () => self.setState({ dlg: { k: 'det', no: r.no } }),
         canRemind: !isAppr && r.status === 'Requested', canCancel: !isAppr && r.status === 'Requested', canHist: r.status !== 'Requested', remind: () => saveLocal(r.no, {}, [now(), 'Reminder sent to approver', ME, ''], { __toast: 'Reminder sent to the approver for ' + r.no }),
@@ -849,7 +851,7 @@ class Component extends GirsPage {
 </script>
 <script src="girs-docs.js"></script>
 <script src="girs-ctx.js"></script>
-<script src="girs-dates.js"></script>
+<script src="girs-dates.js" data-anchor="2026-11-24"></script>
 <script src="runtime.js"></script>
 <script src="girs-search.js"></script>
 <script src="girs-ui.js"></script>
