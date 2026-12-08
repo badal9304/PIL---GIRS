@@ -1,7 +1,8 @@
 /* GIRS shared UI helpers.
    Truncation tooltip: wherever text is cut off with "…" because its box is too narrow (table cells, chips,
    labels, side menu, inputs and selects), hovering or focusing it shows the full text in a tooltip.
-   Elements that already carry their own title keep it. */
+   Elements that already carry their own title keep it.
+   Icon buttons (.cm-ib, .btn-icon): hovering or focusing shows a chip with the action name (its title or aria-label). */
 (function () {
   'use strict';
   var tip = null, timer = 0, cur = null, canvas = null;
@@ -39,8 +40,10 @@
     }
     return null;
   }
-  function show(el) {
-    var text = full(el);
+  function iconBtn(t) { var b = t && t.closest ? t.closest('.cm-ib, .btn-icon') : null; return b && !b.closest('#gs-panel') ? b : null; }
+  function iconText(b) { var t = b.getAttribute('title'); if (t) { b.setAttribute('data-gtip', t); b.removeAttribute('title'); } return b.getAttribute('data-gtip') || b.getAttribute('aria-label') || ''; }
+  function show(el, given) {
+    var text = given || full(el);
     if (!text) return;
     // light card with a small arrow pointing at the text (review 07-Dec, option A); dark theme uses the dark surface
     if (!tip) {
@@ -53,10 +56,10 @@
       'border:1px solid ' + bd + ';font:12px/17px "IBM Plex Sans",system-ui,sans-serif;box-shadow:' + (dark ? '0 10px 28px rgba(0,0,0,.6)' : '0 8px 24px rgba(22,26,33,.14)') + ';pointer-events:none;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box';
     tip.firstChild.textContent = text; tip.hidden = false;
     var r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-    var left = Math.max(12, Math.min(r.left - 6, window.innerWidth - w - 12)), top = r.top - h - 10, below = top < 8;
+    var left = Math.max(12, Math.min(given ? r.left + r.width / 2 - w / 2 : r.left - 6, window.innerWidth - w - 12)), top = r.top - h - 10, below = top < 8;
     if (below) top = r.bottom + 10;
     tip.style.left = left + 'px'; tip.style.top = top + 'px';
-    var ax = Math.max(10, Math.min(Math.min(r.left + 18, r.left + r.width / 2) - left - 5, w - 20));
+    var ax = Math.max(10, Math.min((given ? r.left + r.width / 2 : Math.min(r.left + 18, r.left + r.width / 2)) - left - 5, w - 20));
     tip.lastChild.style.cssText = 'position:absolute;left:' + ax + 'px;' + (below ? 'top:-6px;border-left:1px solid ' + bd + ';border-top:1px solid ' + bd : 'bottom:-6px;border-right:1px solid ' + bd + ';border-bottom:1px solid ' + bd) +
       ';width:10px;height:10px;background:' + bg + ';transform:rotate(45deg);box-sizing:border-box';
     el.setAttribute('aria-describedby', 'girs-tip'); cur = el;
@@ -67,6 +70,8 @@
     if (cur) { cur.removeAttribute('aria-describedby'); cur = null; }
   }
   function enter(e) {
+    var b = iconBtn(e.target);
+    if (b) { if (b === cur) return; hide(); var tx = iconText(b); if (tx) timer = setTimeout(function () { if (document.contains(b)) show(b, tx); }, 150); return; }
     var el = find(e.target);
     if (el === cur) return;
     hide();
