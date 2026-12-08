@@ -704,7 +704,7 @@ const CU_ENT = ['Customer - Contract Party', 'Shipper', 'Consignee', 'Notify Par
 const CU_SUB = ['Shipper', 'Consignee', 'Forwarder', 'Clearing Agent'];
 const CU_LISTS = { ent: CU_ENT, ei: ['ENTITY', 'INDIVIDUAL'], ctype: ['NonBCO', 'BCO'],
   // review 07-Dec (PIL): customer category, tax category (picks the tax code per charge in Tax Setup), domestic / international, D&D invoicing type, credit days basis
-  custCat: ['B2B', 'B2NB'], taxCat: ['Registered', 'SEZ'], dom: ['Domestic', 'International', 'Both'], ddType: ['Container Return', 'Progressive'], crFrom: ['Invoice Date', 'Start of Next Month'] };
+  custCat: ['B2B', 'B2NB'], taxCat: ['Registered', 'Unregistered', 'SEZ', 'EPZ', 'NGO'], dom: ['Domestic', 'International', 'Both'], ddType: ['Container Return', 'Progressive'], crFrom: ['Invoice Date', 'Start of Next Month'] };
 // local currency of the customer's country (first two letters of the customer code), for the credit limit
 const CU_LCUR = { AU: 'AUD', HK: 'HKD', LK: 'LKR', SG: 'SGD', MY: 'MYR', IN: 'INR', TH: 'THB', CN: 'CNY', ID: 'IDR', VN: 'VND', PH: 'PHP', AE: 'AED', JP: 'JPY', KR: 'KRW' };
 const CU_NEW = { custCat: '', taxCat: '', dom: '', ddType: '', crLimit: '', crDays: '', crFrom: '' };
