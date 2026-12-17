@@ -176,7 +176,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
 .kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
 .kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
-.kf .kh{font-size:12px;color:var(--muted)}
+.kf .kh{font-size:12px;color:var(--muted);line-height:17px}
+.kf .input:disabled{background:var(--sub);color:var(--muted);cursor:not-allowed}
 .kf .ke{font-size:12px;color:var(--bad);font-weight:500}
 .kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 .kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
@@ -562,10 +563,10 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                   <div class="ttl"><h3>Branch / Office Details</h3><button class="btn btn-sm" onClick="{{addBr}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div>
                   <div class="card tw">
                     <table class="wt">
-                      <thead><tr><th>Port</th><th>Company Code</th><th>Company Name</th><th>Company Alias Name</th><th class="wa">Company Address</th><th>Mobile</th><th>Telephone</th><th>e-mail</th><th>Tax Registration No</th><th>GFS Code</th><th>Active</th><th class="act">Action</th></tr></thead>
+                      <thead><tr><th>Port</th><th>Company Code</th><th>Company Name</th><th>Company Alias Name</th><th class="wa">Company Address</th><th>Mobile</th><th>Telephone</th><th>e-mail</th><th>Tax Registration No</th><th>GSTIN</th><th>GFS Code</th><th>Office Role</th><th>AR Office</th><th>Business Unit (BU)</th><th>Invoicing Office</th><th>Active</th><th class="act">Action</th></tr></thead>
                       <tbody>
                         <sc-for list="{{brs}}" as="b" hint-placeholder-count="5">
-                          <tr><td>{{b.port}}</td><td><button class="lnk mono" onClick="{{b.open}}">{{b.code}}</button></td><td>{{b.name}}</td><td>{{b.alias}}</td><td class="wa"><span class="trunc" title="{{b.addr}}">{{b.addr}}</span></td><td>{{b.mob}}</td><td>{{b.tel}}</td><td>{{b.email}}</td><td class="mono">{{b.tax}}</td><td class="mono">{{b.gfs}}</td><td>{{b.act}}</td>
+                          <tr><td>{{b.port}}</td><td><button class="lnk mono" onClick="{{b.open}}">{{b.code}}</button></td><td>{{b.name}}</td><td>{{b.alias}}</td><td class="wa"><span class="trunc" title="{{b.addr}}">{{b.addr}}</span></td><td>{{b.mob}}</td><td>{{b.tel}}</td><td>{{b.email}}</td><td class="mono">{{b.tax}}</td><td class="mono">{{b.gstin}}</td><td class="mono">{{b.gfs}}</td><td>{{b.role}}</td><td>{{b.ar}}</td><td class="mono">{{b.bu}}</td><td>{{b.inv}}</td><td>{{b.act}}</td>
                             <td class="act"><span class="ibs"><button class="ib" onClick="{{b.edit}}" aria-label="Edit branch office {{b.code}}" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="ib" onClick="{{b.copy}}" aria-label="Copy branch office {{b.code}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="ib d" onClick="{{b.del}}" aria-label="Delete branch office {{b.code}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td></tr>
                         </sc-for>
                       </tbody>
@@ -577,7 +578,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                   <div class="ttl"><h3>Bank Details</h3><button class="btn btn-sm" onClick="{{addBk}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div>
                   <div class="card tw">
                     <table class="wt">
-                      <thead><tr><th>Country</th><th>Location</th><th>Carrier</th><th>Bank Name</th><th>Currency</th><th>Account Name</th><th>IBAN / Account No.</th><th>Account Type</th><th>Swift Code</th><th>Tax Registration No (PIN No.)</th><th>VAT No.</th><th class="wa">Bank Address</th><th>Bank Code</th><th>Branch Code</th><th>Invoice Type</th><th>Invoice Sub-Type</th><th class="act">Action</th></tr></thead>
+                      <thead><tr><th>Country</th><th>Location</th><th>Carrier (Shipping Line)</th><th>Bank Name</th><th>Currency</th><th>Account Name</th><th>IBAN / Account No.</th><th>Account Type</th><th>Swift Code</th><th>Tax Registration No (PIN No.)</th><th>VAT No.</th><th class="wa">Bank Address</th><th>Bank Code</th><th>Branch Code</th><th>Invoice Type</th><th>Invoice Sub-Type</th><th class="act">Action</th></tr></thead>
                       <tbody>
                         <sc-for list="{{bks}}" as="b" hint-placeholder-count="2">
                           <tr><td>{{b.ctry}}</td><td>{{b.loc}}</td><td>{{b.carrier}}</td><td>{{b.bank}}</td><td class="mono">{{b.cur}}</td><td>{{b.accName}}</td><td class="mono">{{b.accNo}}</td><td>{{b.accType}}</td><td class="mono">{{b.swift}}</td><td class="mono">{{b.pin}}</td><td class="mono">{{b.vat}}</td><td class="wa"><span class="trunc" title="{{b.addr}}">{{b.addr}}</span></td><td class="mono">{{b.bankCode}}</td><td class="mono">{{b.brCode}}</td><td><span class="chip t-info">{{b.invType}}</span></td><td>{{b.invSub}}</td>
@@ -623,7 +624,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         <div class="kgrid">
           <sc-for list="{{form.fields}}" as="f" hint-placeholder-count="10">
             <div class="{{f.cls}}"><span class="kl" id="{{f.id}}">{{f.label}}</span>
-              <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}"></sc-if>
+              <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" disabled="{{f.dis}}"></sc-if>
               <sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}"><textarea class="input" rows="2" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}"></textarea></sc-if>
               <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: block"><select class="select" aria-labelledby="{{f.id}}" value="{{f.v}}" onChange="{{f.on}}" disabled="{{f.dis}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></span></sc-if>
               <sc-if value="{{f.isPhone}}" hint-placeholder-val="{{ false }}"><div class="ph-f"><span class="ph-cc"><select class="select" aria-label="Country code" value="{{f.cc}}" onChange="{{f.onCc}}"><sc-for list="{{f.ccOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><input class="input mono" aria-labelledby="{{f.id}}" value="{{f.num}}" onInput="{{f.onNum}}" placeholder="Phone number" aria-invalid="{{f.bad}}" inputmode="tel" autocomplete="off"></div></sc-if>
@@ -632,6 +633,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}"><label class="kfile"><input type="file" accept="image/*" onChange="{{f.on}}"><span class="btn btn-sm">Browse</span><span class="kfn">{{f.v}}</span></label></sc-if>
               <sc-if value="{{f.isRO}}" hint-placeholder-val="{{ false }}"><span class="kro">{{f.v}}</span></sc-if>
               <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{f.err}}</span></sc-if>
+              <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><span class="kh">{{f.hint}}</span></sc-if>
             </div>
           </sc-for>
         </div>
@@ -765,6 +767,60 @@ const CO_SEED = [
       ['No', 'Operations', 'Ms.', 'Mei Ling', 'Tan', '+60 12-345 6713', 'meiling.tan@mscorp.example.com', '25 Lebuh Pantai, George Town, Pulau Pinang']
     ] }
 ];
+// India: one entity with many branches, a GSTIN per branch state (sample values)
+CO_SEED.push({ id: 'IN01', ent: 'PIL', code: 'IN01', name: 'PIL INDIA PRIVATE LIMITED', alias: 'PIL India', loc: 'India', nBr: 6, active: true,
+  addr: 'Unit 701, Tower B, Peninsula Business Park, Lower Parel, Mumbai 400013, India', mob: '+91 98200 12300', tel: '+91 22 6612 3300', email: 'india@pil.com', tax: '27AABCP1234F1Z5', gfs: 'IN01', pan: 'AABCP1234F',
+  br: [
+    ['Nhava Sheva', 'IN01-01', 'PIL-Nhava Sheva-BO', 'PIL-Nhava Sheva', 'Office 12, JNPT Administration Building, Sheva, Navi Mumbai 400707, India', '+91 98200 12301', '+91 22 2724 3301', 'nhavasheva@pil.com', '27AABCP1234F1Z5', 'IN01-01', 'Y'],
+    ['Mundra', 'IN01-02', 'PIL-Mundra-BO', 'PIL-Mundra', 'Port User Building, Adani Port, Mundra, Kutch 370421, Gujarat, India', '+91 98200 12302', '+91 2838 25 3302', 'mundra@pil.com', '24AABCP1234F1Z9', 'IN01-02', 'Y'],
+    ['Chennai', 'IN01-03', 'PIL-Chennai-BO', 'PIL-Chennai', '3rd Floor, Rajaji Salai, Chennai 600001, Tamil Nadu, India', '+91 98200 12303', '+91 44 2522 3303', 'chennai@pil.com', '33AABCP1234F1Z3', 'IN01-03', 'Y'],
+    ['Kolkata', 'IN01-04', 'PIL-Kolkata-BO', 'PIL-Kolkata', '8 Strand Road, Kolkata 700001, West Bengal, India', '+91 98200 12304', '+91 33 2230 3304', 'kolkata@pil.com', '19AABCP1234F1Z1', 'IN01-04', 'Y'],
+    ['Tuticorin', 'IN01-05', 'PIL-Tuticorin-BO', 'PIL-Tuticorin', 'VOC Port Road, Thoothukudi 628004, Tamil Nadu, India', '+91 98200 12305', '+91 461 235 3305', 'tuticorin@pil.com', '33AABCP1234F2Z2', 'IN01-05', 'Y'],
+    ['Tughlakabad ICD', 'IN01-06', 'PIL-Tughlakabad-IO', 'PIL-ICD Tughlakabad', 'ICD Tughlakabad, Okhla Phase I, New Delhi 110020, India', '+91 98200 12306', '+91 11 2681 3306', 'icdtkd@pil.com', '07AABCP1234F1Z6', 'IN01-06', 'Y']
+  ],
+  bk: [
+    ['India', 'Mumbai', 'PIL', 'HDFC Bank Ltd', 'INR', 'PIL India Private Limited', '50200012345671', 'Current', 'HDFCINBB', '27AABCP1234F1Z5', '', 'Kamala Mills Compound, Lower Parel, Mumbai 400013', 'HDFC0000060', '060', 'Freight', 'Invoice'],
+    ['India', 'Mumbai', 'PIL', 'HDFC Bank Ltd', 'USD', 'PIL India Private Limited', '50200012345688', 'Foreign currency', 'HDFCINBB', '27AABCP1234F1Z5', '', 'Kamala Mills Compound, Lower Parel, Mumbai 400013', 'HDFC0000060', '060', 'FORALL', 'FORALL'],
+    ['India', 'Mumbai', 'MEL', 'ICICI Bank Ltd', 'INR', 'PIL India Private Limited (MEL)', '000405112233', 'Current', 'ICICINBB', '27AABCP1234F1Z5', '', 'ICICI Bank Towers, Bandra Kurla Complex, Mumbai 400051', 'ICIC0000004', '004', 'Freight', 'Invoice'],
+    ['India', 'Mumbai', 'MEL', 'ICICI Bank Ltd', 'USD', 'PIL India Private Limited (MEL)', '000405112240', 'Foreign currency', 'ICICINBB', '27AABCP1234F1Z5', '', 'ICICI Bank Towers, Bandra Kurla Complex, Mumbai 400051', 'ICIC0000004', '004', 'FORALL', 'FORALL'],
+    ['India', 'Mumbai', 'MSC', 'State Bank of India', 'INR', 'PIL India Private Limited (MSC)', '39876543210', 'Current', 'SBININBB', '27AABCP1234F1Z5', '', 'Mumbai Main Branch, Fort, Mumbai 400001', 'SBIN0000300', '300', 'Freight', 'Invoice'],
+    ['India', 'Mumbai', 'MSC', 'State Bank of India', 'USD', 'PIL India Private Limited (MSC)', '39876543227', 'Foreign currency', 'SBININBB', '27AABCP1234F1Z5', '', 'Mumbai Main Branch, Fort, Mumbai 400001', 'SBIN0000300', '300', 'FORALL', 'FORALL']
+  ],
+  ct: [
+    ['Yes', 'Corporate', 'Mr.', 'Rohan', 'Mehta', '+91 98200 12310', 'rohan.mehta@pil.com', 'Peninsula Business Park, Lower Parel, Mumbai'],
+    ['No', 'Finance', 'Ms.', 'Ananya', 'Iyer', '+91 98200 12311', 'ananya.iyer@pil.com', 'Peninsula Business Park, Lower Parel, Mumbai']
+  ] });
+// China: 25 entities, each with its own branches and 2 bank accounts per shipping line (PIL, MEL, MSC) (sample values)
+const CO_CN = [['Shanghai', 'Waigaoqiao', 'Yangshan'], ['Ningbo', 'Beilun', 'Meishan'], ['Qingdao', 'Qianwan', 'Dongjiakou'], ['Tianjin', 'Xingang', 'Dongjiang'], ['Dalian', 'Dayaowan', 'Lushun'],
+  ['Xiamen', 'Haicang', 'Songyu'], ['Shenzhen', 'Yantian', 'Shekou'], ['Guangzhou', 'Nansha', 'Huangpu'], ['Fuzhou', 'Jiangyin', 'Mawei'], ['Nanjing', 'Longtan', 'Xinshengwei'],
+  ['Lianyungang', 'Miaoling', 'Xuwei'], ['Zhanjiang', 'Baoman', 'Xiashan'], ['Haikou', 'Xiuying', 'Macun'], ['Beihai', 'Tieshan', 'Shibuling'], ['Qinzhou', 'Dalanping', 'Jingu'],
+  ['Shantou', 'Zhuchi', 'Guangao'], ['Wuhan', 'Yangluo', 'Hankou'], ['Chongqing', 'Guoyuan', 'Cuntan'], ['Yantai', 'Zhifu', 'Xigang'], ['Rizhao', 'Lanshan', 'Shijiu'],
+  ['Jiangmen', 'Gaosha', 'Xinhui'], ['Zhuhai', 'Gaolan', 'Jiuzhou'], ['Nantong', 'Langshan', 'Lusi'], ['Zhangjiagang', 'Yongjia', 'Jinhai'], ['Taicang', 'Huaxin', 'Wujiagang']];
+const CO_CN_BANK = { PIL: ['Bank of China', 'BKCHCNBJ'], MEL: ['Industrial and Commercial Bank of China', 'ICBKCNBJ'], MSC: ['China Construction Bank', 'PCBCCNBJ'] };
+CO_CN.forEach(([city, p1, p2], i) => {
+  const n = String(i + 1).padStart(2, '0'), code = 'CN' + n, uscc = '91' + String(310000 + i * 1371).padStart(6, '0') + 'MA1' + String(4000 + i * 37).padStart(5, '0') + 'X';
+  const em = city.toLowerCase(), addr = 'Floor ' + (8 + (i % 20)) + ', International Shipping Centre, ' + city + ', China';
+  CO_SEED.push({ id: code, ent: 'PIL', code, name: 'PIL CHINA (' + city.toUpperCase() + ') SHIPPING CO., LTD.', alias: 'PIL ' + city, loc: 'China', nBr: 2, active: true,
+    addr, mob: '+86 139 ' + String(1000 + i).padStart(4, '0') + ' 2300', tel: '+86 21 6' + String(1000 + i * 3).padStart(4, '0') + ' 230', email: em + '@pil.com', tax: uscc, gfs: code,
+    br: [[p1, code + '-01', 'PIL-' + p1 + '-BO', 'PIL-' + p1, p1 + ' Port Area, ' + city + ', China', '+86 139 ' + String(1000 + i).padStart(4, '0') + ' 2301', '', p1.toLowerCase() + '@pil.com', uscc, code + '-01', 'Y'],
+      [p2, code + '-02', 'PIL-' + p2 + '-BO', 'PIL-' + p2, p2 + ' Port Area, ' + city + ', China', '+86 139 ' + String(1000 + i).padStart(4, '0') + ' 2302', '', p2.toLowerCase() + '@pil.com', uscc, code + '-02', 'Y']],
+    bk: [].concat(...['PIL', 'MEL', 'MSC'].map((ln, li) => ['CNY', 'USD'].map((cur, ci) => ['China', city, ln, CO_CN_BANK[ln][0], cur, 'PIL China (' + city + ') Shipping Co., Ltd.' + (ln === 'PIL' ? '' : ' (' + ln + ')'),
+      String(6217000000000000 + i * 100000 + li * 1000 + ci * 7 + 11), ci ? 'Foreign currency' : 'Current', CO_CN_BANK[ln][1], uscc, '', city + ' Branch, ' + CO_CN_BANK[ln][0], String(104 + li), String(1000 + i), ci ? 'FORALL' : 'Freight', ci ? 'FORALL' : 'Invoice']))),
+    ct: [['Yes', 'Corporate', 'Ms.', ['Li', 'Wang', 'Zhang', 'Chen', 'Liu'][i % 5] + ' Na', ['Zhou', 'Wu', 'Xu', 'Sun', 'Ma'][i % 5], '+86 139 ' + String(1000 + i).padStart(4, '0') + ' 2310', 'corporate.' + em + '@pil.com', addr]] });
+});
+// Office hierarchy per country: in some countries the Booking Office is the parent and the AR Office the child, in others the reverse (sample settings)
+const CO_HIER = ['Booking Office parent · AR Office child', 'AR Office parent · Booking Office child'];
+const CO_HIER_BY_LOC = { India: CO_HIER[1], 'Hong Kong': CO_HIER[1] };
+const CO_INVO = ['Default', 'Conditional'];
+const coRoles = (h) => (h === CO_HIER[1] ? ['AR Office', 'Booking Office'] : ['Booking Office', 'AR Office']);
+// Fill the attributes added for the 17 Dec review on every stored record (GSTIN, AR Office, BU, Invoicing Office, hierarchy)
+const coExtras = (d) => d.map((c) => { const h = c.hier || CO_HIER_BY_LOC[c.loc] || CO_HIER[0], rl = coRoles(h), buOf = (code) => 'BU-' + code;
+  const fix = (o, role, isBr) => { if (o.inv === undefined) o.inv = o.code === 'IN01-06' ? 'Conditional' : 'Default';
+    if (o.ar === undefined || o.__x !== 1) o.ar = o.inv === 'Conditional' ? false : role === 'AR Office';
+    if (o.bu === undefined || o.__x !== 1) o.bu = o.ar ? buOf(o.code) : '';
+    if (o.gstin === undefined) o.gstin = c.loc === 'India' ? o.tax || '' : '';
+    if (o.pan === undefined && c.loc === 'India') o.pan = c.pan; o.__x = 1; return o; };
+  fix(c, rl[0]); c.hier = h; c.br.forEach((b) => fix(b, rl[1], true)); return c; });
 const CO_ENT = ['PIL', 'MEL', 'MSC'];
 const CO_BRK = ['port', 'code', 'name', 'alias', 'addr', 'mob', 'tel', 'email', 'tax', 'gfs', 'act'];
 const CO_BKK = ['ctry', 'loc', 'carrier', 'bank', 'cur', 'accName', 'accNo', 'accType', 'swift', 'pin', 'vat', 'addr', 'bankCode', 'brCode', 'invType', 'invSub'];
@@ -775,14 +831,15 @@ const CO_SAL = ['Mr.', 'Ms.', 'Mrs.', 'Dr.'];
 // Country codes for phone numbers (longest first when reading an existing number)
 const CO_CC = [['+65', 'SG'], ['+60', 'MY'], ['+61', 'AU'], ['+852', 'HK'], ['+86', 'CN'], ['+62', 'ID'], ['+66', 'TH'], ['+84', 'VN'], ['+63', 'PH'],
   ['+91', 'IN'], ['+94', 'LK'], ['+971', 'AE'], ['+966', 'SA'], ['+253', 'DJ'], ['+254', 'KE'], ['+228', 'TG'], ['+673', 'BN'], ['+44', 'GB'], ['+1', 'US']];
-const CO_CC_BY_LOC = { Singapore: '+65', Malaysia: '+60', 'Hong Kong': '+852', Djibouti: '+253', Togo: '+228' };
+const CO_CC_BY_LOC = { Singapore: '+65', Malaysia: '+60', 'Hong Kong': '+852', Djibouti: '+253', Togo: '+228', India: '+91', China: '+86' };
 const coSplitPhone = (p, dflt) => { const s = String(p || '').trim(); const hit = CO_CC.map((c) => c[0]).sort((a, b) => b.length - a.length).find((c) => s.startsWith(c + ' ') || s === c);
   return hit ? { cc: hit, num: s.slice(hit.length).trim() } : { cc: dflt || '+65', num: s }; };
-const CO_BKL = ['Country', 'Location', 'Carrier', 'Bank Name', 'Currency', 'Account Name', 'IBAN / Account No.', 'Account Type', 'Swift Code', 'Tax Registration No (PIN No.)', 'VAT No.', 'Bank Address', 'Bank Code', 'Branch Code', 'Invoice Type', 'Invoice Sub-Type'];
+const CO_BKL = ['Country', 'Location', 'Carrier (Shipping Line)', 'Bank Name', 'Currency', 'Account Name', 'IBAN / Account No.', 'Account Type', 'Swift Code', 'Tax Registration No (PIN No.)', 'VAT No.', 'Bank Address', 'Bank Code', 'Branch Code', 'Invoice Type', 'Invoice Sub-Type'];
 // Branch offices: the corporate office's local-currency account, collected at the branch, and the branch's own contacts (sample values)
 const CO_NAMES = { Singapore: [['Mr.', 'Marcus', 'Tan'], ['Ms.', 'Priya', 'Nair'], ['Mr.', 'Jason', 'Lee'], ['Ms.', 'Hui Min', 'Goh'], ['Mr.', 'Farid', 'Ismail'], ['Ms.', 'Joanne', 'Koh']],
   Djibouti: [['Mr.', 'Moussa', 'Ali'], ['Ms.', 'Hodan', 'Omar'], ['Mr.', 'Yacin', 'Daher']], Togo: [['Mr.', 'Kodjo', 'Adjovi'], ['Ms.', 'Afi', 'Lawson']],
-  'Hong Kong': [['Mr.', 'Ivan', 'Cheung'], ['Ms.', 'Cindy', 'Lau']], Malaysia: [['Mr.', 'Hafiz', 'Rahman'], ['Ms.', 'Nur', 'Aisyah'], ['Mr.', 'Kelvin', 'Ng'], ['Ms.', 'Janet', 'Wong'], ['Mr.', 'Azlan', 'Yusof'], ['Mr.', 'Hj. Rosli', 'Bakar']] };
+  'Hong Kong': [['Mr.', 'Ivan', 'Cheung'], ['Ms.', 'Cindy', 'Lau']], India: [['Mr.', 'Vikram', 'Shah'], ['Ms.', 'Neha', 'Kulkarni'], ['Mr.', 'Arjun', 'Pillai'], ['Ms.', 'Kavya', 'Reddy'], ['Mr.', 'Sanjay', 'Das'], ['Ms.', 'Pooja', 'Singh']],
+  China: [['Mr.', 'Wei', 'Zhang'], ['Ms.', 'Fang', 'Li'], ['Mr.', 'Jun', 'Wang']], Malaysia: [['Mr.', 'Hafiz', 'Rahman'], ['Ms.', 'Nur', 'Aisyah'], ['Mr.', 'Kelvin', 'Ng'], ['Ms.', 'Janet', 'Wong'], ['Mr.', 'Azlan', 'Yusof'], ['Mr.', 'Hj. Rosli', 'Bakar']] };
 const coBranchSeed = (c, b, bi) => {
   const corpBk = (c.bk || [])[0];
   const bk = corpBk ? [Object.assign(Object.fromEntries(CO_BKK.map((k, i) => [k, corpBk[i]])), { loc: b.port, invType: 'Freight', invSub: 'Invoice' })] : [];
@@ -794,15 +851,15 @@ const coBranchSeed = (c, b, bi) => {
 };
 const coLoad = () => {
   let d = null;
-  try { d = JSON.parse(localStorage.getItem('girs.company.v4') || 'null'); } catch (e) {}
-  if (d && Array.isArray(d)) return d;
-  return CO_SEED.map((c) => Object.assign({}, c, {
+  try { d = JSON.parse(localStorage.getItem('girs.company.v5') || 'null'); } catch (e) {}
+  if (d && Array.isArray(d)) return coExtras(d);
+  return coExtras(CO_SEED.map((c) => Object.assign({}, c, {
     br: c.br.map((r, bi) => coBranchSeed(c, Object.fromEntries(CO_BRK.map((k, i) => [k, r[i]])), bi)),
     bk: c.bk.map((r) => Object.fromEntries(CO_BKK.map((k, i) => [k, r[i]]))),
     ct: (c.ct || []).map((r) => Object.fromEntries(CO_CTK.map((k, i) => [k, r[i]])))
-  }));
+  })));
 };
-const coStore = (d) => { try { localStorage.setItem('girs.company.v4', JSON.stringify(d)); } catch (e) {} };
+const coStore = (d) => { try { localStorage.setItem('girs.company.v5', JSON.stringify(d)); } catch (e) {} };
 
 class GirsPage extends DCLogic {
   constructor(p) {
@@ -839,8 +896,10 @@ class GirsPage extends DCLogic {
 
     // ---------- selected record
     const R = isBr
-      ? { code: br.code, name: br.name, alias: br.alias, addr: br.addr, mob: br.mob, tel: br.tel, email: br.email, tax: br.tax, gfs: br.gfs, pan: br.pan, ar: !!br.ar, active: br.act === 'Y', cls: 'Branch Office', loc: br.port, ent: corp.ent }
-      : { code: corp.code, name: corp.name, alias: corp.alias, addr: corp.addr, mob: corp.mob, tel: corp.tel, email: corp.email, tax: corp.tax, gfs: corp.gfs, pan: corp.pan, ar: !!corp.ar, active: corp.active, cls: 'Corporate Office', loc: corp.loc, ent: corp.ent };
+      ? { code: br.code, name: br.name, alias: br.alias, addr: br.addr, mob: br.mob, tel: br.tel, email: br.email, tax: br.tax, gfs: br.gfs, pan: br.pan, ar: !!br.ar, active: br.act === 'Y', cls: 'Branch Office', loc: br.port, ent: corp.ent, gstin: br.gstin, bu: br.bu, inv: br.inv || 'Default' }
+      : { code: corp.code, name: corp.name, alias: corp.alias, addr: corp.addr, mob: corp.mob, tel: corp.tel, email: corp.email, tax: corp.tax, gfs: corp.gfs, pan: corp.pan, ar: !!corp.ar, active: corp.active, cls: 'Corporate Office', loc: corp.loc, ent: corp.ent, gstin: corp.gstin, bu: corp.bu, inv: corp.inv || 'Default' };
+    const roles = coRoles(corp.hier), roleOf = (o, isB) => (o.inv === 'Conditional' ? 'Independent office' : isB ? roles[1] : roles[0]);
+    R.role = roleOf(R, isBr);
     const ini = (R.alias || R.name).replace(/[^A-Za-z ]/g, ' ').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
     const actChip = R.active ? 'background: var(--okbg); color: var(--ok)' : 'background: var(--neutral); color: var(--muted2)';
 
@@ -852,10 +911,10 @@ class GirsPage extends DCLogic {
       set({ menu: false, k: { m: 'co', mode, tried: false, v: {
         code: mode === 'copy' || mode === 'new' ? '' : b.code || '', name: b.name || '', alias: b.alias || '', addr: b.addr || '', mob: b.mob || '', tel: b.tel || '', email: b.email || '',
         tax: b.tax || '', gfs: mode === 'copy' || mode === 'new' ? '' : b.gfs || '', active: b.active !== false, cls: b.cls || 'Corporate Office', link: b.link || '', ent: b.ent || '',
-        port: b.port || '', loc: b.loc || '', pan: b.pan || '', ar: !!b.ar }, orig: b.code || '' } });
+        port: b.port || '', loc: b.loc || '', pan: b.pan || '', ar: !!b.ar, gstin: b.gstin || '', bu: b.bu || '', inv: b.inv || 'Default', hier: b.hier || CO_HIER[0] }, orig: b.code || '' } });
     };
-    const corpBase = () => ({ code: corp.code, name: corp.name, alias: corp.alias, addr: corp.addr, mob: corp.mob, tel: corp.tel, email: corp.email, tax: corp.tax, gfs: corp.gfs, pan: corp.pan, ar: !!corp.ar, active: corp.active, cls: 'Corporate Office', ent: corp.ent, loc: corp.loc });
-    const brBase = (b) => ({ code: b.code, name: b.name, alias: b.alias, addr: b.addr, mob: b.mob, tel: b.tel, email: b.email, tax: b.tax, gfs: b.gfs, pan: b.pan, ar: !!b.ar, active: b.act === 'Y', cls: 'Branch Office', link: corp.code, ent: corp.ent, port: b.port });
+    const corpBase = () => ({ code: corp.code, name: corp.name, alias: corp.alias, addr: corp.addr, mob: corp.mob, tel: corp.tel, email: corp.email, tax: corp.tax, gfs: corp.gfs, pan: corp.pan, ar: !!corp.ar, active: corp.active, cls: 'Corporate Office', ent: corp.ent, loc: corp.loc, gstin: corp.gstin, bu: corp.bu, inv: corp.inv, hier: corp.hier });
+    const brBase = (b) => ({ code: b.code, name: b.name, alias: b.alias, addr: b.addr, mob: b.mob, tel: b.tel, email: b.email, tax: b.tax, gfs: b.gfs, pan: b.pan, ar: !!b.ar, active: b.act === 'Y', cls: 'Branch Office', link: corp.code, ent: corp.ent, port: b.port, gstin: b.gstin, bu: b.bu, inv: b.inv });
     const allCodes = [].concat(...D.map((c) => [c.code].concat(c.br.map((b) => b.code))));
 
     let form = { on: false };
@@ -868,13 +927,24 @@ class GirsPage extends DCLogic {
       else if (code !== k.orig && allCodes.includes(code)) errs.code = 'Company code ' + code + ' already exists';
       if (!String(V.name || '').trim()) errs.name = 'Enter the company name';
       if (br0 && !V.link) errs.link = 'Select the corporate office';
+      if (V.ar && V.inv !== 'Conditional' && !String(V.bu || '').trim()) errs.bu = 'Enter the BU this AR Office is associated with';
+      if (String(V.gstin || '').trim() && !/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z]$/.test(String(V.gstin).trim().toUpperCase())) errs.gstin = 'GSTIN is 15 characters, e.g. 27AABCP1234F1Z5';
+      if (String(V.pan || '').trim() && !/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(String(V.pan).trim().toUpperCase())) errs.pan = 'PAN is 10 characters, e.g. AABCP1234F';
       const n = 0;
       let i = 0;
       const F = (key, label, o) => { o = o || {}; const err = k.tried ? errs[key] || '' : ''; const t = o.t || 'text';
         return { id: 'cf' + i++, label, cls: 'kf' + (o.w ? ' w' : '') + (err ? ' bad' : ''), isText: t === 'text', isArea: t === 'area', isSel: t === 'sel', isRadio: t === 'radio', isChk: t === 'chk', isFile: t === 'file', isRO: t === 'ro',
           v: t === 'chk' ? (V[key] ? 'true' : '') : t === 'ro' ? dash(V[key]) : t === 'file' ? V[key] || 'No file chosen' : V[key] == null ? '' : V[key],
-          opts: o.opts || [], dis: !!o.dis, bad: err ? 'true' : 'false', err, hasErr: !!err,
+          opts: o.opts || [], dis: !!o.dis, bad: err ? 'true' : 'false', err, hasErr: !!err, hint: o.hint || '', hasHint: !!o.hint && !err,
           on: o.on || (t === 'chk' ? (e) => setV({ [key]: e.target.checked }) : t === 'file' ? (e) => setV({ [key]: e.target.files && e.target.files[0] ? e.target.files[0].name : '' }) : (e) => setV({ [key]: e.target.value })) }; };
+      // 17 Dec review: GSTIN, BU kept with the AR Office, Invoicing Office (Default / Conditional), office hierarchy per country
+      const arOff = V.inv === 'Conditional';
+      const invF = () => F('inv', 'Invoicing Office', { t: 'radio', w: true, opts: CO_INVO.map((x) => ({ t: x, on: (V.inv || 'Default') === x ? 'true' : 'false', pick: () => setV(x === 'Conditional' ? { inv: x, ar: false, bu: '' } : { inv: x }) })),
+        hint: arOff ? 'Independent office, not tied to the AR / Booking Office. At invoice generation GIRS fills Default + Conditional offices; those charge lines go IN-ERROR for the user to correct.' : 'Default: invoices are raised from this office.' });
+      const buF = () => F('bu', 'Business Unit (BU)', { dis: !V.ar || arOff, hint: V.ar ? 'Required: the BU associated with this AR Office.' : 'Available when AR Office is ticked.' });
+      const arF = () => Object.assign(F('ar', 'AR Office', { t: 'chk', on: (e) => setV(e.target.checked ? { ar: true } : { ar: false, bu: '' }) }), arOff ? { isChk: false, isRO: true, v: 'No · Conditional invoicing office' } : {});
+      const hierF = () => F('hier', 'Office Hierarchy (this country)', { t: 'radio', w: true, opts: CO_HIER.map((x) => ({ t: x, on: (V.hier || CO_HIER[0]) === x ? 'true' : 'false', pick: () => setV({ hier: x }) })),
+        hint: 'Sets which office type sits at the corporate (parent) level and which at branch (child) level.' });
       const corpOpts = [{ v: '', t: 'Select corporate office' }].concat(D.map((c) => ({ v: c.code, t: c.code + ' · ' + c.name })));
       // Add branch office: pick the company by code or name; its details fill in read-only (client comment, 28 Nov)
       const auto = br0 && (mode === 'new-br' || mode === 'new');
@@ -887,7 +957,7 @@ class GirsPage extends DCLogic {
         RO('alias', 'Company Alias Name', src && src.alias),
         RO('addr', 'Company Address', src && src.addr, { w: true }),
         RO('mob', 'Mobile', src && src.mob), RO('tel', 'Telephone', src && src.tel), RO('email', 'e-mail', src && src.email, { w: true }),
-        RO('tax', 'Tax Registration No', src && src.tax), RO('gfs', 'GFS Code', src && src.gfs), RO('pan', 'PAN', src && src.pan), F('ar', 'AR Office', { t: 'chk' }),
+        RO('tax', 'Tax Registration No', src && src.tax), RO('gfs', 'GFS Code', src && src.gfs), RO('pan', 'PAN', src && src.pan), F('gstin', 'GSTIN'), arF(), buF(), invF(),
         RO('active', 'Active', src && (src.active ? 'Yes' : 'No')),
         mode === 'new' ? F('cls', 'Classified As', { t: 'radio', opts: ['Corporate Office', 'Branch Office'].map((x) => ({ t: x, on: V.cls === x ? 'true' : 'false', pick: () => setV({ cls: x, link: x === 'Branch Office' ? V.link || corp.code : '' }) })) }) : RO('cls', 'Classified As', 'Branch Office'),
         RO('link2', 'Linked Corporate Office (For Branch Office)', src && src.code + ' · ' + src.name), RO('ent', 'Entity Type', src && src.ent),
@@ -898,11 +968,11 @@ class GirsPage extends DCLogic {
         F('code', 'Company Code', mode === 'edit' ? { t: 'ro' } : {}), F('name', 'Company Name'), F('alias', 'Company Alias Name'),
         F('addr', 'Company Address', { t: 'area', w: true }),
         F('mob', 'Mobile'), F('tel', 'Telephone'), F('email', 'e-mail', { w: true }),
-        F('tax', 'Tax Registration No'), F('gfs', 'GFS Code'), F('pan', 'PAN'), F('ar', 'AR Office', { t: 'chk' }), F('active', 'Active', { t: 'chk' }),
+        F('tax', 'Tax Registration No'), F('gfs', 'GFS Code'), F('pan', 'PAN'), F('gstin', 'GSTIN'), arF(), buF(), invF(), F('active', 'Active', { t: 'chk' }),
         F('cls', 'Classified As', { t: 'radio', opts: ['Corporate Office', 'Branch Office'].map((x) => ({ t: x, on: V.cls === x ? 'true' : 'false', pick: () => setV({ cls: x, link: x === 'Branch Office' ? V.link || corp.code : '' }) })) }),
         F('link', 'Linked Corporate Office (For Branch Office)', { t: 'sel', opts: corpOpts, dis: !br0 }),
         F('ent', 'Entity Type', { t: 'sel', opts: [{ v: '', t: 'Select entity type' }].concat(CO_ENT.map((x) => ({ v: x, t: x }))) })
-      ].concat(br0 ? [F('port', 'Port')] : [F('loc', 'Location')]);
+      ].concat(br0 ? [F('port', 'Port')] : [F('loc', 'Location'), hierF()]);
       const nErr = Object.keys(errs).length;
       const title = mode === 'edit' ? 'Update company · ' + k.orig : mode === 'copy' ? 'Copy company' : br0 && mode === 'new-br' ? 'Add branch office' : 'Add company';
       form = { on: true, title, sub: mode === 'copy' ? 'From ' + k.orig : mode === 'edit' ? V.name : 'Company Master', fields,
@@ -915,15 +985,17 @@ class GirsPage extends DCLogic {
             const nums = parent.br.map((b) => parseInt(String(b.code).split('-').pop(), 10)).filter((x) => !isNaN(x));
             const bcode = parent.code + '-' + String((nums.length ? Math.max.apply(null, nums) : 0) + 1).padStart(2, '0');
             parent.br.push({ code: bcode, name: parent.name, alias: parent.alias, addr: parent.addr, mob: parent.mob, tel: parent.tel, email: parent.email, tax: parent.tax, gfs: parent.gfs, pan: parent.pan, ar: !!V.ar,
+              gstin: String(V.gstin || '').trim().toUpperCase(), bu: V.ar ? String(V.bu || '').trim() : '', inv: V.inv || 'Default', __x: 1,
               port: V.port, act: parent.active ? 'Y' : 'N', bk: [], ct: [] });
             return save(d, { __toast: 'Branch office ' + bcode + ' saved under ' + parent.code + '.', sel: parent.id, br: bcode, open: Object.assign({}, s.open, { [parent.id]: true }) });
           }
-          const rec = { code, name: V.name.trim(), alias: V.alias, addr: V.addr, mob: V.mob, tel: V.tel, email: V.email, tax: V.tax, gfs: V.gfs, pan: String(V.pan || '').trim(), ar: !!V.ar };
+          const rec = { code, name: V.name.trim(), alias: V.alias, addr: V.addr, mob: V.mob, tel: V.tel, email: V.email, tax: V.tax, gfs: V.gfs, pan: String(V.pan || '').trim().toUpperCase(), ar: !!V.ar,
+            gstin: String(V.gstin || '').trim().toUpperCase(), bu: V.ar ? String(V.bu || '').trim() : '', inv: V.inv || 'Default', __x: 1 };
           // remove the record being edited from where it was
           if (mode === 'edit') {
             d.forEach((c) => { c.br = c.br.filter((b) => b.code !== k.orig); });
             const wasCorp = d.find((c) => c.code === k.orig);
-            if (wasCorp && !br0) { Object.assign(wasCorp, rec, { active: V.active, ent: V.ent, loc: V.loc }); return save(d, { __toast: 'Company ' + code + ' saved.', sel: wasCorp.id, br: '' }); }
+            if (wasCorp && !br0) { Object.assign(wasCorp, rec, { active: V.active, ent: V.ent, loc: V.loc, hier: V.hier || CO_HIER[0] }); return save(d, { __toast: 'Company ' + code + ' saved.', sel: wasCorp.id, br: '' }); }
             if (wasCorp && br0) { d.splice(d.indexOf(wasCorp), 1); }
           }
           if (br0) {
@@ -931,7 +1003,7 @@ class GirsPage extends DCLogic {
             parent.br.push(Object.assign(rec, { port: V.port, act: V.active ? 'Y' : 'N' }));
             return save(d, { __toast: 'Branch office ' + code + ' saved under ' + parent.code + '.', sel: parent.id, br: code, open: Object.assign({}, s.open, { [parent.id]: true }) });
           }
-          d.push(Object.assign(rec, { id: code, ent: V.ent, loc: V.loc, nBr: 0, active: V.active, br: [], bk: [] }));
+          d.push(Object.assign(rec, { id: code, ent: V.ent, loc: V.loc, nBr: 0, active: V.active, hier: V.hier || CO_HIER[0], br: [], bk: [] }));
           return save(d, { __toast: 'Company ' + code + ' saved.', sel: code, br: '' });
         } };
     }
@@ -941,9 +1013,9 @@ class GirsPage extends DCLogic {
       const V = k.v;
       const setV = (o) => set({ k: Object.assign({}, k, { v: Object.assign({}, V, o) }) });
       let i = 0;
-      const fields = CO_BKK.map((key, j) => { const sel = key === 'invType' || key === 'invSub';
+      const fields = CO_BKK.map((key, j) => { const sel = key === 'invType' || key === 'invSub' || key === 'carrier';
         return { id: 'bf' + i++, label: CO_BKL[j], cls: 'kf' + (key === 'addr' ? ' w' : ''), isText: key !== 'addr' && !sel, isArea: key === 'addr', isSel: sel, isRadio: false, isChk: false, isFile: false, isRO: false,
-        v: V[key] || '', opts: sel ? [{ v: '', t: 'Select' }].concat((key === 'invType' ? CO_INV : CO_INVS).map((x) => ({ v: x, t: x }))) : [], dis: false, bad: 'false', err: '', hasErr: false, on: (e) => setV({ [key]: e.target.value }) }; });
+        v: V[key] || '', opts: sel ? [{ v: '', t: 'Select' }].concat((key === 'invType' ? CO_INV : key === 'carrier' ? CO_ENT : CO_INVS).map((x) => ({ v: x, t: x }))) : [], dis: false, bad: 'false', err: '', hasErr: false, on: (e) => setV({ [key]: e.target.value }) }; });
       form = { on: true, title: k.mode === 'edit' ? 'Update bank details' : k.mode === 'copy' ? 'Copy bank account' : 'Add bank account', sub: own.code + ' · ' + own.name, fields, hasErr: false, errText: '',
         save: () => { const d = JSON.parse(JSON.stringify(D)), c = ownIn(d); c.bk = c.bk || [];
           if (k.mode === 'edit') c.bk[k.idx] = V; else c.bk.push(V);
@@ -999,10 +1071,11 @@ class GirsPage extends DCLogic {
 
     const row = (l, v, mono) => ({ l, v: dash(v), c: 'v' + (mono ? ' mono' : '') });
     const cols = [
-      [row('Company Code', R.code, true), row('Company Name', R.name), row('Company Alias Name', R.alias), row('Entity Type', R.ent), row(isBr ? 'Port' : 'Location', R.loc)],
-      [row('Company Address', R.addr), row('Mobile', R.mob), row('Telephone', R.tel), row('e-mail', R.email)],
-      [row('Tax Registration No', R.tax, true), row('GFS Code', R.gfs, true), row('PAN', R.pan, true), row('AR Office', R.ar ? 'Yes' : 'No'), row('Active', R.active ? 'Yes' : 'No'), row('Classified As', R.cls),
-        row('Linked Corporate Office (For Branch Office)', isBr ? corp.code + ' · ' + corp.name : '')]
+      [row('Company Code', R.code, true), row('Company Name', R.name), row('Company Alias Name', R.alias), row('Entity Type', R.ent), row(isBr ? 'Port' : 'Location', R.loc), row('Classified As', R.cls),
+        row('Linked Corporate Office (For Branch Office)', isBr ? corp.code + ' · ' + corp.name : '')],
+      [row('Company Address', R.addr), row('Mobile', R.mob), row('Telephone', R.tel), row('e-mail', R.email), row('Office Role', R.role), row('Office Hierarchy (this country)', corp.hier), row('Active', R.active ? 'Yes' : 'No')],
+      [row('Tax Registration No', R.tax, true), row('GFS Code', R.gfs, true), row('PAN', R.pan, true), row('GSTIN', R.gstin, true), row('AR Office', R.ar ? 'Yes' : 'No'), row('Business Unit (BU)', R.ar ? R.bu : '', true),
+        row('Invoicing Office', R.inv)]
     ];
 
     const aliasKey = R.code, editing = s.aEd === aliasKey;
@@ -1011,7 +1084,7 @@ class GirsPage extends DCLogic {
       if (isBr) { const b = c.br.find((x) => x.code === br.code); b.alias = val; } else c.alias = val;
       coStore(d); set({ d, aEd: '', __toast: 'Company Alias Name saved for ' + R.code + '.' });
     };
-    const strip = [['Entity Type', R.ent], ['Office Type', R.cls], ['Company Code', R.code, 'mono'], ['Entity Name', R.name], ['Company Alias Name', R.alias, '', true], [isBr ? 'Port' : 'Location', R.loc]]
+    const strip = [['Entity Type', R.ent], ['Office Type', R.cls], ['Office Role', R.role], ['Company Code', R.code, 'mono'], ['Entity Name', R.name], ['Company Alias Name', R.alias, '', true], [isBr ? 'Port' : 'Location', R.loc]]
       .concat(isBr ? [['Linked Corporate Office', corp.code, 'mono']] : [['No. of Branches', String(corp.br.length), 'mono']]).concat([['Active', R.active ? 'Yes' : 'No']])
       .map(([l, v, c, ed]) => ({ l, v: dash(v), c: c || '', ro: !ed, edView: !!ed && !editing, edOn: !!ed && editing,
         edit: () => set({ aEd: aliasKey, aVal: R.alias || '' }), val: s.aVal || '', onIn: (e) => set({ aVal: e.target.value }),
@@ -1027,9 +1100,9 @@ class GirsPage extends DCLogic {
         del: () => (isBr ? delBr(br) : delCorp()), delL: isBr ? 'Delete branch office' : 'Delete company' },
       menuOn: s.menu, menuOpen: s.menu ? 'true' : 'false', toggleMenu: () => set({ menu: !s.menu }), closeMenu: () => set({ menu: false }),
       tabs, tab1: tab === '1', tab2: tab === '2', tab3: tab === '3', tab4: tab === '4', cols,
-      brs: corp.br.map((b) => ({ port: dash(b.port), code: b.code, name: dash(b.name), alias: dash(b.alias), addr: dash(b.addr), mob: dash(b.mob), tel: dash(b.tel), email: dash(b.email), tax: dash(b.tax), gfs: dash(b.gfs), act: dash(b.act),
+      brs: corp.br.map((b) => ({ port: dash(b.port), code: b.code, name: dash(b.name), alias: dash(b.alias), addr: dash(b.addr), mob: dash(b.mob), tel: dash(b.tel), email: dash(b.email), tax: dash(b.tax), gfs: dash(b.gfs), act: dash(b.act), gstin: dash(b.gstin), role: roleOf(b, true), ar: b.ar ? 'Yes' : 'No', bu: dash(b.ar ? b.bu : ''), inv: b.inv || 'Default',
         open: () => set({ br: b.code, tab: '1' }), edit: () => openCo('edit', brBase(b)), copy: () => openCo('copy', brBase(b)), del: () => delBr(b) })),
-      noBrs: !corp.br.length, addBr: () => openCo('new-br', { cls: 'Branch Office', link: corp.code, ent: corp.ent, tax: corp.tax, active: true }),
+      noBrs: !corp.br.length, addBr: () => openCo('new-br', { cls: 'Branch Office', link: corp.code, ent: corp.ent, tax: corp.tax, active: true, inv: 'Default', ar: roles[1] === 'AR Office' }),
       bks: (own.bk || []).map((b, idx) => Object.assign(Object.fromEntries(CO_BKK.map((key) => [key, dash(b[key])])), {
         edit: () => set({ k: { m: 'bk', mode: 'edit', idx, v: Object.assign({}, b) } }), copy: () => set({ k: { m: 'bk', mode: 'copy', v: Object.assign({}, b, { accNo: '' }) } }), del: () => delBk(b, idx) })),
       noBks: !(own.bk || []).length, addBk: () => set({ k: { m: 'bk', mode: 'new', v: { ctry: corp.loc, loc: isBr ? br.port : '', carrier: corp.ent } } }),
@@ -1040,7 +1113,7 @@ class GirsPage extends DCLogic {
           text: 'The contact will be removed from ' + own.code + '.' + (c.pri === 'Yes' ? ' This is the primary contact, so ' + own.code + ' will have no primary contact until you set one.' : ''),
           run: (d) => { ownIn(d).ct.splice(idx, 1); }, after: { tab: '4', __toast: 'Contact ' + [c.first, c.last].filter(Boolean).join(' ') + ' deleted.' } } }) })),
       noCts: !(own.ct || []).length, addCt: () => set({ k: { m: 'ct', mode: 'new', v: { pri: (own.ct || []).length ? 'No' : 'Yes' } } }),
-      create: () => openCo('new', { cls: 'Corporate Office', active: true }),
+      create: () => openCo('new', { cls: 'Corporate Office', active: true, inv: 'Default', hier: CO_HIER[0] }),
       form, conf, closeK
     };
   }
