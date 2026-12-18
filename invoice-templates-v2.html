@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GIRS Invoice Templates · V2</title>
+<title>GIRS Invoice Templates · V3</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
@@ -600,6 +600,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .st-foot .it-f:not(.wide):not(.al-r):not(.k-doc_note)+.it-f:not(.wide):not(.al-r)::before{margin:0 4px}
 .st-foot .k-entity_line{font-size:9.5px}
 .st-foot .k-issued_by,.st-foot .k-print_date,.st-foot .al-r:last-child{color:#9AA3AE}.st-foot .al-r:last-child .it-fv{color:#9AA3AE!important}
+
 .it-addsec{position:absolute;left:0;right:0;bottom:-15px;height:14px;z-index:2;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .12s}
 .it-sec:hover>.it-addsec,.it-addsec:focus-within{opacity:1}
 .it-addsec button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;height:18px;padding:0 10px;border-radius:9px;background:#2E6BD8;color:#fff;font-size:10px;font-weight:600;font-family:'IBM Plex Sans',Arial,sans-serif}
@@ -646,6 +647,68 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
 .it-sec:has(.it-f.sel)>.it-sh,.it-sec:has(.it-th.sel)>.it-sh{display:flex}
 .it-p .btn.it-more{align-self:flex-start;border:0;background:none;box-shadow:none;color:var(--accent);padding:0;height:24px;font-weight:600}
 .it-p .btn.it-more:hover{text-decoration:underline}
+/* V3 · outline editor + live preview */
+.it-chk{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none;flex-wrap:wrap;position:relative;z-index:5}
+.it-ck{position:relative}
+.it-ckb{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);font-size:13px;color:var(--ink2,var(--ink));background:var(--surface)}
+.it-ckb b{font-weight:600}.it-ckb:hover{border-color:var(--muted)}.it-ckb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.it-ckb.ok{border-color:var(--okbd,#B7DFC6);background:var(--okbg);color:var(--ok)}.it-ckb.warn{border-color:var(--warnbd,#F3D19C);background:var(--warnbg,#FFF6E8);color:var(--warn)}
+.it-ckb.info{background:var(--tint);border-color:transparent;color:var(--accent2,var(--accent))}.it-cki{display:inline-flex}
+.it-pop{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:20;width:380px;max-height:360px;overflow:auto;padding:12px 14px;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(16,24,40,.18)}
+.it-poph{margin:0 0 8px;font-size:12px;color:var(--muted);line-height:17px}
+.it-pop ul{list-style:none;margin:0;padding:0}.it-pop li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line2);font-size:13px;line-height:18px}
+.it-pop li:first-child{border-top:0}.it-ok{color:var(--muted2)}.it-ok::before{content:"✓  ";color:var(--ok);font-weight:700}.it-miss2::before{content:"!  ";color:var(--warn);font-weight:700}
+.it-popf{padding-top:10px;margin-top:6px;border-top:1px solid var(--line2);display:flex;justify-content:flex-end}
+.it-dsl{font-size:12px;color:var(--muted)}.it-ds{width:330px}.it-ds .select{height:30px}
+.it-upd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.it-upd span{flex:1 1 300px}
+.it-v3{display:grid;grid-template-columns:460px minmax(0,1fr);gap:16px;min-height:0;flex:none}
+.it-ol{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.it-olsc{flex:1 1 auto;min-height:0;overflow:auto;padding:0 12px 16px}
+.it-os{margin-bottom:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.it-os.sel{border-color:var(--accent)}.it-os.drop-b{box-shadow:0 -3px 0 var(--accent)}.it-os.drop-a{box-shadow:0 3px 0 var(--accent)}.it-os.dragging{opacity:.4}
+.it-osh{display:flex;align-items:center;gap:4px;min-height:40px;padding:0 6px 0 4px;border-radius:8px 8px 0 0;background:var(--sub);cursor:grab}
+.it-os.closed .it-osh{border-radius:8px}
+.it-ogh{display:inline-flex;color:var(--muted);flex:none;padding:0 2px}
+.it-oti{flex:1 1 auto;min-width:0;height:28px;padding:0 6px;border:1px solid transparent;border-radius:4px;background:transparent;font:600 13px/26px 'IBM Plex Sans',sans-serif;color:var(--ink)}
+.it-oti:hover{border-color:var(--line)}.it-oti:focus{border-color:var(--accent);background:var(--surface);outline:none}
+.it-ost{flex:none;font-size:11px;color:var(--muted);white-space:nowrap}.it-ocn{flex:none;min-width:20px;height:18px;padding:0 6px;border-radius:9px;background:var(--neutral);font-size:11px;font-weight:600;color:var(--muted2);display:inline-flex;align-items:center;justify-content:center}
+.it-oib{all:unset;cursor:pointer;flex:none;width:26px;height:26px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted2)}
+.it-oib:hover{background:var(--hover);color:var(--ink)}.it-oib.d:hover{background:var(--badbg);color:var(--bad)}.it-oib:focus-visible{outline:2px solid var(--accent)}
+.it-oib.on{color:#C77700}.it-oib[aria-expanded=true]{background:var(--tint);color:var(--accent)}
+.it-osx{padding:12px 14px;border-bottom:1px solid var(--line2);display:flex;flex-direction:column;gap:12px;background:var(--surface)}
+.it-orows{list-style:none;margin:0;padding:4px 0}
+.it-or{border-top:1px solid transparent;cursor:default}
+.it-or+.it-or{border-top-color:var(--line2)}
+.it-orh{display:flex;align-items:center;gap:6px;min-height:40px;padding:3px 6px 3px 4px}
+.it-or:hover{background:var(--hover)}.it-or.sel{background:var(--tint);box-shadow:inset 3px 0 0 var(--accent)}
+.it-or .it-ogh{cursor:grab;opacity:.5}.it-or:hover .it-ogh{opacity:1}
+.it-or.dragging{opacity:.4}.it-or.drop-bv{box-shadow:inset 0 3px 0 var(--accent)}.it-or.drop-av{box-shadow:inset 0 -3px 0 var(--accent)}
+.it-or .cbx{flex:none;margin:0 4px}
+.it-orm{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.it-orl{width:100%;box-sizing:border-box;height:26px;padding:0 6px;border:1px solid transparent;border-radius:4px;background:transparent;font:400 13px/24px 'IBM Plex Sans',sans-serif;color:var(--ink)}
+.it-orl:hover{border-color:var(--line);background:var(--surface)}.it-orl:focus{border-color:var(--accent);background:var(--surface);outline:none}
+.it-or.off .it-orl{color:var(--muted)}
+.it-ora{font-size:11px;color:var(--muted);padding:0 7px;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-ora:empty{display:none}
+.it-bdg{flex:none;font-size:10.5px;font-weight:600;height:18px;padding:0 6px;border-radius:9px;display:inline-flex;align-items:center;white-space:nowrap}
+.it-bdg.rule{background:#EEF4FF;color:#2E5AAC}.it-bdg.chg{background:#FFF4E5;color:#A15C00}
+.it-orx{margin:0 8px 8px 40px;padding:12px;border-radius:6px;background:var(--sub);display:flex;flex-direction:column;gap:12px}
+.it-oempty{padding:10px 14px;font-size:12px;color:var(--muted)}
+.it-oadd{padding:4px 10px 10px 34px}
+.it-oab{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 8px;border-radius:5px;font-size:13px;font-weight:500;color:var(--accent)}
+.it-oab:hover{background:var(--tint)}.it-oab:focus-visible{outline:2px solid var(--accent)}
+.it-acb{display:flex;flex-direction:column;gap:6px;padding:8px;border:1px solid var(--accent);border-radius:8px;background:var(--surface)}
+.it-acb .btn{align-self:flex-end}
+.it-aol{list-style:none;margin:0;padding:0;max-height:220px;overflow:auto}
+.it-aol button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:32px;padding:4px 8px;border-radius:5px;font-size:13px;color:var(--ink)}
+.it-aol button span:first-child{flex:1 1 auto;min-width:0}
+.it-aol button:hover,.it-aol button:focus-visible{background:var(--tint);outline:none}
+.it-oaddsec{margin-top:4px}
+.it-pvw .it-f,.it-pvw .it-th{cursor:pointer}.it-pvw .it-f:hover{background:rgba(46,107,216,.05);box-shadow:0 0 0 1px #C8D6EF}
+.it-pvw .it-sec.pk:hover{outline-color:transparent}
+.it-pvw .it-page{overflow:hidden}.it-pbm{position:absolute;left:0;right:0;height:0;border-top:1.5px dashed #9AA3AE;z-index:3;pointer-events:none}.it-pbm span{position:absolute;right:8px;top:-10px;height:18px;padding:0 8px;border-radius:9px;background:#5D6673;color:#fff;font:600 10px/18px "IBM Plex Sans",Arial,sans-serif}
+.it-clh{margin:14px 0 6px;font-size:12px;font-weight:600;color:var(--muted2)}
+.it-cl{margin:0;padding-inline-start:18px;font-size:13px;line-height:20px;color:var(--ink);max-height:220px;overflow:auto}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -894,7 +957,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Invoice Templates</h1>
           </div>
           <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
-          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="invoice-templates.html" title="First build">1</a><a class="lay" href="invoice-templates-v2.html" aria-current="page" title="Simpler editing: rename on the page, field toolbar, basic properties">2</a><a class="lay" href="invoice-templates-v3.html" title="Outline editor, country rules, follows the global template">3</a></div></nav>
+          <nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="invoice-templates.html" title="Simpler editing: rename on the page, field toolbar, basic properties">1</a><a class="lay" href="invoice-templates-v2.html" aria-current="page" title="Outline editor, country rules, follows the global template">2</a></div></nav>
             <sc-if value="{{headCreate}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Create Template</button></sc-if>
           </div>
         </div>
@@ -969,13 +1032,17 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
               <button class="btn btn-icon btn-sm" onClick="{{b.undo}}" disabled="{{b.noUndo}}" aria-label="Undo" title="Undo (Ctrl+Z)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg></button>
               <button class="btn btn-icon btn-sm" onClick="{{b.redo}}" disabled="{{b.noRedo}}" aria-label="Redo" title="Redo (Ctrl+Y)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"></path><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"></path></svg></button>
             </span>
+            <div class="seg it-seg" role="radiogroup" aria-label="Editor"><sc-for list="{{b.eds}}" as="m" hint-placeholder-count="2"><button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.l}}</button></sc-for></div>
+            <sc-if value="{{b.adv}}" hint-placeholder-val="{{ false }}">
             <div class="seg it-seg" role="radiogroup" aria-label="Canvas shows"><sc-for list="{{b.modes}}" as="m" hint-placeholder-count="2"><button role="radio" aria-checked="{{m.on}}" onClick="{{m.pick}}">{{m.l}}</button></sc-for></div>
             <div class="cm2-sel it-zoom"><select class="select select-sm" aria-label="Zoom" value="{{b.zoom}}" onChange="{{b.onZoom}}"><sc-for list="{{b.zooms}}" as="z" hint-placeholder-count="3"><option value="{{z.v}}">{{z.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            </sc-if>
             <span class="it-sep" aria-hidden="true"></span>
             <button class="btn btn-sm" onClick="{{b.preview}}">Preview</button>
             <sc-if value="{{b.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{b.saveDraft}}">Save Draft</button><button class="btn btn-sm btn-primary" onClick="{{b.publish}}">{{b.pubL}}</button></sc-if>
           </div>
           <sc-if value="{{b.hasBanner}}" hint-placeholder-val="{{ false }}"><div class="banner {{b.bannerC}}" role="status">{{b.banner}}</div></sc-if>
+          <sc-if value="{{b.adv}}" hint-placeholder-val="{{ false }}">
           <sc-if value="{{b.hasMiss}}" hint-placeholder-val="{{ false }}"><div class="banner b-block it-miss" role="alert"><span>{{b.missT}}</span><sc-for list="{{b.miss}}" as="m" hint-placeholder-count="2"><button class="btn btn-sm" onClick="{{m.add}}">+ {{m.l}}</button></sc-for></div></sc-if>
 
           <div class="it-wb" style="height: {{b.h}}px">
@@ -1074,6 +1141,156 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
               <div class="it-kbd"><b>Keyboard</b> F2 renames the selected field · Alt + arrows move it · Delete removes it · Ctrl + Z / Y undo / redo</div>
             </section>
           </div>
+          </sc-if>
+          <sc-if value="{{b.simple}}" hint-placeholder-val="{{ true }}">
+          <div class="card it-chk" role="region" aria-label="Template checks">
+            <sc-for list="{{o.checks}}" as="c" hint-placeholder-count="3">
+              <div class="it-ck">
+                <button class="it-ckb {{c.cls}}" onClick="{{c.toggle}}" aria-expanded="{{c.openA}}"><span class="it-cki" aria-hidden="true"><sc-if value="{{c.ok}}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if><sc-if value="{{c.bad}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 17h-19z"></path><path d="M12 10v4M12 17.5v.5"></path></svg></sc-if></span><span>{{c.l}}</span><b>{{c.v}}</b></button>
+                <sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+                  <div class="it-pop" role="dialog" aria-label="{{c.l}}">
+                    <p class="it-poph">{{c.head}}</p>
+                    <ul><sc-for list="{{c.items}}" as="x" hint-placeholder-count="3"><li><span class="{{x.cls}}">{{x.t}}</span><sc-if value="{{x.hasAct}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{x.act}}">{{x.actL}}</button></sc-if></li></sc-for></ul>
+                    <sc-if value="{{c.hasAll}}" hint-placeholder-val="{{ false }}"><div class="it-popf"><button class="btn btn-sm" onClick="{{c.all}}">{{c.allL}}</button></div></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+            <span style="flex: 1 1 auto"></span>
+            <label class="it-dsl" for="it-ds">Preview with</label>
+            <div class="cm2-sel it-ds"><select class="select select-sm" id="it-ds" value="{{o.data}}" onChange="{{o.onData}}"><sc-for list="{{o.datas}}" as="z" hint-placeholder-count="3"><option value="{{z.v}}">{{z.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+            <div class="cm2-sel it-zoom"><select class="select select-sm" aria-label="Zoom" value="{{b.zoom}}" onChange="{{b.onZoom}}"><sc-for list="{{b.zooms}}" as="z" hint-placeholder-count="3"><option value="{{z.v}}">{{z.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div>
+          </div>
+          <sc-if value="{{o.hasUpd}}" hint-placeholder-val="{{ false }}"><div class="banner b-info it-upd" role="status"><span>{{o.updT}}</span><button class="btn btn-sm btn-primary" onClick="{{o.applyUpd}}">Apply update</button><button class="btn btn-sm" onClick="{{o.laterUpd}}">Later</button></div></sc-if>
+
+          <div class="it-v3" style="height: {{o.h}}px">
+            <section class="card it-ol" aria-labelledby="it-olt">
+              <div class="it-ph"><h2 id="it-olt">Invoice content</h2><span class="mu">{{o.cnt}}</span></div>
+              <p class="it-tip" style="margin-top: 0">Tick a field to print it. Click a label to rename it. Drag rows to reorder.</p>
+              <div class="it-olsc">
+                <sc-for list="{{o.secs}}" as="s" hint-placeholder-count="6">
+                  <div class="it-os {{s.cls}}" data-sec="{{s.id}}">
+                    <div class="it-osh" draggable="{{s.drag}}" data-sech="{{s.id}}">
+                      <span class="it-ogh" title="Drag to move the section" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg></span>
+                      <button class="it-oib" onClick="{{s.toggle}}" aria-expanded="{{s.openA}}" aria-label="{{s.openL}} {{s.title}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{s.rot}})"><path d="M9 6l6 6-6 6"></path></svg></button>
+                      <input class="it-oti" value="{{s.title}}" onInput="{{s.onTitle}}" aria-label="Section title" readonly="{{s.ro}}">
+                      <span class="it-ost">{{s.styleL}}</span><span class="it-ocn">{{s.cnt}}</span>
+                      <sc-if value="{{s.rw}}" hint-placeholder-val="{{ true }}"><button class="it-oib" onClick="{{s.gear}}" aria-expanded="{{s.gearA}}" aria-label="Settings for {{s.title}}" title="Section settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button><button class="it-oib d" onClick="{{s.del}}" aria-label="Delete section {{s.title}}" title="Delete section"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></sc-if>
+                    </div>
+                    <sc-if value="{{s.gearOpen}}" hint-placeholder-val="{{ false }}"><div class="it-osx">                <sc-for list="{{s.props}}" as="p" hint-placeholder-count="8">
+                  <div class="it-p {{p.cls}}">
+                    <sc-if value="{{p.isHead}}" hint-placeholder-val="{{ false }}"><span class="it-phd">{{p.l}}</span></sc-if>
+                    <sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
+                    <sc-if value="{{p.isArea}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><textarea class="input" id="{{p.id}}" rows="5" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></textarea></sc-if>
+                    <sc-if value="{{p.isSel}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><div class="cm2-sel"><select class="select" id="{{p.id}}" value="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                    <sc-if value="{{p.isSeg}}" hint-placeholder-val="{{ false }}"><span class="lbl" id="{{p.id}}">{{p.l}}</span><div class="seg it-pseg" role="radiogroup" aria-labelledby="{{p.id}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" disabled="{{p.ro}}">{{o.l}}</button></sc-for></div></sc-if>
+                    <sc-if value="{{p.isTog}}" hint-placeholder-val="{{ false }}"><label class="it-tog"><span>{{p.l}}</span><input type="checkbox" class="it-sw" role="switch" checked="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"></label></sc-if>
+                    <sc-if value="{{p.isRO}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{p.l}}</span><span class="it-ro">{{p.v}}</span></sc-if>
+                    <sc-if value="{{p.isBtn}}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm {{p.bc}}" onClick="{{p.on}}" disabled="{{p.ro}}">{{p.l}}</button></sc-if>
+                    <sc-if value="{{p.hasHint}}" hint-placeholder-val="{{ false }}"><span class="it-hint">{{p.hint}}</span></sc-if>
+                  </div>
+                </sc-for></div></sc-if>
+                    <sc-if value="{{s.open}}" hint-placeholder-val="{{ true }}">
+                      <ul class="it-orows" data-sbody="{{s.id}}">
+                        <sc-for list="{{s.rows}}" as="r" hint-placeholder-count="4">
+                          <li class="it-or {{r.cls}}" draggable="{{r.drag}}" data-fid="{{r.id}}" onClick="{{r.pick}}">
+                            <div class="it-orh">
+                              <span class="it-ogh" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg></span>
+                              <input type="checkbox" class="cbx" checked="{{r.vis}}" onChange="{{r.onVis}}" onClick="{{r.stop}}" aria-label="Print {{r.label}} on the invoice" title="Print on the invoice" disabled="{{r.ro}}">
+                              <div class="it-orm"><input class="it-orl" value="{{r.label}}" onInput="{{r.onLabel}}" onFocus="{{r.focus}}" aria-label="Label for {{r.attr}}" readonly="{{r.ro}}"><span class="it-ora">{{r.meta}}</span></div>
+                              <sc-if value="{{r.isRule}}" hint-placeholder-val="{{ false }}"><span class="it-bdg rule" title="{{r.ruleT}}">{{r.ruleL}}</span></sc-if>
+                              <sc-if value="{{r.changed}}" hint-placeholder-val="{{ false }}"><span class="it-bdg chg" title="{{r.chgT}}">Changed</span></sc-if>
+                              <sc-if value="{{r.rw}}" hint-placeholder-val="{{ true }}">
+                                <sc-if value="{{r.changed}}" hint-placeholder-val="{{ false }}"><button class="it-oib" onClick="{{r.reset}}" aria-label="Reset {{r.label}} to the global template" title="Reset to global: {{r.chgT}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 3v6h6"></path></svg></button></sc-if>
+                                <button class="it-oib {{r.reqC}}" onClick="{{r.toggleReq}}" aria-pressed="{{r.reqA}}" aria-label="Mandatory: {{r.label}}" title="{{r.reqT}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="{{r.starF}}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"></path></svg></button>
+                                <button class="it-oib" onClick="{{r.more}}" aria-expanded="{{r.openA}}" aria-label="Settings for {{r.label}}" title="Alignment, emphasis, format"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg></button>
+                                <button class="it-oib d" onClick="{{r.del}}" aria-label="Remove {{r.label}}" title="Remove from the invoice"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+                              </sc-if>
+                            </div>
+                            <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div class="it-orx" onClick="{{r.stop}}">                <sc-for list="{{r.props}}" as="p" hint-placeholder-count="8">
+                  <div class="it-p {{p.cls}}">
+                    <sc-if value="{{p.isHead}}" hint-placeholder-val="{{ false }}"><span class="it-phd">{{p.l}}</span></sc-if>
+                    <sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
+                    <sc-if value="{{p.isArea}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><textarea class="input" id="{{p.id}}" rows="5" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></textarea></sc-if>
+                    <sc-if value="{{p.isSel}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><div class="cm2-sel"><select class="select" id="{{p.id}}" value="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                    <sc-if value="{{p.isSeg}}" hint-placeholder-val="{{ false }}"><span class="lbl" id="{{p.id}}">{{p.l}}</span><div class="seg it-pseg" role="radiogroup" aria-labelledby="{{p.id}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" disabled="{{p.ro}}">{{o.l}}</button></sc-for></div></sc-if>
+                    <sc-if value="{{p.isTog}}" hint-placeholder-val="{{ false }}"><label class="it-tog"><span>{{p.l}}</span><input type="checkbox" class="it-sw" role="switch" checked="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"></label></sc-if>
+                    <sc-if value="{{p.isRO}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{p.l}}</span><span class="it-ro">{{p.v}}</span></sc-if>
+                    <sc-if value="{{p.isBtn}}" hint-placeholder-val="{{ false }}"><button class="btn btn-sm {{p.bc}}" onClick="{{p.on}}" disabled="{{p.ro}}">{{p.l}}</button></sc-if>
+                    <sc-if value="{{p.hasHint}}" hint-placeholder-val="{{ false }}"><span class="it-hint">{{p.hint}}</span></sc-if>
+                  </div>
+                </sc-for></div></sc-if>
+                          </li>
+                        </sc-for>
+                        <sc-if value="{{s.empty}}" hint-placeholder-val="{{ false }}"><li class="it-oempty">{{s.emptyT}}</li></sc-if>
+                      </ul>
+                      <sc-if value="{{s.canAdd}}" hint-placeholder-val="{{ true }}">
+                        <div class="it-oadd">
+                          <sc-if value="{{s.notAdding}}" hint-placeholder-val="{{ true }}"><button class="it-oab" onClick="{{s.startAdd}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{s.addL}}</button></sc-if>
+                          <sc-if value="{{s.adding}}" hint-placeholder-val="{{ false }}">
+                            <div class="it-acb">
+                              <input class="input it-aq" placeholder="Search fields to add" aria-label="Search fields to add to {{s.title}}" value="{{s.aq}}" onInput="{{s.onAq}}" onKeyDown="{{s.aqKey}}">
+                              <ul class="it-aol" role="listbox" aria-label="Fields you can add">
+                                <sc-for list="{{s.opts}}" as="o" hint-placeholder-count="5"><li><button role="option" aria-selected="false" onClick="{{o.add}}"><span>{{o.l}}</span><sc-if value="{{o.sug}}" hint-placeholder-val="{{ false }}"><span class="it-bdg rule">{{o.sugL}}</span></sc-if><sc-if value="{{o.used}}" hint-placeholder-val="{{ false }}"><span class="it-ora">in {{o.usedIn}} · move here</span></sc-if></button></li></sc-for>
+                                <sc-if value="{{s.noOpts}}" hint-placeholder-val="{{ false }}"><li class="it-oempty">No matching field.</li></sc-if>
+                              </ul>
+                              <button class="btn btn-sm" onClick="{{s.stopAdd}}">Done</button>
+                            </div>
+                          </sc-if>
+                        </div>
+                      </sc-if>
+                    </sc-if>
+                  </div>
+                </sc-for>
+                <sc-if value="{{o.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm it-oaddsec" onClick="{{o.addSec}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button></sc-if>
+              </div>
+            </section>
+            <section class="it-canvas it-pvw" aria-label="Live preview">
+              <div class="it-page {{o.pageC}}" style="zoom: {{b.zoom}}">
+                <sc-for list="{{o.breaks}}" as="x" hint-placeholder-count="2"><div class="it-pbm" style="top: {{x.top}}px" aria-hidden="true"><span>{{x.l}}</span></div></sc-for>
+                <sc-if value="{{o.wmLogo}}" hint-placeholder-val="{{ true }}"><img class="it-wmi" src="pil-logo.png" alt=""></sc-if>
+                <sc-if value="{{o.wmTxt}}" hint-placeholder-val="{{ false }}"><span class="it-wm" aria-hidden="true">{{o.wmT}}</span></sc-if>
+                <div class="it-body">
+                <sc-for list="{{o.pv}}" as="s" hint-placeholder-count="6">
+                  <div class="it-sec {{s.cls}}" data-sec="{{s.id}}" onClick="{{s.pick}}">
+                    <sc-if value="{{s.rw}}" hint-placeholder-val="{{ false }}"><div class="it-sh" draggable="true" data-sech="{{s.id}}">
+                      <span class="it-handle" title="Drag to move the section" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"></circle><circle cx="15" cy="6" r="1.5"></circle><circle cx="9" cy="12" r="1.5"></circle><circle cx="15" cy="12" r="1.5"></circle><circle cx="9" cy="18" r="1.5"></circle><circle cx="15" cy="18" r="1.5"></circle></svg></span>
+                      <span class="it-shn">{{s.title}}</span><span class="it-kind">{{s.kindL}}</span>
+                      <span class="it-stools">
+                        <button class="it-tb" onClick="{{s.up}}" disabled="{{s.first}}" aria-label="Move {{s.title}} up" title="Move up"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button>
+                        <button class="it-tb" onClick="{{s.down}}" disabled="{{s.last}}" aria-label="Move {{s.title}} down" title="Move down"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                        <button class="it-tb" onClick="{{s.dup}}" aria-label="Duplicate {{s.title}}" title="Duplicate"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button>
+                        <button class="it-tb d" onClick="{{s.del}}" aria-label="Delete {{s.title}}" title="Delete section"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button>
+                      </span>
+                    </div></sc-if>
+                    <sc-if value="{{s.showT}}" hint-placeholder-val="{{ true }}"><span class="it-h">{{s.ptitle}}</span></sc-if>
+                    <sc-if value="{{s.isLh}}" hint-placeholder-val="{{ false }}"><div class="it-lhg" data-sbody="{{s.id}}"><div class="it-lhl"><sc-if value="{{s.logo}}" hint-placeholder-val="{{ true }}"><img src="pil-logo.png" alt="PIL"></sc-if></div><div class="it-lhc"><sc-for list="{{s.mid}}" as="f" hint-placeholder-count="3"><div class="it-f {{f.cls}}" draggable="{{f.drag}}" data-fid="{{f.id}}" style="{{f.st}}" onClick="{{f.pick}}" tabindex="{{f.tab}}" role="{{f.role}}" aria-pressed="{{f.selA}}" aria-label="{{f.aria}}"><sc-if value="{{f.showL}}" hint-placeholder-val="{{ true }}"><span class="it-fl2">{{f.plabel}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="it-req" aria-hidden="true">*</b></sc-if></span></sc-if><sc-if value="{{f.isBar}}" hint-placeholder-val="{{ false }}"><span class="it-bc" aria-hidden="true"></span></sc-if><sc-if value="{{f.isQr}}" hint-placeholder-val="{{ false }}"><span class="it-qr" aria-hidden="true"></span></sc-if><sc-if value="{{f.isVal}}" hint-placeholder-val="{{ true }}"><span class="it-fv">{{f.val}}</span></sc-if><sc-if value="{{f.isKv}}" hint-placeholder-val="{{ false }}"><span class="{{f.kvc}}"><sc-for list="{{f.kvs}}" as="r" hint-placeholder-count="2"><span class="kv-r"><span class="kv-k">{{r.k}}</span><span class="kv-m">{{r.m}}</span><span class="kv-v">{{r.v}}</span></span></sc-for></span></sc-if><sc-if value="{{f.hidden}}" hint-placeholder-val="{{ false }}"><span class="it-hid">Hidden on print</span></sc-if><sc-if value="{{f.rw}}" hint-placeholder-val="{{ false }}"><button class="it-x" onClick="{{f.del}}" aria-label="Remove {{f.label}}" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div></sc-for><sc-if value="{{s.empty}}" hint-placeholder-val="{{ false }}"><div class="it-empty">Drag company fields here</div></sc-if></div><div class="it-lhr"><sc-for list="{{s.qrs}}" as="f" hint-placeholder-count="3"><div class="it-f {{f.cls}}" draggable="{{f.drag}}" data-fid="{{f.id}}" style="{{f.st}}" onClick="{{f.pick}}" tabindex="{{f.tab}}" role="{{f.role}}" aria-pressed="{{f.selA}}" aria-label="{{f.aria}}"><sc-if value="{{f.showL}}" hint-placeholder-val="{{ true }}"><span class="it-fl2">{{f.plabel}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="it-req" aria-hidden="true">*</b></sc-if></span></sc-if><sc-if value="{{f.isBar}}" hint-placeholder-val="{{ false }}"><span class="it-bc" aria-hidden="true"></span></sc-if><sc-if value="{{f.isQr}}" hint-placeholder-val="{{ false }}"><span class="it-qr" aria-hidden="true"></span></sc-if><sc-if value="{{f.isVal}}" hint-placeholder-val="{{ true }}"><span class="it-fv">{{f.val}}</span></sc-if><sc-if value="{{f.isKv}}" hint-placeholder-val="{{ false }}"><span class="{{f.kvc}}"><sc-for list="{{f.kvs}}" as="r" hint-placeholder-count="2"><span class="kv-r"><span class="kv-k">{{r.k}}</span><span class="kv-m">{{r.m}}</span><span class="kv-v">{{r.v}}</span></span></sc-for></span></sc-if><sc-if value="{{f.hidden}}" hint-placeholder-val="{{ false }}"><span class="it-hid">Hidden on print</span></sc-if><sc-if value="{{f.rw}}" hint-placeholder-val="{{ false }}"><button class="it-x" onClick="{{f.del}}" aria-label="Remove {{f.label}}" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div></sc-for></div></div></sc-if>
+                    <sc-if value="{{s.isFields}}" hint-placeholder-val="{{ true }}"><div class="it-grid" data-sbody="{{s.id}}" style="{{s.gst}}"><sc-for list="{{s.items}}" as="f" hint-placeholder-count="3"><div class="it-f {{f.cls}}" draggable="{{f.drag}}" data-fid="{{f.id}}" style="{{f.st}}" onClick="{{f.pick}}" tabindex="{{f.tab}}" role="{{f.role}}" aria-pressed="{{f.selA}}" aria-label="{{f.aria}}"><sc-if value="{{f.showL}}" hint-placeholder-val="{{ true }}"><span class="it-fl2">{{f.plabel}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="it-req" aria-hidden="true">*</b></sc-if></span></sc-if><sc-if value="{{f.isBar}}" hint-placeholder-val="{{ false }}"><span class="it-bc" aria-hidden="true"></span></sc-if><sc-if value="{{f.isQr}}" hint-placeholder-val="{{ false }}"><span class="it-qr" aria-hidden="true"></span></sc-if><sc-if value="{{f.isVal}}" hint-placeholder-val="{{ true }}"><span class="it-fv">{{f.val}}</span></sc-if><sc-if value="{{f.isKv}}" hint-placeholder-val="{{ false }}"><span class="{{f.kvc}}"><sc-for list="{{f.kvs}}" as="r" hint-placeholder-count="2"><span class="kv-r"><span class="kv-k">{{r.k}}</span><span class="kv-m">{{r.m}}</span><span class="kv-v">{{r.v}}</span></span></sc-for></span></sc-if><sc-if value="{{f.hidden}}" hint-placeholder-val="{{ false }}"><span class="it-hid">Hidden on print</span></sc-if><sc-if value="{{f.rw}}" hint-placeholder-val="{{ false }}"><button class="it-x" onClick="{{f.del}}" aria-label="Remove {{f.label}}" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div></sc-for><sc-if value="{{s.empty}}" hint-placeholder-val="{{ false }}"><div class="it-empty" style="grid-column: 1 / -1">Drag fields here</div></sc-if></div></sc-if>
+                    <sc-if value="{{s.isTable}}" hint-placeholder-val="{{ false }}">
+                      <div class="it-tw" data-sbody="{{s.id}}">
+                        <div class="it-trow it-thead">
+                          <sc-for list="{{s.items}}" as="f" hint-placeholder-count="6">
+                            <div class="it-th {{f.cls}}" draggable="{{f.drag}}" data-fid="{{f.id}}" style="{{f.st}}" onClick="{{f.pick}}" tabindex="{{f.tab}}" role="{{f.role}}" aria-pressed="{{f.selA}}" aria-label="{{f.aria}}">
+                              <span>{{f.plabel}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="it-req" aria-hidden="true">*</b></sc-if></span>
+                              <sc-if value="{{f.rw}}" hint-placeholder-val="{{ false }}"><button class="it-x" onClick="{{f.del}}" aria-label="Remove column {{f.label}}" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+                            </div>
+                          </sc-for>
+                          <sc-if value="{{s.empty}}" hint-placeholder-val="{{ false }}"><div class="it-empty" style="flex: 1 1 auto">Drag charge line fields here as columns</div></sc-if>
+                        </div>
+                        <sc-for list="{{s.rows}}" as="row" hint-placeholder-count="2">
+                          <div class="it-trow"><sc-for list="{{row}}" as="c" hint-placeholder-count="6"><div class="it-td" style="{{c.st}}">{{c.v}}</div></sc-for></div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
+                    <sc-if value="{{s.rw}}" hint-placeholder-val="{{ false }}"><div class="it-addsec"><button onClick="{{s.addAfter}}" aria-label="Add a section after {{s.title}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button></div></sc-if>
+                  </div>
+                </sc-for>
+                </div>
+              </div>
+            </section>
+          </div>
+          </sc-if>
         </sc-if>
       </main>
     </div>
@@ -1180,7 +1397,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
     <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{conf.cancel}}" style="z-index: 215"></button>
     <div class="dlg dim" role="alertdialog" aria-modal="true" aria-labelledby="it-ct" style="z-index: 220">
       <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="it-ct">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
-      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p><sc-if value="{{conf.hasLines}}" hint-placeholder-val="{{ false }}"><p class="it-clh">{{conf.linesH}}</p><ul class="it-cl"><sc-for list="{{conf.lines}}" as="x" hint-placeholder-count="3"><li>{{x}}</li></sc-for></ul></sc-if></div>
       <div class="df">
         <button class="btn" onClick="{{conf.cancel}}">Cancel</button>
         <button class="btn {{conf.okC}}" onClick="{{conf.ok}}">{{conf.okL}}</button>
@@ -1197,7 +1414,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
 // Invoice Templates — template list + drag-and-drop template builder (17 Dec request).
 // A user creates an invoice template by copying a global template or from scratch; global templates are read-only for users, admins can edit them.
 // Every attribute below is from the client list; crossed-out items (B/L ID, Loaded, Quantity, second Charge Location) are left out.
-const IT_KEY = 'girs.invtpl.d2';
+const IT_KEY = 'girs.invtpl.d3';
 const IT_ADMIN = true; // prototype session is signed in with admin rights (global templates editable)
 const dmy = (d) => { if (!d) return '—'; const p = String(d).split('-'); if (p.length !== 3) return d; return p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; };
 const SIZES = ['10', '25', '50'];
@@ -1467,14 +1684,54 @@ const fillT = (str, t, names) => String(str || '').replace(/\{([^{}]+)\}/g, (all
 // Values that list rows: "label=value|label=value" (bank details, tax summary, containers, terms)
 const kvOf = (v) => String(v || '').split('|').filter((r) => r !== '').map((r) => { const p = r.split('='); return p.length >= 3 ? { k: p[0], m: p[1], v: p.slice(2).join('=') } : p.length === 2 ? { k: p[0], m: '', v: p[1] } : { k: '', m: '', v: p[0] }; });
 
+// ---------- V3: country rules, change tracking against the global template, preview data
+// Tax fields each country's invoice must carry (proposal, to confirm with PIL tax teams)
+const IT_RULES = { India: { l: 'India GST', keys: ['tax_reg', 'gstin', 'pos', 'state_code', 'sac', 'tax_rows'] }, Singapore: { l: 'Singapore GST', keys: ['tax_reg', 'tax_rows'] }, Malaysia: { l: 'Malaysia SST', keys: ['tin', 'tax_reg', 'tax_rows'] },
+  'United Arab Emirates': { l: 'UAE VAT', keys: ['trn'] }, Tanzania: { l: 'Tanzania VAT', keys: ['tin', 'vrn'] }, Thailand: { l: 'Thailand VAT', keys: ['tax_reg', 'tax_branch', 'tax_rows'] }, China: { l: 'China VAT', keys: ['tax_regno'] }, Kenya: { l: 'Kenya VAT', keys: ['tin'] } };
+const keysOf = (t) => fieldsOf(t).map((x) => x.k);
+const fmap = (t) => { const m = {}; (t.secs || []).forEach((sc) => (sc.items || []).forEach((it, i) => { let kk = it.k, n = 2; while (m[kk]) kk = it.k + '#' + n++; m[kk] = { it, sec: sc.title, i }; })); return m; };
+const nthF = (t, kk) => { const [k, n] = kk.split('#'); return fieldsOf(t).filter((x) => x.k === k)[(+n || 1) - 1]; };
+const IT_PC = [['label', ''], ['vis', ''], ['req', ''], ['showL', 'label display'], ['align', 'alignment'], ['em', 'emphasis'], ['span', 'width'], ['fmt', 'format']];
+// Differences of template t from reference g. baseKeys: fields g had when t was copied, so fields g added later count as an update, not a local removal
+const diffT = (t, g, baseKeys) => {
+  if (!t || !g) return [];
+  const a = fmap(t), b = fmap(g), out = [];
+  Object.keys(a).forEach((k) => { const x = a[k];
+    if (!b[k]) return out.push({ k, type: 'added', text: 'Added ' + x.it.label + ' to ' + x.sec });
+    const y = b[k];
+    IT_PC.forEach(([p, nm]) => { if (JSON.stringify(x.it[p]) === JSON.stringify(y.it[p])) return;
+      out.push({ k, type: 'prop', p, text: p === 'label' ? 'Renamed “' + y.it.label + '” to “' + x.it.label + '”' : p === 'vis' ? (x.it.vis ? 'Printed ' : 'Not printed: ') + x.it.label : p === 'req' ? x.it.label + (x.it.req ? ' made mandatory' : ' no longer mandatory') : 'Changed ' + nm + ' of ' + x.it.label }); });
+    if (x.sec !== y.sec) out.push({ k, type: 'moved', text: 'Moved ' + x.it.label + ' from ' + y.sec + ' to ' + x.sec }); });
+  Object.keys(b).forEach((k) => { if (!a[k] && (!baseKeys || baseKeys.includes(k.split('#')[0]))) out.push({ k, type: 'removed', text: 'Removed ' + b[k].it.label }); });
+  return out;
+};
+const secFor = (n, k, title) => n.secs.find((x) => x.title === title && (IT_F[k].c ? x.kind === 'table' : x.kind === 'fields')) || n.secs.filter((x) => (IT_F[k].c ? x.kind === 'table' : x.kind === 'fields')).slice(-1)[0];
+// Undo one difference in local template n so it matches global g again
+const undoChange = (n, ch, g) => { const b = fmap(g)[ch.k], here = nthF(n, ch.k), bk = ch.k.split('#')[0];
+  if (ch.type === 'added') { n.secs.forEach((sc) => { sc.items = sc.items.filter((x) => x !== here); }); return; }
+  if (ch.type === 'removed') { const sc = secFor(n, bk, b.sec); if (!sc) return; const it = Object.assign(clone(b.it), { id: nid('f') }); sc.items.splice(Math.min(b.i, sc.items.length), 0, it); return; }
+  if (ch.type === 'prop' && here) { here[ch.p] = clone(b.it[ch.p]); return; }
+  if (ch.type === 'moved' && here) { const sc = secFor(n, bk, b.sec); if (!sc) return; n.secs.forEach((x) => { x.items = x.items.filter((y) => y.id !== here.id); }); sc.items.splice(Math.min(b.i, sc.items.length), 0, here); } };
+// Preview data: sample values, a real invoice from the Invoice List, or a stress test with long text and many charge lines
+const IT_LINES = [['OFT', 'Basic Ocean Freight'], ['THO', 'Origin Terminal Handling'], ['BAF', 'Bunker Adjustment Factor'], ['LSS', 'Low Sulphur Surcharge'], ['CAF', 'Currency Adjustment Factor'], ['PSS', 'Peak Season Surcharge'],
+  ['EBS', 'Emergency Bunker Surcharge'], ['WRS', 'War Risk Surcharge'], ['SEA', 'Seal Fee'], ['ISP', 'ISPS Security Charge'], ['DOC', 'Documentation Fee'], ['BLF', 'B/L Amendment Fee'], ['AMS', 'AMS Filing Fee'], ['MSC', 'Miscellaneous Charge']];
+const IT_DATA = { sample: { l: 'Design data', n: 0, v: {} },
+  real: { l: 'Invoice SINOF2614637 · Orchard Textile Merchants', n: 3, v: { inv_no: 'SINOF2614637', bl: 'SIN631822504', vvd: 'NRFK / 0705 / S', cust_name: 'Orchard Textile Merchants Pte Ltd', cust_code: '100412', cp_addr: '61 Robinson Road, #12-01, Singapore 068893',
+    total: '1,775.00', total_cur: 'USD', from: 'Singapore (SGSIN)', to: 'Nhava Sheva (INNSA)', por: 'Singapore', del: 'Nhava Sheva', pay_usd: 'USD One thousand seven hundred seventy-five only', cntr_qty: '1 × 40HC' } },
+  stress: { l: 'Stress test · 14 charge lines, long names', n: 14, v: { cust_name: 'Orchard Textile Merchants and Garment Exporters Private Limited (Unit II, Special Economic Zone)',
+    cp_addr: 'Plot 14-B, Phase III, Santacruz Electronics Export Processing Zone, Andheri East, Mumbai 400096, Maharashtra, India', shp_name: 'Orchard Textile Merchants and Garment Exporters Private Limited',
+    cne_name: 'Marina Bay Electronics and Precision Components Manufacturing (Singapore) Pte Ltd', goods: 'Cotton and polyester blended woven fabrics, dyed and printed, in rolls', total: '48,906.40',
+    pay_usd: 'USD Forty-eight thousand nine hundred six and cents forty only', cntr_qty: '6 × 40HC, 2 × 20GP', cntr_no: 'PCIU 845210-3, PCIU 845227-9, PCIU 845233-1, PCIU 845249-6, PCIU 845255-0, PCIU 845261-4, PCIU 210044-7, PCIU 210051-2' } } };
+let IT_DS = null;
+
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
     this.state = { d: itLoad(), view: 'list', q: { name: '', scope: 'All', country: 'All', principal: 'All', cat: 'All', type: 'All', status: 'All' }, qa: null, pg: 0, size: '10',
       ed: null, orig: '', hist: [], fut: [], lastK: '', lastT: 0, sel: { t: 'tpl' }, ptab: 'tpl', mode: 'sample', zoom: '0.9', fq: '', ff: 'All', gOpen: { doc: true, party: true, chg: true }, miss: null,
-      nw: null, pv: null, as: null, conf: null, live: '', ren: null, more: false };
+      nw: null, pv: null, as: null, conf: null, live: '', ren: null, more: false, adv: false, ol: {}, pop: null, data: 'sample', updLater: {} };
     try {
-      const clr = () => document.querySelectorAll('.drop-b,.drop-a,.drop-in,.dragging').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'drop-in', 'dragging'));
+      const clr = () => document.querySelectorAll('.drop-b,.drop-a,.drop-bv,.drop-av,.drop-in,.dragging').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'drop-bv', 'drop-av', 'drop-in', 'dragging'));
       const fidOf = (e) => (e.target && e.target.closest ? e.target.closest('[data-fid]') : null);
       document.addEventListener('dragstart', (e) => {
         if (this.state.view !== 'build') return;
@@ -1488,18 +1745,21 @@ class GirsPage extends DCLogic {
         const d = this._drag; if (!d) return null;
         if (d.t === 's') { const s = e.target.closest ? e.target.closest('[data-sec]') : null; if (!s) return null; const r = s.getBoundingClientRect(); return { el: s, sid: s.dataset.sec, after: e.clientY > r.top + r.height / 2, cls: e.clientY > r.top + r.height / 2 ? 'drop-a' : 'drop-b' }; }
         const f = fidOf(e);
-        if (f) { const r = f.getBoundingClientRect(), a = e.clientX > r.left + r.width / 2; return { el: f, fid: f.dataset.fid, after: a, cls: a ? 'drop-a' : 'drop-b' }; }
+        if (f) { const r = f.getBoundingClientRect(), v = !!f.closest('.it-ol'), a = v ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; return { el: f, fid: f.dataset.fid, after: a, cls: a ? (v ? 'drop-av' : 'drop-a') : (v ? 'drop-bv' : 'drop-b') }; }
         const b = e.target.closest ? e.target.closest('[data-sbody]') || (e.target.closest('[data-sec]') ? e.target.closest('[data-sec]').querySelector('[data-sbody]') : null) : null;
         if (b) return { el: b, sid: b.dataset.sbody, cls: 'drop-in' };
         return null;
       };
-      document.addEventListener('dragover', (e) => { const g = target(e); if (!g) return; e.preventDefault(); if (!g.el.classList.contains(g.cls)) { document.querySelectorAll('.drop-b,.drop-a,.drop-in').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'drop-in')); g.el.classList.add(g.cls); } });
+      document.addEventListener('dragover', (e) => { const g = target(e); if (!g) return; e.preventDefault(); if (!g.el.classList.contains(g.cls)) { document.querySelectorAll('.drop-b,.drop-a,.drop-bv,.drop-av,.drop-in').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'drop-bv', 'drop-av', 'drop-in')); g.el.classList.add(g.cls); } });
       document.addEventListener('drop', (e) => { const d = this._drag, g = target(e); clr(); this._drag = null; if (!d || !g) return; e.preventDefault(); this.onDrop(d, g); });
       document.addEventListener('dragend', () => { clr(); this._drag = null; });
       // V2: double-click a field or column on the page to rename it in place
       const startRen = (fid) => { const sec = this.secOfF(fid); if (!sec || this.ro()) return; this.setState({ ren: fid, sel: { t: 'f', sid: sec.id, fid }, ptab: 'f' });
         setTimeout(() => { const i = document.querySelector('.it-canvas .it-ren'); if (i) { i.focus(); i.select(); } }, 30); };
       this.startRen = startRen;
+      // V3: checklist pop-ups close on an outside click or Escape
+      document.addEventListener('mousedown', (e) => { if (this.state.pop && !(e.target.closest && e.target.closest('.it-ck'))) this.setState({ pop: null }); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.pop) this.setState({ pop: null }); });
       document.addEventListener('dblclick', (e) => { if (this.state.view !== 'build') return; const el = e.target.closest ? e.target.closest('.it-canvas [data-fid]') : null; if (!el || e.target.closest('.it-ren')) return; e.preventDefault(); startRen(el.dataset.fid); });
       document.addEventListener('keydown', (e) => {
         if (this.state.view !== 'build' || this.state.nw || this.state.pv || this.state.conf || this.state.as) return;
@@ -1615,11 +1875,11 @@ class GirsPage extends DCLogic {
         first: () => set({ pg: 0 }), prev: () => set({ pg: Math.max(0, pg - 1) }), next: () => set({ pg: Math.min(pages - 1, pg + 1) }), last: () => set({ pg: pages - 1 }) } };
 
     // ---------- render a template's sections (canvas and preview share this)
-    const renderSecs = (t, edit) => (t.secs || []).map((sec, si, arr) => {
+    const renderSecs = (t, edit, pickable) => (t.secs || []).map((sec, si, arr) => {
       const rw = edit && !self.ro(), names = edit && s.mode === 'names', st = sec.kind === 'fields' ? sec.style || 'plain' : sec.kind;
       const items = (sec.items || []).filter((it) => edit || it.vis);
       const al = (it) => (it.align === 'Right' ? 'end' : it.align === 'Center' ? 'center' : 'start');
-      const cell = (it, i) => { const f = IT_F[it.k], sel = edit && s.sel.t === 'f' && s.sel.fid === it.id, renaming = edit && rw && s.ren === it.id, all = sec.items || [], pos = all.findIndex((x) => x.id === it.id);
+      const cell = (it, i) => { const f = IT_F[it.k], sel = (edit || pickable) && s.sel.t === 'f' && s.sel.fid === it.id, renaming = edit && rw && s.ren === it.id, all = sec.items || [], pos = all.findIndex((x) => x.id === it.id);
         const stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
         const kv = f.kv && !names ? kvOf(sampleOf(it, 0, t)) : null;
         return { id: it.id, label: it.label, plabel: fillT(it.label, t, names), isKv: !!kv, kvs: kv || [], kvc: 'it-kvv kv-' + (f.kv || 'kv') + (kv && kv.some((r) => r.m) ? ' kv3' : ''), showL: (sec.kind === 'table' || it.showL) && !renaming, req: !!it.req, rw, drag: rw && !renaming ? 'true' : 'false',
@@ -1630,14 +1890,15 @@ class GirsPage extends DCLogic {
           renKey: (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); set({ ren: null }); setTimeout(() => { const el = document.querySelector('[data-fid="' + it.id + '"]'); if (el) el.focus(); }, 30); } },
           renEnd: () => { if (self.state.ren === it.id) set({ ren: null }); },
           prev: (e) => { stop(e); self.nudge(it.id, -1); }, next: (e) => { stop(e); self.nudge(it.id, 1); },
-          visT: (e) => { stop(e); self.mut((n) => { const x = fieldsOf(n).find((y) => y.id === it.id); x.vis = !x.vis; return { live: it.label + (x.vis ? ' shown' : ' hidden') + ' on print' }; }); }, tab: edit ? '0' : '-1', role: edit ? 'button' : 'none',
+          visT: (e) => { stop(e); self.mut((n) => { const x = fieldsOf(n).find((y) => y.id === it.id); x.vis = !x.vis; return { live: it.label + (x.vis ? ' shown' : ' hidden') + ' on print' }; }); }, tab: edit || pickable ? '0' : '-1', role: edit || pickable ? 'button' : 'none',
           val: names ? '{' + it.label + '}' : sampleOf(it, 0, t), isBar: f.bar && !names, isQr: f.qr && !names, isVal: (!(f.bar || f.qr) || names) && !kv, hidden: edit && !it.vis,
           cls: [sel ? 'sel' : '', it.vis ? '' : 'off', 'al-' + (it.align === 'Center' ? 'c' : it.align === 'Right' ? 'r' : 'l'),
             ({ Bold: 'em-b', Large: 'em-l', Heading: 'em-h' })[it.em] || 'em-n', names ? 'it-fn-ph' : '', st === 'ttl' && i === 0 ? 'lead' : '', IT_STATUS.includes(it.k) && st === 'ttl' ? 'chipv' : '',
             st === 'tot' ? (it.align === 'Right' ? 'right' + (it.em === 'Normal' && i > 0 ? ' muted' : '') : 'left') : '', (st === 'foot' || st === 'lh') && (it.span || 1) > 1 ? 'wide' : '', 'k-' + it.k].join(' '),
           st: sec.kind === 'table' ? 'text-align: ' + al(it) + ((it.span || 1) > 1 ? '; width: ' + ({ 2: 12, 3: 18 })[Math.min(it.span, 3)] + '%' : '') : ['plain', 'box', 'panel', 'blocks'].includes(st) ? 'grid-column: span ' + Math.min(it.span || 1, sec.cols || 1) : '',
           selA: sel ? 'true' : 'false', aria: it.label + (it.vis ? '' : ' (hidden on print)') + (edit ? '. Press Enter to select, F2 to rename, Alt + arrows to move, Delete to remove.' : ''),
-          pick: (e) => { if (!edit) return; if (e && e.stopPropagation) e.stopPropagation(); set({ sel: { t: 'f', sid: sec.id, fid: it.id }, ptab: 'f' }); },
+          pick: (e) => { if (!edit && !pickable) return; if (e && e.stopPropagation) e.stopPropagation(); set({ sel: { t: 'f', sid: sec.id, fid: it.id }, ptab: 'f', ol: Object.assign({}, s.ol, { closed: Object.assign({}, (s.ol || {}).closed || {}, { [sec.id]: false }) }) });
+            if (pickable) setTimeout(() => { const el = document.querySelector('.it-ol [data-fid="' + it.id + '"]'); if (el) { el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); const i = el.querySelector('.it-orl'); if (i) i.focus({ preventScroll: true }); } }, 60); },
           del: (e) => { if (e && e.stopPropagation) e.stopPropagation(); self.removeField(it.id); } }; };
       const its = items.map(cell);
       return { id: sec.id, title: sec.title, ptitle: fillT(sec.title, t, names), showT: sec.showT && sec.kind !== 'fields' ? true : sec.showT, styleL: IT_ST[st] || (st === 'table' ? 'Charge table' : 'Text'),
@@ -1647,7 +1908,7 @@ class GirsPage extends DCLogic {
         logo: (t.page || {}).logo !== 'Hide', empty: !items.length && edit,
         gst: ['plain', 'box', 'panel', 'blocks'].includes(st) ? 'grid-template-columns: repeat(' + (sec.cols || 1) + ', minmax(0, 1fr))' : '',
         rows: sec.kind === 'table' && items.length ? Array.from({ length: rowsOf(t) }, (_, r) => r).map((r) => items.map((it) => ({ v: names ? '…' : sampleOf(it, r, t), st: 'text-align: ' + al(it) + (['chg_desc', 'chg_det', 'chg_loc', 'tax_desc'].includes(it.k) ? '' : '; white-space: nowrap') }))) : [],
-        cls: ['st-' + st, sec.width === 'Half' ? 'half' : '', sec.cls24 || (sec.showT && st !== 'tc') ? 'gap24' : '', edit && s.sel.t === 's' && s.sel.sid === sec.id ? 'sel' : ''].join(' '),
+        cls: ['st-' + st, sec.width === 'Half' ? 'half' : '', sec.cls24 || (sec.showT && st !== 'tc') ? 'gap24' : '', (edit || pickable) && s.sel.t === 's' && s.sel.sid === sec.id ? 'sel' : '', pickable ? 'pk' : ''].join(' '),
         rw, first: si === 0, last: si === arr.length - 1,
         pick: (e) => { if (!edit) return; if (e && e.stopPropagation) e.stopPropagation(); set({ sel: { t: 's', sid: sec.id }, ptab: 's' }); },
         up: (e) => { if (e && e.stopPropagation) e.stopPropagation(); self.moveSecBy(sec.id, -1); }, down: (e) => { if (e && e.stopPropagation) e.stopPropagation(); self.moveSecBy(sec.id, 1); },
@@ -1745,7 +2006,10 @@ class GirsPage extends DCLogic {
       const publish = () => {
         if (missK.length) return set({ miss: missK, __toast: 'Add the required fields before publishing.' });
         const c = conflictOf(ed), isG = ed.scope === 'Global';
+        const prevT = D.find((y) => y.code === ed.code && y.status === 'Active') || JSON.parse(s.orig || 'null'), dl = prevT && prevT !== ed ? diffT(ed, prevT, null).map((c) => c.text) : [];
+        const followers = isG ? D.filter((y) => y.based === ed.code && y.scope === 'Local').map((y) => y.code) : [];
         set({ conf: { title: 'Publish ' + ed.code + ' V' + (ed.status === 'Active' ? ed.ver + 1 : ed.ver) + '?', sub: ed.name, okL: 'Publish', okC: 'btn-primary',
+          hasLines: dl.length > 0 || followers.length > 0, linesH: dl.length ? 'Changes in this version (' + dl.length + ')' : 'Local templates that will be offered this update', lines: dl.length ? dl.slice(0, 12).concat(dl.length > 12 ? ['and ' + (dl.length - 12) + ' more'] : []) : followers,
           text: (isG ? 'Every country without an active local template for ' + ed.cat + ' · ' + ed.type + ' will use this layout.' : 'Invoices for ' + ed.country + ' · ' + ed.principal + ' · ' + ed.cat + ' · ' + ed.type + ' will use this layout from ' + dmy(ed.page.eff) + '.') + (c ? ' ' + c.code + ' is active for the same combination and will be deactivated.' : ''),
           ok: () => { const d = clone(D), t = clone(ed); t.ver = t.status === 'Active' ? t.ver + 1 : t.ver; t.status = 'Active'; t.on = today(); t.by = USER_NAME;
             if (c) d.find((y) => y.id === c.id).status = 'Inactive'; const i = d.findIndex((y) => y.id === t.id); if (i >= 0) d[i] = t; else d.unshift(t);
@@ -1761,6 +2025,7 @@ class GirsPage extends DCLogic {
         undo: () => self.undo(), redo: () => self.redo(), noUndo: !s.hist.length, noRedo: !s.fut.length,
         modes: [['sample', 'Sample data'], ['names', 'Field names']].map(([v, l]) => ({ l, on: s.mode === v ? 'true' : 'false', pick: () => set({ mode: v }) })),
         zoom: s.zoom, zooms: [['0.75', '75%'], ['0.9', '90%'], ['1', '100%'], ['1.25', '125%']].map(([v, l]) => ({ v, l })), onZoom: (e) => set({ zoom: e.target.value }),
+        adv: !!s.adv, simple: !s.adv, eds: [['Simple editor', false], ['Advanced layout', true]].map(([l, v]) => ({ l, on: !!s.adv === v ? 'true' : 'false', pick: () => set({ adv: v, pop: null }) })),
         preview: () => set({ pv: { id: ed.id, live: true } }), saveDraft, publish, pubL: ed.status === 'Active' ? 'Publish V' + (ed.ver + 1) : 'Publish',
         hasBanner: ed.scope === 'Global' || ro, bannerC: ro ? 'b-warn' : 'b-info', banner: ro ? 'Global templates are read-only. Copy this template to make your own.' : 'You are editing a global template as an administrator. Every country without its own active template uses it.',
         hasMiss: (s.miss || []).some((k) => !usedK.has(k)), missT: 'Required before publishing:', miss: (s.miss || []).filter((k) => !usedK.has(k)).map((k) => ({ l: IT_F[k].l, add: () => self.addToBest(k) })),
@@ -1774,6 +2039,99 @@ class GirsPage extends DCLogic {
       b.pageSt = '';
     }
 
+    // ---------- V3 simple editor: outline + live preview + checks
+    let o = {};
+    if (s.view === 'build' && ed && !s.adv) {
+      const ro = self.ro(), usedK = new Set(fieldsOf(ed).map((x) => x.k)), g = ed.scope === 'Local' && ed.based ? D.find((x) => x.code === ed.based && x.scope === 'Global') : null;
+      const changes = g ? diffT(ed, g, ed.baseKeys) : [], chBy = {}; changes.forEach((c) => { (chBy[c.k] = chBy[c.k] || []).push(c); });
+      const rule = IT_RULES[ed.country], ruleK = rule ? rule.keys : [];
+      const val = (x) => (x && x.target ? (x.target.type === 'checkbox' ? x.target.checked : x.target.value) : x);
+      const updF = (fid, p, coal) => (x) => self.mut((n) => { const it = fieldsOf(n).find((y) => y.id === fid); it[p] = val(x); }, coal ? fid + p : '');
+      const updS = (sid, p, coal) => (x) => self.mut((n) => { const sc = n.secs.find((y) => y.id === sid); sc[p] = val(x); if (p === 'cols') sc.items.forEach((it) => { if (it.span > sc.cols) it.span = sc.cols; }); }, coal ? sid + p : '');
+      const PX = (p) => Object.assign({ isHead: false, isText: false, isArea: false, isSel: false, isSeg: false, isTog: false, isRO: false, isBtn: false, hasHint: !!p.hint, cls: '', ro, id: 'it-q' + Math.random().toString(36).slice(2, 7) }, p);
+      const segP = (l, v, opts, on, o2) => PX(Object.assign({ isSeg: true, l, opts: opts.map((x) => ({ l: String(x), on: String(v) === String(x) ? 'true' : 'false', pick: () => on(x) })) }, o2 || {}));
+      const togP = (l, v, on, o2) => PX(Object.assign({ isTog: true, l, v: v ? 'true' : '', on }, o2 || {}));
+      const selP = (l, v, opts, on, o2) => PX(Object.assign({ isSel: true, l, v, opts, on }, o2 || {}));
+      const ol = s.ol || {}, setOl = (x) => set({ ol: Object.assign({}, ol, x) });
+      const scrollTo = (sel) => setTimeout(() => { const el = document.querySelector(sel); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 40);
+      const pickF = (sid, fid, from) => { set({ sel: { t: 'f', sid, fid }, ptab: 'f', ol: Object.assign({}, ol, { closed: Object.assign({}, ol.closed || {}, { [sid]: false }) }) }); scrollTo(from === 'pv' ? '.it-ol [data-fid="' + fid + '"]' : '.it-pvw [data-fid="' + fid + '"]'); };
+      const addField = (k, sid) => { const here = fieldsOf(ed).find((x) => x.k === k);
+        self.mut((n) => { const sc = n.secs.find((x) => x.id === sid); let it;
+          if (here) { n.secs.forEach((x) => { const i = x.items.findIndex((y) => y.id === here.id); if (i >= 0) it = x.items.splice(i, 1)[0]; }); if (it.span > (sc.cols || 1)) it.span = sc.cols || 1; } else it = FI(k);
+          sc.items.push(it); return { sel: { t: 'f', sid, fid: it.id }, live: (here ? 'Moved ' : 'Added ') + it.label }; }); };
+      const need = itNeed(ed), vis = (k) => fieldsOf(ed).some((x) => x.k === k && x.vis);
+      const addBest = (k) => { const sc = secFor(clone(ed), k, (g && fmap(g)[k] || {}).sec || ''); if (sc) addField(k, sc.id); else self.addToBest(k); };
+      const showIt = (k) => self.mut((n) => { const it = fieldsOf(n).find((x) => x.k === k); if (it) it.vis = true; });
+      const fix = (k) => (usedK.has(k) ? { actL: 'Print it', act: () => showIt(k) } : { actL: 'Add', act: () => addBest(k) });
+      const chk = (key, l, list, head) => { const done = list.filter((k) => vis(k)).length, open = s.pop === key;
+        return { l, v: done + ' / ' + list.length, ok: done === list.length, bad: done < list.length, cls: done === list.length ? 'ok' : 'warn', open, openA: open ? 'true' : 'false', toggle: () => set({ pop: open ? null : key }), head,
+          items: list.map((k) => Object.assign({ t: IT_F[k].l, cls: vis(k) ? 'it-ok' : 'it-miss2', hasAct: !vis(k) && !ro }, vis(k) ? { actL: '', act: () => {} } : fix(k))), hasAll: list.some((k) => !vis(k)) && !ro, allL: 'Add all missing',
+          all: () => self.mut((n) => { list.filter((k) => !fieldsOf(n).some((x) => x.k === k && x.vis)).forEach((k) => { const it = fieldsOf(n).find((x) => x.k === k); if (it) { it.vis = true; return; } const sc = secFor(n, k, (g && fmap(g)[k] || {}).sec || ''); if (sc) sc.items.push(FI(k)); }); return { pop: null, __toast: 'Missing fields added. Check where they landed in the preview.' }; }) }; };
+      const checks = [chk('req', 'Required fields', need, 'Every ' + ed.cat.toLowerCase() + ' needs these fields.')];
+      if (rule) checks.push(chk('rule', rule.l + ' fields', ruleK, 'Tax fields an invoice in ' + ed.country + ' must carry.'));
+      if (g) { const open = s.pop === 'chg';
+        checks.push({ l: 'Changes from ' + g.code, v: String(changes.length), ok: false, bad: false, cls: 'info', open, openA: open ? 'true' : 'false', toggle: () => set({ pop: open ? null : 'chg' }),
+          head: changes.length ? 'What this template does differently from the global template. Reset any change to follow the global again.' : 'This template matches the global template.',
+          items: changes.map((c) => ({ t: c.text, cls: '', hasAct: !ro, actL: 'Reset', act: () => self.mut((n) => { undoChange(n, c, g); return { live: 'Reset: ' + c.text }; }) })),
+          hasAll: changes.length > 0 && !ro, allL: 'Reset all to global', all: () => set({ pop: null, conf: { title: 'Reset all ' + changes.length + ' changes?', sub: ed.name, okL: 'Reset all', okC: 'btn-danger', text: 'The template will match ' + g.code + ' V' + g.ver + ' again. You can undo this with Ctrl + Z.',
+            ok: () => self.mut((n) => { const t2 = Object.assign(n, { secs: clone(g.secs).map((sc) => Object.assign(sc, { id: nid('s'), items: sc.items.map((it) => Object.assign(it, { id: nid('f') })) })) }); t2.baseVer = g.ver; t2.baseKeys = keysOf(g); return { conf: null, __toast: 'Template reset to ' + g.code + '.' }; }) } }) }); }
+      const pend = g && ed.baseKeys && (ed.baseVer || 0) < g.ver ? keysOf(g).filter((k) => !ed.baseKeys.includes(k) && !usedK.has(k)) : [];
+      const hasUpd = !!(g && (ed.baseVer || 0) < g.ver) && !(s.updLater || {})[ed.id];
+      const secRows = ed.secs.map((sc, si) => {
+        const open = !(ol.closed || {})[sc.id], gearOpen = ol.gear === sc.id, st = sc.kind === 'fields' ? sc.style || 'plain' : sc.kind, adding = ol.addTo === sc.id;
+        const rows = (sc.items || []).map((it) => { const f = IT_F[it.k], sel = s.sel.t === 'f' && s.sel.fid === it.id, cs = chBy[it.k] || [], rOpen = ol.row === it.id, isReqd = need.includes(it.k), stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+          const props = !rOpen ? [] : [].concat(sc.kind !== 'table' ? [togP('Show label', it.showL, updF(it.id, 'showL'))] : [],
+            [segP('Alignment', it.align, ['Left', 'Center', 'Right'], updF(it.id, 'align'))],
+            sc.kind !== 'table' ? [segP('Emphasis', it.em, ['Normal', 'Bold', 'Large', 'Heading'], updF(it.id, 'em'))] : [],
+            sc.kind === 'table' ? [segP('Column width', String(it.span || 1), ['1', '2', '3'], (x) => updF(it.id, 'span')(+x))] : ['plain', 'box', 'panel'].includes(st) && sc.cols > 1 ? [segP('Width (columns)', String(Math.min(it.span || 1, sc.cols)), Array.from({ length: sc.cols }, (_, i) => String(i + 1)), (x) => updF(it.id, 'span')(+x))] : [],
+            [selP('Value format', it.fmt, ['Auto', 'Text', 'Number', 'Amount', 'Date', 'Code'].map((x) => ({ v: x, l: x })), updF(it.id, 'fmt'))],
+            /^\d{1,2}[ -][A-Z]/.test(f.s) ? [selP('Date format', it.dfmt, ['DD-MMM-YY', 'DD MMM YYYY', 'DD/MM/YYYY', 'YYYY-MM-DD'].map((x) => ({ v: x, l: x })), updF(it.id, 'dfmt'))] : [],
+            /^[\d,]+\.\d+/.test(f.s) ? [segP('Decimals', it.dec, ['0', '2', '3'], updF(it.id, 'dec'))] : [],
+            [togP('Hide when empty', it.hideEmpty, updF(it.id, 'hideEmpty'))]);
+          return { id: it.id, label: it.label, attr: f.l, meta: (it.label !== itShort(f.l) ? f.l : '') + (it.vis ? '' : (it.label !== itShort(f.l) ? ' · ' : '') + 'Not printed'), vis: it.vis ? 'true' : '', ro, rw: !ro,
+            cls: [sel ? 'sel' : '', it.vis ? '' : 'off', rOpen ? 'open' : ''].join(' '), drag: ro ? 'false' : 'true', stop,
+            isRule: ruleK.includes(it.k) || isReqd, ruleL: isReqd ? 'Required' : rule ? rule.l : '', ruleT: isReqd ? 'Required on every ' + ed.cat.toLowerCase() : 'Required for ' + ed.country,
+            changed: cs.length > 0, chgT: cs.map((c) => c.text).join(' · '), reset: (e) => { stop(e); self.mut((n) => { cs.slice().reverse().forEach((c) => undoChange(n, c, g)); return { live: 'Reset ' + it.label }; }); },
+            reqA: it.req ? 'true' : 'false', reqC: it.req ? 'on' : '', starF: it.req ? 'currentColor' : 'none', reqT: it.req ? 'Mandatory: the invoice is held IN-ERROR if empty. Click to make optional.' : 'Make mandatory',
+            toggleReq: (e) => { stop(e); updF(it.id, 'req')(!it.req); },
+            onVis: (e) => { stop(e); updF(it.id, 'vis')(e.target.checked); }, onLabel: (e) => self.mut((n) => { fieldsOf(n).find((y) => y.id === it.id).label = e.target.value; }, 'ren' + it.id),
+            focus: () => { if (!sel) pickF(sc.id, it.id, 'ol'); }, pick: () => pickF(sc.id, it.id, 'ol'),
+            open: rOpen, openA: rOpen ? 'true' : 'false', more: (e) => { stop(e); setOl({ row: rOpen ? null : it.id }); }, props,
+            del: (e) => { stop(e); self.removeField(it.id); } }; });
+        const used = new Set(fieldsOf(ed).map((x) => x.k)), aq = (ol.aq || '').trim().toLowerCase();
+        const opts = !adding ? [] : Object.values(IT_F).filter((f) => (sc.kind === 'table' ? f.c : !f.c) && !sc.items.some((x) => x.k === f.k) && (!aq || f.l.toLowerCase().includes(aq)))
+          .map((f) => { const sug = ruleK.includes(f.k) || need.includes(f.k), inSec = used.has(f.k) ? (ed.secs.find((x) => x.items.some((y) => y.k === f.k)) || {}).title : '';
+            return { l: f.l, sug, sugL: need.includes(f.k) ? 'Required' : rule ? rule.l : '', used: !!inSec, usedIn: inSec, k: f.k, add: () => addField(f.k, sc.id), w: (sug ? 0 : 2) + (inSec ? 1 : 0) }; })
+          .sort((a, b2) => a.w - b2.w).slice(0, 40);
+        return { id: sc.id, title: sc.title, styleL: sc.kind === 'table' ? 'Charge table' : sc.kind === 'text' ? 'Text' : IT_ST[st] + (sc.width === 'Half' ? ' · half' : ''), cnt: sc.kind === 'text' ? '' : String(sc.items.length),
+          cls: [s.sel.sid === sc.id ? 'sel' : '', open ? '' : 'closed'].join(' '), drag: ro ? 'false' : 'true', ro, rw: !ro, open, openA: open ? 'true' : 'false', openL: open ? 'Collapse' : 'Expand', rot: open ? '90deg' : '0deg',
+          toggle: () => setOl({ closed: Object.assign({}, ol.closed || {}, { [sc.id]: open }) }), onTitle: (e) => updS(sc.id, 'title', true)(e),
+          gear: () => setOl({ gear: gearOpen ? null : sc.id }), gearA: gearOpen ? 'true' : 'false', gearOpen,
+          props: !gearOpen ? [] : [].concat(sc.kind === 'fields' ? [selP('Style', st, Object.entries(IT_ST).map(([v, l]) => ({ v, l })), updS(sc.id, 'style'))] : [],
+            sc.kind === 'fields' && ['plain', 'box', 'panel'].includes(st) ? [segP('Columns', String(sc.cols), ['1', '2', '3', '4'], (x) => updS(sc.id, 'cols')(+x))] : [],
+            [segP('Width', sc.width || 'Full', ['Full', 'Half'], updS(sc.id, 'width'), { hint: 'Two half-width sections in a row print side by side.' }), togP('Show title on invoice', sc.showT, updS(sc.id, 'showT')), togP('Repeat on every page', sc.repeat, updS(sc.id, 'repeat'))],
+            sc.kind === 'text' ? [PX({ isArea: true, l: 'Text', v: sc.text, on: updS(sc.id, 'text', true) })] : []),
+          del: () => { const n0 = sc.items.length, go = () => self.mut((n) => { n.secs = n.secs.filter((x) => x.id !== sc.id); return { conf: null, sel: { t: 'tpl' } }; });
+            if (!n0) go(); else set({ conf: { title: 'Delete section “' + sc.title + '”?', sub: n0 + ' field' + (n0 === 1 ? '' : 's') + ' are removed with it.', okL: 'Delete', okC: 'btn-danger', text: 'You can undo this with Ctrl + Z.', ok: go } }); },
+          rows, empty: !rows.length && sc.kind !== 'text', emptyT: sc.kind === 'table' ? 'No columns yet. Add charge line fields.' : 'No fields yet.',
+          canAdd: !ro && sc.kind !== 'text', adding, notAdding: !adding, addL: sc.kind === 'table' ? 'Add column' : 'Add field', aq: ol.aq || '', opts, noOpts: adding && !opts.length,
+          startAdd: () => { setOl({ addTo: sc.id, aq: '' }); setTimeout(() => { const i = document.querySelector('.it-aq'); if (i) i.focus(); }, 40); }, stopAdd: () => setOl({ addTo: null, aq: '' }),
+          onAq: (e) => setOl({ aq: e.target.value }), aqKey: (e) => { if (e.key === 'Escape') setOl({ addTo: null, aq: '' }); if (e.key === 'Enter' && opts[0]) { e.preventDefault(); opts[0].add(); } } };
+      });
+      IT_DS = IT_DATA[s.data || 'sample'];
+      const pvSecs = renderSecs(ed, false, true);
+      IT_DS = null;
+      const pg = pageOf(ed);
+      o = { rw: !ro, checks, secs: secRows, cnt: fieldsOf(ed).filter((x) => x.vis).length + ' printed · ' + fieldsOf(ed).filter((x) => !x.vis).length + ' not printed',
+        data: s.data || 'sample', datas: Object.entries(IT_DATA).map(([v, x]) => ({ v, l: x.l })), onData: (e) => set({ data: e.target.value }),
+        hasUpd, updT: g ? g.code + ' was updated to V' + g.ver + ' after this template was copied from V' + (ed.baseVer || 1) + '.' + (pend.length ? ' New: ' + pend.map((k) => IT_F[k].l.replace(/\.$/, '')).join(', ') + '.' : '') + ' Your ' + changes.length + ' change' + (changes.length === 1 ? '' : 's') + ' are kept.' : '',
+        applyUpd: () => self.mut((n) => { pend.forEach((k) => { const b2 = fmap(g)[k]; const sc = secFor(n, k, b2.sec); if (sc) sc.items.splice(Math.min(b2.i, sc.items.length), 0, Object.assign(clone(b2.it), { id: nid('f') })); }); n.baseVer = g.ver; n.baseKeys = keysOf(g);
+          return { __toast: 'Updated to ' + g.code + ' V' + g.ver + (pend.length ? ': added ' + pend.map((k) => IT_F[k].l.replace(/\.$/, '')).join(', ') : '') + '. Your changes are kept.' }; }),
+        laterUpd: () => set({ updLater: Object.assign({}, s.updLater || {}, { [ed.id]: true }) }),
+        addSec: () => set({ as: { after: '' } }),
+        h: Math.max(520, Math.round((s.__vh || 1080) - 56 - 56 - 36 - 58 - 16 - 56 - 16 - (hasUpd ? 64 : 0) - (ed.scope === 'Global' ? 64 : 0))),
+        pv: pvSecs, pageC: pg.pageC, breaks: [1, 2, 3].map((i) => ({ top: String(i * ((ed.page || {}).orient === 'Landscape' ? 794 : (ed.page || {}).paper === 'Letter' ? 1056 : 1123)), l: 'Page ' + (i + 1) + ' starts here' })), wmLogo: pg.wmLogo, wmTxt: pg.wmTxt, wmT: pg.wmT };
+    }
     // ---------- preview
     let pv = { on: false };
     if (s.pv) { const t = s.pv.live && ed ? ed : D.find((x) => x.id === s.pv.id); if (t) { const canEd = (t.scope !== 'Global' || IT_ADMIN) && !s.pv.live;
@@ -1804,6 +2162,7 @@ class GirsPage extends DCLogic {
             secs: N.start === 'copy' && src ? clone(src.secs).map((sc) => Object.assign(sc, { id: nid('s'), items: sc.items.map((it) => Object.assign(it, { id: nid('f') })) })) : [],
             page: N.start === 'copy' && src ? clone(src.page) : undefined });
           if (!t.page) t.page = T({}).page; t.code = nextCode(t); t.id = t.code;
+          if (N.start === 'copy' && src && src.scope === 'Global') { t.baseVer = src.ver; t.baseKeys = keysOf(src); }
           const d = [t].concat(D); itStore(d); set({ d, nw: null, view: 'build', ed: clone(t), orig: JSON.stringify(t), hist: [], fut: [], sel: { t: 'tpl' }, ptab: 'tpl', miss: null, __toast: t.code + ' created as a draft.' }); } };
     }
 
@@ -1817,8 +2176,8 @@ class GirsPage extends DCLogic {
         .map(([k, t, d]) => ({ t, d, pick: () => self.mut((n) => { const ns = k === 'table' ? SEC('table', 'Charges', 1, [], { showT: false }) : k === 'text' ? TXT('Note', 'Enter the text in Properties.') : S(k, t === 'Plain grid' ? 'New section' : t, k === 'box' ? 4 : k === 'plain' || k === 'panel' ? 3 : 1, [], { showT: !['lh', 'ttl', 'box', 'tot', 'sig', 'foot'].includes(k) });
           const i = s.as.after ? n.secs.findIndex((x) => x.id === s.as.after) + 1 : n.secs.length; n.secs.splice(i, 0, ns); return { as: null, sel: { t: 's', sid: ns.id }, ptab: 's', live: 'Section added' }; }) })) };
 
-    return { isList: s.view === 'list', isBuild: s.view === 'build', crit, res, b, pv, nw, as, live: s.live,
-      conf: s.conf ? Object.assign({ on: true, okC: 'btn-danger', cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', okC: '', ok: () => {}, cancel: () => {} },
+    return { isList: s.view === 'list', isBuild: s.view === 'build', crit, res, b, o, pv, nw, as, live: s.live,
+      conf: s.conf ? Object.assign({ on: true, okC: 'btn-danger', hasLines: false, lines: [], linesH: '', cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', okC: '', ok: () => {}, cancel: () => {} },
       create: () => openNew(null), headCreate: s.view === 'list' };
   }
 }
