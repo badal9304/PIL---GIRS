@@ -411,6 +411,20 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .cw-amt{font-size:22px;line-height:28px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
 .cw-cn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}.cw-cn b{font-size:14px;color:var(--ink);font-weight:600}
 .cw-msb{width:100%;display:flex;align-items:center;gap:6px;text-align:start;cursor:pointer;padding-inline-end:34px;position:relative}.cw-mst{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cw-msb .count{flex:none}.cw-msc{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}.cw-msp{inset-inline-start:0;min-width:100%;width:max-content;max-width:340px;max-height:360px}.cw-msp .cols-l{overflow:auto;flex:1 1 auto;min-height:0}
+/* fixed column width: long values are cut with … (full value on hover) */
+.cw-t td.cw-c{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* table: sort, drag to move columns, columns panel with drag handles (same as Invoice List) */
+.th-d{cursor:grab;user-select:none}.th-d:active{cursor:grabbing}.th-d:hover{background:var(--hover2)}
+.th-d.drop-b{box-shadow:inset 2px 0 0 var(--accent)}.th-d.drop-a{box-shadow:inset -2px 0 0 var(--accent)}
+.th-s{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;white-space:nowrap}
+.th-s:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.th-i{font-size:11px;color:var(--muted);opacity:.45;transition:opacity .12s}th:hover .th-i{opacity:1}.th-on .th-i{opacity:1;color:var(--accent)}.th-on{color:var(--ink)}
+th.num .th-s{justify-content:flex-end;width:100%}
+.col-o{position:relative}.col-o .col-l{flex:1}
+.col-h{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:4px;color:var(--muted);cursor:grab;opacity:.55;transition:opacity .12s,background .12s}
+.col-o:hover .col-h{opacity:1;background:var(--hover2)}.col-o[draggable=true]{cursor:grab}.col-pin{flex:none;font-size:11.5px;color:var(--muted)}
+.col-o.dragging,.th-d.dragging{opacity:.45}.col-o.drop-b{box-shadow:inset 0 2px 0 var(--accent)}.col-o.drop-a{box-shadow:inset 0 -2px 0 var(--accent)}
+.cw-t thead th{position:sticky;top:0;z-index:2}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -687,16 +701,16 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <section class="card" aria-labelledby="cw-sr" style="flex: 1 1 auto; min-height: 320px; display: flex; flex-direction: column; overflow: hidden">
             <div class="card-head">
               <h2 class="card-title" id="cw-sr">Chargeline Details</h2>
-              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{res.selT}}</span><div class="fq"><button class="btn btn-sm" aria-haspopup="dialog" aria-expanded="{{sm.openA}}" onClick="{{sm.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Summary</button><sc-if value="{{sm.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close summary" onClick="{{sm.close}}"></button><div class="msel-p cw-sp" role="dialog" aria-label="Chargelines Summary"><div class="cols-h"><span>Chargelines Summary</span></div><div class="cw-spb"><div class="cw-spc"><sc-for list="{{sm.counts}}" as="x" hint-placeholder-count="2"><div><span class="cw-sl">{{x.l}}</span><b class="cw-sv mono">{{x.v}}</b></div></sc-for></div><div class="cw-spm"><sc-for list="{{sm.curs}}" as="x" hint-placeholder-count="2"><div class="cw-cc"><span class="cw-sl">{{x.al}}</span><b class="cw-amt mono">{{x.a}}</b><div class="cw-cn"><span>{{x.nl}}</span><b class="mono">{{x.n}}</b></div></div></sc-for></div></div></div></sc-if></div><div class="fq"><button class="btn btn-sm cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o" title="{{c.tip}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span>{{c.label}}</span></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.draft}}" disabled="{{res.empty}}">View Draft Invoice</button><button class="btn btn-sm btn-primary" onClick="{{res.post}}" disabled="{{res.noPost}}" title="{{res.postTip}}">Post</button></span>
+              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{res.selT}}</span><div class="fq"><button class="btn btn-sm" aria-haspopup="dialog" aria-expanded="{{sm.openA}}" onClick="{{sm.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Summary</button><sc-if value="{{sm.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close summary" onClick="{{sm.close}}"></button><div class="msel-p cw-sp" role="dialog" aria-label="Chargelines Summary"><div class="cols-h"><span>Chargelines Summary</span></div><div class="cw-spb"><div class="cw-spc"><sc-for list="{{sm.counts}}" as="x" hint-placeholder-count="2"><div><span class="cw-sl">{{x.l}}</span><b class="cw-sv mono">{{x.v}}</b></div></sc-for></div><div class="cw-spm"><sc-for list="{{sm.curs}}" as="x" hint-placeholder-count="2"><div class="cw-cc"><span class="cw-sl">{{x.al}}</span><b class="cw-amt mono">{{x.a}}</b><div class="cw-cn"><span>{{x.nl}}</span><b class="mono">{{x.n}}</b></div></div></sc-for></div></div></div></sc-if></div><div class="fq" style="flex: none"><button class="btn cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o col-o" title="{{c.tip}}" draggable="{{c.drag}}" data-colk="{{c.k}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span class="col-l">{{c.label}}</span><sc-if value="{{c.hasH}}" hint-placeholder-val="{{ true }}"><span class="col-h" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span></sc-if><sc-if value="{{c.noH}}" hint-placeholder-val="{{ false }}"><span class="col-pin">{{c.tip}}</span></sc-if></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.draft}}" disabled="{{res.empty}}">View Draft Invoice</button><button class="btn btn-sm btn-primary" onClick="{{res.post}}" disabled="{{res.noPost}}" title="{{res.postTip}}">Post</button></span>
             </div>
             <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
             <table class="lst cw-t">
-              <thead><tr><th scope="col" class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select all chargelines on this page" checked="{{res.allOn}}" disabled="{{res.allDis}}" onChange="{{res.allFlip}}"></th><sc-for list="{{res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}">{{c.l}}</th></sc-for></tr></thead>
+              <thead><tr><th scope="col" class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select all chargelines on this page" checked="{{res.allOn}}" disabled="{{res.allDis}}" onChange="{{res.allFlip}}"></th><sc-for list="{{res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}" draggable="true" data-hcol="{{c.k}}" aria-sort="{{c.aria}}" title="Click to sort · drag to move"><button class="th-s" onClick="{{c.sort}}">{{c.l}}<span class="th-i" aria-hidden="true">{{c.ic}}</span></button></th></sc-for></tr></thead>
               <tbody>
                 <sc-for list="{{res.rows}}" as="r" hint-placeholder-count="10">
                   <tr class="{{r.cls}}">
                     <td class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select chargeline {{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" title="{{r.tip}}" onChange="{{r.flip}}"></td>
-                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}">{{x.v}}</td></sc-for>
+                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}">{{x.v}}</td></sc-for>
                   </tr>
                 </sc-for>
               </tbody>
@@ -741,7 +755,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 // Chargeline Workbench (China) — from the client sheet "Chargeline Workbench" and "Draft Invoice" tabs (2. PIL GIRS Function List).
 // Sections: Search Chargelines, Chargelines Summary, Chargeline Details (Post, View Draft Invoice). Sample chargelines are the rows in the sheet.
-const CW_KEY = 'girs.clw.v1', CW_COLS_KEY = 'girs.clw.cols';
+const CW_KEY = 'girs.clw.v1', CW_COLS_KEY = 'girs.clw.cols', CW_ORD_KEY = 'girs.clw.colorder';
+const cwMove = (arr, k, to, after) => { const a = arr.filter((x) => x !== k); let i = a.indexOf(to); if (i < 0) return arr; if (after) i += 1; a.splice(i, 0, k); return a; };
 // Columns shown by default; the rest are added from Columns (saved per user)
 const CW_DEF = ['China Invoice No', 'GTIMS Posted', 'I/F Date', 'VVD', 'Vessel Name', 'POD', 'Cust Name', 'B/L No', 'CHG', 'Rep CHG', 'Cur', 'CHG Amount', 'USD Amount', 'Cntr Nos.'];
 const CW_H = ["China Invoice No", "GTIMS Posted", "GFS Posted", "I/F Date", "Office", "Bound", "Type", "Lane", "VVD", "Vessel Name", "S/A Date", "POR", "POL", "POD", "DEL", "Cust Code", "Cust Name", "B/L No", "BKG No", "I/F No", "CHG Seq", "CHG", "Local CHG", "Rep CHG", "Cur", "Rate", "Rate As", "Per", "CHG Amount", "Ex. Rate", "LCL Curr", "Local Amount", "USD Ex.Rate", "USD Amount", "Invoice No.", "GFS Invoice No.", "Due Date", "Invoice Date", "Create Date", "Group Inv No.", "User ID.", "FaPiao No", "Cust Local Name", "Cntr Nos.", "Shipment Type", "POL ETD Date", "POD ETA Date"];
@@ -888,7 +903,24 @@ class GirsPage extends DCLogic {
     let posted = {}; try { posted = JSON.parse(localStorage.getItem(CW_KEY) || '{}') || {}; } catch (e) {}
     let cols = null; try { cols = JSON.parse(localStorage.getItem(CW_COLS_KEY) || 'null'); } catch (e) {}
     if (!Array.isArray(cols) || !cols.length) cols = CW_DEF.slice();
-    this.state = { q: Object.assign({}, CW_Q0), qa: Object.assign({}, CW_Q0), sel: {}, posted, pg: 0, size: '25', cols, colsDraft: null, colsQ: '', conf: null, dr: false };
+    let ord = null; try { ord = JSON.parse(localStorage.getItem(CW_ORD_KEY) || 'null'); } catch (e) {}
+    if (!Array.isArray(ord) || ord.length !== CW_H.length || !CW_H.every((h) => ord.indexOf(h) >= 0)) ord = CW_H.slice();
+    try {
+      // Column personalisation (same as Invoice List): drag rows in the Columns panel, or drag table headers; Alt + arrow keys move a focused row in the panel
+      const clr = () => document.querySelectorAll('.drop-b,.drop-a,.dragging').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'dragging'));
+      const tgt = (e) => e.target && e.target.closest ? e.target.closest(this._drag && this._drag.w === 'pop' ? '[data-colk]' : '[data-hcol]') : null;
+      const side = (el, e) => { const r = el.getBoundingClientRect(); return this._drag.w === 'pop' ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; };
+      document.addEventListener('dragstart', (e) => { const el = e.target && e.target.closest ? e.target.closest('[data-colk],[data-hcol]') : null; if (!el || (el.dataset.colk === '')) return; this._drag = { k: el.dataset.colk || el.dataset.hcol, w: el.dataset.colk ? 'pop' : 'head' }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', this._drag.k); } catch (x) {} setTimeout(() => el.classList.add('dragging'), 0); });
+      document.addEventListener('dragover', (e) => { if (!this._drag) return; const el = tgt(e); if (!el) return; e.preventDefault(); const a = side(el, e); if (!el.classList.contains(a ? 'drop-a' : 'drop-b')) { document.querySelectorAll('.drop-b,.drop-a').forEach((x) => x.classList.remove('drop-b', 'drop-a')); el.classList.add(a ? 'drop-a' : 'drop-b'); } });
+      document.addEventListener('drop', (e) => { const d = this._drag; if (!d) return; const el = tgt(e); if (!el) return; e.preventDefault(); const to = el.dataset.colk || el.dataset.hcol, a = side(el, e); clr(); this._drag = null; if (to === d.k) return;
+        if (d.w === 'pop') this.setState({ ordDraft: cwMove(this.state.ordDraft || this.state.colOrder, d.k, to, a) });
+        else { const o = cwMove(this.state.colOrder, d.k, to, a); try { localStorage.setItem(CW_ORD_KEY, JSON.stringify(o)); } catch (x) {} this.setState({ colOrder: o, __toast: 'Column moved · saved for you' }); } });
+      document.addEventListener('dragend', () => { clr(); this._drag = null; });
+      document.addEventListener('keydown', (e) => { if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; const el = e.target && e.target.closest ? e.target.closest('[data-colk]') : null; if (!el) return; e.preventDefault();
+        const o = (this.state.ordDraft || this.state.colOrder).slice(), k = el.dataset.colk, i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k);
+        this.setState({ ordDraft: o }); setTimeout(() => { const n = document.querySelector('[data-colk="' + k + '"] input'); if (n) n.focus(); }, 30); });
+    } catch (e) {}
+    this.state = { q: Object.assign({}, CW_Q0), qa: Object.assign({}, CW_Q0), sel: {}, posted, pg: 0, size: '25', cols, colOrder: ord, ordDraft: null, colsOpen: false, sort: null, colsDraft: null, colsQ: '', conf: null, dr: false };
   }
   renderVals() {
     const s = this.state, set = (o) => this.setState(o);
@@ -930,8 +962,13 @@ class GirsPage extends DCLogic {
       ['Amount in USD', amt(sumC('USD'))], ['Amount in CNY', amt(sumC('CNY'))]].map(([l, v]) => ({ l, v }));
 
     // ---- Chargeline Details
+    // Sort by a column: click a header (ascending → descending → off)
+    const cs = s.sort;
+    if (cs) { const num = CW_NUM.indexOf(cs.k) >= 0; list.sort((a, b) => { const x = a[cs.k], y = b[cs.k], e = x === '' || x == null, f = y === '' || y == null; if (e !== f) return e ? 1 : -1;
+      return (num ? (+x) - (+y) : String(x).localeCompare(String(y), 'en', { numeric: true })) * cs.d; }); }
+    const sortBy = (k) => () => set({ sort: cs && cs.k === k ? (cs.d > 0 ? { k, d: -1 } : null) : { k, d: 1 }, pg: 0 });
     const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1), page = list.slice(pg * size, pg * size + size);
-    const shown = CW_H.filter((h) => s.cols.indexOf(h) >= 0);
+    const shown = s.colOrder.filter((h) => s.cols.indexOf(h) >= 0);
     const isPosted = (r) => r['GTIMS Posted'] === 'Y';
     const selIds = list.filter((r) => s.sel[r.id] && !isPosted(r)).map((r) => r.id);
     const pageOpen = page.filter((r) => !isPosted(r));
@@ -939,10 +976,10 @@ class GirsPage extends DCLogic {
     const res = { empty: !list.length, noPost: !selIds.length, postTip: selIds.length ? 'Post the selected chargelines' : 'Select chargelines to post',
       selT: selIds.length ? selIds.length + ' of ' + list.length + ' selected' : list.length + ' chargelines',
       allOn: pageOpen.length > 0 && pageOpen.every((r) => s.sel[r.id]), allDis: !pageOpen.length, allFlip: (e) => flipSel(pageOpen.map((r) => r.id), e.target.checked),
-      cols: shown.map((h) => ({ l: h, cls: CW_NUM.indexOf(h) >= 0 ? 'num' : '' })),
+      cols: shown.map((h) => ({ k: h, l: h, cls: (CW_NUM.indexOf(h) >= 0 ? 'num th-d' : 'th-d') + (cs && cs.k === h ? ' th-on' : ''), sort: sortBy(h), ic: cs && cs.k === h ? (cs.d > 0 ? '↑' : '↓') : '↕', aria: cs && cs.k === h ? (cs.d > 0 ? 'ascending' : 'descending') : 'none' })),
       rows: page.map((r) => ({ on: !!s.sel[r.id] && !isPosted(r), dis: isPosted(r), tip: isPosted(r) ? 'Already posted' : '', lbl: r['B/L No'] + ' · ' + r.CHG, cls: (s.sel[r.id] && !isPosted(r) ? 'on' : '') + (isPosted(r) ? ' cw-posted' : ''),
         flip: (e) => flipSel([r.id], e.target.checked),
-        cells: shown.map((h) => ({ v: CW_NUM.indexOf(h) >= 0 ? fmtN(r[h], h) : String(r[h]), c: (CW_NUM.indexOf(h) >= 0 ? 'num mono' : CW_MONO.indexOf(h) >= 0 ? 'mono' : '') })) })),
+        cells: shown.map((h) => { const v = CW_NUM.indexOf(h) >= 0 ? fmtN(r[h], h) : String(r[h]); return { v, tip: v.length > 18 ? v : '', c: 'cw-c ' + (CW_NUM.indexOf(h) >= 0 ? 'num mono' : CW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; }) })),
       post: () => { if (!selIds.length) return; const bls = new Set(list.filter((r) => selIds.indexOf(r.id) >= 0).map((r) => r['B/L No'])).size;
         set({ conf: { title: 'Post ' + selIds.length + ' chargeline' + (selIds.length === 1 ? '' : 's') + '?', sub: bls + ' B/L' + (bls === 1 ? '' : 's') + ' · Office ' + qa.off, okL: 'Post',
           text: 'The selected chargelines are posted. Posted chargelines show Y under GTIMS Posted and GFS Posted and can no longer be selected.',
@@ -953,15 +990,21 @@ class GirsPage extends DCLogic {
         pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
         first: () => set({ pg: 0 }), prev: () => set({ pg: Math.max(0, pg - 1) }), next: () => set({ pg: Math.min(pages - 1, pg + 1) }), last: () => set({ pg: pages - 1 }) } };
 
-    // ---- Columns menu (same behaviour as Tax Set-up / Charge Master)
-    const draft = s.colsDraft || s.cols, cq = (s.colsQ || '').toLowerCase();
-    const cl = CW_H.filter((h) => !cq || h.toLowerCase().indexOf(cq) >= 0);
-    const cols = { open: !!s.colsDraft, openA: s.colsDraft ? 'true' : 'false', n: s.cols.length + ' of ' + CW_H.length, dn: draft.length + ' of ' + CW_H.length + ' shown',
-      toggle: () => set({ colsDraft: s.colsDraft ? null : s.cols.slice(), colsQ: '', sm: false }), cancel: () => set({ colsDraft: null }), done: () => { const c = draft.length ? CW_H.filter((h) => draft.indexOf(h) >= 0) : s.cols; try { localStorage.setItem(CW_COLS_KEY, JSON.stringify(c)); } catch (e) {} set({ cols: c, colsDraft: null }); },
-      q: s.colsQ, onQ: (e) => set({ colsQ: e.target.value }), hasQ: !!cq, clrQ: () => set({ colsQ: '' }), noQ: !cq, none: !cl.length,
-      all: draft.length === CW_H.length, allFlip: (e) => set({ colsDraft: e.target.checked ? CW_H.slice() : [] }),
-      isDef: draft.length === CW_DEF.length && CW_DEF.every((h) => draft.indexOf(h) >= 0), reset: () => set({ colsDraft: CW_DEF.slice() }),
-      list: cl.map((h) => ({ label: h, tip: h, on: draft.indexOf(h) >= 0, lock: false, flip: (e) => set({ colsDraft: CW_H.filter((x) => x === h ? e.target.checked : draft.indexOf(x) >= 0) }) })) };
+    // ---- Columns panel (same as Invoice List): show / hide, search, drag to reorder, Alt + ↑ / ↓, Reset to default, Done
+    const dr0 = s.colsDraft || s.cols, ordD = s.ordDraft || s.colOrder, cq = String(s.colsQ || '').trim().toLowerCase();
+    const isDefOrd = ordD.every((h, n) => h === CW_H[n]);
+    const cList = ordD.map((h) => ({ k: h, label: h, on: dr0.indexOf(h) >= 0, lock: false, drag: cq ? 'false' : 'true', tip: 'Drag to reorder, or Alt + ↑ / ↓', hasH: !cq, noH: false,
+      flip: () => set({ colsDraft: dr0.indexOf(h) >= 0 ? dr0.filter((x) => x !== h) : dr0.concat([h]) }) })).filter((c) => !cq || c.label.toLowerCase().indexOf(cq) >= 0);
+    const cols = { open: !!s.colsOpen, openA: s.colsOpen ? 'true' : 'false', n: s.cols.length + ' of ' + CW_H.length, dn: dr0.length + ' of ' + CW_H.length,
+      toggle: () => { set({ colsOpen: !s.colsOpen, colsQ: '', colsDraft: s.colsOpen ? null : s.cols.slice(), ordDraft: null, sm: false, ms: '' }); if (!s.colsOpen) setTimeout(() => { const q = document.querySelector('.cols-q'); if (q) q.focus(); }, 30); },
+      cancel: () => set({ colsOpen: false, colsDraft: null, ordDraft: null, colsQ: '' }),
+      done: () => { const c = CW_H.filter((h) => dr0.indexOf(h) >= 0), use = c.length ? c : s.cols; try { localStorage.setItem(CW_COLS_KEY, JSON.stringify(use)); localStorage.setItem(CW_ORD_KEY, JSON.stringify(ordD)); } catch (e) {}
+        set({ cols: use, colOrder: ordD, colsOpen: false, colsDraft: null, ordDraft: null, colsQ: '' }); },
+      q: s.colsQ || '', onQ: (e) => set({ colsQ: e.target.value }), hasQ: !!cq, noQ: !cq, none: !cList.length,
+      clrQ: () => { set({ colsQ: '' }); setTimeout(() => { const q = document.querySelector('.cols-q'); if (q) q.focus(); }, 30); },
+      all: dr0.length === CW_H.length, allFlip: () => set({ colsDraft: dr0.length === CW_H.length ? [] : CW_H.slice() }),
+      isDef: dr0.length === CW_DEF.length && CW_DEF.every((h) => dr0.indexOf(h) >= 0) && isDefOrd, reset: () => set({ colsDraft: CW_DEF.slice(), ordDraft: CW_H.slice() }),
+      list: cList };
 
     // ---- Draft Invoice (sheet "Draft Invoice"): VVD › Vessel › Bound › POD › B/L with the amount per currency; selected chargelines, or all results when none is selected
     let dr = { on: false, rows: [], curs: [] };
@@ -978,7 +1021,7 @@ class GirsPage extends DCLogic {
       dr = { on: true, curs, rows, close: () => set({ dr: false }),
         sub: (selIds.length ? selIds.length + ' selected chargelines' : 'All ' + src.length + ' chargelines in the search results') + ' · ' + g.length + ' B/L' + (g.length === 1 ? '' : 's') };
     }
-    const sm = { counts: sum.slice(0, 2), curs: ['USD', 'CNY'].map((c, i) => ({ nl: sum[2 + i].l, n: sum[2 + i].v, al: sum[4 + i].l, a: sum[4 + i].v })), open: !!s.sm, openA: s.sm ? 'true' : 'false', toggle: () => set({ sm: !s.sm, colsDraft: null }), close: () => set({ sm: false }) };
+    const sm = { counts: sum.slice(0, 2), curs: ['USD', 'CNY'].map((c, i) => ({ nl: sum[2 + i].l, n: sum[2 + i].v, al: sum[4 + i].l, a: sum[4 + i].v })), open: !!s.sm, openA: s.sm ? 'true' : 'false', toggle: () => set({ sm: !s.sm, colsOpen: false, colsDraft: null, ordDraft: null }), close: () => set({ sm: false }) };
     return { crit, sum, sm, res, cols, dr,
       conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', ok: () => {}, cancel: () => {} } };
   }
