@@ -995,7 +995,6 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                     <td class="c-no"><button class="lnk mono" onClick="{{r.preview}}" title="Preview {{r.code}}">{{r.code}}</button></td>
                     <td><span class="it-nm">{{r.name}}</span></td>
                     <td><span class="{{r.scopeC}}">{{r.scope}}</span></td>
-                    <td class="mono">{{r.based}}</td>
                     <td>{{r.country}}</td>
                     <td>{{r.principal}}</td>
                     <td>{{r.cat}}</td>
@@ -1853,7 +1852,7 @@ class GirsPage extends DCLogic {
       clear: () => { const z = { name: '', scope: 'All', country: 'All', principal: 'All', cat: 'All', type: 'All', status: 'All' }; set({ q: z, qa: null, pg: 0 }); } };
     const conflictOf = (t) => D.find((x) => x.id !== t.id && x.scope === t.scope && x.status === 'Active' && x.country === t.country && x.principal === t.principal && x.cat === t.cat && x.type === t.type);
     const res = { found: String(list.length), empty: !list.length,
-      cols: ['Template Code', 'Template Name', 'Scope', 'Based On', 'Country', 'Principal', 'Invoice Category', 'Invoice Type', 'Fields', 'Version', 'Status', 'Updated On', 'Updated By'].map((l, i) => ({ l, cls: i === 0 ? 'c-no' : l === 'Fields' ? 'num' : '' })),
+      cols: ['Template Code', 'Template Name', 'Scope', 'Country', 'Principal', 'Invoice Category', 'Invoice Type', 'Fields', 'Version', 'Status', 'Updated On', 'Updated By'].map((l, i) => ({ l, cls: i === 0 ? 'c-no' : l === 'Fields' ? 'num' : '' })),
       rows: list.slice(pg * size, pg * size + size).map((t) => {
         const isG = t.scope === 'Global', canEd = !isG || IT_ADMIN, stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
         return { code: t.code, name: t.name, scope: t.scope, scopeC: chip(t.scope), based: t.based || '—', country: t.country, principal: t.principal, cat: t.cat, type: t.type, nf: String(fieldsOf(t).length), ver: 'V' + t.ver,
