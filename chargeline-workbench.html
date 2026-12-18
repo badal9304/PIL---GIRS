@@ -1,0 +1,1041 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIRS Chargeline Workbench</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-dc-template" id="tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root,.theme{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;--selbg:#0071B7;--selfg:#FFFFFF;--selbd:#0071B7}
+.theme[data-theme=dark]{--ink:#ECEEF1;--muted:#9DA3AC;--muted2:#C5CAD1;--muted3:#C5CAD1;--muted4:#878D96;--line:#2E3135;--line2:#25272A;--bd:#43474D;--bdh:#646A72;--line3:#383B40;--bg:#0D0E0F;--sub:#202225;--hover:#26292D;--hover2:#1E2023;--hover3:#1D1F22;--neutral:#2B2E32;--canvas:#09090A;--accent:#4BA0DD;--accent2:#8FC5EC;--tint:#172636;--tintbd:#264A6B;--tint2:#152230;--ok:#5BC48A;--okbg:#122A1E;--ok2:#86D7A8;--okdot:#3DB471;--okbar:#3DB471;--okbd:#1F4B33;--okrow:#111D16;--warn:#D9A449;--warnbg:#241E13;--warn2:#E6B865;--warnbar:#C08A26;--warnbd:#4A3B18;--bad:#F07A7F;--badbg:#2E1719;--badbar:#E04B51;--bad2:#F7A1A4;--badbd:#5A2629;--badrow:#1E1415;--aibg:#231D36;--ai:#B4A2F0;--surface:#191A1C;--brand:#E31D1A;--onaccent:#0B1620;--accenth:#6CB3E6;--gold:#E2C063;--goldbg:#2A2412;--selbg:#172636;--selfg:#9CCBEE;--selbd:#4BA0DD;color-scheme:dark}
+/* dark: filled buttons keep white text on a deeper PIL blue; overlays get real depth */
+.glogo{background:#fff}.theme[data-theme=dark] .glogo{background:transparent}.theme[data-theme=dark] img[src="pil-logo.png"]{content:url(pil-logo-dark.png)}/* dark polish: one 'selected' style, true disabled state, outlined checkboxes, visible focus */.theme[data-theme=dark] .chipb[aria-pressed=true]{background:var(--selbg);border-color:var(--selbd);color:var(--selfg)}.theme[data-theme=dark] .btn:disabled,.theme[data-theme=dark] .btn[disabled],.theme[data-theme=dark] .btn-primary:disabled{opacity:1;background:#232528;border-color:#2E3135;color:#6B7079;box-shadow:none}.theme[data-theme=dark] input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:none;border:1.5px solid #8A9099;border-radius:3px;background:transparent center/12px no-repeat;box-sizing:border-box}.theme[data-theme=dark] input[type=checkbox]:hover{border-color:#C5CAD1}.theme[data-theme=dark] input[type=checkbox]:checked{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:indeterminate{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.theme[data-theme=dark] input[type=checkbox]:disabled{opacity:.35}.theme[data-theme=dark] :is(.input,.select,textarea):is(:focus,:focus-visible){box-shadow:0 0 0 3px rgba(75,160,221,.42)!important;border-color:var(--accent)!important}.theme[data-theme=dark] .select:open{box-shadow:0 0 0 3px rgba(75,160,221,.42)}.theme[data-theme=dark] :is(button,a,[tabindex]):focus-visible{outline-color:#6CB3E6}.theme[data-theme=dark] .btn-primary{background:#1B6FAE;border-color:#1B6FAE;color:#fff}.theme[data-theme=dark] .btn-primary:hover{background:#2580C3;border-color:#2580C3}.theme[data-theme=dark] .menu,.theme[data-theme=dark] .ri-sug,.theme[data-theme=dark] .ng-fly,.theme[data-theme=dark] .amenu,.gs-panel[data-theme=dark]{box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.theme[data-theme=dark] .paper,.paper{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;color-scheme:light;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:20px}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-item{position:relative;display:flex;align-items:center;height:32px;padding-inline:42px 12px;border-radius:6px;color:var(--muted2);text-decoration:none;font-size:13px;font-weight:400;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item:hover{background:var(--hover);color:var(--ink)}
+.nav-grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 8px 0 12px;border-radius:6px;color:var(--muted2);font-size:13px;font-weight:600;line-height:18px}.nav-grp .ng-ic{flex:none;width:22px;height:22px;color:var(--muted)}nav[data-c=true] .nav-grp{height:44px}.nav-grp .ng-l{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}.nav-grp .ng-ch{flex:none;color:var(--muted);transition:transform .15s}.nav-grp:hover .ng-ic,.nav-grp-on .ng-ic{color:var(--accent)}.nav-grp-on{color:var(--ink)}.ng-sub{display:flex;flex-direction:column;gap:2px}.ng-fly{position:fixed;left:68px;z-index:61;width:280px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.18);box-sizing:border-box}.ng-fly .ng-sub,.ng-fly{gap:2px}.ng-fly .nav-item{height:40px;padding-inline:14px;font-size:14px;line-height:20px;border-radius:6px}.ng-fly .nav-on::before{display:none}.ng-fh{padding:8px 14px 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ng-bd{position:fixed;top:0;right:0;bottom:0;left:64px;z-index:60}nav[data-c=true] .nav-grp[aria-expanded=true]{background:var(--hover)}nav[data-c=true] .nav-grp-on{background:var(--tint)}nav[data-c=true] .nav-grp-on .ng-ic{color:var(--accent)}
+.nav-grp:hover{background:var(--hover);color:var(--ink)}
+.nav-grp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-on,.nav-on:hover{background:var(--tint);color:var(--accent);font-weight:600}.nav-on::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+.nav-item svg{flex:none}
+.sbtoggle{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;height:44px;padding-inline:12px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.sbtoggle:hover{background:var(--hover);color:var(--ink)}
+.sbtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--bd);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--hover)}
+.btn-sm{height:32px;padding:0 12px}
+.btn-icon{width:36px;padding:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn-primary:hover{background:var(--accenth);border-color:var(--accenth)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav-item:focus-visible,.select:focus-visible,.input:focus-visible,.seg:focus-visible,.opt:focus-visible,.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.select{appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;line-height:34px;cursor:pointer;box-sizing:border-box}
+.select-sm{height:32px;line-height:30px;font-size:12px}
+.select:hover,.input:hover{border-color:var(--bdh)}
+.input{height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;box-sizing:border-box}
+.input::placeholder{color:var(--muted4)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;box-sizing:border-box}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line);box-sizing:border-box}
+.card-title{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.card-meta{font-size:12px;color:var(--muted)}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:16px;margin-bottom:6px}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;line-height:16px}
+.r{text-align:end}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:1;height:36px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sub);box-sizing:border-box}
+td{height:40px;padding:0 12px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap;text-align:start;box-sizing:border-box}
+tbody tr:hover td{background:var(--hover2)}
+th.r,td.r{text-align:end}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+input[type=range]{width:100%;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.gsearch{position:relative;flex:0 1 480px;min-width:220px}
+.gsearch .input{width:100%;padding-inline:36px 12px;background:var(--sub)}
+.grow{flex:1 1 auto}
+
+.select:focus,.select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:active{background:var(--sub)}
+.select:disabled{background:var(--bg);color:var(--muted4);border-color:var(--line);cursor:not-allowed}
+.input:focus,.input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+@supports (appearance: base-select){
+.select,.select::picker(select){appearance:base-select}
+.select{display:inline-flex;align-items:center;line-height:normal}
+.select::picker-icon{display:none}
+.select::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(22,26,33,.16);max-height:min(360px,60vh);min-width:anchor-size(width)}
+.select option{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;outline:none}
+.select option::checkmark{order:2;margin-inline-start:auto;color:var(--accent);font-weight:700}
+.select option:hover{background:var(--hover)}
+.select option:focus-visible{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.select option:active{background:var(--neutral)}
+.select option:checked{background:var(--tint);color:var(--accent2);font-weight:600}
+.select option:disabled{color:var(--muted4);cursor:not-allowed}
+.select:open{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:open + svg{transform:rotate(180deg)}
+}
+.select + svg{transition:transform .15s ease}
+.menu{position:absolute;top:44px;inset-inline-end:0;z-index:30;width:296px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.16);padding:6px;box-sizing:border-box}
+.ap-row{cursor:default}.ap-row:hover{background:transparent}.ap-seg{display:inline-flex;flex:none;margin-inline-start:auto;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}.ap-seg button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.ap-seg button:hover{color:var(--ink)}.ap-seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}.ap-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.lg-list{max-height:280px;overflow-y:auto;overscroll-behavior:contain}.menu-sep{height:1px;background:var(--line2);margin:6px 4px}
+.mi{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;text-decoration:none;text-align:start}
+.mi:hover{background:var(--hover);color:var(--ink)}
+.mi:active{background:var(--neutral)}
+.mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi[aria-checked=true]{background:var(--tint);color:var(--accent2)}
+.mi[aria-checked=true] .mi-sub{color:var(--accent2)}
+.mi svg{flex:none;color:var(--muted)}
+.mi[aria-checked=true] svg{color:var(--accent)}
+.mi-txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.mi-lbl{font-weight:500;white-space:normal}
+.mi-sub{font-size:12px;line-height:16px;color:var(--muted);white-space:normal}
+.mi-danger{color:var(--bad)}.mi-danger svg{color:var(--bad)}.mi-danger:hover{background:var(--badbg);color:var(--bad)}
+.ubtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:18px;box-sizing:border-box;transition:background .12s,border-color .12s}
+.ubtn:hover{background:var(--hover);border-color:var(--bd)}
+.ubtn:active{background:var(--neutral)}
+.ubtn[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.ubtn[aria-expanded=true] .uchev{transform:rotate(180deg)}
+.ubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uchev{transition:transform .15s ease}
+tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
+@keyframes gfound{0%,40%{background:rgba(255,190,0,.30)}100%{background:transparent}}
+.gfind{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 8px 0 14px;border-radius:8px;background:var(--tint);border:1px solid var(--tintbd);color:var(--accent2);box-sizing:border-box;flex-wrap:wrap}
+.gmenu,.gdclose,.gdctx,.gscrim{display:none !important}
+.gmain{flex:1 1 0 !important;min-height:0 !important}
+.ro{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:500}
+.lay{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+.lay:hover{color:var(--ink)}
+.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kv2{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.kv2 .l{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+.kv2 .v{display:block;font-size:14px;line-height:20px}
+.kv2 .full{grid-column:1 / -1}
+.mini{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line2)}
+.mini:first-child{border-top:0;padding-top:0}
+.tl{position:relative;padding-inline-start:20px;padding-bottom:14px}
+.tl:before{content:"";position:absolute;inset-inline-start:4px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.tl:after{content:"";position:absolute;inset-inline-start:7.5px;top:18px;bottom:0;width:1px;background:var(--line)}
+.tl:last-child:after{display:none}
+.tl:last-child{padding-bottom:0}
+.ph{color:var(--muted4)}
+.citem{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:10px 16px}
+.citem:hover{background:#F6F8FA}
+.citem:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:600}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px 0 34px;border-radius:6px;font-size:13px}
+.gbtn:hover,.cbtn:hover{background:var(--hover)}
+.gbtn:focus-visible,.cbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.fact{display:flex;flex-direction:column;gap:4px;padding:0 24px;border-inline-start:1px solid var(--line2)}
+.fact:first-child{padding-inline-start:0;border:0}
+.fact .l{font-size:12px;color:var(--muted)}
+.fact .v{font-size:14px;font-weight:500}
+.sech{margin:0 0 12px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.kbar .btn{gap:6px}
+.kmore{position:relative;display:inline-flex}
+.kmorebtn[aria-expanded=true]{background:var(--hover);border-color:var(--bdh)}
+.kmback{position:fixed;inset:0;z-index:58;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.kmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:59;width:280px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16);text-align:start}
+.kmi{display:flex;align-items:flex-start;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:18px;text-align:start;cursor:pointer}
+.kmi svg{flex:none;margin-top:2px}
+.kmi:hover:not(:disabled),.kmi:focus-visible{background:var(--hover);outline:0}
+.kmt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kmt>span{font-weight:500}
+.kmt small{font-size:12px;line-height:16px;color:var(--muted);font-weight:400}
+.kmi-d{color:var(--bad)}
+.kmi-d:hover:not(:disabled){background:var(--badbg)}
+.kmi:disabled{cursor:not-allowed;color:var(--bad);opacity:.55}
+.kmenu.up{top:auto;bottom:calc(100% + 6px)}
+section:has(.kmenu.up),.card:has(.kmenu.up){overflow:visible!important;position:relative;z-index:6}
+.ksep{height:1px;margin:4px 0;background:var(--line2)}
+.fct .v{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:20px}
+.dcol .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 20px}
+table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > td{height:auto;padding-block:8px}
+.kib{width:32px;padding:0}
+.kdanger{color:var(--bad)}
+.kdanger:hover:not(:disabled){background:var(--badbg);border-color:var(--badbd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ktool{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--line2);background:var(--hover2);font-size:12px;color:var(--muted)}
+.ktbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ktbl th{height:36px;padding:0 12px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);background:var(--sub);border-bottom:1px solid var(--line)}
+.ktbl td{white-space:normal;padding:10px 12px;border-bottom:1px solid var(--line2);font-size:13px;line-height:18px;overflow-wrap:anywhere;vertical-align:top}
+.ktbl tr:first-child td{font-weight:500}
+.kfs{border:0;margin:0 0 22px;padding:0}
+.kfs legend{padding:0;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.kf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf.w{grid-column:span 2}
+.kf .kl{font-size:12px;font-weight:500;color:var(--muted2)}
+.kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
+.kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kh{font-size:12px;color:var(--muted)}
+.kf .ke{font-size:12px;color:var(--bad);font-weight:500}
+.kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
+.kbtn-danger:hover:not(:disabled){background:#8A1F23;border-color:#8A1F23;color:var(--onaccent)}
+.kbtn-danger:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+
+/* ---- Charge Master (revamp) ---- */
+/* shared components, same rules as Invoice List: tabs, table, docked pagination, links, checkbox */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tabb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;font-size:14px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabb[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.lnk:focus-visible,.tabb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.lnk:hover{text-decoration:underline}
+.mu{color:var(--muted)}
+.cbx{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+.cbx:disabled{cursor:not-allowed}
+.pager{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 4px 0;font-size:13px;color:var(--muted2)}
+.card:has(+ .pager){border-end-start-radius:0;border-end-end-radius:0}
+.card + .pager{margin-top:-17px;min-height:48px;padding:6px 8px 6px 16px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-top-color:var(--line2);border-radius:0 0 8px 8px}
+.pbtn{min-width:32px;justify-content:center;font-size:15px}
+.lst{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+.lst th,.lst td{white-space:nowrap}
+.lst thead th{position:sticky;top:0;z-index:2}
+.lst .c-no{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface);box-shadow:inset -1px 0 0 var(--line2)}
+.lst .c-act{position:sticky;inset-inline-end:0;z-index:1;width:1%;padding-inline:16px;text-align:start;background:var(--surface);box-shadow:inset 1px 0 0 var(--line2)}
+.lst thead .c-no,.lst thead .c-act{z-index:3;background:var(--sub)}
+.lst thead .c-act{text-align:center}
+.lst tbody tr:hover td,.lst tbody tr:hover .c-no,.lst tbody tr:hover .c-act{background:var(--hover2)}
+.lst tr.on td,.lst tr.on .c-no,.lst tr.on .c-act{background:var(--tint2)}
+.cm2-acts{display:inline-flex;align-items:center;gap:0;padding:0 4px}
+.cm2-acts .cm2-bar{width:1px;height:14px;padding:0;margin:0 10px;background:var(--line)}
+/* Search tab fits the window like the Invoice List: the results table scrolls inside its card, pagination stays in view */
+.gmain:has(#cm2-p1){flex:1 1 0 !important;min-height:0 !important}
+/* non-editable fields are grey; editable fields are white */
+.input[readonly]{background:var(--sub);color:var(--ink);cursor:default}
+.input[readonly]:hover{border-color:var(--bd)}
+.input[readonly]:focus{border-color:var(--bd);box-shadow:none}
+/* screen layout */
+.card-meta{font-size:12px;color:var(--muted)}
+.cm2-grid{display:grid;gap:16px;align-items:start}
+.cm2-g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cm2-f{min-width:0;display:flex;flex-direction:column}
+.cm2-f .input{width:100%}
+.cm2-f .lbl{margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm2-f > .lbl{margin-bottom:6px}
+.cm2-lr{display:flex;align-items:center;gap:6px;min-height:16px;margin-bottom:6px}
+.cm2-i{display:inline-flex;color:var(--muted4);cursor:help;border-radius:50%}
+.cm2-i:hover,.cm2-i:focus-visible{color:var(--accent)}
+.cm2-i:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cm2-sel{position:relative}
+.cm2-sel .select{width:100%}
+.cm2-sel svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.cm2-actions{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line2)}
+.cm2-bar{color:var(--line);padding:0 8px}
+.cm2-detail{flex:1 0 auto;display:flex;flex-direction:column;gap:16px}
+/* action bar: pinned to the bottom of the screen, actions on the right */
+.cm2-bottom{position:sticky;bottom:0;z-index:5;margin:auto -20px -20px;display:flex;justify-content:flex-end;align-items:center;gap:8px;min-height:64px;padding:0 20px;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(22,26,33,.06)}
+.cm2-bottom .btn{min-width:96px}
+.cm2-rec{display:flex;align-items:center;gap:12px}
+.cm2-rec h2{margin:0;font-size:16px;font-weight:600;line-height:22px}
+.cm2-code{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;background:var(--tint);color:var(--accent2);font-size:13px;font-weight:600}
+.cm2-secs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.cm2-sec{padding:16px 16px 20px;box-sizing:border-box;min-width:0}
+.cm2-sh{margin-bottom:16px}
+.cm2-sh h3{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.cm2-sh p{margin:2px 0 0;font-size:12px;line-height:16px;color:var(--muted)}
+.cm2-yn{display:inline-flex;align-self:flex-start;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}
+.cm2-yn button{all:unset;box-sizing:border-box;cursor:pointer;min-width:44px;height:32px;padding:0 12px;border-radius:4px;text-align:center;font-size:13px;font-weight:600;line-height:32px;color:var(--muted)}
+.cm2-yn button:hover{color:var(--ink)}
+.cm2-yn button[aria-checked=true]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.cm2-yn button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.cm2-checks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;min-height:36px}
+.cm2-ck{display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer}
+.cm2-ck:has(input:disabled){cursor:default}
+.cm2-alias{margin-top:20px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cm2-ah{padding:10px 12px;font-size:13px;font-weight:600;background:var(--surface);border-bottom:1px solid var(--line)}
+.cm2-atw{overflow-x:auto}
+.cm2-atw td{height:48px}
+.cm2-atw tbody tr:last-child td{border-bottom:0}
+.cm2-atw .input{height:32px}
+.cm2-ci{width:72px!important}
+.cm2-pi{width:96px!important}
+.cm2-ac{width:1%;text-align:end}
+.cm2-del{color:var(--bad)}
+.cm2-man{margin-top:16px}
+
+/* ---- Layout C ---- */
+.cmc-crit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;padding:12px 16px 16px}
+.cmc-crit .lbl{margin-bottom:4px}
+.cmc-crit .input,.cmc-crit .select{height:32px}
+.cmc-crit .select{line-height:30px}
+.cmc-act{grid-column:span 2;display:flex;justify-content:flex-end;gap:8px}
+.cmc-act .btn{min-width:88px}
+.cmc-row{cursor:pointer}
+.cmc-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.cmc-row4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.cmc-row4 .cm2-sec,.cmc-stack > .cm2-sec{padding:14px 16px 16px}
+.cmc-stack .cm2-sh{margin-bottom:12px}
+.cmc-stack .cm2-grid{gap:12px}
+.cmc-alias{padding:0;overflow:hidden}
+.cmc-alias .cmc-at{margin:0;border:0;border-radius:0}
+.cmc-alias .cm2-ah{padding:14px 16px;font-size:14px}
+.cmc-alias .cm2-man{margin:0;padding:12px 16px;border-top:1px solid var(--line2);display:flex}
+
+/* View/Update popup */
+
+.dlg.full .dh{align-items:center;min-height:60px;padding:0 12px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.dlg.full .db{flex:1 1 auto;min-height:0;background:var(--bg);padding:16px 20px}
+.dlg.full .df .btn{min-width:96px}
+.dh .x{margin-inline-start:auto}
+.dlg.bm-pm{width:min(640px,calc(100vw - 48px))}
+.dlg.dim{z-index:201}
+.scrim{z-index:200}
+.bm1-sh .search .input{height:36px}
+
+.mback{position:fixed;inset:0;z-index:80;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.er-ms{position:relative}
+.er-msb{width:100%;display:flex;align-items:center;gap:6px;text-align:start;cursor:pointer;padding-inline-end:32px;position:relative;box-sizing:border-box}
+.er-msb svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}
+.er-msb[aria-expanded=true]{border-color:var(--accent)}
+.er-msb .count{margin-inline-start:auto}
+.er-mst{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp{position:absolute;z-index:81;top:calc(100% + 4px);left:0;min-width:100%;width:240px;max-height:360px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.er-msp>.er-mso:first-child,.er-msp>.cols-s:first-child{margin-top:8px}
+.er-msl{flex:1 1 auto;overflow:auto}
+.er-mso{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer;flex:none}
+.er-mso:hover{background:var(--hover2)}
+.er-mso input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.er-msf{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2)}
+.fq{position:relative}
+.cols-b{gap:6px}.cols-b svg{color:var(--muted)}.cols-b[aria-expanded="true"]{border-color:var(--accent)}
+.cols-s{position:relative;padding:4px 12px 8px}.cols-s>svg{position:absolute;inset-inline-start:22px;top:50%;margin-top:-10px;color:var(--muted);pointer-events:none}.cols-q{width:100%;padding-inline:32px 30px;box-sizing:border-box}.cols-x{position:absolute;inset-inline-end:16px;top:50%;margin-top:-14px;width:24px;height:24px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:4px}.cols-x:hover{background:var(--hover2);color:var(--ink)}
+.fq .msel-p{position:absolute;z-index:81;top:calc(100% + 4px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.cols-p{inset-inline-end:0;width:280px;max-height:480px}.cols-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;font-weight:600;font-size:14px}.cols-h .mu{font-weight:400;font-size:12px}.cols-l{flex:1 1 auto;overflow:auto;border-top:1px solid var(--line2);padding-top:4px}
+.fq .msel-o{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;font-size:13px;cursor:pointer;flex:none}
+.fq .msel-o:hover{background:var(--hover2)}
+.fq .msel-o input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.fq .msel-o input:disabled+span{color:var(--muted)}
+.fq .msel-f{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2);background:var(--surface)}
+/* Charge Master: actions, highlights, labels */
+.card-head .btn{gap:6px}
+.er-mo{display:flex;flex-direction:column;min-width:0;line-height:16px;padding-block:4px}
+.er-mo b{font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-mo small{font-size:11px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp.wide{width:340px}
+.cm-acts{display:inline-flex;align-items:center;gap:2px}
+.cm-ibx{display:inline-block;width:30px;height:30px;flex:none}
+.cm-ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.cm-ib:hover{background:var(--hover);color:var(--accent)}
+.cm-ib.d:hover{background:var(--badbg);color:var(--bad)}
+.cm-ib[aria-disabled=true],.cm-ib[aria-disabled=true]:hover{opacity:.35;cursor:not-allowed;background:none;color:var(--muted2)}
+.cm-ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lst td.c-act{padding-block:4px;padding-inline:10px}
+.lst td.c-no .lnk{font-weight:600}
+.cm-tr{display:block;max-width:280px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lst td.nm{font-weight:500;color:var(--ink)}
+.lst td.gl .cm-tr{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.cm-yn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600}
+.cm-yn.y{background:var(--okbg);color:var(--ok)}
+.cm-yn.n{background:var(--neutral);color:var(--muted2)}
+.cm2-f .lbl{white-space:normal;overflow:visible}
+.cm2-grid{align-items:end}
+/* Tax Set-up E (same patterns as Charge Master) */
+.tx-fn{font-size:12px;color:var(--muted);margin-inline-start:12px;align-self:center}
+.tx-mf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:12px 16px;border-bottom:1px solid var(--line2)}.tx-mfh{grid-column:1/-1;margin:0}
+.tx-mcp{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px;border-bottom:1px solid var(--line2);background:var(--bg2,var(--bg))}
+.tx-chk{display:flex;flex-wrap:wrap;gap:6px 16px;min-height:36px;align-items:center}
+.tx-inh{display:flex;gap:10px;margin-inline-end:12px}.tx-inh div{display:flex;flex-direction:column;gap:3px;min-width:104px}.tx-inh span{font-size:11px;color:var(--muted)}.tx-inh b{font-size:12px;font-weight:500;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg2,var(--bg))}
+.tx-pv{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}.tx-pvt td,.tx-pvt th{text-align:end}
+.dlg .cm2-grid{align-items:start}
+.cmc-crit .cmc-act{grid-column:-3 / -1}
+.tx-req{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.tx-row2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.tx-refs{display:flex;flex-direction:column;gap:6px;margin-top:12px}.tx-refs .lbl{font-size:12px;font-weight:500;color:var(--muted2)}
+.tx-rl{display:flex;flex-wrap:wrap;gap:6px}
+.tx-rc{all:unset;box-sizing:border-box;cursor:pointer;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:26px;color:var(--muted2);background:var(--surface)}
+.tx-rc[aria-pressed=true]{background:var(--tint);border-color:var(--tintbd);color:var(--accent2);font-weight:600}.tx-rc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.tx-rc[disabled]{cursor:default}
+.tx-notes{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.tx-note{margin:0;font-size:12px;line-height:17px;color:var(--ink)}.tx-note.mu{color:var(--muted)}.tx-note.w{color:var(--warn);font-weight:500}
+.tx-vs{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.tx-vs.active{background:var(--okbg);color:var(--ok)}.tx-vs.draft{background:var(--warnbg);color:var(--warn)}.tx-vs.superseded{background:var(--neutral);color:var(--muted2)}
+.tx-loc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}.tx-loc .cm2-lr{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.tx-ms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tx-msi{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:var(--neutral);font-size:12px;color:var(--muted2)}.tx-msi b{font-weight:600}
+.tx-msi[aria-current=true]{background:var(--tint);color:var(--accent2)}
+.tx-simt .num{text-align:end}.tx-simt tr.tx-me td{background:var(--tint2)}.tx-cap{display:block;font-size:11px;color:var(--warn);font-weight:500}
+.tx-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tx-tot div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:6px}.tx-tot span{font-size:12px;color:var(--muted)}.tx-tot b{font-size:16px}
+.lst td.tx-sys{color:var(--muted2)}
+.lay.rec{gap:5px}.recst{color:#C77700;font-size:12px;line-height:1}
+.tx-err{font-size:12px;color:var(--bad);font-weight:500}
+.tx-ah{display:flex;align-items:center;gap:10px}.tx-ah small{font-size:12px;font-weight:400;color:var(--muted)}
+.tx-pc{display:inline-flex;align-items:center;gap:6px}.tx-pc .input{width:90px;text-align:end}.tx-pc i{font-style:normal;color:var(--muted)}
+.tx-num{width:110px;text-align:end}.tx-dt{width:150px}
+.lst td.tx-chg{white-space:normal;min-width:170px;max-width:220px}
+.lst th.num,.lst td.num{text-align:end}
+.cm-off td{color:var(--muted4)}
+.tx-cc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.tx-mode{margin:8px 0 6px}.tx-mode button{padding:0 14px;min-width:0}
+.tx-hint{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.tx-cg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.tx-g{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tx-gh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.tx-gh .mono{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.tx-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 8px;padding:6px 10px}
+.tx-ci{min-height:30px;font-size:12px;min-width:0}.tx-ci .mono{font-weight:500;flex:none}
+.tx-cn{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-rf{width:min(1040px,calc(100vw - 48px))}
+.tx-rf .db{padding:16px 20px}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn-danger:hover{filter:brightness(.92)}
+.cw-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px 16px 16px}
+.cw-st{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.cw-sl{font-size:12px;color:var(--muted)}.cw-sv{font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}
+.lst .cw-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
+.lst th.num,.lst td.num{text-align:end}
+.lst tr.cw-posted td{color:var(--muted)}
+.cw-dr{width:100%}.cw-dr td,.cw-dr th{padding-inline:16px}.cw-dr tr.cw-grp td{border-top:1px solid var(--line2)}.cw-dr tr.cw-gt td{font-weight:700;background:var(--sub);border-top:1px solid var(--line2)}
+.cw-dr tr.cw-gt td:first-child{font-family:inherit}
+.cw-sp{inset-inline-end:0;width:420px}.cw-spg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px 14px 14px}.cw-sp .cw-st{padding:10px 12px}.cw-sp .cw-sv{font-size:18px;line-height:24px}
+</style>
+<link rel="stylesheet" href="girs-ui.css">
+</helmet>
+<div class="theme groot" data-theme="{{shell.theme}}"  style="zoom: {{shell.zoom}}; height: {{shell.rootH}}; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif">
+  <div aria-hidden="true" style="height: 3px; background: var(--brand); flex: none"></div>
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <sc-if value="{{shell.drawerOpen}}" hint-placeholder-val="{{ false }}"><div class="gscrim" onClick="{{shell.closeDrawer}}" aria-hidden="true"></div></sc-if>
+    <aside id="gside" class="gside" data-drawer="{{shell.drawer}}" aria-label="Side panel" style="flex: none; width: {{shell.sbW}}; background: var(--surface); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; transition: width .18s ease">
+      <div style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line2); box-sizing: border-box; {{shell.logoRow}}">
+        <span class="glogo" style="display: inline-flex; border-radius: 4px; padding: 2px 4px"><img src="pil-logo.png" alt="PIL" style="display: block; {{shell.logo}}"></span>
+        <span style="width: 1px; height: 20px; background: var(--line); {{shell.hide}}"></span>
+        <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); {{shell.hide}}">GIRS</span>
+        <button class="btn btn-icon btn-sm gdclose" onClick="{{shell.closeDrawer}}" aria-label="Close menu" style="margin-inline-start: auto; width: 32px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="gdctx" style="flex: none; flex-direction: column; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line2)">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px">
+          <div style="position: relative"><label for="dhub" class="sr">Hub</label><select id="dhub" class="select select-sm" value="{{shell.hub}}" onChange="{{shell.setHub}}" style="width: 100%"><option value="SIN">Singapore · SIN</option><option value="NSA">India · NSA</option><option value="LCH">Thailand · LCH</option><option value="PKG">Malaysia · PKG</option><option value="JED">Saudi Arabia · JED</option><option value="ZLO">Mexico · ZLO</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+          <div style="position: relative"><label for="dent" class="sr">Entity</label><select id="dent" class="select select-sm" value="{{shell.ent}}" onChange="{{shell.setEnt}}" style="width: 100%"><option value="PIL">PIL</option><option value="MELL">MELL</option><option value="MSC">MSC</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span class="chip" title="Fiscal period" style="background: var(--okbg); color: var(--ok); height: 28px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--okdot)"></span>[Fiscal period] · Open</span>
+        </div>
+      </div>
+      <nav aria-label="Screens" data-c="{{shell.cA}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 16px">
+        <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-bd" onClick="{{shell.flyClose}}" aria-hidden="true"></div></sc-if>
+        <a href="index.html" class="nav-grp" title="{{shell.l.nHome}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nHome}}</span></a>
+        <a href="voyage-invoicing.html" class="nav-grp" title="{{shell.l.nVoy}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"></path><path d="M4 17l-1-5h18l-1 5"></path><path d="M6 12V7h12v5"></path><path d="M12 3v4"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nVoy}}</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"></path><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g1}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g1}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+          <a href="manual-invoice-v2.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          </a>
+          <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
+          </a>
+          <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
+          </a>
+          <a href="invoice-templates-v2.html" class="nav-item" title="Invoice Templates">Invoice Templates
+          </a>
+          <a href="chargeline-workbench.html" class="nav-item nav-on" aria-current="page" title="Chargeline Workbench">Chargeline Workbench
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g3}}" aria-controls="ng-g3" onClick="{{shell.accT.g3}}" title="{{shell.l.g3}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g3}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g3}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g3}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g3" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g3}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g3}}</div></sc-if>
+          <a href="integration-monitor.html" class="nav-item" title="{{shell.l.nIntegrationMonitor}}">{{shell.l.nIntegrationMonitor}}
+          </a>
+          <a href="mis-reports-v2.html" class="nav-item" title="MIS Reports">MIS Reports
+          </a>
+          <a href="exception-control-tower.html" class="nav-item" title="Exception Control Tower">Exception Control Tower
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g4}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g4}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g4}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g4" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g4}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g4}}</div></sc-if>
+          <a href="company-master.html" class="nav-item" title="{{shell.l.nCompanyMaster}}">{{shell.l.nCompanyMaster}}
+          </a>
+          <a href="customer-master.html" class="nav-item" title="{{shell.l.nCustomerMaster}}">{{shell.l.nCustomerMaster}}
+          </a>
+          <a href="bank-master-v1.html" class="nav-item" title="{{shell.l.nBankMaster}}">{{shell.l.nBankMaster}}
+          </a>
+          <a href="charge-master-v2c.html" class="nav-item" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
+          </a>
+          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
+          <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
+          </a>
+          <a href="business-rule-engine-v8.html" class="nav-item" title="Business Rule Engine">Business Rule Engine
+          </a>
+          <a href="exchange-rate-master.html" class="nav-item" title="{{shell.l.nExchangeRate}}">{{shell.l.nExchangeRate}}
+          </a>
+          <a href="rbac.html" class="nav-item" title="Role Based Access Control">Role Based Access Control
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g5}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g5}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g5}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g5" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g5}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g5}}</div></sc-if>
+          <a href="country-master.html" class="nav-item" title="{{shell.l.nCountryMaster}}">{{shell.l.nCountryMaster}}
+          </a>
+          <a href="currency-master.html" class="nav-item" title="{{shell.l.nCurrencyMaster}}">{{shell.l.nCurrencyMaster}}
+          </a>
+          <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
+          </a>
+          <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="lms-sar-interface.html" class="nav-grp" title="JSON" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"></path><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"></path></svg><span class="ng-l" style="{{shell.hide}}">JSON</span></a>
+      </nav>
+      <div class="gsbfoot" style="flex: none; padding: 8px 10px; border-top: 1px solid var(--line2)">
+        <button class="sbtoggle" onClick="{{shell.toggleSb}}" aria-expanded="{{shell.sbOpen}}" aria-label="{{shell.sbLabel}}" title="{{shell.sbLabel}}" style="{{shell.item}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="{{shell.sbIcon}}"></path></svg>
+          <span style="{{shell.hide}}">Collapse side panel</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="gcontent" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-y: auto">
+      <div style="position: sticky; top: 0; z-index: 20; flex: none">
+        <div class="gtop" style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line2); box-sizing: border-box">
+          <button class="btn btn-icon gmenu" onClick="{{shell.toggleDrawer}}" aria-label="Open menu" aria-controls="gside" aria-expanded="{{shell.drawerAria}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <div class="gsearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <label for="gq" class="sr">Search</label>
+            <input id="gq" class="input" placeholder="{{shell.ph}}" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="grow"></div>
+          <sc-for list="{{shell.ctx.dds}}" as="d" hint-placeholder-count="3">
+          <div class="hdd gctx hdd-{{d.key}}">
+            <button class="{{d.btn}}" style="{{d.w}}" aria-haspopup="listbox" aria-expanded="{{d.aria}}" aria-label="{{d.name}}: {{d.label}}" title="{{d.name}}: {{d.tip}}" onClick="{{d.toggle}}"><span class="hdd-v">{{d.label}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+              <button class="hdd-scrim" tabindex="-1" aria-hidden="true" onClick="{{d.close}}"></button>
+              <div class="hdd-p" role="dialog" aria-label="Select {{d.lname}}">
+                <sc-if value="{{d.search}}" hint-placeholder-val="{{ true }}"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q" placeholder="Search {{d.lname}}" aria-label="Search {{d.lname}}" autocomplete="off" value="{{d.q}}" onInput="{{d.setQ}}" onKeyDown="{{d.key2}}"></div></sc-if>
+                <ul class="hdd-l" role="listbox" aria-label="{{d.name}}"><sc-for list="{{d.items}}" as="o" hint-placeholder-count="6"><li><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></button></li></sc-for></ul>
+                <sc-if value="{{d.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">No {{d.lname}} matches your search</div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+          </sc-for>
+          <div class="ghl">
+            <button class="{{shell.health.cls}}" aria-haspopup="dialog" aria-expanded="{{shell.health.aria}}" aria-label="{{shell.health.label}}" title="{{shell.health.label}}" onClick="{{shell.health.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+              <sc-if value="{{shell.health.hasN}}" hint-placeholder-val="{{ true }}"><span class="ghl-n">{{shell.health.n}}</span></sc-if>
+            </button>
+            <sc-if value="{{shell.health.open}}" hint-placeholder-val="{{ false }}">
+              <button class="ghl-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.health.close}}"></button>
+              <div class="ghl-p" role="dialog" aria-label="System health">
+                <div class="ghl-h"><div><b>System health</b><small>{{shell.health.upd}}</small></div><span class="{{shell.health.tone}}">{{shell.health.sum}}</span></div>
+                <ul><sc-for list="{{shell.health.items}}" as="h" hint-placeholder-count="10"><sc-if value="{{h.isHead}}" hint-placeholder-val="{{ false }}"><li class="ghl-g">{{h.head}}</li></sc-if><sc-if value="{{h.isRow}}" hint-placeholder-val="{{ true }}"><li class="ghl-r"><i class="{{h.dot}}" aria-hidden="true"></i><span class="ghl-b"><b>{{h.name}}</b><small>{{h.detail}}</small></span><span class="{{h.sc}}">{{h.state}}</span></li></sc-if></sc-for></ul>
+                <a class="ghl-f lnk" href="integration-monitor.html">Open Integration Monitor</a>
+              </div>
+            </sc-if>
+          </div>
+          <div class="gnt">
+            <button class="btn btn-icon" aria-haspopup="dialog" aria-expanded="{{shell.ctx.nt.aria}}" aria-label="Notifications" title="Notifications" onClick="{{shell.ctx.nt.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </button>
+            <sc-if value="{{shell.ctx.nt.open}}" hint-placeholder-val="{{ false }}">
+              <button class="gnt-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.ctx.nt.close}}"></button>
+              <div class="gnt-p" role="dialog" aria-label="Notifications">
+                <div class="gnt-h">Notifications</div>
+                <div class="gnt-b">Under discussion</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position: relative">
+            <button class="ubtn" onClick="{{shell.toggleUm}}" aria-expanded="{{shell.umAria}}" aria-haspopup="menu" aria-label="User menu: {{shell.curLogin}}, {{shell.curRole}}">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">{{shell.initials}}</span>
+              <span class="gutxt" style="display: flex; flex-direction: column; line-height: 14px"><span style="font-size: 12px; font-weight: 600">{{shell.curLogin}}</span><span style="font-size: 12px; color: var(--muted)">{{shell.curRole}}</span></span>
+              <svg class="gutxt uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{shell.um}}" hint-placeholder-val="{{ false }}">
+              <div aria-hidden="true" onClick="{{shell.closeUm}}" style="position: fixed; inset: 0; z-index: 29"></div>
+              <div class="menu" role="menu" aria-label="User menu">
+                <sc-if value="{{shell.menuMain}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px">
+                  <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">{{shell.initials}}</span>
+                  <span class="mi-txt"><span style="font-weight: 600; line-height: 20px">{{shell.userName}}</span><span class="mi-sub">2 logins · roles from LMS IAM</span></span>
+                </div>
+                <div class="menu-sep"></div>
+                <div class="k" style="padding: 6px 10px 4px">Switch login</div>
+                <sc-for list="{{shell.logins}}" as="g" hint-placeholder-count="2">
+                  <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span class="mi-txt"><span class="mi-lbl">{{g.label}}</span><span class="mi-sub">{{g.role}}</span></span>
+                    <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                  </button>
+                </sc-for>
+                <div class="menu-sep"></div>
+                <button class="mi" role="menuitem" aria-haspopup="true" onClick="{{shell.toggleLang}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Language</span><span class="mi-sub" translate="no">{{shell.langName}}</span></span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18" ></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Appearance</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Theme">
+                    <button role="radio" aria-checked="{{shell.lightOn}}" onClick="{{shell.setLight}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Light</span></button>
+                    <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
+                  </div>
+                </div>
+                <div class="menu-sep"></div>
+                <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
+                  <span class="mi-lbl">Sign out</span>
+                </button>
+                </sc-if>
+                <sc-if value="{{shell.langOpen}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px">
+                    <button class="btn btn-icon btn-sm" aria-label="Back to profile menu" onClick="{{shell.toggleLang}}" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                    <span style="font-weight: 600">Language</span>
+                  </div>
+                  <div style="padding: 0 6px 6px"><input class="input lg-q" style="width: 100%; height: 34px" placeholder="Search language" aria-label="Search language" autocomplete="off" value="{{shell.lgQ}}" onInput="{{shell.setLgQ}}"></div>
+                  <div class="lg-list" role="group" aria-label="Languages" translate="no">
+                    <sc-for list="{{shell.langs}}" as="g" hint-placeholder-count="4">
+                      <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                        <span class="mi-txt"><span class="mi-lbl" lang="{{g.code}}">{{g.label}}</span><span class="mi-sub">{{g.en}}</span></span>
+                        <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{shell.lgNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 10px; color: var(--muted)">No language matches “{{shell.lgQ}}”</div></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
+          <div style="min-width: 0">
+            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Chargeline Workbench</h1>
+          </div>
+          <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
+          </div>
+        </div>
+      </div>
+      <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+          <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="cw-sc">
+            <div class="card-head"><h2 class="card-title" id="cw-sc">Search Chargelines</h2></div>
+            <div class="cmc-crit">
+              <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="16">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}</label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}"></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                    </div>
+              </sc-for>
+              <div class="cmc-act">
+              <button type="button" class="btn btn-sm" onClick="{{crit.clear}}">Cancel</button>
+              <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
+              </div>
+            </div>
+          </form>
+
+          <section class="card" aria-labelledby="cw-sr" style="flex: 1 1 auto; min-height: 320px; display: flex; flex-direction: column; overflow: hidden">
+            <div class="card-head">
+              <h2 class="card-title" id="cw-sr">Chargeline Details</h2>
+              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{res.selT}}</span><div class="fq"><button class="btn btn-sm" aria-haspopup="dialog" aria-expanded="{{sm.openA}}" onClick="{{sm.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Summary</button><sc-if value="{{sm.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close summary" onClick="{{sm.close}}"></button><div class="msel-p cw-sp" role="dialog" aria-label="Chargelines Summary"><div class="cols-h"><span>Chargelines Summary</span><span class="mu">{{sm.sub}}</span></div><div class="cw-spg"><sc-for list="{{sum}}" as="x" hint-placeholder-count="6"><div class="cw-st"><span class="cw-sl">{{x.l}}</span><b class="cw-sv mono">{{x.v}}</b></div></sc-for></div></div></sc-if></div><div class="fq"><button class="btn btn-sm cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o" title="{{c.tip}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span>{{c.label}}</span></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.draft}}" disabled="{{res.empty}}">View Draft Invoice</button><button class="btn btn-sm btn-primary" onClick="{{res.post}}" disabled="{{res.noPost}}" title="{{res.postTip}}">Post</button></span>
+            </div>
+            <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
+            <table class="lst cw-t">
+              <thead><tr><th scope="col" class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select all chargelines on this page" checked="{{res.allOn}}" disabled="{{res.allDis}}" onChange="{{res.allFlip}}"></th><sc-for list="{{res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}">{{c.l}}</th></sc-for></tr></thead>
+              <tbody>
+                <sc-for list="{{res.rows}}" as="r" hint-placeholder-count="10">
+                  <tr class="{{r.cls}}">
+                    <td class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select chargeline {{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" title="{{r.tip}}" onChange="{{r.flip}}"></td>
+                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}">{{x.v}}</td></sc-for>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+            <sc-if value="{{res.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--muted)">No chargelines match these criteria</div></sc-if>
+            </div>
+          </section>
+          <div class="pager" role="navigation" aria-label="Pages"><span>{{res.p.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{res.p.size}}" onChange="{{res.p.onSize}}"><sc-for list="{{res.p.sizes}}" as="z" hint-placeholder-count="3"><option value="{{z}}">{{z}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{res.p.firstDis}}" onClick="{{res.p.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{res.p.prevDis}}" onClick="{{res.p.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{res.p.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{res.p.nextDis}}" onClick="{{res.p.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{res.p.lastDis}}" onClick="{{res.p.last}}">»</button></span></div>
+      </main>
+    </div>
+  </div>
+
+
+  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{conf.cancel}}" style="z-index: 215"></button>
+    <div class="dlg dim" role="alertdialog" aria-modal="true" aria-labelledby="cw-ct" style="z-index: 220">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cw-ct">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
+      <div class="df">
+        <button class="btn" onClick="{{conf.cancel}}">Cancel</button>
+        <button class="btn btn-primary" onClick="{{conf.ok}}">{{conf.okL}}</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{dr.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{dr.close}}" style="z-index: 205"></button>
+    <div class="dlg wide dim" role="dialog" aria-modal="true" aria-labelledby="cw-dt" style="width: min(960px, 94vw); z-index: 210">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cw-dt">Draft Invoice</h2><p>{{dr.sub}}</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{dr.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db" style="padding: 0">
+        <table class="lst cw-dr"><thead><tr><th scope="col">VVD</th><th scope="col">Vessel Name</th><th scope="col">Bound</th><th scope="col">POD</th><th scope="col">B/L No</th><sc-for list="{{dr.curs}}" as="c" hint-placeholder-count="2"><th scope="col" class="num">{{c}}</th></sc-for></tr></thead>
+          <tbody><sc-for list="{{dr.rows}}" as="r" hint-placeholder-count="6"><tr class="{{r.cls}}"><td class="mono">{{r.vvd}}</td><td>{{r.vsl}}</td><td>{{r.bnd}}</td><td class="mono">{{r.pod}}</td><td class="mono">{{r.bl}}</td><sc-for list="{{r.amts}}" as="a" hint-placeholder-count="2"><td class="num mono">{{a}}</td></sc-for></tr></sc-for></tbody>
+        </table>
+      </div>
+      <div class="df"><button class="btn btn-primary" onClick="{{dr.close}}">Close</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  </sc-if>
+</div>
+</script>
+<script type="text/x-dc" id="logic">
+// Chargeline Workbench (China) — from the client sheet "Chargeline Workbench" and "Draft Invoice" tabs (2. PIL GIRS Function List).
+// Sections: Search Chargelines, Chargelines Summary, Chargeline Details (Post, View Draft Invoice). Sample chargelines are the rows in the sheet.
+const CW_KEY = 'girs.clw.v1', CW_COLS_KEY = 'girs.clw.cols';
+// Columns shown by default; the rest are added from Columns (saved per user)
+const CW_DEF = ['China Invoice No', 'GTIMS Posted', 'I/F Date', 'VVD', 'Vessel Name', 'POD', 'Cust Name', 'B/L No', 'CHG', 'Rep CHG', 'Cur', 'CHG Amount', 'USD Amount', 'Cntr Nos.'];
+const CW_H = ["China Invoice No", "GTIMS Posted", "GFS Posted", "I/F Date", "Office", "Bound", "Type", "Lane", "VVD", "Vessel Name", "S/A Date", "POR", "POL", "POD", "DEL", "Cust Code", "Cust Name", "B/L No", "BKG No", "I/F No", "CHG Seq", "CHG", "Local CHG", "Rep CHG", "Cur", "Rate", "Rate As", "Per", "CHG Amount", "Ex. Rate", "LCL Curr", "Local Amount", "USD Ex.Rate", "USD Amount", "Invoice No.", "GFS Invoice No.", "Due Date", "Invoice Date", "Create Date", "Group Inv No.", "User ID.", "FaPiao No", "Cust Local Name", "Cntr Nos.", "Shipment Type", "POL ETD Date", "POD ETA Date"];
+const CW_ROWS = [
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV001", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 3, "OFT", "N", "OFT", "USD", 4500, 1, "D5", 4500, 6.7894, "CNY", 30552.3, 1, 4500, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.147288421, 2.21, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV001", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 3, "OFT", "N", "OFT", "USD", 4500, 1, "D5", 4500, 6.7894, "CNY", 30552.3, 1, 4500, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.147288421, 30.05, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.147288421, 10.02, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60054200", "SHSS60054200", "CN1002177602", 6, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.147288421, 144.2, null, null, 20260906, null, "2026-08-07 16:07:03", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU8791525", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 2, "ISL", "N", "OTH", "CNY", 15, 3, 40, 45, 1, "CNY", 45, 0.147288421, 6.63, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV001", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 3, "OFT", "N", "OFT", "USD", 5200, 3, "D5", 15600, 6.7894, "CNY", 105914.64, 1, 15600, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 4, "PMC", "N", "THC", "CNY", 204, 3, 40, 612, 1, "CNY", 612, 0.147288421, 90.14, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 5, "SFC", "N", "CST", "CNY", 68, 3, "BX", 204, 1, "CNY", 204, 0.147288421, 30.05, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050600", "SHSS60050600", "CN1002177636", 6, "THL", "N", "THC", "CNY", 979, 3, 40, 2937, 1, "CNY", 2937, 0.147288421, 432.59, null, null, 20260906, null, "2026-08-07 16:08:41", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9306959/PIDU4560808/HPCU5154344", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.147288421, 2.21, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV001", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 3, "OFT", "N", "OFT", "USD", 5200, 1, "D5", 5200, 6.7894, "CNY", 35304.88, 1, 5200, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.147288421, 30.05, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.147288421, 10.02, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050700", "SHSS60050700", "CN1002177638", 6, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.147288421, 144.2, null, null, 20260906, null, "2026-08-07 16:08:46", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU9484164", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.147288421, 2.21, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV001", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 3, "OFT", "N", "OFT", "USD", 5200, 1, "D5", 5200, 6.7894, "CNY", 35304.88, 1, 5200, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.147288421, 30.05, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.147288421, 10.02, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260807, "CN10", "O/B", "BCS", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260815, "CNSHA", "CNSHA", "NGLOS", "NGLOS", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050800", "SHSS60050800", "CN1002177690", 6, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.147288421, 144.2, null, null, 20260906, null, "2026-08-07 16:10:55", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4394570", "PIL", 20260818, 20261005],
+  ["GTP/INV002", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 2, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.147288421, 1.47, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV001", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 3, "OFT", "N", "OFT", "USD", 3100, 1, "D2", 3100, 6.7894, "CNY", 21047.14, 1, 3100, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 4, "PMC", "N", "THC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.147288421, 20.03, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.147288421, 10.02, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260815, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60056300", "SHSS60056300", "CN1002185318", 6, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.147288421, 89.99, null, null, 20260909, null, "2026-08-15 16:32:18", null, "BATCH", null, "上海西贝思船务有限公司", "PCIU1312549", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.147288421, 66.28, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.147288421, 2.21, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV001", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 3, "OFT", "N", "OFT", "USD", 4500, 1, "D5", 4500, 6.7894, "CNY", 30552.3, 1, 4500, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.147288421, 30.05, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.147288421, 10.02, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060500", "SHSS60060500", "CN1002185703", 6, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.147288421, 144.2, null, null, 20260909, null, "2026-08-17 11:24:14", null, "BATCH", null, "上海西贝思船务有限公司", "PIDU4482937", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 2, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.14728842, 1.47, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV001", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 3, "OFT", "N", "OFT", "USD", 3100, 1, "D2", 3100, 6.7894, "CNY", 21047.14, 1, 3100, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 4, "PMC", "N", "THC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.14728842, 20.03, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV002", null, null, 20260817, "CN10", "O/B", "BBL", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "BJCOO", "BJCOO", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60059700", "SHSS60059700", "CN1002185966", 6, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.14728842, 89.99, null, null, 20260909, null, "2026-08-17 13:05:38", null, "CNWNSSENAN", null, "上海西贝思船务有限公司", "PIDU2023348", "PIL", 20260818, 20261007],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV001", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 2, "DGS", "N", "OTH", "USD", 250, 1, 20, 250, 6.7894, "CNY", 1697.35, 1, 250, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 3, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.14728842, 1.47, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV001", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 4, "OFT", "N", "OFT", "USD", 4550, 1, "D2", 4550, 6.7894, "CNY", 30891.77, 1, 4550, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 5, "PMC", "N", "THC", "CNY", 286, 1, 20, 286, 1, "CNY", 286, 0.14728842, 42.12, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 6, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZBEW", "MZBEW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHA600830700", "SHA600830700", "CN1002199198", 7, "THL", "N", "THC", "CNY", 755, 1, 20, 755, 1, "CNY", 755, 0.14728842, 111.2, null, null, 20260909, null, "2026-08-27 10:56:23", null, "MYLOG", null, "上海西贝思船务有限公司", "PIDU2100932", "PIL", 20260818, 20260919],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV001", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 3, "OFT", "N", "OFT", "USD", 4500, 1, "D5", 4500, 6.7894, "CNY", 30552.3, 1, 4500, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260827, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051100", "SHSS60051100", "CN1002199519", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-08-27 15:24:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "GAOU7574491", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 2, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.14728842, 1.47, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV001", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 3, "OFT", "N", "OFT", "USD", 3100, 1, "D2", 3100, 6.7894, "CNY", 21047.14, 1, 3100, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 4, "PMC", "N", "THC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.14728842, 20.03, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260902, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "GHTEM", "GHTEM", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60050500", "SHSS60050500", "CN1002203792", 7, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.14728842, 89.99, null, null, 20260909, null, "2026-09-02 14:40:42", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1461326", "PIL", 20260818, 20260921],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV001", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 3, "OFT", "N", "OFT", "USD", 5500, 1, "D5", 5500, 6.7894, "CNY", 37341.7, 1, 5500, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260918, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60051200", "SHSS60051200", "CN1002223582", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-09-18 15:00:58", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CAIU7103147", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV001", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 2, "DIH", "N", "IHC", "USD", 2158, 1, "D2", 2158, 6.7894, "CNY", 14651.53, 1, 2158, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 3, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.14728842, 1.47, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV001", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 4, "OFT", "N", "OFT", "USD", 3600, 1, "D2", 3600, 6.7894, "CNY", 24441.84, 1, 3600, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 5, "PMC", "N", "THC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.14728842, 20.03, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 6, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 7, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "MZMPM", "ZWHRE", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055600", "SHSS60055600", "CN1002225023", 8, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.14728842, 89.99, null, null, 20260909, null, "2026-09-20 14:16:46", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "CICU6044532", "PIL", 20260818, 20260925],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 1, "AMD", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 2, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 3, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.14728842, 1.47, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV001", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 4, "OFT", "N", "OFT", "USD", 4050, 1, "D2", 4050, 6.7894, "CNY", 27497.07, 1, 4050, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 5, "PMC", "N", "THC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.14728842, 20.03, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 6, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 7, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260920, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "NGONN", "NGONN", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60052800", "SHSS60052800", "CN1002225028", 8, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.14728842, 89.99, null, null, 20260909, null, "2026-09-20 14:18:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PCIU1770665", "PIL", 20260818, 20261001],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV001", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 3, "OFT", "N", "OFT", "USD", 4700, 1, "D5", 4700, 6.7894, "CNY", 31910.18, 1, 4700, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20260924, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055400", "SHSS60055400", "CN1002230064", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-09-24 15:01:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "BMOU4923604", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV001", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 3, "OFT", "N", "OFT", "USD", 4700, 1, "D5", 4700, 6.7894, "CNY", 31910.18, 1, 4700, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261119, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "CIABJ", "CIABJ", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60055800", "SHSS60055800", "CN1002280482", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-11-19 15:28:18", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "FFAU5146351", "PIL", 20260818, 20261014],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV001", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 3, "OFT", "N", "OFT", "USD", 4500, 1, "D5", 4500, 6.7894, "CNY", 30552.3, 1, 4500, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 4, "PMC", "N", "THC", "CNY", 204, 1, 40, 204, 1, "CNY", 204, 0.14728842, 30.05, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 5, "SFC", "N", "CST", "CNY", 68, 1, "BX", 68, 1, "CNY", 68, 0.14728842, 10.02, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 6, "SUF", "Y", "DOC", "CNY", 400, 1, "BL", 400, 1, "CNY", 400, 0.14728842, 58.92, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 7, "THL", "N", "THC", "CNY", 979, 1, 40, 979, 1, "CNY", 979, 0.14728842, 144.2, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
+  ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 1, "BKF", "Y", "DOC", "CNY", 136, 1, 20, 136, 1, "CNY", 136, 0.146823474, 19.97, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 2, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.146823474, 66.07, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV001", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 3, "DIH", "N", "IHC", "USD", 3170, 1, "D2", 3170, 6.8109, "CNY", 21590.55, 1, 3170, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 4, "EIR", "Y", "DOC", "CNY", 50, 1, 20, 50, 1, "CNY", 50, 0.146823474, 7.34, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 5, "ISL", "N", "OTH", "CNY", 10, 1, 20, 10, 1, "CNY", 10, 0.146823474, 1.47, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV001", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 6, "OFT", "N", "OFT", "USD", 3400, 1, "D2", 3400, 6.8109, "CNY", 23157.06, 1, 3400, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV001", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 7, "THD", "N", "THC", "USD", 165, 1, "D2", 165, 6.8109, "CNY", 1123.8, 1, 165, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
+  ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 8, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.146823474, 89.71, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915]
+].map((r, i) => { const o = { id: 'c' + (i + 1) }; CW_H.forEach((h, k) => { o[h] = r[k] == null ? '' : r[k]; }); return o; });
+const CW_NUM = ['CHG Seq', 'Rate', 'Rate As', 'CHG Amount', 'Ex. Rate', 'Local Amount', 'USD Ex.Rate', 'USD Amount'];
+const CW_MONO = ['China Invoice No', 'I/F Date', 'Office', 'VVD', 'S/A Date', 'POR', 'POL', 'POD', 'DEL', 'Cust Code', 'B/L No', 'BKG No', 'I/F No', 'CHG', 'Rep CHG', 'Cur', 'LCL Curr', 'Invoice No.', 'GFS Invoice No.', 'Due Date', 'Invoice Date', 'Create Date', 'Group Inv No.', 'FaPiao No', 'Cntr Nos.', 'POL ETD Date', 'POD ETA Date'];
+const CW_ENT = ['PIL', 'MEL', 'MSC'];
+const CW_OFF = Array.from({ length: 25 }, (_, i) => 'CN' + String(i + 1).padStart(2, '0'));
+const CW_Q0 = { ent: 'PIL', off: 'CN10', bnd: '', lane: '', vvd: '', vsl: '', pol: '', pod: '', cust: '', bl: '', cntr: '', chg: '', rep: '', cur: '', from: '', to: '' };
+const uniqS = (k) => Array.from(new Set(CW_ROWS.map((r) => r[k]).filter((v) => v !== ''))).sort();
+const fmtN = (v, k) => { if (v === '' || v == null) return ''; const n = +v; if (isNaN(n)) return String(v);
+  if (k === 'USD Ex.Rate' || k === 'Ex. Rate') return String(v);
+  if (k === 'CHG Seq' || k === 'Rate As') return String(v);
+  return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+const amt = (n) => (+n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SIZES = ['10', '25', '50', '100'];
+
+class GirsPage extends DCLogic {
+  constructor(p) {
+    super(p);
+    let posted = {}; try { posted = JSON.parse(localStorage.getItem(CW_KEY) || '{}') || {}; } catch (e) {}
+    let cols = null; try { cols = JSON.parse(localStorage.getItem(CW_COLS_KEY) || 'null'); } catch (e) {}
+    if (!Array.isArray(cols) || !cols.length) cols = CW_DEF.slice();
+    this.state = { q: Object.assign({}, CW_Q0), qa: Object.assign({}, CW_Q0), sel: {}, posted, pg: 0, size: '25', cols, colsDraft: null, colsQ: '', conf: null, dr: false };
+  }
+  renderVals() {
+    const s = this.state, set = (o) => this.setState(o);
+    const rowsAll = CW_ROWS.map((r) => s.posted[r.id] ? Object.assign({}, r, s.posted[r.id]) : r);
+    // ---- Search Chargelines (sheet: Entity, Office, Bound, Lane, VVD, Vessel, POL, POD, Customer Name, B/L No., Container No., Charge, Rep Charge, Currency, From Date, To Date)
+    const q = s.q, qa = s.qa, setQ = (k) => (e) => set({ q: Object.assign({}, q, { [k]: e.target.value }) });
+    let fid = 0;
+    const F = (label, val, on, o) => Object.assign({ id: 'cwf' + (++fid), label, val: val == null ? '' : val, on, span: '', isText: false, isDate: false, isSel: false, opts: [] }, o);
+    const opt = (arr, all) => (all ? [{ v: '', l: 'ALL' }] : []).concat(arr.map((x) => ({ v: x, l: x })));
+    const S = (l, k, arr, all) => F(l, q[k], setQ(k), { isSel: true, opts: opt(arr, all) });
+    const T = (l, k) => F(l, q[k], setQ(k), { isText: true });
+    const Dt = (l, k) => F(l, q[k], setQ(k), { isDate: true });
+    const crit = { fields: [S('Entity', 'ent', CW_ENT), S('Office', 'off', CW_OFF), S('Bound', 'bnd', uniqS('Bound'), true), S('Lane', 'lane', uniqS('Lane'), true),
+      S('VVD', 'vvd', uniqS('VVD'), true), S('Vessel', 'vsl', uniqS('Vessel Name'), true), S('POL', 'pol', uniqS('POL'), true), S('POD', 'pod', uniqS('POD'), true),
+      S('Customer Name', 'cust', uniqS('Cust Name'), true), T('B/L No.', 'bl'), T('Container No.', 'cntr'), S('Charge', 'chg', uniqS('CHG'), true),
+      S('Rep Charge', 'rep', uniqS('Rep CHG'), true), S('Currency', 'cur', uniqS('Cur'), true), Dt('From Date', 'from'), Dt('To Date', 'to')],
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ qa: Object.assign({}, q), pg: 0, sel: {} }); },
+      clear: () => set({ q: Object.assign({}, CW_Q0), qa: Object.assign({}, CW_Q0), pg: 0, sel: {} }) };
+    const has = (a, b) => !b || String(a || '').toLowerCase().indexOf(String(b).trim().toLowerCase()) >= 0;
+    const ymd = (v) => String(v || '').replace(/-/g, '');
+    // From / To Date are matched on the I/F Date
+    const list = rowsAll.filter((r) => r.Office === qa.off && (!qa.ent || qa.ent === 'PIL') && (!qa.bnd || r.Bound === qa.bnd) && (!qa.lane || r.Lane === qa.lane) && (!qa.vvd || r.VVD === qa.vvd)
+      && (!qa.vsl || r['Vessel Name'] === qa.vsl) && (!qa.pol || r.POL === qa.pol) && (!qa.pod || r.POD === qa.pod) && (!qa.cust || r['Cust Name'] === qa.cust)
+      && has(r['B/L No'], qa.bl) && has(r['Cntr Nos.'], qa.cntr) && (!qa.chg || r.CHG === qa.chg) && (!qa.rep || r['Rep CHG'] === qa.rep) && (!qa.cur || r.Cur === qa.cur)
+      && (!qa.from || String(r['I/F Date']) >= ymd(qa.from)) && (!qa.to || String(r['I/F Date']) <= ymd(qa.to)));
+
+    // ---- Chargelines Summary
+    const cnt = (f) => list.filter(f).length, sumC = (c) => list.filter((r) => r.Cur === c).reduce((a, r) => a + (+r['CHG Amount'] || 0), 0);
+    const sum = [['No. of VVD', String(new Set(list.map((r) => r.VVD)).size)], ['No. of B/L', String(new Set(list.map((r) => r['B/L No'])).size)],
+      ['No. of Chargelines in USD', String(cnt((r) => r.Cur === 'USD'))], ['No. of Chargelines in CNY', String(cnt((r) => r.Cur === 'CNY'))],
+      ['Amount in USD', amt(sumC('USD'))], ['Amount in CNY', amt(sumC('CNY'))]].map(([l, v]) => ({ l, v }));
+
+    // ---- Chargeline Details
+    const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1), page = list.slice(pg * size, pg * size + size);
+    const shown = CW_H.filter((h) => s.cols.indexOf(h) >= 0);
+    const isPosted = (r) => r['GTIMS Posted'] === 'Y';
+    const selIds = list.filter((r) => s.sel[r.id] && !isPosted(r)).map((r) => r.id);
+    const pageOpen = page.filter((r) => !isPosted(r));
+    const flipSel = (ids, on) => { const n = Object.assign({}, s.sel); ids.forEach((id) => { if (on) n[id] = true; else delete n[id]; }); set({ sel: n }); };
+    const res = { empty: !list.length, noPost: !selIds.length, postTip: selIds.length ? 'Post the selected chargelines' : 'Select chargelines to post',
+      selT: selIds.length ? selIds.length + ' of ' + list.length + ' selected' : list.length + ' chargelines',
+      allOn: pageOpen.length > 0 && pageOpen.every((r) => s.sel[r.id]), allDis: !pageOpen.length, allFlip: (e) => flipSel(pageOpen.map((r) => r.id), e.target.checked),
+      cols: shown.map((h) => ({ l: h, cls: CW_NUM.indexOf(h) >= 0 ? 'num' : '' })),
+      rows: page.map((r) => ({ on: !!s.sel[r.id] && !isPosted(r), dis: isPosted(r), tip: isPosted(r) ? 'Already posted' : '', lbl: r['B/L No'] + ' · ' + r.CHG, cls: (s.sel[r.id] && !isPosted(r) ? 'on' : '') + (isPosted(r) ? ' cw-posted' : ''),
+        flip: (e) => flipSel([r.id], e.target.checked),
+        cells: shown.map((h) => ({ v: CW_NUM.indexOf(h) >= 0 ? fmtN(r[h], h) : String(r[h]), c: (CW_NUM.indexOf(h) >= 0 ? 'num mono' : CW_MONO.indexOf(h) >= 0 ? 'mono' : '') })) })),
+      post: () => { if (!selIds.length) return; const bls = new Set(list.filter((r) => selIds.indexOf(r.id) >= 0).map((r) => r['B/L No'])).size;
+        set({ conf: { title: 'Post ' + selIds.length + ' chargeline' + (selIds.length === 1 ? '' : 's') + '?', sub: bls + ' B/L' + (bls === 1 ? '' : 's') + ' · Office ' + qa.off, okL: 'Post',
+          text: 'The selected chargelines are posted. Posted chargelines show Y under GTIMS Posted and GFS Posted and can no longer be selected.',
+          ok: () => { const p = Object.assign({}, s.posted); selIds.forEach((id) => { p[id] = { 'GTIMS Posted': 'Y', 'GFS Posted': 'Y' }; }); try { localStorage.setItem(CW_KEY, JSON.stringify(p)); } catch (e) {}
+            set({ posted: p, sel: {}, conf: null, __toast: selIds.length + ' chargeline' + (selIds.length === 1 ? '' : 's') + ' posted.' }); } } }); },
+      draft: () => set({ dr: true }),
+      p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: SIZES, onSize: (e) => set({ size: e.target.value, pg: 0 }),
+        pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
+        first: () => set({ pg: 0 }), prev: () => set({ pg: Math.max(0, pg - 1) }), next: () => set({ pg: Math.min(pages - 1, pg + 1) }), last: () => set({ pg: pages - 1 }) } };
+
+    // ---- Columns menu (same behaviour as Tax Set-up / Charge Master)
+    const draft = s.colsDraft || s.cols, cq = (s.colsQ || '').toLowerCase();
+    const cl = CW_H.filter((h) => !cq || h.toLowerCase().indexOf(cq) >= 0);
+    const cols = { open: !!s.colsDraft, openA: s.colsDraft ? 'true' : 'false', n: s.cols.length + ' of ' + CW_H.length, dn: draft.length + ' of ' + CW_H.length + ' shown',
+      toggle: () => set({ colsDraft: s.colsDraft ? null : s.cols.slice(), colsQ: '', sm: false }), cancel: () => set({ colsDraft: null }), done: () => { const c = draft.length ? CW_H.filter((h) => draft.indexOf(h) >= 0) : s.cols; try { localStorage.setItem(CW_COLS_KEY, JSON.stringify(c)); } catch (e) {} set({ cols: c, colsDraft: null }); },
+      q: s.colsQ, onQ: (e) => set({ colsQ: e.target.value }), hasQ: !!cq, clrQ: () => set({ colsQ: '' }), noQ: !cq, none: !cl.length,
+      all: draft.length === CW_H.length, allFlip: (e) => set({ colsDraft: e.target.checked ? CW_H.slice() : [] }),
+      isDef: draft.length === CW_DEF.length && CW_DEF.every((h) => draft.indexOf(h) >= 0), reset: () => set({ colsDraft: CW_DEF.slice() }),
+      list: cl.map((h) => ({ label: h, tip: h, on: draft.indexOf(h) >= 0, lock: false, flip: (e) => set({ colsDraft: CW_H.filter((x) => x === h ? e.target.checked : draft.indexOf(x) >= 0) }) })) };
+
+    // ---- Draft Invoice (sheet "Draft Invoice"): VVD › Vessel › Bound › POD › B/L with the amount per currency; selected chargelines, or all results when none is selected
+    let dr = { on: false, rows: [], curs: [] };
+    if (s.dr) {
+      const src = selIds.length ? list.filter((r) => selIds.indexOf(r.id) >= 0) : list;
+      const curs = Array.from(new Set(src.map((r) => r.Cur))).sort((a, b) => (a === 'CNY' ? -1 : b === 'CNY' ? 1 : a.localeCompare(b)));
+      const by = {};
+      src.forEach((r) => { const k = [r.VVD, r['Vessel Name'], r.Bound, r.POD, r['B/L No']].join('|'); const o = by[k] || (by[k] = { vvd: r.VVD, vsl: r['Vessel Name'], bnd: r.Bound, pod: r.POD, bl: r['B/L No'], a: {} }); o.a[r.Cur] = (o.a[r.Cur] || 0) + (+r['CHG Amount'] || 0); });
+      const g = Object.values(by).sort((a, b) => a.vvd.localeCompare(b.vvd) || a.pod.localeCompare(b.pod) || a.bl.localeCompare(b.bl));
+      const tot = {}; g.forEach((o) => curs.forEach((c) => { tot[c] = (tot[c] || 0) + (o.a[c] || 0); }));
+      const rows = g.map((o, i) => { const p = g[i - 1], newV = !p || p.vvd !== o.vvd;
+        return { cls: newV && i ? 'cw-grp' : '', vvd: newV ? o.vvd : '', vsl: newV ? o.vsl : '', bnd: newV ? o.bnd : '', pod: newV || p.pod !== o.pod ? o.pod : '', bl: o.bl, amts: curs.map((c) => (o.a[c] ? amt(o.a[c]) : '')) }; });
+      rows.push({ cls: 'cw-gt', vvd: 'Grand Total', vsl: '', bnd: '', pod: '', bl: '', amts: curs.map((c) => amt(tot[c])) });
+      dr = { on: true, curs, rows, close: () => set({ dr: false }),
+        sub: (selIds.length ? selIds.length + ' selected chargelines' : 'All ' + src.length + ' chargelines in the search results') + ' · ' + g.length + ' B/L' + (g.length === 1 ? '' : 's') };
+    }
+    const sm = { open: !!s.sm, openA: s.sm ? 'true' : 'false', toggle: () => set({ sm: !s.sm, colsDraft: null }), close: () => set({ sm: false }), sub: 'Current search results' };
+    return { crit, sum, sm, res, cols, dr,
+      conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', ok: () => {}, cancel: () => {} } };
+  }
+}
+
+const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
+const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
+const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];
+class Component extends GirsPage {
+  constructor(p) {
+    super(p);
+    let sb = false, th = 'light', hub = 'SIN', ent = 'PIL', lang = 'en';
+    try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
+    let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
+    const narrow = false;
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const f0 = fit();
+    try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
+    try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g1' });
+  }
+  renderVals() {
+    const v = super.renderVals();
+    const s = this.state;
+    const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual & MISC Invoice", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Company Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
+    const c = s.__sb && !s.__narrow;
+    return Object.assign({}, v, { shell: {
+      kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
+      theme: s.__th, dark: s.__th === 'dark', zoom: String(s.__z || 1), rootH: Math.round(s.__vh || 1080) + 'px',
+      drawer: s.__drawer ? 'open' : 'closed', drawerOpen: s.__drawer, drawerAria: s.__drawer ? 'true' : 'false',
+      toggleDrawer: () => this.setState({ __drawer: !s.__drawer, __um: false }), closeDrawer: () => this.setState({ __drawer: false }),
+      sbW: c ? '64px' : '240px', hide: c ? 'display:none' : '', item: c ? 'justify-content:center;padding-inline:0' : '', grp: c ? 'justify-content:center;padding:0' : '',
+      logo: c ? 'height:26px;width:30px;object-fit:cover;object-position:left center' : 'height:26px;width:auto',
+      logoRow: c ? 'justify-content:center;padding:0' : 'padding:0 20px',
+      sbLabel: c ? 'Expand side panel' : 'Collapse side panel', sbIcon: c ? 'M14 9l3 3-3 3' : 'M16 15l-3-3 3-3', sbOpen: c ? 'false' : 'true',
+      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
+      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
+      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
+      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
+      toggleSb: () => { save('girs.sb', c ? '0' : '1'); this.setState({ __sb: !c, __fly: '' }); },
+      // collapsed menu: a section icon opens its pages in a flyout beside the rail
+      cA: c ? 'true' : 'false', flyOn: !!c && !!s.__fly, flyClose: () => this.setState({ __fly: '' }), subCls: c ? 'ng-fly' : '',
+      subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
+      lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
+      lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
+      setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
+      hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },
+      ent: s.__ent, setEnt: (e) => { save('girs.ent', e.target.value); this.setState({ __ent: e.target.value }); },
+      ctx: (typeof GIRS_CTX === 'function' ? GIRS_CTX(this, s) : { dds: [], nt: { open: false, aria: 'false', toggle: () => {}, close: () => {} } }),
+      q: s.__q, setQ: (e) => this.setState({ __q: e.target.value }), goFind: () => save('girs.find', (s.__q || '').trim()), hasQ: !!s.__q, clearQ: () => this.setState({ __q: '' }),
+      pending: 10, health: (typeof GIRS_HEALTH === 'function' ? GIRS_HEALTH(this, s) : { items: [], cls: 'btn btn-icon', n: '', hasN: false, open: false, aria: 'false', label: 'System health', sum: '', toggle: () => {}, close: () => {} }), l: L, ph: s.__narrow ? 'Search anything…' : 'Search anything: invoice, B/L, customer, container, screen…  (Ctrl K)',
+      um: s.__um, umAria: s.__um ? 'true' : 'false', toggleUm: () => this.setState({ __um: !s.__um, __lgo: false, __lgq: '' }), closeUm: () => this.setState({ __um: false, __lgo: false, __lgq: '' }),
+      logins: LOGINS.map((g, i) => ({ label: g.role, role: g.agency, on: s.__lg === i ? 'true' : 'false', mark: s.__lg === i ? '✓' : '',
+        pick: () => { save('girs.lg', String(i)); this.setState({ __lg: i, __um: false, __toast: 'Switched to ' + g.role + ' · ' + g.agency + '. Screens and actions follow this login.' }); } })),
+      menuMain: !s.__lgo, langOpen: !!s.__lgo, lgQ: s.__lgq || '', setLgQ: (e) => this.setState({ __lgq: e.target.value }),
+      toggleLang: () => { this.setState({ __lgo: !s.__lgo, __lgq: '' }); if (!s.__lgo) setTimeout(() => { const i = document.querySelector('.lg-q'); if (i) i.focus(); }, 30); },
+      langName: (GIRS_LANGS.find((x) => x[0] === s.__lang) || GIRS_LANGS[0])[1],
+      lgNone: !GIRS_LANGS.some(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())),
+      langs: GIRS_LANGS.filter(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())).map(([code, label, en]) => ({ code, label, en, on: s.__lang === code ? 'true' : 'false', mark: s.__lang === code ? '✓' : '',
+        pick: () => { if (code === s.__lang) return this.setState({ __lgo: false, __um: false }); save('girs.lang', code); location.reload(); } })),
+      userName: USER_NAME, initials: USER_INITIALS, curLogin: USER_NAME, curRole: (LOGINS[s.__lg] || LOGINS[0]).role + ' · ' + (LOGINS[s.__lg] || LOGINS[0]).code,
+      exp: (e) => { const v = e.target.value; if (!v) return; e.target.value = ''; this.setState({ __toast: 'Export to ' + ({ xlsx: 'Excel', csv: 'CSV', pdf: 'PDF' })[v] + ' prepared — current filters applied.' }); },
+      hasToast: !!s.__toast, toast: s.__toast, closeToast: () => this.setState({ __toast: '' }),
+      elevate: () => this.setState({ __um: false, __toast: 'Elevated access request sent to your manager. Access is time-bound and needs MFA once approved.' }),
+      signOut: () => this.setState({ __um: false, __toast: 'Signed out of GIRS (prototype — no session is ended).' })
+    } });
+  }
+}
+
+</script>
+<script src="girs-dates.js" data-off="1"></script>
+<script src="runtime.js"></script>
+<script src="girs-search.js"></script>
+<script src="girs-ui.js"></script>
+<script src="girs-i18n.js"></script>
+</body>
+</html>
