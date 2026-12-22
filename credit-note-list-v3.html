@@ -330,7 +330,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
           <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
           </a>
-          <a href="manual-invoice-v2.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
           </a>
           <a href="credit-note-list-v3.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
           </a>
@@ -901,7 +901,7 @@ class GirsPage extends DCLogic {
         it('View Invoice', close(() => { try { window.GirsDocs.invoice(invOf(r), {}); } catch (e) {} })),
         it('Download PDF / Interface file', close(() => { try { window.GirsDocs.creditPdf(docIn(r)); setTimeout(() => { try { window.GirsDocs.json('Credit-note-' + r.no, docIn(r)); } catch (e) {} }, 400); toast(r.no + ' PDF and interface file downloaded'); } catch (e) {} }), !gen, 'Files are created once the credit note is generated'),
         it('e-mail / Post', () => dlgOpen('mail', r.no, { ch: 'email', to: '', pt: [], toErr: false }), !gen, 'Available once the credit note is generated'),
-        it('Create Manual Invoice', close(() => goCtx(r, 'manual-invoice-v2.html', 'manual', 'Create Manual Invoice')), false, '', true),
+        it('Create Manual Invoice', close(() => goCtx(r, 'manual-invoice.html', 'manual', 'Create Manual Invoice')), false, '', true),
         it('View Audit Trail', () => dlgOpen('audit', r.no), false, '', true),
         it('View Distribution', () => dlgOpen('dist', r.no))
       ]; };

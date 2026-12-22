@@ -591,7 +591,7 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
               <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
           <a href="invoice-list-v3.html" class="nav-item nav-on" aria-current="page" title="Invoice List">Invoice List
           </a>
-          <a href="manual-invoice-v2.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
           </a>
           <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
           </a>
@@ -1176,7 +1176,7 @@ function ivCnMap(storeCn, all) {
 }
 const IV_CHECKS = ["Customer", "Billing Party", "Charges", "Currency/ROE", "Tax Configuration", "B/L Data"];
 const IV_LINK = { 'CreditNoteList.dc.html': 'credit-note-list-v3.html',
-  'ManualInvoice.dc.html': 'manual-invoice-v2.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
+  'ManualInvoice.dc.html': 'manual-invoice.html', 'InvoiceGenerate.dc.html': 'invoice-generate.html',
   'InvoiceListB.dc.html': 'invoice-list-b.html', 'InvoiceListC.dc.html': 'invoice-list-c.html', 'InvoiceListD.dc.html': 'invoice-list-d.html', 'InvoiceList.dc.html': 'invoice-list-v3.html' };
 const IV_TONE = { 'Draft': 'var(--muted)', 'Pending validation': 'var(--warn)', 'Generated': 'var(--accent2)', 'Sent': 'var(--accent2)', 'Accepted': 'var(--ok)', 'Paid': 'var(--ok)',
   'Rejected': 'var(--bad)', 'Credited': 'var(--ai)', 'Cancelled': 'var(--muted)' };
