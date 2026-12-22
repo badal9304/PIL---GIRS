@@ -429,11 +429,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var d = ENT_HQ[ent] || ENT_HQ.PIL, c = null;
     var BR_CITY = { INNSA: 'Mumbai', INMAA: 'Chennai', MYPKG: 'Port Klang', MYPEN: 'Penang', THLCH: 'Laem Chabang', THBKK: 'Bangkok' }, out;
     if (cc !== 'SG' && !(ent === 'MSC' && cc === 'MY') && C) { out = [C.sup.toUpperCase(), C.addr, C.ids.map(function (r) { return r[0] + ' ' + r[1]; }).join(' · ')]; out.branch = BR_CITY[(inv || {}).port] || PORT[(inv || {}).port] || '—'; return out; }
-    try { c = (JSON.parse(localStorage.getItem('girs.company.v4') || 'null') || []).filter(function (x) { return x.code === d[0]; })[0]; } catch (e) {}
+    try { c = (JSON.parse(localStorage.getItem('girs.company.v5') || 'null') || []).filter(function (x) { return x.code === d[0]; })[0]; } catch (e) {}
     var here = String(PORT[(inv || {}).port] || '').toLowerCase();
     var brs = c && c.br && c.br.length ? c.br.filter(function (b) { return b.act !== 'N'; }).map(function (b) { return [b.port, b.addr, b.tel, b.email, b.tax]; }) : (ENT_BR[ent] || ENT_BR.PIL);
     var b = brs.filter(function (x) { return here && String(x[0] || '').toLowerCase() === here; })[0] || brs[(hsh((inv || {}).no) >> 7) % (brs.length || 1)]; // sample: issuing branch varies by invoice
-    var name = String((c && c.name) || d[1]).toUpperCase();
+    // review 22-Dec (Company Master): the invoice shows the Company Alias Name; the company name when no alias is set
+    var name = String((c && (c.alias || c.name)) || d[1]).toUpperCase();
     if (!b) { out = [name, (c && c.addr) || d[2], 'Tel: ' + ((c && c.tel) || d[3]) + ' · Tax Registration No. ' + ((c && c.tax) || d[4])]; out.branch = '—'; return out; }
     out = [name, b[1], 'Tel: ' + b[2] + (b[3] ? ' · ' + b[3] : '') + ' · Tax Registration No. ' + (b[4] || (c && c.tax) || d[4])]; out.branch = b[0]; return out;
   }

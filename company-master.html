@@ -668,7 +668,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 // Company Master — values from the client sheet "WF_Company Master" (2. PIL GIRS Function List)
 const CO_SEED = [
-  { id: 'SG01', ent: 'PIL', code: 'SG01', name: 'PACIFIC INTERNATIONAL LINES PTE LTD', alias: 'PIL Singapore', loc: 'Singapore', nBr: 5, active: true,
+  { id: 'SG01', ent: 'PIL', code: 'SG01', name: 'PACIFIC INTERNATIONAL LINES PTE LTD', alias: 'PACIFIC INTERNATIONAL LINES PTE LTD', loc: 'Singapore', nBr: 5, active: true,
     addr: '128 Beach Road, #15-01,Guoco Midtown, Singapore 189773', mob: '+65 9123 4567', tel: '+65 6123 4567', email: 'corporate@pil.com', tax: 'P051101234A', gfs: 'SG01',
     br: [
       ['Tanjong Pagar', 'SG01-01', 'PIL-Tanjong Pagar-BO', 'PIL-Tanjong Pagar', '7 Keppel Road, #02-11, Tanjong Pagar Complex, Singapore 089053', '+65 9123 4501', '+65 6123 4501', 'tanjongpagar@pil.com', 'P051101234A', 'SG01-01', 'Y'],
@@ -733,7 +733,7 @@ const CO_SEED = [
       ['No', 'Finance', 'Ms.', 'Grace', 'Leung', '+852 9123 4411', 'grace.leung@pil.com', '31/F, Tower 2, Times Square, Causeway Bay, Hong Kong'],
       ['No', 'Sales', 'Mr.', 'Tony', 'Wong', '+852 9123 4412', 'tony.wong@pil.com', 'Container Terminal 9, Office Tower, Kwai Chung, Hong Kong']
     ] },
-  { id: 'SG05', ent: 'MEL', code: 'SG05', name: 'MARIANA EXPRESS LINES PTE LTD', alias: 'MELL Singapore', loc: 'Singapore', nBr: 2, active: true,
+  { id: 'SG05', ent: 'MEL', code: 'SG05', name: 'MARIANA EXPRESS LINES PTE LTD', alias: 'MARIANA EXPRESS LINES PTE LTD', loc: 'Singapore', nBr: 2, active: true,
     addr: '140 Robinson Road, #12-01, Crown @ Robinson, Singapore 068907', mob: '+65 9234 5600', tel: '+65 6234 5600', email: 'corporate@mell.example.com', tax: '199801234M', gfs: 'SG02',
     br: [
       ['Keppel', 'SG02-01', 'MELL-Keppel-BO', 'MELL-Keppel', '511 Keppel Road, #02-07, Keppel Terminal Building, Singapore 099403', '+65 9234 5601', '+65 6234 5601', 'keppel@mell.example.com', '199801234M', 'SG02-01', 'Y'],
@@ -749,7 +749,7 @@ const CO_SEED = [
       ['Yes', 'Corporate', 'Ms.', 'Rachel', 'Lim', '+65 9234 5610', 'rachel.lim@mell.example.com', '140 Robinson Road, #12-01, Crown @ Robinson, Singapore 068907'],
       ['No', 'Finance', 'Mr.', 'Daniel', 'Ong', '+65 9234 5611', 'daniel.ong@mell.example.com', '140 Robinson Road, #12-01, Crown @ Robinson, Singapore 068907']
     ] },
-  { id: 'MY01', ent: 'MSC', code: 'MY01', name: 'MALAYSIA SHIPPING CORPORATION SDN BHD', alias: 'MSCorp Malaysia', loc: 'Malaysia', nBr: 6, active: true,
+  { id: 'MY01', ent: 'MSC', code: 'MY01', name: 'MALAYSIA SHIPPING CORPORATION SDN BHD', alias: 'MALAYSIA SHIPPING CORPORATION SDN BHD', loc: 'Malaysia', nBr: 6, active: true,
     addr: 'Level 18, Menara Sample, Jalan Sultan Ismail, 50250 Kuala Lumpur, Malaysia', mob: '+60 12-345 6700', tel: '+60 3-2345 6700', email: 'corporate@mscorp.example.com', tax: 'C 2345678901', gfs: 'MY01',
     br: [
       ['Port Klang', 'MY01-01', 'MSCorp-Port Klang-BO', 'MSCorp-Port Klang', 'Lot 12, Jalan Pelabuhan Utara, 42000 Pelabuhan Klang, Selangor, Malaysia', '+60 12-345 6701', '+60 3-3123 6701', 'portklang@mscorp.example.com', 'C 2345678901', 'MY01-01', 'Y'],
@@ -958,7 +958,7 @@ class GirsPage extends DCLogic {
       const autoFields = !auto ? null : [
         F('link', 'Company Code', { t: 'sel', on: pickCo, opts: [{ v: '', t: 'Select company code' }].concat(D.map((c) => ({ v: c.code, t: c.code }))) }),
         F('link', 'Company Name', { t: 'sel', on: pickCo, opts: [{ v: '', t: 'Select company name' }].concat(D.map((c) => ({ v: c.code, t: c.name }))) }),
-        RO('alias', 'Company Alias Name', src && src.alias),
+        RO('alias', 'Company Alias Name', src && src.alias, { hint: 'Displayed in the invoices generated' }),
         RO('addr', 'Company Address', src && src.addr, { w: true }),
         RO('mob', 'Mobile', src && src.mob), RO('tel', 'Telephone', src && src.tel), RO('email', 'e-mail', src && src.email, { w: true }),
         RO('tax', 'Tax Registration No', src && src.tax), RO('gfs', 'GFS Code', src && src.gfs), RO('pan', 'PAN', src && src.pan), F('gstin', 'GSTIN'), arF(), buF(), invF(),
@@ -969,7 +969,7 @@ class GirsPage extends DCLogic {
       ];
       if (auto) { delete errs.code; delete errs.name; if (!V.link) errs.link = 'Select the company'; }
       const fields = autoFields || [
-        F('code', 'Company Code', mode === 'edit' ? { t: 'ro' } : {}), F('name', 'Company Name'), F('alias', 'Company Alias Name'),
+        F('code', 'Company Code', mode === 'edit' ? { t: 'ro' } : {}), F('name', 'Company Name'), F('alias', 'Company Alias Name', { hint: 'Displayed in the invoices generated' }),
         F('addr', 'Company Address', { t: 'area', w: true }),
         F('mob', 'Mobile'), F('tel', 'Telephone'), F('email', 'e-mail', { w: true }),
         F('tax', 'Tax Registration No'), F('gfs', 'GFS Code'), F('pan', 'PAN'), F('gstin', 'GSTIN'), arF(), buF(), invF(), F('active', 'Active', { t: 'chk' }),
