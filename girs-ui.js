@@ -188,6 +188,7 @@
   var HUB = { SGSIN: 'SIN', INNSA: 'NSA', THLCH: 'LCH', MYPKG: 'PKG', MXZLO: 'ZLO' }, HUB_PORT = { SIN: 'SGSIN', NSA: 'INNSA', LCH: 'THLCH', PKG: 'MYPKG', ZLO: 'MXZLO' };
   var get = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var put = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  window.GIRS_COUNTRIES = C; // [code, name, [[UN/LOCODE, port], …]] · the 42 countries in the PIL invoice set
   var byCode = {}; C.forEach(function (c) { byCode[c[0]] = c; });
   function current(s) {
     var port = s.__port || get('girs.port') || HUB_PORT[s.__hub || get('girs.hub')] || 'SGSIN';

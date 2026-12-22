@@ -130,6 +130,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
 .lnk:focus-visible,.dots:focus-visible,.tabb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mi-sug li{display:block!important;text-align:start;white-space:normal;padding:6px 10px;min-height:0;line-height:16px}.mi-sug li span{display:block;text-align:start}.mi-sug li .mono{min-width:0}
+.mi-cdd .mi-cdd-b{width:100%;text-align:start}.mi-cdd .mi-cdd-p{width:100%;min-width:260px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -398,7 +399,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
             <section class="card">
               <div class="card-head"><h2 class="card-title">Invoice context</h2><span style="display: flex; align-items: center; gap: 12px"><span class="card-meta">Enter any one value · the rest is filled from LMS</span><sc-if value="{{hasRec}}" hint-placeholder-val="{{ false }}"><button class="lnk" style="font-size: 13px" onClick="{{clear}}">Clear</button></sc-if></span></div>
               <div class="r-g4" style="padding: 14px 16px 16px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 16px">
-                <div><label class="lbl" for="mi-ctry">Country</label><div style="position: relative"><select id="mi-ctry" class="select" style="width: 100%" value="{{ctry}}" onChange="{{setCtry}}"><option value="">All countries</option><sc-for list="{{ctrys}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+                <div><label class="lbl" id="mi-ctry-l" for="mi-ctry">Country</label><div class="hdd mi-cdd"><button id="mi-ctry" type="button" class="select mi-cdd-b" aria-haspopup="listbox" aria-expanded="{{cdd.aria}}" aria-labelledby="mi-ctry-l mi-ctry" onClick="{{cdd.toggle}}"><span class="hdd-v">{{cdd.label}}</span></button><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg><sc-if value="{{cdd.open}}" hint-placeholder-val="{{ false }}"><button class="hdd-scrim" tabindex="-1" aria-hidden="true" onClick="{{cdd.close}}"></button><div class="hdd-p mi-cdd-p" role="dialog" aria-label="Select country"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q mi-cdd-q" placeholder="Search country" aria-label="Search country" autocomplete="off" value="{{cdd.q}}" onInput="{{cdd.setQ}}" onKeyDown="{{cdd.key}}"></div><ul class="hdd-l" role="listbox" aria-label="Country"><sc-for list="{{cdd.items}}" as="o" hint-placeholder-count="6"><li><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></button></li></sc-for></ul><sc-if value="{{cdd.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">No country matches your search</div></sc-if></div></sc-if></div></div>
                 <div><label class="lbl" for="mi-ent">Entity</label><div style="position: relative"><select id="mi-ent" class="select" style="width: 100%" value="{{ent}}" onChange="{{setEnt}}"><sc-for list="{{ents}}" as="o" hint-placeholder-count="3"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></div>
                 <div><label class="lbl" for="mi-off">AR Office</label><div style="position: relative"><select id="mi-off" class="select" style="width: 100%" value="{{off}}" onChange="{{setOff}}"><option value="">All AR offices</option><sc-for list="{{offs}}" as="o" hint-placeholder-count="4"><option value="{{o}}">{{o}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></div>
                 <div><span class="lbl">Invoice Type</span><div class="seg" role="radiogroup" aria-label="Invoice Type"><sc-for list="{{types}}" as="t" hint-placeholder-count="3"><button role="radio" aria-checked="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
@@ -502,7 +503,8 @@ class GirsPage extends DCLogic {
     const REC = this.records();
     const fmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const num = (v) => parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
-    const CTRY = [['Singapore', ['Singapore · SIN']], ['India', ['India · NSA']], ['Malaysia', ['Malaysia · PKG']], ['Thailand', ['Thailand · LCH']]];
+    // review 22-Dec: every country in the PIL invoice set (same list as the top bar); AR office = country · main port code, as for SIN / NSA / PKG / LCH
+    const CTRY = (window.GIRS_COUNTRIES || []).map((c) => [c[1], [c[1] + ' · ' + c[2][0][0].slice(2)]]);
     const pick = (r, extra) => self.setState(Object.assign({ sel: r.bl, ctry: r.ctry, ent: r.ent, off: r.off, type: r.type, bkg: r.bkg, bl: r.bl, vvd: r.vvd, sug: '', add: [], err: {} }, extra || {}));
     // opened from Credit Note List / Invoice List: show that B/L's data
     if (!s.init && !self._iq) { self._iq = true; const cx = s.ctx; setTimeout(() => { const r = cx ? REC.find((x) => (cx.inv && x.cn === cx.inv) || (cx.bl && x.bl === cx.bl)) : null;
@@ -523,6 +525,14 @@ class GirsPage extends DCLogic {
     const offs = (CTRY.find((c) => c[0] === s.ctry) || [null, CTRY.reduce((a, c) => a.concat(c[1]), [])])[1];
     const types = ['Freight', 'D&D', 'Misc.'].map((t) => ({ label: t, on: s.type === t ? 'true' : 'false', pick: () => self.setState({ type: s.type === t ? '' : t, sel: rec && rec.type !== t ? '' : s.sel }) }));
     const setSel = (k) => (e) => { const v = e.target.value; const o = { [k]: v }; if (k === 'ctry') o.off = ''; if (rec && v && rec[k] !== v) o.sel = ''; self.setState(o); };
+    // review 22-Dec: Country is a searchable dropdown (same picker as the top bar) because the list is long
+    const cddOpen = !!s.cddOpen, cq = (s.cddQ || '').trim().toLowerCase(), cddClose = () => self.setState({ cddOpen: false, cddQ: '' });
+    const cddAll = [{ v: '', label: 'All countries', sub: '' }].concat((window.GIRS_COUNTRIES || []).map((c) => ({ v: c[1], label: c[1], sub: c[0] })));
+    const cddList = cddAll.filter((o) => !cq || (o.label + ' ' + o.sub).toLowerCase().includes(cq)).map((o) => ({ label: o.label, sub: o.sub, on: o.v === (s.ctry || '') ? 'true' : 'false', cls: 'hdd-o' + (o.v === (s.ctry || '') ? ' on' : ''), pick: () => { self.setState({ cddOpen: false, cddQ: '' }); setSel('ctry')({ target: { value: o.v } }); try { setTimeout(() => { const b = document.getElementById('mi-ctry'); if (b) b.focus(); }, 0); } catch (e) {} } }));
+    const cdd = { open: cddOpen, aria: cddOpen ? 'true' : 'false', label: s.ctry || 'All countries', q: s.cddQ || '', none: cddOpen && !cddList.length, items: cddOpen ? cddList : [], close: cddClose,
+      toggle: () => { self.setState({ cddOpen: !cddOpen, cddQ: '' }); if (!cddOpen) setTimeout(() => { const i = document.querySelector('.mi-cdd-q'); if (i) i.focus(); }, 0); },
+      setQ: (e) => self.setState({ cddQ: e.target.value }),
+      key: (e) => { if (e.key === 'Enter' && cddList.length) { e.preventDefault(); cddList[0].pick(); } else if (e.key === 'Escape') { e.preventDefault(); cddClose(); } } };
     // charges
     const by = {}, tot = (cur, ex, tx) => { const b = by[cur] || (by[cur] = { ex: 0, tx: 0 }); b.ex += ex; b.tx += tx; };
     const lines = rec ? rec.lines.map((l) => { const ex = Math.round(l.qty * l.unit * 100) / 100, tx = Math.round(ex * l.rate) / 100; tot(l.cur, ex, tx);
@@ -558,7 +568,7 @@ class GirsPage extends DCLogic {
       try { localStorage.setItem('girs.inv.v3', JSON.stringify(d)); } catch (e) {}
       self.setState({ notice: no + (status === 'Generated' ? ' generated for ' + rec.bl + '. It is in Invoice List and goes for distribution.' : ' saved as a draft for ' + rec.bl + '. It is in Invoice List.'), err: {} }); };
     return {
-      ctry: s.ctry, ctrys: CTRY.map((c) => c[0]), setCtry: setSel('ctry'), ent: s.ent, ents: ['PIL', 'MEL', 'MSC'], setEnt: setSel('ent'), off: s.off, offs, setOff: setSel('off'), types, combos,
+      ctry: s.ctry, ctrys: CTRY.map((c) => c[0]), setCtry: setSel('ctry'), cdd, ent: s.ent, ents: ['PIL', 'MEL', 'MSC'], setEnt: setSel('ent'), off: s.off, offs, setOff: setSel('off'), types, combos,
       party: rec ? rec.party + ' · ' + rec.cust : '', hasRec: !!rec, noRec: !rec, findErr: !!s.err.find, clear: () => self.setState({ sel: '', ctry: '', off: '', type: '', bkg: '', bl: '', vvd: '', add: [], rep: null, err: {}, sug: '' }),
       closeSug: () => self.setState({ sug: '' }), sugOn: !!s.sug,
       rep: s.rep || {}, hasRep: !!s.rep,
