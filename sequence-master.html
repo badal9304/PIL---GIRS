@@ -366,10 +366,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .tx-cn{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
-.lay{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
-.lay:hover{color:var(--ink)}
-.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
-.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Sequence Master */
 .sq-hint{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
 .sq-ck{min-height:36px;display:inline-flex;align-items:center;gap:8px;font-size:13px}
@@ -403,6 +399,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .sq-ks{font-size:12px}
 .sq-note{margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:17px;color:var(--muted)}
 .sq-acc{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px}
+.sq-lock{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;background:var(--neutral);font-size:13px;color:var(--ink)}.sq-lock svg{flex:none;color:var(--muted)}
 .sq-ex{padding:6px 12px;border-radius:6px;background:var(--sub);border:1px solid var(--line)}
 /* Tariff Setup */
 .tf-meta{display:flex;flex-wrap:wrap;gap:8px 32px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:13px}
@@ -675,7 +672,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <div style="min-width: 0">
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Sequence Master</h1>
           </div>
-          <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto"><nav aria-label="Design versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="sequence-master.html" aria-current="page" title="Search and full-screen rule dialog">1</a><a class="lay" href="sequence-master-v2.html" title="List and editor side by side, live preview, chip format builder">2</a></div></nav>
+          <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
             <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Sequence Rule</button>
           </div>
         </div>
@@ -743,6 +740,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
           <sc-if value="{{det.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{det.errText}}</div></sc-if>
           <sc-if value="{{det.hasOk}}" hint-placeholder-val="{{ false }}"><div class="tf-ban ok" role="status">{{det.okText}}</div></sc-if>
           <sc-if value="{{det.hasInfo}}" hint-placeholder-val="{{ false }}"><div class="sq-info" role="note">{{det.info}}</div></sc-if>
+          <sc-if value="{{det.hasLock}}" hint-placeholder-val="{{ false }}"><div class="sq-lock" role="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>{{det.lockT}}</span><button class="lnk" onClick="{{det.copyRule}}">Copy rule</button></div></sc-if>
           <div class="tf-meta"><span><b>Sequence ID</b><span class="mono">{{det.code}}</span></span><span><b>Status</b><span class="{{det.stC}}">{{det.st}}</span></span><span><b>Pool ID</b><span class="mono">{{det.pool}}</span></span><span><b>Numbers left</b><span class="mono">{{det.left}}</span></span></div>
           <sc-for list="{{det.top}}" as="g" hint-placeholder-count="1">
           <section class="card cm2-sec" aria-label="{{g.t}}">
@@ -840,6 +838,14 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
       </div>
     </div>
   </sc-if>
+  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{conf.cancel}}" style="z-index: 215"></button>
+    <div class="dlg dim" role="alertdialog" aria-modal="true" aria-labelledby="sq-ct" style="z-index: 220">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="sq-ct">Discard unsaved changes?</h2></div></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">The changes to this sequence rule are not saved. Discard them and close?</p></div>
+      <div class="df"><button class="btn" onClick="{{conf.cancel}}">Keep editing</button><button class="btn btn-danger" onClick="{{conf.ok}}">Discard</button></div>
+    </div>
+  </sc-if>
   <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
     <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
   </sc-if>
@@ -896,7 +902,7 @@ const sqLoad = () => { try { const v = JSON.parse(localStorage.getItem(SQ_KEY) |
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { D: sqLoad(), q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]).filter((k) => k !== 'pool'), colsDraft: null, colsQ: '', det: null };
+    this.state = { D: sqLoad(), q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]).filter((k) => k !== 'pool'), colsDraft: null, colsQ: '', det: null, conf: null };
   }
   renderVals() {
     const s = this.state, D = s.D, set = (o) => this.setState(o);
@@ -930,8 +936,9 @@ class GirsPage extends DCLogic {
     const openDet = (r, ro, extra) => set({ det: Object.assign({ v: JSON.parse(JSON.stringify(r)), orig: JSON.parse(JSON.stringify(r)), ro, tried: false, isNew: false, ok: '' }, extra || {}) });
     const nextCode = () => { const d = new Date(), ymd = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); return 'RULE/' + ymd + '/' + String(D.length + 1).padStart(7, '0'); };
     const cellOf = (r, k) => k === 'st' ? { v: stOf(r), chip: true, plain: false, chipC: STC[stOf(r)], c: '' }
-      : { v: ({ desc: r.desc, doc: r.doc, cty: ctyT(r.cc), co: r.co, br: r.br, cg: r.cg, cur: r.cur, pool: poolOf(r), pv: numOf(r, r.next), from: dmy(r.from) })[k] || '—',
+      : { v: ({ desc: r.desc, doc: r.doc, cty: ctyT(r.cc), co: r.co, br: r.br, cg: r.cg, cur: r.cur, pool: poolOf(r) + (pools[poolOf(r)] > 1 ? '  ·  ' + pools[poolOf(r)] + ' rules' : ''), pv: numOf(r, r.next), from: dmy(r.from) })[k] || '—',
         chip: false, plain: true, chipC: '', c: k === 'pool' || k === 'pv' || k === 'br' ? 'mono' : '' };
+    const pools = {}; D.forEach((r) => { const p = poolOf(r); pools[p] = (pools[p] || 0) + 1; });
     const stop = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
     const res = { found: list.length + ' Records', empty: !list.length,
       cols: [{ l: 'Sequence ID', cls: 'c-no' }].concat(shown.map((c) => ({ l: c[1], cls: '' }))).concat([{ l: 'Action', cls: 'c-act' }]),
@@ -979,19 +986,21 @@ class GirsPage extends DCLogic {
       const scope = (r) => [r.doc, r.cc, r.co, r.br, r.port, r.off, r.cg, r.cur].join('|');
       const clash = ed.act === 'Y' && D.find((r) => r.id !== ed.id && r.act === 'Y' && scope(r) === scope(ed) && (r.from || '') <= (ed.to || '9999-12-31') && (ed.from || '') <= (r.to || '9999-12-31'));
       if (clash) rowErr.push('An active rule already covers this scope for overlapping dates: ' + clash.code + '. Make one of them inactive or change the dates.');
+      const locked = !dd.isNew && !!o0 && (o0.used || 0) > 0, LKS = 'background:var(--sub);color:var(--muted2)';
+      if (locked && digits < +o0.digits) errs.digits = 'Can only be increased: ' + o0.used + ' numbers are already issued';
       const nErr = Object.keys(errs).length + rowErr.length, E = (f, k) => (dd.tried && errs[k] ? bad(f, errs[k]) : f);
-      const RO = { ro }, RQ = { ro, req: !ro };
+      const RO = { ro }, RQ = { ro, req: !ro }, RL = locked ? { ro: true, bst: ro ? '' : LKS } : RQ, RLo = locked ? { ro: true, bst: ro ? '' : LKS } : RO;
       const top = [{ t: 'A. Applicability & Sequence Pool', sub: 'Which documents use this sequence. Rules with the same Country, Company, Branch, Charge Group and Currency share one pool.', fields: [
         E(T('Sequence Description', ed.desc, on('desc'), Object.assign({ span: 'grid-column: span 2' }, RQ)), 'desc'),
-        E(S('Document Type', ed.doc, on('doc'), opt(DOCS, 'Select'), RQ), 'doc'),
-        E(S('Country', ed.cc, on('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'Select'), RQ), 'cc'),
-        E(S('Company / Principal', ed.co, on('co'), opt(COS, 'Select'), RQ), 'co'),
-        E(S('Branch', ed.br, on('br'), opt(BRANCH[ed.cc] || [], ed.cc ? 'Select' : 'Select a country first'), RQ), 'br'),
-        S('Port', ed.port, on('port'), opt(['ALL'].concat(PORTS[ed.cc] || [])), Object.assign({ hint: 'Optional', hasHint: true }, RO)),
-        S('Office', ed.off, on('off'), opt(['ALL'].concat(OFFICES[ed.cc] || [])), Object.assign({ hint: 'Optional', hasHint: true }, RO)),
+        E(S('Document Type', ed.doc, on('doc'), opt(DOCS, 'Select'), RL), 'doc'),
+        E(S('Country', ed.cc, on('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'Select'), RL), 'cc'),
+        E(S('Company / Principal', ed.co, on('co'), opt(COS, 'Select'), RL), 'co'),
+        E(S('Branch', ed.br, on('br'), opt(BRANCH[ed.cc] || [], ed.cc ? 'Select' : 'Select a country first'), RL), 'br'),
+        S('Port', ed.port, on('port'), opt(['ALL'].concat(PORTS[ed.cc] || [])), Object.assign({ hint: 'Optional', hasHint: true }, RLo)),
+        S('Office', ed.off, on('off'), opt(['ALL'].concat(OFFICES[ed.cc] || [])), Object.assign({ hint: 'Optional', hasHint: true }, RLo)),
         E(T('Year', ed.yr, on('yr'), Object.assign({ cls: 'mono', im: 'numeric' }, RQ)), 'yr'),
-        E(S('Charge Group', ed.cg, on('cg'), opt(CGS.map((c) => c[0]), 'Select'), RQ), 'cg'),
-        E(S('Currency', ed.cur, on('cur'), opt(CURS, 'Select'), RQ), 'cur'),
+        E(S('Charge Group', ed.cg, on('cg'), opt(CGS.map((c) => c[0]), 'Select'), RL), 'cg'),
+        E(S('Currency', ed.cur, on('cur'), opt(CURS, 'Select'), RL), 'cur'),
         T('Pool ID', poolOf(ed), null, { ro: true, auto: true, autoL: '(auto)', cls: 'mono', bst: 'background:var(--sub);color:var(--muted2)' })] }];
       const bottom = [{ t: 'C. Validity & Reset', sub: 'When the rule is used. Changes apply to new numbers only; documents already issued keep their numbers.', fields: [
         E(F('Effective From', ed.from, on('from'), Object.assign({ isDate: true }, RQ)), 'from'),
@@ -1014,7 +1023,7 @@ class GirsPage extends DCLogic {
         .map((c) => ({ t: c.t, cls: c.ok ? 'ok' : c.warn ? 'warn' : 'bad', icon: c.ok ? '✓' : c.warn ? '!' : '×', st: c.ok ? 'Passed' : c.warn ? 'Exceeds by ' + (len - (lim.find((l) => c.t.indexOf(l.t) === 0) || { max: len }).max) : 'Failed' }));
       const fmt = { fields: [
           E(T('Sequence Digits', ed.digits, on('digits'), Object.assign({ cls: 'mono', im: 'numeric' }, RQ)), 'digits'),
-          E(T('Next Number', ed.next, on('next'), Object.assign({ cls: 'mono', im: 'numeric', hint: ed.used ? 'Last allocated: ' + ed.used : '', hasHint: !!ed.used }, RQ)), 'next'),
+          E(T('Next Number', ed.next, on('next'), Object.assign({ cls: 'mono', im: 'numeric', hint: locked ? 'Set by the system · last issued ' + o0.used : 'The first number to issue', hasHint: true }, locked ? { ro: true, bst: ro ? '' : LKS } : RQ)), 'next'),
           S('Separator', ed.sep, on('sep'), opt(SEPS), RO),
           E(T('Maximum Length', ed.max, on('max'), Object.assign({ cls: 'mono', im: 'numeric', hint: 'Limit of GFS and other systems, to be confirmed with ISD', hasHint: true }, RQ)), 'max')],
         parts, nOn: nOn + ' of ' + parts.length + ' in the number', preview: num, pvCls: max >= 1 && len > max ? 'over' : '',
@@ -1026,19 +1035,21 @@ class GirsPage extends DCLogic {
         if (!rec.code) rec.code = nextCode();
         const d = dd.isNew ? D.concat([rec]) : D.map((r) => r.id === rec.id ? rec : r);
         save(d, { det: null, __toast: 'Sequence rule ' + rec.code + ' saved. Next number: ' + numOf(rec, rec.next) + '.' }); };
-      const st = stOf(ed);
-      det = { on: true, ro, rw: !ro, code: ed.code || 'Assigned on save', name: dd.isNew ? 'Add Sequence Rule' : (ed.desc || 'Sequence rule'), st, stC: STC[st], pool: poolOf(ed), left: left.toLocaleString('en-US'),
+      const st = dd.isNew ? 'New' : stOf(ed), dirty = !ro && (dd.isNew || JSON.stringify(ed) !== JSON.stringify(o0));
+      const close = () => { if (dirty) set({ conf: { ok: () => set({ conf: null, det: null }) } }); else set({ det: null }); };
+      det = { on: true, ro, rw: !ro, copyRule: () => set({ conf: null, det: { v: Object.assign(JSON.parse(JSON.stringify(ed)), { id: 's' + Date.now(), code: '', desc: ed.desc + ' (copy)', act: 'N', next: '1', used: 0, by: '', mod: '' }), orig: null, ro: false, tried: false, isNew: true, ok: '', info: 'Copied from ' + ed.code + '. Change the scope before saving: two active rules cannot share the same scope.' } }), code: ed.code || 'Assigned on save', name: dd.isNew ? 'Add Sequence Rule' : (ed.desc || 'Sequence rule'), st, stC: STC[st] || 'tf-st dr', pool: poolOf(ed), left: left.toLocaleString('en-US'),
         hasErr: dd.tried && nErr > 0, errText: (Object.keys(errs).length ? 'Fix the highlighted fields. ' : '') + rowErr.join(' '),
         hasOk: !!dd.ok, okText: dd.ok,
         hasInfo: !!dd.info || (!ro && !!changedFmt) || st === 'Exhausted', info: st === 'Exhausted' ? 'This sequence is exhausted: no more numbers can be allocated until the digits are increased or a new rule is set up.' : changedFmt ? 'This rule is active. The new format applies to new documents only; documents already issued keep their numbers.' : (dd.info || ''),
         isMel: ed.co === 'MEL', top, bottom, fmt,
         audit: dd.isNew ? 'New sequence rule' : 'Created: ' + (ed.by || '—') + '   ·   Modified: ' + (ed.mod || '—'),
-        toEdit: () => setD({ ro: false }), cancel: () => set({ det: null }),
+        hasLock: locked && !ro, lockT: locked ? 'Scope is locked: ' + o0.used.toLocaleString('en-US') + ' numbers have been issued from this pool. To use a different scope, copy the rule.' : '',
+        toEdit: () => setD({ ro: false }), cancel: close,
         validate: () => setD({ tried: true, ok: nErr ? '' : 'All checks passed: mandatory fields, length, digits and unique active scope.' }),
         save: commit };
     }
 
-    return { crit, res, cols, det, fmt: det.fmt || { fields: [], parts: [], checks: [], nOn: '', preview: '', pvCls: '', lenT: '', barSt: '' },
+    return { crit, res, cols, det, conf: s.conf ? { on: true, ok: s.conf.ok, cancel: () => set({ conf: null }) } : { on: false, ok: () => {}, cancel: () => {} }, fmt: det.fmt || { fields: [], parts: [], checks: [], nOn: '', preview: '', pvCls: '', lenT: '', barSt: '' },
       create: () => set({ det: { isNew: true, ro: false, tried: false, ok: '', orig: null, v: R({ id: 's' + Date.now(), code: '' }) } }) };
   }
 }
