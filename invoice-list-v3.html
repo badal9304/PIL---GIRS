@@ -1608,7 +1608,8 @@ class GirsPage extends DCLogic {
         it('e-Mail / Post', () => self.dlg('mail', i, { ch: 'email', to: (IV_CUST[i.cust] || {}).mail || '', msg: '' }), !live, 'Available once the invoice is generated', { sep: true }),
         it('Request credit note', () => self.dlg('cn', i, { full: true, amt: {}, sel: {}, reason: '', ref: '', file: '', remark: '' }), !cnOk || hasCn, st === 'Credited' ? 'Already credited' : hasCn ? 'A credit note already exists for this invoice' : 'Only for generated, sent, accepted or paid invoices'),
         it('View Payment Details', () => self.dlg('pay', i), !paid, 'No payment received yet'),
-        it('View audit trail', () => self.dlg('audit', i), false, '', { sep: true }),
+        it('Create Manual Invoice', () => self.dlg('manual', i, { reason: i.status === 'Draft' && i.manual ? i.manual.reason : '', add: [] }), false, '', { sep: true }),
+        it('View audit trail', () => self.dlg('audit', i)),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
         it('Cancel invoice', () => self.dlg('cancel', i, { why: '' }), !cancelOk, st === 'Cancelled' ? 'Already cancelled' : (st === 'Accepted' ? 'E-invoice accepted · raise a credit note instead' : 'Paid or credited invoices are reversed by credit note'), { cls: 'd', sep: true })
