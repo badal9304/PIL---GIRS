@@ -980,7 +980,7 @@ const CM_DEF = [['OFT', 'Basic Ocean Freight', 'TF'], ['BAF', 'Bunker Adjustment
   ['DET', 'Detention', 'DT'], ['PLG', 'Reefer Plug-in Charge', 'DT'], ['CLN', 'Container Cleaning Fee', 'DC'], ['MSC', 'Miscellaneous Charge', 'MS']];
 const cmGrpOf = (t) => t === 'DT' ? 'D&D' : t === 'MS' ? 'Others' : 'Freight';
 const cmName = (n) => String(n || '').toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/\b(Isps|Ams|Ens|Gst|Vat)\b/g, (w) => w.toUpperCase());
-const CHG = (() => { let recs = null; try { recs = JSON.parse(localStorage.getItem('girs.cm2') || 'null'); } catch (e) {}
+const CHG = (() => { const recs = window.GirsMasters ? GirsMasters.charges() : null; // live from Charge Master
   const list = Array.isArray(recs) && recs.length ? recs.filter((r) => r.del !== 'Y').map((r) => [r.code, cmName(r.name), r.grp || cmGrpOf(r.type)]) : CM_DEF.map((r) => [r[0], r[1], cmGrpOf(r[2])]);
   return ['Freight', 'D&D', 'Others'].map((g) => [g, list.filter((x) => x[2] === g).map((x) => [x[0], x[1]])]); })();
 const ALLC = CHG.reduce((a, g) => a.concat(g[1].map((c) => c[0])), []);
@@ -1380,6 +1380,7 @@ class Component extends GirsPage {
 
 </script>
 <script src="girs-dates.js"></script>
+<script src="girs-masters.js"></script>
 <script src="runtime.js"></script>
 <script src="girs-search.js"></script>
 <script src="girs-ui.js"></script>
