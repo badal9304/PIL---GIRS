@@ -655,6 +655,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}"><label class="kfile"><input type="file" accept="image/*" onChange="{{f.on}}"><span class="btn btn-sm">Browse</span><span class="kfn">{{f.v}}</span></label></sc-if>
               <sc-if value="{{f.isRO}}" hint-placeholder-val="{{ false }}"><span class="kro">{{f.v}}</span></sc-if>
               <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{f.err}}</span></sc-if>
+              <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><span class="kh">{{f.hint}}</span></sc-if>
             </div>
           </sc-for>
         </div>
@@ -688,7 +689,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 const CU_SECS = [
   ['1. Customer Identification', [['code', 'Customer Code'], ['reg', 'Registry Id'], ['legacy', 'Legacy Debtor Code'], ['duns', 'D-U-N-S Number'], ['coda', 'CODA Code'], ['ccd', 'CCD Code'],
     ['role', 'Customer Role'], ['ccls', 'Customer Class'], ['sub', 'Customer Sub-Class', 'sub'], ['bill', 'Bill-to-Party', 'chk'], ['cls', 'Classified As', 'cls'], ['link', 'Corresponding Corporate Office (For Branch Office)', 'link'], ['ent', 'Entity Type', 'sel:ent']]],
-  ['2. Customer Name & Address', [['name', 'Legal English Name'], ['local', 'Local Language Name'], ['addr', 'Address', 'area'], ['abbr', 'Abbreviation']]],
+  ['2. Customer Name & Address', [['name', 'Legal English Name'], ['alias', 'Company Alias Name'], ['local', 'Local Language Name'], ['addr', 'Address', 'area'], ['abbr', 'Abbreviation']]],
   ['3. Tax & Registration', [['tax', 'Tax Payer ID'], ['credit', 'Local G/S Credit Term/Day'], ['compReg', 'Company Registration ID'], ['crm', 'CRM ID'], ['custCat', 'Customer Category', 'sel:custCat'], ['taxCat', 'Customer Tax Category', 'sel:taxCat']]],
   ['4. Organization & Location', [['loc', 'Location Code'], ['admin', 'Admin Office'], ['rep', 'Sales Rep. Code'], ['ei', 'Entity/Individual', 'sel:ei'], ['ctype', 'Customer Type', 'sel:ctype'], ['dom', 'Domestic / International', 'sel:dom'], ['grp', 'Group Customer Code'], ['glob', 'Global Account'], ['hier', 'Office Hierarchy']]],
   ['5. Sequence, Vendor & Account Controls', [['nb1', 'Need Base Seq. Class1'], ['nb2', 'Need Base Seq. Class2'], ['nb3', 'Need Base Seq. Class3'], ['vb', 'Value Base Seq. Class'], ['vendor', 'Vendor Code'], ['mta', 'Multi Trade Account', 'yn'], ['named', 'Named Customer Flag', 'yn']]],
@@ -909,7 +910,7 @@ class GirsPage extends DCLogic {
       const field = (key, label, kind) => {
         const err = k.tried ? errs[key] || '' : '', t = kind || 'text';
         const f = { id: 'cuf' + i++, label, cls: 'kf' + (t === 'area' || t === 'sub' ? ' w2' : '') + (err ? ' bad' : ''), isText: false, isArea: false, isSel: false, isRadio: false, isChk: false, isChks: false, isRO: false, isPhone: false, isDate: false, isHead: false,
-          v: V[key] == null ? '' : V[key], opts: [], dis: false, bad: err ? 'true' : 'false', err, hasErr: !!err, on: (e) => setV({ [key]: e.target.value }) };
+          v: V[key] == null ? '' : V[key], opts: [], dis: false, bad: err ? 'true' : 'false', err, hasErr: !!err, on: (e) => setV({ [key]: e.target.value }), hint: key === 'alias' ? 'Displayed in the invoices generated' : '', hasHint: key === 'alias' && !err };
         if (key === 'code' && mode === 'edit') return Object.assign(f, { isRO: true, v: dash(V.code) });
         if (auto && !brPart) {
           const pick = (e) => setV({ link: e.target.value });
@@ -935,7 +936,8 @@ class GirsPage extends DCLogic {
         return f;
       };
       const fields = [];
-      CU_SECS.forEach(([t, fs]) => { fields.push(head(t)); fs.forEach(([key, l, kind]) => fields.push(field(key, l, kind))); });
+      // review 22-Dec: Company Alias Name is captured here and displayed in the invoices generated (a branch keeps its own under Branch Details)
+      CU_SECS.forEach(([t, fs]) => { fields.push(head(t)); fs.forEach(([key, l, kind]) => { if (key === 'alias' && brMode) return; fields.push(field(key, l, kind)); }); });
       if (brMode) { brPart = true; fields.push(head('Branch Details')); CU_BRF.forEach(([key, l, kind]) => fields.push(field(key, l, kind))); }
       const nErr = Object.keys(errs).length;
       form = { on: true, dcls: 'dlg full', gcls: 'kgrid k4', fields, title: mode === 'edit' ? 'Update customer · ' + k.orig : mode === 'copy' ? 'Copy customer' : brMode ? 'Add branch office' : 'Add customer',

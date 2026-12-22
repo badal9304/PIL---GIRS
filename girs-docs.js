@@ -440,6 +440,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
 
 
+  // review 22-Dec (Customer Master): the invoice shows the customer's Company Alias Name when one is captured; the legal name otherwise
+  function cuAlias(code) { var d = null, hit = ''; if (!code) return ''; try { d = JSON.parse(localStorage.getItem('girs.customer.v3') || 'null'); } catch (e) {}
+    (d || []).forEach(function (c) { if (c && c.f && c.f.code === code && c.f.alias) hit = c.f.alias; (c && c.br || []).forEach(function (b) { if (b && b.f && b.f.code === code && b.f.alias) hit = b.f.alias; }); }); return hit; }
   function entOf(inv) { if (inv.ent && ENT_NAME[inv.ent]) return inv.ent; try { return localStorage.getItem('girs.ent') || 'PIL'; } catch (e) { return 'PIL'; } }
   function invoiceV2(inv, m) { var x = invoiceV2Base(inv, m); if (x.sub) { x.title = x.sub; x.sub = ''; } return inv.kind === 'credit' ? creditV2(inv, x) : inv.type === 'DET / DEM' ? detdemV2(inv, x) : inv.type === 'MISC' ? miscV2(inv, x) : x; }
   // DET / DEM invoice: charges per container with the free-time calculation (free days per tariff are sample values)
@@ -515,7 +518,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var PN = { NZAKL: 'AUCKLAND', CNSHA: 'SHANGHAI', CNNGB: 'NINGBO', SAJED: 'JEDDAH', AEJEA: 'JEBEL ALI', IDJKT: 'JAKARTA', VNSGN: 'HO CHI MINH CITY', KRPUS: 'BUSAN', JPTYO: 'TOKYO', AUSYD: 'SYDNEY', HKHKG: 'HONG KONG', LKCMB: 'COLOMBO', BDCGP: 'CHATTOGRAM', KEMBA: 'MOMBASA', MXZLO: 'MANZANILLO' };
     if (inv.pol) { pol = PORT[inv.pol] || PN[inv.pol] || inv.pol; pcx[pol] = inv.pol; }
     if (inv.pod) { pod = PORT[inv.pod] || PN[inv.pod] || inv.pod; pcx[pod] = inv.pod; }
-    var other2 = PARTY[h % PARTY.length], custName = ph(cust.name, '—');
+    var other2 = PARTY[h % PARTY.length], custName = ph(cuAlias(cust.code) || cust.name, '—');
     var pref = String(inv.cntr || 'PILU1000000').slice(0, 4), base = parseInt(String(inv.cntr || '').slice(4, 10), 10) || 100000 + h % 800000;
     var given = String(inv.cntr && inv.cntr !== '—' ? inv.cntr : '').split(/[,;\s]+/).filter(Boolean); maxQ = Math.max(maxQ, given.length);
     var cntrs = []; for (var i = 0; i < maxQ; i++) cntrs.push(given[i] ? given[i] : pref + String(base + i * 13).padStart(6, '0') + String((base + i * 7) % 10));
