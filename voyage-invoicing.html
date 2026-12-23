@@ -956,6 +956,8 @@ table.lst.dw-dt{width:100%}table.lst.dw-dt td{white-space:normal;vertical-align:
 .lst th.hm-cb,.lst td.hm-cb{position:sticky;inset-inline-start:0;z-index:1;width:44px;min-width:44px;box-sizing:border-box;padding-inline:14px !important;text-align:center;background:var(--surface)}
 .lst thead th.hm-cb{z-index:3;background:var(--sub)}.lst tbody tr:hover td.hm-cb{background:var(--hover2)}.lst tr.on td.hm-cb{background:var(--tint2)}
 .lst:has(.hm-cb) .c-no{inset-inline-start:44px}
+.t-mu{background:var(--neutral);color:var(--muted2)}
+.dw-t th,.dw-t td{width:1%}.dw-t .dw-sp{width:auto;padding:0}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1391,12 +1393,12 @@ table.lst.dw-dt{width:100%}table.lst.dw-dt td{white-space:normal;vertical-align:
                 </div>
                 <div class="dw-tw">
                 <table class="lst cw-t dw-t">
-                  <thead><tr><th scope="col" class="c-sel"><input type="checkbox" class="cbx" aria-label="Select all Ready lines on this page" checked="{{dw.res.allOn}}" disabled="{{dw.res.allDis}}" onChange="{{dw.res.allT}}"></th><sc-for list="{{dw.res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}" draggable="true" data-dwhcol="{{c.k}}" aria-sort="{{c.aria}}" title="Click to sort · drag to move"><button class="th-s" onClick="{{c.sort}}">{{c.l}}<span class="th-i" aria-hidden="true">{{c.ic}}</span></button></th></sc-for><th scope="col" class="c-act">Action</th></tr></thead>
+                  <thead><tr><th scope="col" class="c-sel"><input type="checkbox" class="cbx" aria-label="Select all Ready lines on this page" checked="{{dw.res.allOn}}" disabled="{{dw.res.allDis}}" onChange="{{dw.res.allT}}"></th><sc-for list="{{dw.res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}" draggable="true" data-dwhcol="{{c.k}}" aria-sort="{{c.aria}}" title="Click to sort · drag to move"><button class="th-s" onClick="{{c.sort}}">{{c.l}}<span class="th-i" aria-hidden="true">{{c.ic}}</span></button></th></sc-for><th class="dw-sp" aria-hidden="true"></th><th scope="col" class="c-act">Action</th></tr></thead>
                   <tbody>
                     <sc-for list="{{dw.res.rows}}" as="r" hint-placeholder-count="10">
                       <tr>
                         <td class="c-sel" title="{{r.tip}}"><input type="checkbox" class="cbx" aria-label="{{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" onChange="{{r.chk}}"></td>
-                        <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if><sc-if value="{{x.isLnk}}" hint-placeholder-val="{{ false }}"><button class="lnk mono" aria-label="{{x.lnkL}}" onClick="{{x.open}}">{{x.v}}</button></sc-if><sc-if value="{{x.isMv}}" hint-placeholder-val="{{ false }}"><span class="dw-mv"><sc-for list="{{x.items}}" as="it" hint-placeholder-count="3"><span class="dw-mi">{{it.t}}</span></sc-for><button type="button" class="dw-more dw-h" aria-label="{{x.moreL}}" aria-expanded="false" data-all="{{x.all}}">…</button></span></sc-if></td></sc-for>
+                        <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if><sc-if value="{{x.isLnk}}" hint-placeholder-val="{{ false }}"><button class="lnk mono" aria-label="{{x.lnkL}}" onClick="{{x.open}}">{{x.v}}</button></sc-if><sc-if value="{{x.isMv}}" hint-placeholder-val="{{ false }}"><span class="dw-mv"><sc-for list="{{x.items}}" as="it" hint-placeholder-count="3"><span class="dw-mi">{{it.t}}</span></sc-for><button type="button" class="dw-more dw-h" aria-label="{{x.moreL}}" aria-expanded="false" data-all="{{x.all}}">…</button></span></sc-if></td></sc-for><td class="dw-sp" aria-hidden="true"></td>
                         <td class="c-act"><button class="dots" aria-label="{{r.menuL}}" aria-haspopup="menu" aria-expanded="{{r.menuA}}" onClick="{{r.menuT}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button></td>
                       </tr>
                     </sc-for>
@@ -1923,16 +1925,22 @@ const DW_ROWS = DW_RAW.map((r, i) => {
     'Return Status': !ret ? 'Not returned' : ret === iss ? 'Returned' : 'Partially returned', 'Block Reason': DW_BLOCK[key] || '',
     'Country': 'SG', 'Company': 'PIL', 'Port': 'SGSIN', 'AR Office': 'SIN01' };
 });
-const DW_H = ['Scenario', 'B/L', 'Customer', 'Container Nos. Issued', 'Container Issued Size Type', 'Container Returned', 'Container Returned Size Type', 'Gate Out', 'Free Days', 'Estd. Return Date', 'Actual Return Date',
-  'Charge Days', 'Charge Code', 'Container Qty', 'Rate', 'UOM', 'Invoice Amount', 'Cumulative Charge Amount', 'Proforma / Tax', 'Invoice No', 'Invoice Status', 'GFS Status', 'Payment Status', 'e-Invoice', 'Invoice Type',
-  'Credit Note Status', 'Credit Note No.', 'Currency', 'Due Date', 'Booking No', 'LMS IF No', 'Direction', 'D&D Type', 'Billing Mode', 'Return Status', 'Block Reason'];
-const DW_DEF = ['Scenario', 'B/L', 'Customer', 'Container Nos. Issued', 'Container Returned', 'Charge Days', 'Invoice Amount', 'Currency', 'Proforma / Tax', 'Invoice No', 'Invoice Status'];
+const DW_H = ['Invoice No', 'Invoice Status', 'GFS Status', 'Payment Status', 'e-Invoice', 'Credit Note Status', 'Credit Note No.', 'Customer', 'Invoice Type', 'Proforma / Tax', 'Booking No', 'B/L', 'Container Nos. Issued', 'Container Issued Size Type', 'Container Returned', 'Container Returned Size Type', 'Return Status', 'Scenario', 'Billing Mode', 'Direction', 'D&D Type', 'Gate Out', 'Free Days', 'Estd. Return Date', 'Actual Return Date', 'Charge Days', 'Charge Code', 'Container Qty', 'Rate', 'UOM', 'Cumulative Charge Amount', 'Invoice Amount', 'Currency', 'Due Date', 'LMS IF No', 'Block Reason'];
+const DW_DEF = ['Invoice No', 'Invoice Status', 'Proforma / Tax', 'Customer', 'B/L', 'Container Nos. Issued', 'Container Returned', 'Scenario', 'Charge Days', 'Invoice Amount', 'Currency'];
 const DW_NUM = ['Free Days', 'Charge Days', 'Container Qty', 'Rate', 'Invoice Amount', 'Cumulative Charge Amount'];
 const DW_MONO = ['B/L', 'Container Nos. Issued', 'Container Returned', 'Charge Code', 'Invoice No', 'Currency', 'Booking No', 'LMS IF No', 'Credit Note No.', 'Gate Out', 'Estd. Return Date', 'Actual Return Date', 'Due Date'];
 const DW_DATE = ['Gate Out', 'Estd. Return Date', 'Actual Return Date', 'Due Date'];
-const DW_CHIP = { 'Invoice Status': { 'Ready': 't-ok', 'Issued': 't-info', 'Blocked': 't-bad', 'Awaiting last return': 't-neutral', 'Generated': 't-info' }, 'Payment Status': { 'Paid': 't-ok', 'Unpaid': 't-warn' } };
+// Status values and colours as in Invoice List (Invoice Status Unpaid / Paid, GFS Pending / Posted, e-Invoice Pending / Active, Payment Status)
+const DW_CHIP = { 'Invoice Status': { 'Ready': 't-info', 'Blocked': 't-bad', 'Awaiting last return': 't-neutral', 'Unpaid': 't-warn', 'Paid': 't-ok' },
+  'GFS Status': { 'Pending': 't-warn', 'Posted': 't-info', 'Not applicable': 't-mu' }, 'e-Invoice': { 'Pending': 't-warn', 'Active': 't-ok' },
+  'Payment Status': { 'Paid': 't-ok', 'Unpaid': 't-warn', 'Proforma · paid': 't-ok', 'Proforma · unpaid': 't-mu', 'Not billed yet': 't-mu' } };
+const dwIss = (r) => r['Invoice Status'] === 'Issued', dwPaid = (r) => r['Payment Status'] === 'Paid', dwPrf = (r) => r['Proforma / Tax'] === 'Proforma';
+const DW_SHOW = { 'Invoice Status': (r) => (dwIss(r) ? (dwPaid(r) ? 'Paid' : 'Unpaid') : r['Invoice Status']),
+  'GFS Status': (r) => (!dwIss(r) ? 'Pending' : dwPrf(r) ? 'Not applicable' : r['GFS Status'] === 'Yes' ? 'Posted' : 'Pending'),
+  'Payment Status': (r) => (!dwIss(r) ? 'Not billed yet' : dwPrf(r) ? (dwPaid(r) ? 'Proforma · paid' : 'Proforma · unpaid') : dwPaid(r) ? 'Paid' : 'Unpaid'),
+  'e-Invoice': (r) => (dwIss(r) ? 'Active' : 'Pending') };
 const DW_Q0 = { country: [], company: [], port: [], ar: [], cust: [], bkg: '', bl: '', cntr: '', dir: [], type: [], mode: [], st: [], lms: '', ret: [], code: [], cur: [] };
-const DW_COLS_KEY = 'girs.ddw.cols', DW_ORD_KEY = 'girs.ddw.ord', DW_GEN_KEY = 'girs.ddw.gen';
+const DW_COLS_KEY = 'girs.ddw.cols2', DW_ORD_KEY = 'girs.ddw.ord2', DW_GEN_KEY = 'girs.ddw.gen';
 const dwMove = (arr, k, to, after) => { const a = arr.filter((x) => x !== k); let i = a.indexOf(to); if (i < 0) return arr; if (after) i += 1; a.splice(i, 0, k); return a; };
 const dwN = (n) => (+n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const dwUsd = (n) => 'USD ' + (+n).toLocaleString('en-US', { maximumFractionDigits: 0 });
@@ -2009,24 +2017,24 @@ const dwRender = (self) => {
   const T = (l, k) => F(l, { isText: true, val: q[k] || '', on: setQ(k) });
   const crit = { fields: [M('Country', 'country', uniq('Country')), M('Company', 'company', ['PIL', 'MEL', 'MSC']), M('Port', 'port', uniq('Port')), M('AR Office', 'ar', uniq('AR Office')),
     M('Customer', 'cust', uniq('Customer')), T('Booking No', 'bkg'), T('B/L No', 'bl'), T('Container No', 'cntr'),
-    M('Direction', 'dir', ['Import', 'Export']), M('D&D Type', 'type', ['Detention', 'Demurrage', 'Combined']), M('Billing Mode', 'mode', uniq('Billing Mode')), M('Invoice Status', 'st', ['Ready', 'Blocked', 'Awaiting last return', 'Issued']),
+    M('Direction', 'dir', ['Import', 'Export']), M('D&D Type', 'type', ['Detention', 'Demurrage', 'Combined']), M('Billing Mode', 'mode', uniq('Billing Mode')), M('Invoice Status', 'st', ['Ready', 'Blocked', 'Awaiting last return', 'Unpaid', 'Paid']),
     T('LMS IF No', 'lms'), M('Return Status', 'ret', ['Returned', 'Partially returned', 'Not returned']), M('Charge Code', 'code', ['DET', 'DEM']), M('Currency', 'cur', ['USD', 'SGD'])],
     submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ dwQa: Object.assign({}, q), dwPg: 0, dwMs: '', dwSel: {} }); },
     clear: () => set({ dwQ: Object.assign({}, DW_Q0), dwQa: Object.assign({}, DW_Q0), dwPg: 0, dwMs: '', dwSel: {}, dwKf: '' }) };
   const inA = (a, v) => !a || !a.length || a.indexOf(v) >= 0, has = (t, v) => !t || String(v).toLowerCase().indexOf(String(t).trim().toLowerCase()) >= 0;
   const cntrIn = (r, t) => { if (!t) return true; t = t.trim().toUpperCase(); return (r['Container Nos. Issued'] + ' ' + r['Container Returned']).toUpperCase().indexOf(t) >= 0; };
   const base = all.filter((r) => inA(qa.country, r.Country) && inA(qa.company, r.Company) && inA(qa.port, r.Port) && inA(qa.ar, r['AR Office']) && inA(qa.cust, r.Customer) && has(qa.bkg, r['Booking No']) && has(qa.bl, r['B/L'])
-    && cntrIn(r, qa.cntr) && inA(qa.dir, r.Direction) && inA(qa.type, r['D&D Type']) && inA(qa.mode, r['Billing Mode']) && inA(qa.st, r['Invoice Status']) && has(qa.lms, r['LMS IF No']) && inA(qa.ret, r['Return Status'])
+    && cntrIn(r, qa.cntr) && inA(qa.dir, r.Direction) && inA(qa.type, r['D&D Type']) && inA(qa.mode, r['Billing Mode']) && inA(qa.st, DW_SHOW['Invoice Status'](r)) && has(qa.lms, r['LMS IF No']) && inA(qa.ret, r['Return Status'])
     && inA(qa.code, r['Charge Code']) && inA(qa.cur, r.Currency));
   const list = base.filter((r) => !s.dwKf || r['Invoice Status'] === s.dwKf);
   const cs = s.dwSort;
   if (cs) { const num = DW_NUM.indexOf(cs.k) >= 0; list.sort((a, b) => { const x = a[cs.k], y = b[cs.k], e = x === '' || x == null || x === '—', f = y === '' || y == null || y === '—'; if (e !== f) return e ? 1 : -1; return (num ? (+x) - (+y) : String(x).localeCompare(String(y), 'en', { numeric: true })) * cs.d; }); }
   const sortBy = (k) => () => set({ dwSort: cs && cs.k === k ? (cs.d > 0 ? { k, d: -1 } : null) : { k, d: 1 }, dwPg: 0 });
   const size = +s.dwSize, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.dwPg, pages - 1), page = list.slice(pg * size, pg * size + size);
-  const shown = s.dwOrd.filter((h) => s.dwCols.indexOf(h) >= 0);
+  const shown = ['Invoice No'].concat(s.dwOrd.filter((h) => h !== 'Invoice No' && s.dwCols.indexOf(h) >= 0)); // Invoice No always first, as in Invoice List
   const canSel = (r) => r['Invoice Status'] === 'Ready';
   const selIds = list.filter((r) => s.dwSel[r.id] && canSel(r)).map((r) => r.id), pageSel = page.filter(canSel);
-  const cell = (r, h) => { const raw = r[h];
+  const cell = (r, h) => { const raw = DW_SHOW[h] ? DW_SHOW[h](r) : r[h];
     if (h === 'Invoice No' && r['Invoice Status'] === 'Issued' && raw && raw !== '—' && raw !== 'Pending') return { isChip: false, isTxt: false, isMv: false, isLnk: true, items: [], all: '', moreL: '', chip: '', v: raw, lnkL: 'View invoice ' + raw, open: () => viewInv(r), tip: '', c: 'cw-c' };
     if (DW_CHIP[h] && raw && raw !== '—') return { isLnk: false, lnkL: '', open: () => {}, isChip: true, isTxt: false, isMv: false, items: [], all: '', moreL: '', chip: 'chip ' + (DW_CHIP[h][raw] || 't-neutral'), v: raw, tip: h === 'Invoice Status' && r['Block Reason'] ? 'Blocked: ' + r['Block Reason'] : '', c: 'cw-c' };
     if (typeof raw === 'string' && raw.indexOf(', ') > 0) { const parts = raw.split(', ').map((x) => x.trim()).filter(Boolean), full = h === 'Scenario' ? parts.map((x) => x + ' · ' + (DW_SCN[x] || '')) : parts;
@@ -2128,11 +2136,11 @@ const dwRender = (self) => {
   }
   // ---- Columns panel (same as Invoice List)
   const dr0 = s.dwColsDraft || s.dwCols, ordD = s.dwOrdDraft || s.dwOrd, cq = String(s.dwColsQ || '').trim().toLowerCase();
-  const cList = ordD.map((h) => ({ k: h, label: h, on: dr0.indexOf(h) >= 0, drag: cq ? 'false' : 'true', lock: false, hasH: !cq, noH: false, tip: 'Drag to reorder, or Alt + ↑ / ↓', flip: () => set({ dwColsDraft: dr0.indexOf(h) >= 0 ? dr0.filter((x) => x !== h) : dr0.concat([h]) }) })).filter((c) => !cq || c.label.toLowerCase().indexOf(cq) >= 0);
+  const cList = ['Invoice No'].concat(ordD.filter((h) => h !== 'Invoice No')).map((h) => h === 'Invoice No' ? { k: h, label: h, on: true, drag: 'false', lock: true, hasH: false, noH: true, tip: 'Always first', flip: () => {} } : ({ k: h, label: h, on: dr0.indexOf(h) >= 0, drag: cq ? 'false' : 'true', lock: false, hasH: !cq, noH: false, tip: 'Drag to reorder, or Alt + ↑ / ↓', flip: () => set({ dwColsDraft: dr0.indexOf(h) >= 0 ? dr0.filter((x) => x !== h) : dr0.concat([h]) }) })).filter((c) => !cq || c.label.toLowerCase().indexOf(cq) >= 0);
   const cols = { open: !!s.dwColsOpen, openA: s.dwColsOpen ? 'true' : 'false', n: s.dwCols.length + ' of ' + DW_H.length, dn: dr0.length + ' of ' + DW_H.length,
     toggle: () => { set({ dwColsOpen: !s.dwColsOpen, dwColsQ: '', dwColsDraft: s.dwColsOpen ? null : s.dwCols.slice(), dwOrdDraft: null, dwMs: '', dwMenu: '' }); if (!s.dwColsOpen) setTimeout(() => { const x = document.querySelector('.dw-cols-q'); if (x) x.focus(); }, 30); },
     cancel: () => set({ dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwColsQ: '' }),
-    done: () => { const c = DW_H.filter((h) => dr0.indexOf(h) >= 0), use = c.length ? c : s.dwCols; try { localStorage.setItem(DW_COLS_KEY, JSON.stringify(use)); localStorage.setItem(DW_ORD_KEY, JSON.stringify(ordD)); } catch (e) {} set({ dwCols: use, dwOrd: ordD, dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwColsQ: '' }); },
+    done: () => { const c = DW_H.filter((h) => h === 'Invoice No' || dr0.indexOf(h) >= 0), use = c.length ? c : s.dwCols; try { localStorage.setItem(DW_COLS_KEY, JSON.stringify(use)); localStorage.setItem(DW_ORD_KEY, JSON.stringify(ordD)); } catch (e) {} set({ dwCols: use, dwOrd: ordD, dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwColsQ: '' }); },
     q: s.dwColsQ || '', onQ: (e) => set({ dwColsQ: e.target.value }), none: !cList.length, hasQ: !!cq, noQ: !cq, clrQ: () => set({ dwColsQ: '' }),
     all: dr0.length === DW_H.length, allFlip: () => set({ dwColsDraft: dr0.length === DW_H.length ? [] : DW_H.slice() }),
     isDef: dr0.length === DW_DEF.length && DW_DEF.every((h) => dr0.indexOf(h) >= 0) && ordD.every((h, n) => h === DW_H[n]), reset: () => set({ dwColsDraft: DW_DEF.slice(), dwOrdDraft: DW_H.slice() }), list: cList };
