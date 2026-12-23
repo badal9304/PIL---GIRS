@@ -222,7 +222,8 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .at{width:100%;border-collapse:collapse}
 .cfoot{flex:none;border-top:1px solid var(--line);padding:4px 12px 6px;background:var(--sub)}
-.cfoot .pager{padding:0;flex-wrap:wrap;row-gap:4px}
+.cfoot .pager{padding:0;flex-wrap:nowrap;gap:8px;white-space:nowrap}.cfoot .pager>span:first-child{flex:none}.cfoot .pager>span+span{gap:4px!important}.cfoot .pager .select{width:64px!important;padding-inline-end:24px}.cfoot .pager .select+svg{inset-inline-end:6px!important}.cfoot .pager .pbtn{min-width:28px;padding-inline:0}
+.cgrid + .pager{margin-top:12px;min-height:52px;padding:6px 8px 6px 16px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:8px}
 .pager{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 4px 0;font-size:13px;color:var(--muted2)}
 /* pagination docked to the bottom of its table card (one unit, no floating gap) */
 .card:has(+ .pager){border-end-start-radius:0;border-end-end-radius:0}.card + .pager{margin-top:-17px;min-height:48px;padding:6px 8px 6px 16px;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-top-color:var(--line2);border-radius:0 0 8px 8px}
