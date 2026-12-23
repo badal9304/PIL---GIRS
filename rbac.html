@@ -302,13 +302,24 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .rb-dsm{margin:6px 0 0;font-size:13px;font-weight:500}
 .rb-asg{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;padding:16px;border:1px solid var(--line);border-radius:10px;margin-bottom:20px}
 .rb-asg-f{display:flex;flex-direction:column;gap:6px}.rb-asg-f .rb-sel{width:300px}.rb-asg-f input{width:180px}
+.rb-dsv{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:36px}
 .rb-asg-b{display:flex;gap:10px;margin-inline-start:auto}.rb-asg-n{flex-basis:100%;margin:0}
 .rb-eff{display:flex;flex-direction:column;gap:16px}
 .rb-eff-l{min-width:0}
-.rb-eff-r{order:-1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"k1 k2" "sc pn" "of pn" "hp hp";column-gap:24px;row-gap:4px;align-items:start}
-.rb-eff-r>.kl:first-child{grid-area:k1}.rb-eff-r>.kl:nth-of-type(2){grid-area:k2;margin-top:0!important}
-.rb-eff-r .rb-scp{grid-area:sc}.rb-eff-r .rb-offs{grid-area:of}.rb-eff-r .rb-pn{grid-area:pn;margin-top:4px;min-width:330px}.rb-eff-r .rb-help{grid-area:hp;margin:8px 0 0}
-.rb-scp{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.rb-eff-r{order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--sub);box-sizing:border-box}
+.rb-dsl{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.rb-eff-r .rb-offs{margin:0;gap:6px;flex-wrap:nowrap;align-items:center;min-width:0}
+.rb-dsw{position:relative;display:inline-flex}
+.mback{position:fixed;inset:0;z-index:30;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.rb-dsm{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;border:1px solid var(--bd);background:var(--surface);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
+.rb-dsm:hover{border-color:var(--accent);background:var(--hover)}.rb-dsm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rb-dsp{position:absolute;top:calc(100% + 6px);inset-inline-start:0;z-index:31;width:340px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px rgba(22,26,33,.18);overflow:hidden}
+.rb-dsph{padding:10px 14px;font-size:13px;font-weight:600;border-bottom:1px solid var(--line)}
+.rb-dsp .hdd-s{border-bottom:1px solid var(--line)}
+.rb-dspl{max-height:300px;overflow:auto;padding:10px 14px;display:flex;flex-direction:column;gap:12px}
+.rb-dspg{display:flex;flex-direction:column;gap:6px}.rb-dspg .rb-offs{flex-wrap:wrap;margin:0;gap:6px}
+.rb-dsn{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}.rb-dsn b{color:var(--ink);font-weight:600}
+.rb-scp{font-size:13px;font-weight:600;color:var(--ink)}
 .rb-ro td{height:34px}
 .rb-ef{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:5px;font-size:13px;font-weight:700}
 .rb-ef.ok{background:var(--okbg);color:var(--ok)}.rb-ef.add{background:var(--tint);color:var(--accent2);box-shadow:inset 0 0 0 1.5px var(--accent)}.rb-ef.deny{background:var(--badbg);color:var(--bad)}
@@ -674,7 +685,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                 </sc-if>
               </div>
               <div class="strip" role="group" aria-label="Summary">
-                <sc-for list="{{h.strip}}" as="x" hint-placeholder-count="6"><div class="sx"><span>{{x.l}}</span><b class="{{x.c}}">{{x.v}}</b></div></sc-for>
+                <sc-for list="{{h.strip}}" as="x" hint-placeholder-count="6"><div class="sx" title="{{x.tip}}"><span>{{x.l}}</span><b class="{{x.c}}">{{x.v}}</b></div></sc-for>
               </div>
               <sc-if value="{{h.hasBan}}" hint-placeholder-val="{{ false }}"><div class="banner {{h.banCls}} rb-ban" role="status">{{h.ban}}</div></sc-if>
               <sc-if value="{{h.vo}}" hint-placeholder-val="{{ false }}"><div class="rb-viewonly" role="note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>{{h.voT}}</div></sc-if>
@@ -760,6 +771,12 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                     <p class="rb-help rb-asg-n">One active role per user (proposed baseline · multiple roles is an open point for PIL). Only active roles can be assigned.</p>
                   </div>
                   <div class="rb-eff">
+                    <div class="rb-eff-r" role="group" aria-label="Authorized data scope" title="Role scope with this user's data exceptions applied. Read-only review; the user is not impersonated.">
+                      <span class="rb-dsl"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"></path></svg>Authorized data scope</span>
+                      <b class="rb-scp">{{ua.scopeT}}</b>
+                      <span class="rb-offs"><sc-for list="{{ua.scope}}" as="o" hint-placeholder-count="2"><span class="chip {{o.cls}}">{{o.t}}</span></sc-for><sc-if value="{{ua.hasMore}}" hint-placeholder-val="{{ false }}"><span class="rb-dsw"><button class="rb-dsm" aria-haspopup="dialog" aria-expanded="{{ua.dsp.openA}}" onClick="{{ua.dsp.toggle}}">{{ua.moreT}}</button><sc-if value="{{ua.dsp.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close" onClick="{{ua.dsp.close}}"></button><div class="rb-dsp" role="dialog" aria-label="Offices in scope"><div class="rb-dsph">{{ua.dsp.title}}</div><sc-if value="{{ua.dsp.hasS}}" hint-placeholder-val="{{ false }}"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q" placeholder="Search office or country" aria-label="Search office or country" value="{{ua.dsp.q}}" onInput="{{ua.dsp.onQ}}"></div></sc-if><div class="rb-dspl"><sc-for list="{{ua.dsp.groups}}" as="g" hint-placeholder-count="2"><div class="rb-dspg"><span class="kl">{{g.c}}</span><span class="rb-offs"><sc-for list="{{g.offs}}" as="t" hint-placeholder-count="2"><span class="chip t-info">{{t}}</span></sc-for></span></div></sc-for><sc-if value="{{ua.dsp.none}}" hint-placeholder-val="{{ false }}"><p class="mu" style="margin: 0; font-size: 13px">No office matches your search</p></sc-if></div></div></sc-if></span></sc-if></span>
+                      <span class="rb-dsn"><b class="mono">{{ua.pv.voy}}</b> voyages · <b class="mono">{{ua.pv.bl}}</b> B/Ls · <b class="mono">{{ua.pv.inv}}</b> invoices</span>
+                    </div>
                     <div class="rb-eff-l">
                       <div class="ttl" style="margin: 0 0 10px"><h3>Effective access</h3><label class="rb-fl"><span>Show</span><span class="rb-sel"><select class="select select-sm" value="{{ua.show}}" onChange="{{ua.onShow}}"><option value="g">Granted only</option><option value="all">All features</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></label></div>
                       <div class="card rb-tw"><table class="rb-pt rb-ro"><thead><tr><th scope="col" class="rb-tc">Module / Function / Feature</th><sc-for list="{{acts}}" as="a" hint-placeholder-count="6"><th scope="col" class="rb-ac">{{a.t}}</th></sc-for><th scope="col">Source</th></tr></thead>
@@ -768,14 +785,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                         <sc-if value="{{ua.none}}" hint-placeholder-val="{{ false }}"><p class="empty-t">{{ua.noneT}}</p></sc-if></div>
                       <div class="rb-legend"><span><span class="rb-ef ok">✓</span>Allowed by role</span><span><span class="rb-ef add">✓</span>Allowed by user exception</span><span><span class="rb-ef deny">✕</span>Denied by user exception</span><span><span class="rb-ef blk">✓</span>Blocked: no View on the feature</span><span><span class="rb-na">—</span>Not applicable</span></div>
                     </div>
-                    <aside class="rb-prev rb-eff-r" aria-label="Authorized data scope">
-                      <div class="kl">Authorized data scope</div>
-                      <p class="rb-scp">{{ua.scopeT}}</p>
-                      <div class="rb-offs"><sc-for list="{{ua.scope}}" as="o" hint-placeholder-count="2"><span class="chip {{o.cls}}">{{o.t}}</span></sc-for></div>
-                      <div class="kl" style="margin-top: 16px">Records in scope · sample data</div>
-                      <div class="rb-pn"><div><b class="mono">{{ua.pv.voy}}</b><span>Voyages</span></div><div><b class="mono">{{ua.pv.bl}}</b><span>B/Ls</span></div><div><b class="mono">{{ua.pv.inv}}</b><span>Invoices</span></div></div>
-                      <p class="rb-help">Role scope with this user's data exceptions applied. Read-only review; the user is not impersonated.</p>
-                    </aside>
                   </div>
                 </sc-if>
 
@@ -1068,7 +1077,7 @@ class GirsPage extends DCLogic {
     const d = rbLoad();
     this.state = { d, view: 'roles', q: q0, fst: 'all', as: 'U10140', sel: 'AGB', usel: 'U10067', tab: 'fa', utab: 'ua', menu: false, k: null, open: {}, fq: '', fmod: '', fshow: 'all',
       dp: {}, ds: {}, du: {}, ua: {}, ushow: 'g', test: { f: 'inv.post', a: 'x', ref: '' }, res: null, nf: '', na: '', tried: false };
-    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (this.state.k || this.state.menu)) this.setState({ k: null, menu: false }); }); } catch (e) {}
+    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && (this.state.k || this.state.menu || this.state.dsp)) this.setState({ k: null, menu: false, dsp: false }); }); } catch (e) {}
     if (!window.GirsInv) { try { const sc = document.createElement('script'); sc.src = 'girs-inv.js'; sc.onload = () => this.setState({}); document.head.appendChild(sc); } catch (e) {} }
   }
   renderVals() {
@@ -1101,7 +1110,7 @@ class GirsPage extends DCLogic {
       ? RL.filter((r) => s.fst === 'all' || r.st === s.fst).map((r) => ({ id: r.id, t: r.name, sub: r.cat + ' · ' + nUsers(r.id) + (nUsers(r.id) === 1 ? ' user' : ' users'), ini: r.id.slice(0, 3), st: r.st, stSt: RB_RST[r.st], cur: s.sel === r.id ? 'page' : 'false', dirty: dirtyRole(r.id), pick: () => set({ sel: r.id, menu: false }) }))
       : UL.filter((u) => uMatch(u, s.fst)).map((u) => ({ id: u.id, t: u.name, sub: u.off + ' · ' + ((roleOf(u.role) || {}).name || 'No role'), ini: u.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(), st: !u.role && u.st === 'Active' ? 'No role' : u.st === 'Inactive' ? 'IAM inactive' : 'Active',
         stSt: !u.role && u.st === 'Active' ? RB_RST.Draft : RB_UST[u.st], cur: s.usel === u.id ? 'page' : 'false', dirty: !!(s.du[u.id] || s.ua[u.id]), pick: () => set({ usel: u.id, res: null, tried: false }) }));
-    const views = [['roles', 'Roles', D.roles.length, canRolesV], ['users', 'Users', D.users.length, canUsersV]].filter((v) => v[3]).map(([k, t, n]) => ({ t, n: String(n), on: s.view === k ? 'true' : 'false', pick: () => set({ view: k, q: '', fst: 'all', menu: false }) }));
+    const views = [['roles', 'Roles', D.roles.length, canRolesV], ['users', 'Users', D.users.length, canUsersV]].filter((v) => v[3]).map(([k, t, n]) => ({ t, n: String(n), on: s.view === k ? 'true' : 'false', pick: () => set({ view: k, q: '', fst: 'all', menu: false, dsp: false }) }));
     const lq = { q: s.q, onQ: (e) => set({ q: e.target.value }), ph: isRoles ? 'Search role ID or name' : 'Search IAM user ID, name or office', chips, aria: isRoles ? 'Roles' : 'Users' };
 
     const acts = RB_ACTS.map(([k, t]) => ({ k, t }));
@@ -1117,7 +1126,7 @@ class GirsPage extends DCLogic {
       const nFeat = Object.keys(perm).length;
       const audKey = 'role:' + R.id;
       h = { isRole: true, hasSrc: false, ini: R.id.slice(0, 3), name: R.name, st: R.st, stSt: RB_RST[R.st], meta: R.id + ' · ' + R.cat + ' · ' + R.desc,
-        strip: [['Role ID', R.id, 'mono'], ['Category', R.cat], ['Status', R.st], ['Assigned users', String(nU), 'mono'], ['Features granted', nFeat + ' of ' + RB_FEATS.length, 'mono'], ['Data scope', (RB_MODES.find((m) => m[0] === scope.mode) || [])[1]], ['Last modified', R.by + ' · ' + R.on]].map(([l, v, c]) => ({ l, v, c: c || '' })),
+        strip: [['Role ID', R.id, 'mono'], ['Category', R.cat], ['Status', R.st], ['Assigned users', String(nU), 'mono'], ['Features granted', nFeat + ' of ' + RB_FEATS.length, 'mono'], ['Data scope', (RB_MODES.find((m) => m[0] === scope.mode) || [])[1]], ['Last modified', R.by + ' · ' + R.on]].map(([l, v, c]) => ({ l, v, c: c || '', tip: '' })),
         hasBan: R.st !== 'Active', banCls: R.st === 'Draft' ? 'b-warn' : 'b-info', ban: R.st === 'Draft' ? 'Draft role: configure functional and data access, then activate it (More › Activate role). Draft roles can\'t be assigned to users.' : 'Inactive role: its ' + nU + ' assigned user(s) have no access through it (BR-RBAC-10). Enable it to restore access.',
         showAct: canEditR || canCopy, canEd: canEditR, canCp: canCopy, vo: !(canEditR && canFA && canDA), voT: 'View only for ' + (vRole ? vRole.name : 'your role') + ': ' + (canFA || canDA || canEditR ? 'some role settings can\'t be changed by you.' : 'roles, functional and data access are changed by the GIRS System Administrator.'),
         edit: () => openRole('edit', R), copy: () => openRole('copy', R),
@@ -1244,7 +1253,7 @@ class GirsPage extends DCLogic {
       const audKey = 'user:' + U.id;
       h = { isRole: false, hasSrc: true, ini: U.name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase(), name: U.name, st: U.st === 'Inactive' ? 'IAM inactive' : 'Active', stSt: RB_UST[U.st],
         meta: U.id + ' · ' + U.email + ' · ' + (role ? role.name : 'No role assigned'),
-        strip: [['IAM User ID', U.id, 'mono'], ['e-mail', U.email], ['IAM status', U.st], ['Home country / office', (RB_CTRY.find((c) => c[0] === U.c) || [, U.c])[1] + ' · ' + U.off], ['Assigned role', role ? role.name + ' (' + role.id + ')' : '—'], ['Last synced from IAM', '07 Dec 2026 06:00']].map(([l, v, c]) => ({ l, v, c: c || '' })),
+        strip: [['IAM User ID', U.id, 'mono'], ['e-mail', U.email], ['IAM status', U.st], ['Home country / office', (RB_CTRY.find((c) => c[0] === U.c) || [, U.c])[1] + ' · ' + U.off], ['Assigned role', role ? role.name + ' (' + role.id + ')' : '—'], ['Last synced from IAM', '07 Dec 2026 06:00']].map(([l, v, c, tip]) => ({ l, v, c: c || '', tip: tip || (String(v).length > 28 ? String(v) : '') })),
         showAct: false, canEd: false, canCp: false, vo: !(canAsg && canExc), voT: 'View only for ' + (vRole ? vRole.name : 'your role') + ': ' + (canAsg || canExc ? (canAsg ? 'user exceptions' : 'role assignment') + ' can\'t be changed by you.' : 'role assignment and exceptions are changed by the Security / IAM Administrator.'),
         hasBan: !live, banCls: 'b-block', ban: !iamOn ? 'Inactive in PIL IAM: no access to GIRS, even though a role is assigned (BR-RBAC-10 / AC-05). Fix the identity in IAM, not here.' : !role ? 'No role assigned: every active GIRS user must have a valid role (BR-RBAC-01). Assign one below.' : 'Role ' + role.id + ' is ' + role.st.toLowerCase() + ': the user has no access through it until the role is active.' };
       const tab = ['ua', 'ux', 'at', 'ah'].includes(s.utab) ? s.utab : 'ua';
@@ -1272,7 +1281,22 @@ class GirsPage extends DCLogic {
           remove: () => set({ k: { m: 'conf', title: 'Remove role from ' + U.name + '?', sub: U.id + ' · ' + (role ? role.name : ''), ok: 'Remove assignment', danger: true, text: 'The user keeps their IAM identity but has no access to GIRS until another role is assigned (BR-RBAC-01).', run: () => saveAssign(U, '', '') } }),
           show: s.ushow, onShow: (e) => set({ ushow: e.target.value }), rows, none: !rows.length, noneT: live ? 'No permissions granted.' : 'No effective access: ' + (!iamOn ? 'the IAM identity is inactive.' : 'no active role.'),
           scopeT: !live ? 'No records: the user has no effective access.' : role.scope.mode === 'own' ? 'Own office (' + U.off + ')' + (ex.dov.length ? ', with user exceptions' : '') : (RB_MODES.find((m) => m[0] === role.scope.mode) || [])[1] + (ex.dov.length ? ', with user exceptions' : ''),
-          scope: uOffs.length ? Array.from(new Set(uOffs.map((o) => o.o + (o.dir !== 'Both' ? ' · ' + o.dir : '')))).map((t) => ({ t, cls: 't-info' })) : [{ t: 'None', cls: 't-neutral' }],
+          // scope chips stay on one line: at most 3 office chips, then "+N more"; whole-country access becomes one summary chip
+          ...(() => {
+            const items = []; const seen = {};
+            uOffs.forEach((o) => { const t = o.o + (o.dir !== 'Both' ? ' · ' + o.dir : ''); if (seen[t]) return; seen[t] = 1; items.push({ t, c: o.c, o: o.o }); });
+            const cName = (c) => (RB_CTRY.find((x) => x[0] === c) || [, c])[1];
+            const ctrys = Array.from(new Set(items.map((x) => x.c)));
+            const whole = live && ctrys.length && ctrys.every((c) => RB_OFF.filter((o) => o[0] === c).every((o) => items.some((x) => x.o === o[4] && x.t === o[4])));
+            const big = whole && (role.scope.mode === 'actry' || role.scope.mode === 'ctry');
+            let chips = !live || !items.length ? [{ t: 'None', cls: 't-neutral' }] : big ? [{ t: ctrys.length === 1 ? 'All offices in ' + cName(ctrys[0]) : 'All offices · ' + ctrys.length + ' countries', cls: 't-info' }] : items.slice(0, 3).map((x) => ({ t: x.t, cls: 't-info' }));
+            const more = big ? items.length : Math.max(0, items.length - 3);
+            const q = String(s.dspQ || '').trim().toLowerCase();
+            const groups = ctrys.map((c) => ({ c: cName(c), offs: items.filter((x) => x.c === c && (!q || (x.t + ' ' + cName(c)).toLowerCase().includes(q))).map((x) => x.t) })).filter((g) => g.offs.length);
+            return { scope: chips, hasMore: live && more > 0, moreT: big ? 'View ' + items.length + ' offices' : '+' + more + ' more', dsp: { open: !!s.dsp, openA: s.dsp ? 'true' : 'false', toggle: () => set({ dsp: !s.dsp, dspQ: '' }), close: () => set({ dsp: false, dspQ: '' }),
+              title: items.length + (items.length === 1 ? ' office' : ' offices') + ' in scope', hasS: items.length > 8, q: s.dspQ || '', onQ: (e) => set({ dspQ: e.target.value }), groups, none: !groups.length } };
+          })(),
+          scopeTip: !live ? 'No effective access' : (RB_MODES.find((m) => m[0] === role.scope.mode) || [])[1] + (ex.dov.length ? ', with ' + ex.dov.length + ' user exception' + (ex.dov.length === 1 ? '' : 's') : '') + ' · from the role\'s data access',
           pv: live ? rbCount(uOffs) : { voy: '0', bl: '0', inv: '0' } };
         if (asgDirty) bar = { on: true, n: '1 unsaved change', sub: 'Role assignment', hasReset: false, discard: () => set({ ua: Object.assign({}, s.ua, { [U.id]: null }) }), preview: () => ua.save(), save: () => ua.save() };
       }
