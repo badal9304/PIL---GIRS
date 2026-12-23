@@ -951,6 +951,13 @@ const CW_ROWS = [
 ].map((r, i) => { const o = { id: 'c' + (i + 1) }; CW_RAW.forEach((h, k) => { o[h] = r[k] == null ? '' : r[k]; }); return o; });
 // Chargeline Invoicing additions (sample values): Bill to Party is received from LMS — Export: CN001 = Shipper A, CN002 = Shipper B; Import: SA001 = Shipping Agent A, SA002 = Shipping Agent B.
 // Line status: Ready (eligible), Warning (can be sent, review first), Blocked (visible, cannot be selected), Sent (submitted to GTIMS).
+// Default search period: the last 30 days, ending today
+const CW_ISO = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const CW_TODAY = new Date(), CW_FROM = new Date(CW_TODAY.getFullYear(), CW_TODAY.getMonth(), CW_TODAY.getDate() - 29);
+// Sample I/F dates (Aug–Nov in the client sheet) are moved into the last 30 days, keeping their order, so the default period shows them
+(() => { const ds = Array.from(new Set(CW_ROWS.map((r) => String(r['I/F Date'])))).sort(), t = new Date(), n = ds.length;
+  const map = {}; ds.forEach((d, k) => { const x = new Date(t.getFullYear(), t.getMonth(), t.getDate() - Math.round((n - 1 - k) * 27 / Math.max(1, n - 1))); map[d] = +CW_ISO(x).replace(/-/g, ''); });
+  CW_ROWS.forEach((r) => { if (map[String(r['I/F Date'])]) r['I/F Date'] = map[String(r['I/F Date'])]; }); })();
 const CW_BLS = Array.from(new Set(CW_ROWS.map((r) => r['B/L No']))).sort();
 const CW_BLOCK = { 'SHA600830700': 'Bill to Party not received from LMS' };
 const CW_WARN = { 'SHSS60051200': 'Tax code not mapped in Tax Set-up for one or more charges' };
@@ -964,7 +971,7 @@ const CW_NUM = ['CHG Seq', 'Rate', 'Rate As', 'CHG Amount', 'Tax Amt', 'Total In
 const CW_MONO = ['GTIMS Batch', 'China Invoice No', 'I/F Date', 'Office', 'VVD', 'S/A Date', 'POR', 'POL', 'POD', 'DEL', 'Cust Code', 'B/L No', 'BKG No', 'I/F No', 'CHG', 'Rep CHG', 'Cur', 'LCL Curr', 'Invoice No.', 'GFS Invoice No.', 'Due Date', 'Invoice Date', 'Create Date', 'Group Inv No.', 'FaPiao No', 'Cntr Nos.', 'POL ETD Date', 'POD ETA Date'];
 const CW_ENT = ['PIL', 'MEL', 'MSC'];
 const CW_OFF = Array.from({ length: 25 }, (_, i) => 'CN' + String(i + 1).padStart(2, '0'));
-const CW_Q0 = { ent: 'PIL', off: 'CN10', bnd: [], lane: [], vvd: [], vsl: [], pol: [], pod: [], cust: [], bl: '', cntr: '', chg: [], rep: [], cur: [], from: '', to: '' };
+const CW_Q0 = { ent: 'PIL', off: 'CN10', bnd: [], lane: [], vvd: [], vsl: [], pol: [], pod: [], cust: [], bl: '', cntr: '', chg: [], rep: [], cur: [], from: CW_ISO(CW_FROM), to: CW_ISO(CW_TODAY) };
 const uniqS = (k) => Array.from(new Set(CW_ROWS.map((r) => r[k]).filter((v) => v !== ''))).sort();
 const fmtN = (v, k) => { if (v === '' || v == null) return ''; const n = +v; if (isNaN(n)) return String(v);
   if (k === 'USD Ex.Rate' || k === 'Ex. Rate') return String(v);

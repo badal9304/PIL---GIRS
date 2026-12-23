@@ -398,7 +398,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .lst .cw-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
 .lst th.num,.lst td.num{text-align:end}
 .lst tr.cw-posted td{color:var(--muted)}
-.cw-t td.cw-c{max-width:260px}
+table.lst.cw-t td.cw-c{max-width:260px}
 .vw-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 20px;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px}
 .vw-kv dt{font-size:12px;color:var(--muted);margin-bottom:4px}
 .vw-kv dd{margin:0;font-size:13px;font-weight:600;word-break:break-word}
@@ -816,7 +816,10 @@ const CW_DEF = ['Invoice No.', 'Type', 'Status', 'GFS', 'GTIMS Batch', 'GTIMS St
 const CW_NUM = ['Statutory Invoices', 'Amount', 'Tax Amount'];
 const CW_MONO = ['Invoice No.', 'Invoice Date', 'GTIMS Batch', 'Statutory Invoices', 'Currency', 'Amount', 'Tax Amount', 'B/L No.'];
 const CW_CHIP = ['Status', 'GFS', 'GTIMS Status', 'Golden Tax'];
-const CW_Q0 = { from: '', to: '', gt: [], st: [], type: [], txt: '' };
+// Default search period: the last 30 days, ending today
+const CW_ISO = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const CW_TODAY = new Date(), CW_FROM = new Date(CW_TODAY.getFullYear(), CW_TODAY.getMonth(), CW_TODAY.getDate() - 29);
+const CW_Q0 = { from: CW_ISO(CW_FROM), to: CW_ISO(CW_TODAY), gt: [], st: [], type: [], txt: '' };
 const SIZES = ['10', '25', '50', '100'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dt = (v) => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/); return m ? m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] + (m[4] ? ' ' + m[4] : '') : String(v || ''); };

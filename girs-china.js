@@ -34,6 +34,12 @@
     { id: 'CN-GT-20261209-00423', at: '2026-12-09 10:22', port: 'CNDLC', type: 'Initial', lines: 7, gtims: 'Rejected', gt: 'Not submitted', upd: '2026-12-09 10:28' },
     { id: 'CN-GT-20261208-00422', at: '2026-12-08 17:05', port: 'CNYTN', type: 'Initial', lines: 42, gtims: 'Acknowledged', gt: 'Accepted', upd: '2026-12-08 17:24' }
   ];
+  // Sample batches are dated 08–09 Dec 2026; they move forward with today so they stay inside the default 30-day period
+  (function () { var base = new Date(2026, 11, 23), t = new Date(), off = Math.floor((new Date(t.getFullYear(), t.getMonth(), t.getDate()) - base) / 864e5); if (off <= 0) return;
+    var sh = function (v) { var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})(.*)$/); if (!m) return v; var d = new Date(+m[1], +m[2] - 1, +m[3] + off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + m[4]; };
+    var shId = function (id) { return String(id).replace(/(\d{4})(\d{2})(\d{2})(-\d{5})$/, function (_, y, mo, d, n) { return sh(y + '-' + mo + '-' + d).replace(/-/g, '') + n; }); };
+    BAT0.forEach(function (b) { b.id = shId(b.id); b.at = sh(b.at); b.upd = sh(b.upd); });
+    INV0.forEach(function (i) { i.batch = shId(i.batch); i.date = sh(i.date); (i.stat || []).forEach(function (x) { x.date = sh(x.date); }); }); })();
   var batches = function () { var b = get(KB); return b || BAT0.map(function (x) { return Object.assign({}, x); }); };
   var invoices = function () { var i = get(KI); return i || INV0.map(function (x) { return JSON.parse(JSON.stringify(x)); }); };
   var pad = function (n, w) { return String(n).padStart(w, '0'); };
