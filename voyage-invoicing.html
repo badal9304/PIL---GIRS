@@ -926,6 +926,18 @@ th.num .th-s{justify-content:flex-end;width:100%}
 table.lst.cw-t.dw-t td.cw-c{max-width:240px}
 .dw-pgp{display:grid;place-items:center;padding:0 12px;min-width:88px;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dw-main > .pager{flex:none;min-height:52px;padding:8px 12px 8px 16px;box-sizing:border-box;border-top:1px solid var(--line2)}
+.dw-main{overflow:visible}
+.dw-main .hm-fbar{padding:14px 16px;gap:8px;border-bottom:1px solid var(--line2)}
+.dw-mv{display:flex;align-items:center;max-width:220px;overflow:hidden;white-space:nowrap}
+.dw-mi{flex:none}.dw-mi+.dw-mi::before{content:", "}
+.dw-mv .dw-h{display:none}
+.dw-more{all:unset;box-sizing:border-box;flex:none;margin-inline-start:6px;height:20px;padding:0 7px;border-radius:10px;background:var(--hover);border:1px solid var(--line);font-size:12px;line-height:17px;color:var(--ink);cursor:pointer;font-family:inherit}
+.dw-more:hover{border-color:var(--bdh)}.dw-more:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dw-mvpop{position:fixed;z-index:200;min-width:160px;max-width:320px;max-height:260px;overflow:auto;padding:8px 0;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.14);font-size:13px;color:var(--ink)}
+.dw-mvpop[hidden]{display:none}
+.dw-mvh{padding:2px 12px 6px;font-size:12px;font-weight:600;color:var(--muted2);border-bottom:1px solid var(--line2);margin-bottom:4px}
+.dw-mvpop ul{list-style:none;margin:0;padding:0}.dw-mvpop li{padding:4px 12px;white-space:nowrap}
+.dw-mvp{margin:0;padding:4px 12px 2px;line-height:1.6;white-space:normal}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1366,7 +1378,7 @@ table.lst.cw-t.dw-t td.cw-c{max-width:240px}
                     <sc-for list="{{dw.res.rows}}" as="r" hint-placeholder-count="10">
                       <tr>
                         <td class="c-sel" title="{{r.tip}}"><input type="checkbox" class="cbx" aria-label="{{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" onChange="{{r.chk}}"></td>
-                        <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if></td></sc-for>
+                        <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if><sc-if value="{{x.isMv}}" hint-placeholder-val="{{ false }}"><span class="dw-mv"><sc-for list="{{x.items}}" as="it" hint-placeholder-count="3"><span class="dw-mi">{{it.t}}</span></sc-for><button type="button" class="dw-more dw-h" aria-label="{{x.moreL}}" aria-expanded="false" data-all="{{x.all}}">…</button></span></sc-if></td></sc-for>
                         <td class="c-act"><button class="dots" aria-label="{{r.menuL}}" aria-haspopup="menu" aria-expanded="{{r.menuA}}" onClick="{{r.menuT}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button></td>
                       </tr>
                     </sc-for>
@@ -1832,20 +1844,20 @@ const DW_RAW = [
   ['DD-02', 'BL001', 'Harbourline Foods', 'C02', '40HC', 'C02', '40HC', '2026-11-01', 7, '2026-11-18', '2026-11-18', 10, 'DET', 10, 100, 'Day', 1000, '', 'Final Tax', 'TD&D1', 'Ready', '', ''],
   ['DD-03', 'BL001', 'Harbourline Foods', 'C10', '40HC', 'C10', '40HC', '2026-11-01', 7, '2026-12-18', '2026-12-18', 40, 'DET', 40, 100, 'Day', 4000, '', 'Final Tax', 'Pending', 'Blocked', '', ''],
   ['DD-13', 'BL002', 'Harbourline Foods', 'C11', '20GP', 'C11', '20GP', '2026-11-15', 5, '2026-12-22', '2026-12-22', 32, 'DET', 32, 75, 'Day', 2400, '', 'Final Tax', '', 'Blocked', '', ''],
-  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 20GP, …', '', '', '2026-11-01', 7, '2026-11-14', '', 10, 'DET', 10, 100, 'Day', 10000, '', 'Proforma', 'PINV1', 'Issued', 'N/AP', 'Unpaid'],
-  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 20GP, …', 'C01 - C10', '40HC, 20GP, …', '2026-11-01', 7, '2026-11-14', '2026-11-15', 8, 'DET', 10, 100, 'Day', 8000, '', 'Final Tax', 'TD&D1', 'Issued', 'Yes', 'Paid'],
-  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', 2200, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
-  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', 3900, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
-  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
-  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Paid'],
-  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', '', 2200, '', '', 'Awaiting last return', 'N/AP', ''],
-  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', '', 3900, '', '', 'Awaiting last return', 'N/AP', ''],
-  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', '', 4500, '', '', 'Awaiting last return', 'N/AP', ''],
-  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 15200, 4600, 'Final Tax', 'TD&D6', 'Issued', 'Yes', 'Unpaid'],
-  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01 - C10', '40HC, 20GP, …', '2026-11-01', 7, '2026-11-14', '', 7, 'DET', 10, 100, 'Day', 7000, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
-  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06 - C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '', 15, 'DET', 5, 100, 'Day', 7500, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
-  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
-  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Unpaid']
+  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', '', '', '2026-11-01', 7, '2026-11-14', '', 10, 'DET', 10, 100, 'Day', 10000, '', 'Proforma', 'PINV1', 'Issued', 'N/AP', 'Unpaid'],
+  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-15', 8, 'DET', 10, 100, 'Day', 8000, '', 'Final Tax', 'TD&D1', 'Issued', 'Yes', 'Paid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', 2200, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', 3900, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Paid'],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', '', 2200, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', '', 3900, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', '', 4500, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 15200, 4600, 'Final Tax', 'TD&D6', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', '2026-11-01', 7, '2026-11-14', '', 7, 'DET', 10, 100, 'Day', 7000, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C06 - C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '', 15, 'DET', 5, 100, 'Day', 7500, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 40HC, 20GP, 40HC, 40HC, 40HC, 20GP, 40HC, 40HC, 40HC', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Unpaid']
 ];
 const DW_BLOCK = { 'DD-03|BL001|C10': 'Waiting for every container on the B/L to return (final on last return)', 'DD-13|BL002|C11': 'ROE not received for the invoice date' };
 const DW_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -1876,7 +1888,34 @@ const dwMove = (arr, k, to, after) => { const a = arr.filter((x) => x !== k); le
 const dwN = (n) => (+n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const dwUsd = (n) => 'USD ' + (+n).toLocaleString('en-US', { maximumFractionDigits: 0 });
 // Column personalisation for the D&D table: drag headers or rows in the Columns panel (same as Invoice List)
+function dwMvInit() {
+  if (window.__dwMv) return; window.__dwMv = true;
+  const fit = () => { document.querySelectorAll('.dw-mv').forEach((w) => { const its = w.querySelectorAll('.dw-mi'), b = w.querySelector('.dw-more'); if (!b) return;
+    its.forEach((i) => i.classList.remove('dw-h')); b.classList.add('dw-h'); if (w.scrollWidth <= w.clientWidth + 1) return;
+    b.classList.remove('dw-h'); for (let k = its.length - 1; k > 0 && w.scrollWidth > w.clientWidth + 1; k--) its[k].classList.add('dw-h'); }); };
+  let q = 0; const later = () => { if (q) return; q = requestAnimationFrame(() => { q = 0; fit(); }); };
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true }); window.addEventListener('resize', later); later();
+  const pop = document.createElement('div'); pop.className = 'dw-mvpop'; pop.setAttribute('role', 'tooltip'); pop.id = 'dw-mvpop'; pop.hidden = true; document.body.appendChild(pop);
+  let cur = null, t = 0;
+  const close = () => { pop.hidden = true; if (cur) { cur.removeAttribute('aria-describedby'); cur.setAttribute('aria-expanded', 'false'); } cur = null; };
+  const show = (b) => { clearTimeout(t); if (cur && cur !== b) close(); cur = b; const all = String(b.getAttribute('data-all') || '').split('||'), lab = b.getAttribute('aria-label') || '';
+    pop.textContent = ''; const h = document.createElement('div'); h.className = 'dw-mvh'; h.textContent = lab.replace(/^Show all (\d+) (.*)$/, '$2 ($1)'); pop.appendChild(h);
+    const sc = /^Scenario/.test(lab.replace(/^Show all \d+ /, '')); if (sc) { const ul = document.createElement('ul'); all.forEach((x) => { const li = document.createElement('li'); li.textContent = x; ul.appendChild(li); }); pop.appendChild(ul); } else { const pv = document.createElement('p'); pv.className = 'dw-mvp'; pv.textContent = all.join(', '); pop.appendChild(pv); }
+    pop.hidden = false; b.setAttribute('aria-describedby', 'dw-mvpop'); b.setAttribute('aria-expanded', 'true');
+    const r = b.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight; const x = Math.min(r.left, window.innerWidth - pw - 8); let y = r.bottom + 6; if (y + ph > window.innerHeight - 8) y = Math.max(8, r.top - ph - 6);
+    pop.style.left = Math.max(8, x) + 'px'; pop.style.top = y + 'px'; };
+  const hide = () => { clearTimeout(t); t = setTimeout(close, 150); };
+  const at = (e, sel) => e.target && e.target.closest ? e.target.closest(sel) : null;
+  document.addEventListener('mouseover', (e) => { const b = at(e, '.dw-more'); if (b) show(b); else if (at(e, '.dw-mvpop')) clearTimeout(t); });
+  document.addEventListener('mouseout', (e) => { const b = at(e, '.dw-more') || at(e, '.dw-mvpop'); if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) hide(); });
+  document.addEventListener('focusin', (e) => { const b = at(e, '.dw-more'); if (b) show(b); });
+  document.addEventListener('focusout', (e) => { if (at(e, '.dw-more')) hide(); });
+  document.addEventListener('click', (e) => { const b = at(e, '.dw-more'); if (b) { if (cur === b && !pop.hidden) { clearTimeout(t); close(); } else show(b); } });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { clearTimeout(t); close(); e.stopPropagation(); } }, true);
+  document.addEventListener('scroll', (e) => { if (!pop.hidden && !(e.target && e.target.closest && e.target.closest('.dw-mvpop'))) { clearTimeout(t); close(); } }, true);
+}
 const dwDragInit = (self) => {
+  dwMvInit();
   try {
     const clr = () => document.querySelectorAll('.drop-b,.drop-a,.dragging').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'dragging'));
     const tgt = (e) => e.target && e.target.closest ? e.target.closest(self._dwDrag && self._dwDrag.w === 'pop' ? '[data-dwcolk]' : '[data-dwhcol]') : null;
@@ -1913,7 +1952,7 @@ const dwRender = (self) => {
   const M = (l, k, arr) => { const v = q[k] || [], open = s.dwMs === k, mq = open ? String(s.dwMsq || '').trim().toLowerCase() : '', vis = arr.filter((x) => !mq || String(x).toLowerCase().indexOf(mq) >= 0);
     const put = (nv) => set({ dwQ: Object.assign({}, q, { [k]: arr.filter((x) => nv.indexOf(x) >= 0) }) });
     return F(l, { isMul: true, open, openA: open ? 'true' : 'false', txt: v.length ? v.join(', ') : 'ALL', hasN: v.length > 1, n: String(v.length), lc: l.toLowerCase(),
-      toggle: () => set({ dwMs: open ? '' : k, dwMsq: '' }), close: () => set({ dwMs: '', dwMsq: '' }), hasS: arr.length > 6, q: open ? s.dwMsq || '' : '', onQ: (e) => set({ dwMsq: e.target.value }), noQ: !mq, none: !vis.length,
+      toggle: () => { set({ dwMs: open ? '' : k, dwMsq: '' }); if (!open && (arr.length > 6 || k === 'cust' || k === 'port' || k === 'ar')) setTimeout(() => { const x = document.querySelector('.ddw .msel-p input[type=search], .ddw .msel-p .msel-q, .ddw .msel-p input:not([type=checkbox])'); if (x) x.focus(); }, 30); }, close: () => set({ dwMs: '', dwMsq: '' }), hasS: arr.length > 6 || k === 'cust' || k === 'port' || k === 'ar', q: open ? s.dwMsq || '' : '', onQ: (e) => set({ dwMsq: e.target.value }), noQ: !mq, none: !vis.length,
       all: arr.length > 0 && v.length === arr.length, allFlip: (e) => put(e.target.checked ? arr.slice() : []), noSel: !v.length, clr: () => put([]),
       mopts: vis.map((x) => ({ l: x, cls: /^[A-Z0-9/.\-]+$/.test(String(x)) ? 'mono' : '', on: v.indexOf(x) >= 0, flip: (e) => put(e.target.checked ? v.concat([x]) : v.filter((y) => y !== x)) })) }); };
   const T = (l, k) => F(l, { isText: true, val: q[k] || '', on: setQ(k) });
@@ -1937,9 +1976,11 @@ const dwRender = (self) => {
   const canSel = (r) => r['Invoice Status'] === 'Ready';
   const selIds = list.filter((r) => s.dwSel[r.id] && canSel(r)).map((r) => r.id), pageSel = page.filter(canSel);
   const cell = (r, h) => { const raw = r[h];
-    if (DW_CHIP[h] && raw && raw !== '—') return { isChip: true, isTxt: false, chip: 'chip ' + (DW_CHIP[h][raw] || 't-neutral'), v: raw, tip: h === 'Invoice Status' && r['Block Reason'] ? 'Blocked: ' + r['Block Reason'] : '', c: 'cw-c' };
+    if (DW_CHIP[h] && raw && raw !== '—') return { isChip: true, isTxt: false, isMv: false, items: [], all: '', moreL: '', chip: 'chip ' + (DW_CHIP[h][raw] || 't-neutral'), v: raw, tip: h === 'Invoice Status' && r['Block Reason'] ? 'Blocked: ' + r['Block Reason'] : '', c: 'cw-c' };
+    if (typeof raw === 'string' && raw.indexOf(', ') > 0) { const parts = raw.split(', ').map((x) => x.trim()).filter(Boolean), full = h === 'Scenario' ? parts.map((x) => x + ' · ' + (DW_SCN[x] || '')) : parts;
+      return { isChip: false, isTxt: false, isMv: true, items: parts.map((t) => ({ t })), all: full.join('||'), moreL: 'Show all ' + parts.length + ' ' + h, chip: '', v: raw, tip: '', c: 'cw-c ' + (DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; }
     const v = raw === '' || raw == null ? '—' : DW_DATE.indexOf(h) >= 0 ? dwD(raw) : h === 'Invoice Amount' || h === 'Cumulative Charge Amount' || h === 'Rate' ? dwN(raw) : h === 'Scenario' ? raw : String(raw);
-    return { isChip: false, isTxt: true, chip: '', v, tip: h === 'Scenario' ? raw.split(',').map((x) => x.trim() + ' · ' + (DW_SCN[x.trim()] || '')).join('\n') : v.length > 18 ? v : '', c: 'cw-c ' + (v === '—' || v === 'Pending' ? 'mu ' : '') + (DW_NUM.indexOf(h) >= 0 ? 'num mono' : DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; };
+    return { isChip: false, isTxt: true, isMv: false, items: [], all: '', moreL: '', chip: '', v, tip: h === 'Scenario' ? raw.split(',').map((x) => x.trim() + ' · ' + (DW_SCN[x.trim()] || '')).join('\n') : v.length > 18 ? v : '', c: 'cw-c ' + (v === '—' || v === 'Pending' ? 'mu ' : '') + (DW_NUM.indexOf(h) >= 0 ? 'num mono' : DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; };
   // ---- Row actions (⋮)
   const toast = (t) => set({ dwMenu: '', __toast: t });
   const issued = (r) => r['Invoice Status'] === 'Issued';
