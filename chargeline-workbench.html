@@ -6,6 +6,7 @@
 <title>GIRS Chargeline Workbench</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="girs-seg.css">
 </head>
 <body>
 <div id="app"></div>
@@ -398,7 +399,23 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .lst .cw-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
 .lst th.num,.lst td.num{text-align:end}
 .lst tr.cw-posted td{color:var(--muted)}
-.cw-kpis{display:flex;gap:12px;flex:none}
+.cw-tiles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;flex:none}
+.cw-tg{display:flex;align-items:center;gap:8px;min-width:0}
+.cw-tgl{font-size:12px;font-weight:600;color:var(--muted);margin-inline-end:4px;white-space:nowrap}
+.cw-tile{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink);white-space:nowrap;transition:background-color .12s,border-color .12s,box-shadow .12s}
+.cw-tile i{flex:none;width:8px;height:8px;border-radius:50%}
+.cw-tile .cw-tl{color:var(--muted2);font-weight:500}
+.cw-tile b{font-size:15px;font-weight:600}
+.cw-tile:hover{border-color:var(--accent);background:var(--hover)}
+.cw-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cw-tile .cw-tck{display:none;color:var(--accent)}
+.cw-tile[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.cw-tile[aria-pressed=true] .cw-tl{color:var(--accent2)}
+.cw-tile[aria-pressed=true] .cw-tck{display:block;margin:0 -3px}
+.cw-tile[aria-pressed=true] i{display:none}
+.cw-tile .cw-tar{color:var(--muted);margin-inline-start:-2px}
+.cw-tile-o:hover .cw-tar{color:var(--accent)}
+.cw-gd{width:min(1060px,calc(100vw - 48px))}
 .kpi{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:0;height:80px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between}
 .kpi:hover{border-color:var(--bdh)}
 .kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -741,10 +758,15 @@ th.num .th-s{justify-content:flex-end;width:100%}
               </div>
             </div>
           </form>
-          <div class="cw-kpis" role="group" aria-label="Chargeline status">
-            <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><button class="kpi" aria-pressed="{{k.on}}" title="{{k.tip}}" onClick="{{k.pick}}"><span class="kl"><i style="width: 8px; height: 8px; border-radius: 50%; background: {{k.color}}"></i>{{k.label}}</span><span class="kvr"><span class="kv mono">{{k.n}}</span><span class="ks">{{k.sub}}</span></span></button></sc-for>
-          </div>
 
+          <div class="cw-tiles">
+            <div class="cw-tg" role="group" aria-label="Filter by status"><span class="cw-tgl">Filter by status</span>
+              <sc-for list="{{kpis.f}}" as="k" hint-placeholder-count="3"><button class="cw-tile" aria-pressed="{{k.on}}" title="{{k.tip}}" onClick="{{k.pick}}"><i style="background: {{k.color}}"></i><svg class="cw-tck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg><span class="cw-tl">{{k.label}}</span><b class="mono">{{k.n}}</b></button></sc-for>
+            </div>
+            <div class="cw-tg" role="group" aria-label="GTIMS submissions"><span class="cw-tgl">GTIMS</span>
+              <sc-for list="{{kpis.g}}" as="k" hint-placeholder-count="2"><button class="cw-tile cw-tile-o" aria-haspopup="dialog" title="{{k.tip}}" onClick="{{k.pick}}"><i style="background: {{k.color}}"></i><span class="cw-tl">{{k.label}}</span><b class="mono">{{k.n}}</b><svg class="cw-tar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button></sc-for>
+            </div>
+          </div>
           <section class="card" aria-labelledby="cw-sr" style="flex: 1 1 auto; min-height: 320px; display: flex; flex-direction: column; overflow: hidden">
             <div class="card-head">
               <h2 class="card-title" id="cw-sr">Chargeline Details</h2>
@@ -798,6 +820,18 @@ th.num .th-s{justify-content:flex-end;width:100%}
         <button class="btn" onClick="{{snd.cancel}}">Cancel</button>
         <button class="btn btn-primary" disabled="{{snd.dis}}" title="Tick the confirmation to send" onClick="{{snd.send}}">Send to GTIMS</button>
       </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{gd.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{gd.close}}" style="z-index: 205"></button>
+    <div class="dlg wide dim cw-gd" role="dialog" aria-modal="true" aria-labelledby="cw-gt" style="width: min(1060px, 94vw); z-index: 210">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cw-gt">{{gd.title}}</h2><p>{{gd.sub}}</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{gd.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db" style="padding: 0">
+        <sc-if value="{{gd.none}}" hint-placeholder-val="{{ false }}"><p class="mu" style="margin: 0; padding: 32px 24px; text-align: center">{{gd.noneT}}</p></sc-if>
+        <sc-if value="{{gd.has}}" hint-placeholder-val="{{ true }}"><table class="lst"><thead><tr><th scope="col">Batch ID</th><th scope="col">Submitted</th><th scope="col">Port</th><th scope="col">Submission Type</th><th scope="col" class="num">Lines</th><th scope="col">GTIMS Status</th><th scope="col">Golden Tax</th><th scope="col">Last Update</th></tr></thead>
+          <tbody><sc-for list="{{gd.rows}}" as="r" hint-placeholder-count="4"><tr><td class="mono">{{r.id}}</td><td class="mono">{{r.at}}</td><td class="mono">{{r.port}}</td><td>{{r.type}}</td><td class="num mono">{{r.lines}}</td><td><span class="{{r.stC}}">{{r.st}}</span></td><td><span class="{{r.gtC}}">{{r.gt}}</span></td><td class="mono">{{r.upd}}</td></tr></sc-for></tbody></table></sc-if>
+      </div>
+      <div class="df"><button class="btn btn-primary" onClick="{{gd.close}}">Close</button></div>
     </div>
   </sc-if>
   <sc-if value="{{dr.on}}" hint-placeholder-val="{{ false }}">
@@ -999,6 +1033,8 @@ class GirsPage extends DCLogic {
         if (d.w === 'pop') this.setState({ ordDraft: cwMove(this.state.ordDraft || this.state.colOrder, d.k, to, a) });
         else { const o = cwMove(this.state.colOrder, d.k, to, a); try { localStorage.setItem(CW_ORD_KEY, JSON.stringify(o)); } catch (x) {} this.setState({ colOrder: o, __toast: 'Column moved · saved for you' }); } });
       document.addEventListener('dragend', () => { clr(); this._drag = null; });
+      // Escape closes the open popup
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || this.state.colsOpen || this.state.ms || this.state.sm) return; const st = this.state; if (st.gd || st.snd || st.dr || st.conf || st.vw) this.setState({ gd: '', snd: null, dr: false, conf: null }); });
       document.addEventListener('keydown', (e) => { if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; const el = e.target && e.target.closest ? e.target.closest('[data-colk]') : null; if (!el) return; e.preventDefault();
         const o = (this.state.ordDraft || this.state.colOrder).slice(), k = el.dataset.colk, i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k);
         this.setState({ ordDraft: o }); setTimeout(() => { const n = document.querySelector('[data-colk="' + k + '"] input'); if (n) n.focus(); }, 30); });
@@ -1046,9 +1082,17 @@ class GirsPage extends DCLogic {
     const mon = new Date().toISOString().slice(0, 7);
     const sentM = BAT.filter((b) => String(b.at).slice(0, 7) === mon).reduce((n, b) => n + (+b.lines || 0), 0);
     const waitN = BAT.filter((b) => b.gtims === 'Sent' || b.gtims === 'Processing').reduce((n, b) => n + (+b.lines || 0), 0);
-    const kpis = [['Ready', 'var(--ok)', 'Eligible'], ['Warning', 'var(--warnbar)', 'Review'], ['Blocked', 'var(--bad)', 'Not selectable']].map(([k, color, sub]) => ({ label: k, color, sub, n: String(base.filter((r) => r.Status === k).length),
-      on: kf === k ? 'true' : 'false', tip: kf === k ? 'Show all statuses' : 'Show ' + k + ' lines only', pick: () => set({ kf: kf === k ? '' : k, pg: 0, sel: {} }) }))
-      .concat([['Sent to GTIMS', 'var(--accent)', 'This month', sentM, 'govt-portal-submissions.html'], ['Awaiting response', 'var(--ai)', 'No response yet', waitN, 'govt-portal-submissions.html?st=awaiting']].map(([label, color, sub, n, href]) => ({ label, color, sub, n: n.toLocaleString('en-US'), on: 'false', tip: 'Open Govt. Portal Submissions', pick: () => { try { location.href = href; } catch (e) {} } })));
+    const kpis = { f: [['Ready', 'var(--ok)', 'Eligible to send'], ['Warning', 'var(--warnbar)', 'Can be sent · review first'], ['Blocked', 'var(--bad)', 'Visible, cannot be selected']].map(([k, color, sub]) => ({ label: k, color, n: String(base.filter((r) => r.Status === k).length),
+      on: kf === k ? 'true' : 'false', tip: (kf === k ? 'Showing ' + k + ' lines only · click to show all' : 'Show ' + k + ' lines only') + ' (' + sub + ')', pick: () => set({ kf: kf === k ? '' : k, pg: 0, sel: {} }) })),
+      g: [['sent', 'Sent this month', 'var(--accent)', sentM], ['wait', 'Awaiting response', 'var(--ai)', waitN]].map(([k, label, color, n]) => ({ label, color, n: n.toLocaleString('en-US'), tip: 'See the batches', pick: () => set({ gd: k }) })) };
+    // ---- GTIMS batches popup (Sent this month / Awaiting response) — stays on this screen
+    let gd = { on: false };
+    if (s.gd) { const W = s.gd === 'wait', MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const dt = (v) => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/); return m ? m[3] + ' ' + MON[+m[2] - 1] + ' ' + m[1] + (m[4] ? ' ' + m[4] : '') : String(v || ''); };
+      const L = BAT.filter((b) => W ? (b.gtims === 'Sent' || b.gtims === 'Processing') : String(b.at).slice(0, 7) === mon);
+      gd = { on: true, title: W ? 'Awaiting GTIMS response' : 'Sent to GTIMS this month', sub: L.length + (L.length === 1 ? ' batch' : ' batches') + ' · ' + L.reduce((n, b) => n + (+b.lines || 0), 0).toLocaleString('en-US') + ' chargelines', none: !L.length,
+        noneT: W ? 'No batch is waiting for a GTIMS response.' : 'Nothing has been sent to GTIMS this month.', close: () => set({ gd: '' }),
+        rows: L.map((b) => ({ id: b.id, at: dt(b.at), port: b.port, type: b.type, lines: String(b.lines), st: b.gtims, stC: 'chip ' + (GirsChina.TONE[b.gtims] || 't-neutral'), gt: b.gt, gtC: 'chip ' + (GirsChina.TONE[b.gt] || 't-neutral'), upd: dt(b.upd) })) }; }
 
     // ---- Chargelines Summary
     const cnt = (f) => list.filter(f).length, sumC = (c) => list.filter((r) => r.Cur === c).reduce((a, r) => a + (+r['CHG Amount'] || 0), 0);
@@ -1130,7 +1174,8 @@ class GirsPage extends DCLogic {
           const p = Object.assign({}, s.posted); L.forEach((r) => { p[r.id] = { batch: out.id }; }); try { localStorage.setItem(CW_KEY, JSON.stringify(p)); } catch (e) {}
           set({ posted: p, sel: {}, snd: null, __toast: 'Submission created · Batch ' + out.id + ' · Status: Sent' }); } };
     }
-    return { crit, sum, sm, res, cols, dr, kpis, snd,
+    if (gd.on) gd.has = !gd.none;
+    return { crit, sum, sm, res, cols, dr, kpis, snd, gd,
       conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', ok: () => {}, cancel: () => {} } };
   }
 }

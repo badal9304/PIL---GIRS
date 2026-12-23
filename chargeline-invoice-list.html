@@ -6,6 +6,7 @@
 <title>GIRS Invoice List</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="girs-seg.css">
 </head>
 <body>
 <div id="app"></div>
@@ -845,6 +846,8 @@ class GirsPage extends DCLogic {
         if (d.w === 'pop') this.setState({ ordDraft: cwMove(this.state.ordDraft || this.state.colOrder, d.k, to, a) });
         else { const o = cwMove(this.state.colOrder, d.k, to, a); try { localStorage.setItem(CW_ORD_KEY, JSON.stringify(o)); } catch (x) {} this.setState({ colOrder: o, __toast: 'Column moved · saved for you' }); } });
       document.addEventListener('dragend', () => { clr(); this._drag = null; });
+      // Escape closes the open popup
+      document.addEventListener('keydown', (e) => { if (e.key !== 'Escape' || this.state.colsOpen || this.state.ms || this.state.sm) return; const st = this.state; if (st.gd || st.snd || st.dr || st.conf || st.vw) this.setState({ vw: null }); });
       document.addEventListener('keydown', (e) => { if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; const el = e.target && e.target.closest ? e.target.closest('[data-colk]') : null; if (!el) return; e.preventDefault();
         const o = (this.state.ordDraft || this.state.colOrder).slice(), k = el.dataset.colk, i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k);
         this.setState({ ordDraft: o }); setTimeout(() => { const n = document.querySelector('[data-colk="' + k + '"] input'); if (n) n.focus(); }, 30); });
