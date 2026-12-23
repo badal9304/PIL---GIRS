@@ -398,6 +398,32 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .lst .cw-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
 .lst th.num,.lst td.num{text-align:end}
 .lst tr.cw-posted td{color:var(--muted)}
+.cw-kpis{display:flex;gap:12px;flex:none}
+.kpi{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:0;height:80px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between}
+.kpi:hover{border-color:var(--bdh)}
+.kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpi[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kpi .kl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi .kvr{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kpi .kv{font-size:26px;line-height:30px;font-weight:600;color:var(--ink)}
+.kpi .ks{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-t td.cw-c .chip{vertical-align:middle}
+.cw-t td.cw-c.mu{color:var(--muted)}
+.cw-snd{width:min(640px,calc(100vw - 48px))}
+.cw-sst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cw-ssc{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.cw-ssc .kl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.cw-ssc b{font-size:24px;line-height:28px;font-weight:600}
+.cw-swn{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-size:13px;line-height:18px}
+.cw-swn svg{flex:none;margin-top:1px}
+.cw-sh{margin:20px 0 4px;font-size:14px;font-weight:600}
+.cw-skv{margin:0}
+.cw-skv > div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.cw-skv dt{color:var(--muted)}
+.cw-skv dd{margin:0;font-weight:600;text-align:end}
+.cw-sfn{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.cw-sck{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:500;cursor:pointer}
+
 .cw-dr{width:100%}.cw-dr td,.cw-dr th{padding-inline:16px}.cw-dr tr.cw-grp td{border-top:1px solid var(--line2)}.cw-dr tr.cw-gt td{font-weight:700;background:var(--sub);border-top:1px solid var(--line2)}
 .cw-dr tr.cw-gt td:first-child{font-family:inherit}
 .cw-sp{inset-inline-end:0;width:480px}.cw-cn span{white-space:nowrap}
@@ -455,7 +481,25 @@ th.num .th-s{justify-content:flex-end;width:100%}
         <a href="index.html" class="nav-grp" title="{{shell.l.nHome}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nHome}}</span></a>
         <a href="voyage-invoicing.html" class="nav-grp" title="{{shell.l.nVoy}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"></path><path d="M4 17l-1-5h18l-1 5"></path><path d="M6 12V7h12v5"></path><path d="M12 3v4"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nVoy}}</span></a>
         <div style="display: flex; flex-direction: column; gap: 2px">
-          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g6}}" aria-controls="ng-g6" onClick="{{shell.accT.g6}}" title="{{shell.l.g6}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path><path d="M3 17.5l9 5 9-5"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g6}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g6}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g6}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g6" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g6}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g6}}</div></sc-if>
+          <a href="chargeline-workbench.html" class="nav-item nav-on" aria-current="page" title="Chargeline Workbench">Chargeline Workbench
+          </a>
+          <a href="govt-portal-submissions.html" class="nav-item" title="Govt. Portal Submissions">Govt. Portal Submissions
+          </a>
+          <a href="chargeline-invoice-list.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
             <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"></path><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"></path></svg>
             <span class="ng-l" style="{{shell.hide}}">{{shell.l.g1}}</span>
             <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g1}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
@@ -472,8 +516,6 @@ th.num .th-s{justify-content:flex-end;width:100%}
           <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
           </a>
           <a href="invoice-templates-v2.html" class="nav-item" title="Invoice Templates">Invoice Templates
-          </a>
-          <a href="chargeline-workbench.html" class="nav-item nav-on" aria-current="page" title="Chargeline Workbench">Chargeline Workbench
           </a>
             </div>
           </sc-if>
@@ -699,11 +741,14 @@ th.num .th-s{justify-content:flex-end;width:100%}
               </div>
             </div>
           </form>
+          <div class="cw-kpis" role="group" aria-label="Chargeline status">
+            <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><button class="kpi" aria-pressed="{{k.on}}" title="{{k.tip}}" onClick="{{k.pick}}"><span class="kl"><i style="width: 8px; height: 8px; border-radius: 50%; background: {{k.color}}"></i>{{k.label}}</span><span class="kvr"><span class="kv mono">{{k.n}}</span><span class="ks">{{k.sub}}</span></span></button></sc-for>
+          </div>
 
           <section class="card" aria-labelledby="cw-sr" style="flex: 1 1 auto; min-height: 320px; display: flex; flex-direction: column; overflow: hidden">
             <div class="card-head">
               <h2 class="card-title" id="cw-sr">Chargeline Details</h2>
-              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{res.selT}}</span><div class="fq"><button class="btn btn-sm" aria-haspopup="dialog" aria-expanded="{{sm.openA}}" onClick="{{sm.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Summary</button><sc-if value="{{sm.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close summary" onClick="{{sm.close}}"></button><div class="msel-p cw-sp" role="dialog" aria-label="Chargelines Summary"><div class="cols-h"><span>Chargelines Summary</span></div><div class="cw-spb"><div class="cw-spc"><sc-for list="{{sm.counts}}" as="x" hint-placeholder-count="2"><div><span class="cw-sl">{{x.l}}</span><b class="cw-sv mono">{{x.v}}</b></div></sc-for></div><div class="cw-spm"><sc-for list="{{sm.curs}}" as="x" hint-placeholder-count="2"><div class="cw-cc"><span class="cw-sl">{{x.al}}</span><b class="cw-amt mono">{{x.a}}</b><div class="cw-cn"><span>{{x.nl}}</span><b class="mono">{{x.n}}</b></div></div></sc-for></div></div></div></sc-if></div><div class="fq" style="flex: none"><button class="btn cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o col-o" title="{{c.tip}}" draggable="{{c.drag}}" data-colk="{{c.k}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span class="col-l">{{c.label}}</span><sc-if value="{{c.hasH}}" hint-placeholder-val="{{ true }}"><span class="col-h" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span></sc-if><sc-if value="{{c.noH}}" hint-placeholder-val="{{ false }}"><span class="col-pin">{{c.tip}}</span></sc-if></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.draft}}" disabled="{{res.empty}}">View Draft Invoice</button><button class="btn btn-sm btn-primary" onClick="{{res.post}}" disabled="{{res.noPost}}" title="{{res.postTip}}">Post</button></span>
+              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{res.selT}}</span><div class="fq"><button class="btn btn-sm" aria-haspopup="dialog" aria-expanded="{{sm.openA}}" onClick="{{sm.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Summary</button><sc-if value="{{sm.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close summary" onClick="{{sm.close}}"></button><div class="msel-p cw-sp" role="dialog" aria-label="Chargelines Summary"><div class="cols-h"><span>Chargelines Summary</span></div><div class="cw-spb"><div class="cw-spc"><sc-for list="{{sm.counts}}" as="x" hint-placeholder-count="2"><div><span class="cw-sl">{{x.l}}</span><b class="cw-sv mono">{{x.v}}</b></div></sc-for></div><div class="cw-spm"><sc-for list="{{sm.curs}}" as="x" hint-placeholder-count="2"><div class="cw-cc"><span class="cw-sl">{{x.al}}</span><b class="cw-amt mono">{{x.a}}</b><div class="cw-cn"><span>{{x.nl}}</span><b class="mono">{{x.n}}</b></div></div></sc-for></div></div></div></sc-if></div><div class="fq" style="flex: none"><button class="btn cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o col-o" title="{{c.tip}}" draggable="{{c.drag}}" data-colk="{{c.k}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span class="col-l">{{c.label}}</span><sc-if value="{{c.hasH}}" hint-placeholder-val="{{ true }}"><span class="col-h" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span></sc-if><sc-if value="{{c.noH}}" hint-placeholder-val="{{ false }}"><span class="col-pin">{{c.tip}}</span></sc-if></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.draft}}" disabled="{{res.empty}}">View Draft Invoice</button><button class="btn btn-sm btn-primary" onClick="{{res.post}}" disabled="{{res.noPost}}" title="{{res.postTip}}">Send to GTIMS</button></span>
             </div>
             <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
             <table class="lst cw-t">
@@ -712,7 +757,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
                 <sc-for list="{{res.rows}}" as="r" hint-placeholder-count="10">
                   <tr class="{{r.cls}}">
                     <td class="c-no cw-sel"><input type="checkbox" class="cbx" aria-label="Select chargeline {{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" title="{{r.tip}}" onChange="{{r.flip}}"></td>
-                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}">{{x.v}}</td></sc-for>
+                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if></td></sc-for>
                   </tr>
                 </sc-for>
               </tbody>
@@ -737,6 +782,24 @@ th.num .th-s{justify-content:flex-end;width:100%}
       </div>
     </div>
   </sc-if>
+  <sc-if value="{{snd.on}}" hint-placeholder-val="{{ false }}">
+    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{snd.cancel}}" style="z-index: 215"></button>
+    <div class="dlg dim cw-snd" role="dialog" aria-modal="true" aria-labelledby="cw-st" aria-describedby="cw-sd" style="z-index: 220">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cw-st">Send selected chargelines to GTIMS?</h2><p id="cw-sd">A submission batch is created and the selected chargeline payload is locked until GTIMS responds.</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{snd.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+      <div class="db">
+        <div class="cw-sst"><sc-for list="{{snd.stats}}" as="x" hint-placeholder-count="3"><div class="cw-ssc"><span class="kl"><i style="width: 8px; height: 8px; border-radius: 50%; background: {{x.c}}"></i>{{x.l}}</span><b class="mono">{{x.v}}</b></div></sc-for></div>
+        <sc-if value="{{snd.hasWarn}}" hint-placeholder-val="{{ false }}"><div class="cw-swn" role="note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"></path><path d="M12 10v5M12 18h.01"></path></svg><span>{{snd.warnT}}</span></div></sc-if>
+        <h3 class="cw-sh">Payload summary</h3>
+        <dl class="cw-skv"><sc-for list="{{snd.kv}}" as="x" hint-placeholder-count="5"><div><dt>{{x.k}}</dt><dd>{{x.v}}</dd></div></sc-for></dl>
+        <p class="cw-sfn">* Tax is calculated by GTIMS and shown after its response.</p>
+        <label class="cw-sck"><input type="checkbox" class="cbx" checked="{{snd.ok}}" onChange="{{snd.flip}}"><span>I confirm the selected records are ready for transmission.</span></label>
+      </div>
+      <div class="df">
+        <button class="btn" onClick="{{snd.cancel}}">Cancel</button>
+        <button class="btn btn-primary" disabled="{{snd.dis}}" title="Tick the confirmation to send" onClick="{{snd.send}}">Send to GTIMS</button>
+      </div>
+    </div>
+  </sc-if>
   <sc-if value="{{dr.on}}" hint-placeholder-val="{{ false }}">
     <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{dr.close}}" style="z-index: 205"></button>
     <div class="dlg wide dim" role="dialog" aria-modal="true" aria-labelledby="cw-dt" style="width: min(960px, 94vw); z-index: 210">
@@ -757,11 +820,11 @@ th.num .th-s{justify-content:flex-end;width:100%}
 <script type="text/x-dc" id="logic">
 // Chargeline Workbench (China) — from the client sheet "Chargeline Workbench" and "Draft Invoice" tabs (2. PIL GIRS Function List).
 // Sections: Search Chargelines, Chargelines Summary, Chargeline Details (Post, View Draft Invoice). Sample chargelines are the rows in the sheet.
-const CW_KEY = 'girs.clw.v1', CW_COLS_KEY = 'girs.clw.cols', CW_ORD_KEY = 'girs.clw.colorder';
+const CW_KEY = 'girs.clw.v2', CW_COLS_KEY = 'girs.clw.cols2', CW_ORD_KEY = 'girs.clw.colorder2';
 const cwMove = (arr, k, to, after) => { const a = arr.filter((x) => x !== k); let i = a.indexOf(to); if (i < 0) return arr; if (after) i += 1; a.splice(i, 0, k); return a; };
 // Columns shown by default; the rest are added from Columns (saved per user)
-const CW_DEF = ['China Invoice No', 'GTIMS Posted', 'I/F Date', 'VVD', 'Vessel Name', 'POD', 'Cust Name', 'B/L No', 'CHG', 'Rep CHG', 'Cur', 'CHG Amount', 'USD Amount', 'Cntr Nos.'];
-const CW_H = ["China Invoice No", "GTIMS Posted", "GFS Posted", "I/F Date", "Office", "Bound", "Type", "Lane", "VVD", "Vessel Name", "S/A Date", "POR", "POL", "POD", "DEL", "Cust Code", "Cust Name", "B/L No", "BKG No", "I/F No", "CHG Seq", "CHG", "Local CHG", "Rep CHG", "Cur", "Rate", "Rate As", "Per", "CHG Amount", "Ex. Rate", "LCL Curr", "Local Amount", "USD Ex.Rate", "USD Amount", "Invoice No.", "GFS Invoice No.", "Due Date", "Invoice Date", "Create Date", "Group Inv No.", "User ID.", "FaPiao No", "Cust Local Name", "Cntr Nos.", "Shipment Type", "POL ETD Date", "POD ETA Date"];
+const CW_DEF = ['Status', 'I/F Date', 'VVD', 'Vessel Name', 'POD', 'B/L No', 'Cust Name', 'Bill to Party', 'CHG', 'Rep CHG', 'Charge Group', 'Cur', 'CHG Amount', 'Tax Amt', 'Total Incl. Tax', 'GTIMS Batch'];
+const CW_RAW = ["China Invoice No", "GTIMS Posted", "GFS Posted", "I/F Date", "Office", "Bound", "Type", "Lane", "VVD", "Vessel Name", "S/A Date", "POR", "POL", "POD", "DEL", "Cust Code", "Cust Name", "B/L No", "BKG No", "I/F No", "CHG Seq", "CHG", "Local CHG", "Rep CHG", "Cur", "Rate", "Rate As", "Per", "CHG Amount", "Ex. Rate", "LCL Curr", "Local Amount", "USD Ex.Rate", "USD Amount", "Invoice No.", "GFS Invoice No.", "Due Date", "Invoice Date", "Create Date", "Group Inv No.", "User ID.", "FaPiao No", "Cust Local Name", "Cntr Nos.", "Shipment Type", "POL ETD Date", "POD ETA Date"];
 const CW_ROWS = [
   ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 1, "BLF", "Y", "DOC", "CNY", 450, 1, "BL", 450, 1, "CNY", 450, 0.14728842, 66.28, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
   ["GTP/INV002", null, null, 20261120, "CN10", "O/B", "CCA", "SWS", "KCHY0095W", "KOTA CAHAYA", 20260818, "CNSHA", "CNSHA", "TGLFW", "TGLFW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60060100", "SHSS60060100", "CN1002282400", 2, "ISL", "N", "OTH", "CNY", 15, 1, 40, 15, 1, "CNY", 15, 0.14728842, 2.21, null, null, 20260909, null, "2026-11-20 15:26:55", null, "CNBILLYWANG", null, "上海西贝思船务有限公司", "PIDU4249186", "PIL", 20260818, 20260927],
@@ -885,9 +948,20 @@ const CW_ROWS = [
   ["GTP/INV001", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 6, "OFT", "N", "OFT", "USD", 3400, 1, "D2", 3400, 6.8109, "CNY", 23157.06, 1, 3400, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
   ["GTP/INV001", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 7, "THD", "N", "THC", "USD", 165, 1, "D2", 165, 6.8109, "CNY", 1123.8, 1, 165, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915],
   ["GTP/INV002", null, null, 20260814, "CN10", "O/B", "CCA", "UBX", "VIUN0188W", "ITAL UNIVERSO", 20260804, "CNSHA", "CNSHA", "MZMNC", "MWLLW", "CN-267865", "SEABASE SHIPPING CO..LTD", "SHSS60047800", "SHSS60047800", "CN1002184461", 8, "THL", "N", "THC", "CNY", 611, 1, 20, 611, 1, "CNY", 611, 0.146823474, 89.71, null, null, 20260826, null, "2026-08-14 16:40:53", null, "LNYAPZHI", null, "上海西贝思船务有限公司", "DRYU2627883", "PIL", 20260804, 20260915]
-].map((r, i) => { const o = { id: 'c' + (i + 1) }; CW_H.forEach((h, k) => { o[h] = r[k] == null ? '' : r[k]; }); return o; });
-const CW_NUM = ['CHG Seq', 'Rate', 'Rate As', 'CHG Amount', 'Ex. Rate', 'Local Amount', 'USD Ex.Rate', 'USD Amount'];
-const CW_MONO = ['China Invoice No', 'I/F Date', 'Office', 'VVD', 'S/A Date', 'POR', 'POL', 'POD', 'DEL', 'Cust Code', 'B/L No', 'BKG No', 'I/F No', 'CHG', 'Rep CHG', 'Cur', 'LCL Curr', 'Invoice No.', 'GFS Invoice No.', 'Due Date', 'Invoice Date', 'Create Date', 'Group Inv No.', 'FaPiao No', 'Cntr Nos.', 'POL ETD Date', 'POD ETA Date'];
+].map((r, i) => { const o = { id: 'c' + (i + 1) }; CW_RAW.forEach((h, k) => { o[h] = r[k] == null ? '' : r[k]; }); return o; });
+// Chargeline Invoicing additions (sample values): Bill to Party is received from LMS — Export: CN001 = Shipper A, CN002 = Shipper B; Import: SA001 = Shipping Agent A, SA002 = Shipping Agent B.
+// Line status: Ready (eligible), Warning (can be sent, review first), Blocked (visible, cannot be selected), Sent (submitted to GTIMS).
+const CW_BLS = Array.from(new Set(CW_ROWS.map((r) => r['B/L No']))).sort();
+const CW_BLOCK = { 'SHA600830700': 'Bill to Party not received from LMS' };
+const CW_WARN = { 'SHSS60051200': 'Tax code not mapped in Tax Set-up for one or more charges' };
+const CW_GRP = (() => { const m = {}; try { (window.GirsMasters ? GirsMasters.charges() : []).forEach((c) => { m[c.code] = c.grp; }); } catch (e) {} return m; })();
+CW_ROWS.forEach((r) => { const i = CW_BLS.indexOf(r['B/L No']), imp = r.Bound === 'I/B';
+  r['Bill to Party'] = CW_BLOCK[r['B/L No']] ? '' : imp ? (i % 2 ? 'SA002 · Shipping Agent B' : 'SA001 · Shipping Agent A') : (i % 2 ? 'CN002 · Shipper B' : 'CN001 · Shipper A');
+  r['Charge Group'] = CW_GRP[r.CHG] || 'Freight';
+  r._st = CW_BLOCK[r['B/L No']] ? 'Blocked' : CW_WARN[r['B/L No']] ? 'Warning' : 'Ready'; r._why = CW_BLOCK[r['B/L No']] || CW_WARN[r['B/L No']] || ''; });
+const CW_H = ['Status'].concat(CW_RAW.slice(0, 1), ['GTIMS Batch'], CW_RAW.slice(1, 17), ['Bill to Party'], CW_RAW.slice(17, 22), ['Charge Group'], CW_RAW.slice(22, 29), ['Tax Amt', 'Total Incl. Tax'], CW_RAW.slice(29));
+const CW_NUM = ['CHG Seq', 'Rate', 'Rate As', 'CHG Amount', 'Tax Amt', 'Total Incl. Tax', 'Ex. Rate', 'Local Amount', 'USD Ex.Rate', 'USD Amount'];
+const CW_MONO = ['GTIMS Batch', 'China Invoice No', 'I/F Date', 'Office', 'VVD', 'S/A Date', 'POR', 'POL', 'POD', 'DEL', 'Cust Code', 'B/L No', 'BKG No', 'I/F No', 'CHG', 'Rep CHG', 'Cur', 'LCL Curr', 'Invoice No.', 'GFS Invoice No.', 'Due Date', 'Invoice Date', 'Create Date', 'Group Inv No.', 'FaPiao No', 'Cntr Nos.', 'POL ETD Date', 'POD ETA Date'];
 const CW_ENT = ['PIL', 'MEL', 'MSC'];
 const CW_OFF = Array.from({ length: 25 }, (_, i) => 'CN' + String(i + 1).padStart(2, '0'));
 const CW_Q0 = { ent: 'PIL', off: 'CN10', bnd: [], lane: [], vvd: [], vsl: [], pol: [], pod: [], cust: [], bl: '', cntr: '', chg: [], rep: [], cur: [], from: '', to: '' };
@@ -926,7 +1000,10 @@ class GirsPage extends DCLogic {
   }
   renderVals() {
     const s = this.state, set = (o) => this.setState(o);
-    const rowsAll = CW_ROWS.map((r) => s.posted[r.id] ? Object.assign({}, r, s.posted[r.id]) : r);
+    const BAT = (window.GirsChina ? GirsChina.batches() : []), batOf = (id) => BAT.find((b) => b.id === id);
+    const rowsAll = CW_ROWS.map((r) => { const p = s.posted[r.id]; if (!p) return Object.assign({}, r, { Status: r._st, 'GTIMS Batch': '', 'Tax Amt': '', 'Total Incl. Tax': '' });
+      const b = batOf(p.batch), ack = b && (b.gtims === 'Acknowledged'), tax = ack ? Math.round((+r['CHG Amount'] || 0) * 6) / 100 : '';
+      return Object.assign({}, r, { Status: 'Sent', 'GTIMS Posted': 'Y', 'GTIMS Batch': p.batch, 'Tax Amt': ack ? tax : 'Pending', 'Total Incl. Tax': ack ? (+r['CHG Amount'] || 0) + tax : 'Pending' }); });
     // ---- Search Chargelines (sheet: Entity, Office, Bound, Lane, VVD, Vessel, POL, POD, Customer Name, B/L No., Container No., Charge, Rep Charge, Currency, From Date, To Date)
     const q = s.q, qa = s.qa, setQ = (k) => (e) => set({ q: Object.assign({}, q, { [k]: e.target.value }) });
     let fid = 0;
@@ -956,6 +1033,15 @@ class GirsPage extends DCLogic {
       && inA(qa.vsl, r['Vessel Name']) && inA(qa.pol, r.POL) && inA(qa.pod, r.POD) && inA(qa.cust, r['Cust Name'])
       && has(r['B/L No'], qa.bl) && has(r['Cntr Nos.'], qa.cntr) && inA(qa.chg, r.CHG) && inA(qa.rep, r['Rep CHG']) && inA(qa.cur, r.Cur)
       && (!qa.from || String(r['I/F Date']) >= ymd(qa.from)) && (!qa.to || String(r['I/F Date']) <= ymd(qa.to)));
+    // ---- Status cards: Ready / Warning / Blocked filter the table; Sent to GTIMS / Awaiting response open Govt. Portal Submissions
+    const base = list.slice(), kf = s.kf || '';
+    if (kf) { const keep = list.filter((r) => r.Status === kf); list.length = 0; keep.forEach((r) => list.push(r)); }
+    const mon = new Date().toISOString().slice(0, 7);
+    const sentM = BAT.filter((b) => String(b.at).slice(0, 7) === mon).reduce((n, b) => n + (+b.lines || 0), 0);
+    const waitN = BAT.filter((b) => b.gtims === 'Sent' || b.gtims === 'Processing').reduce((n, b) => n + (+b.lines || 0), 0);
+    const kpis = [['Ready', 'var(--ok)', 'Eligible'], ['Warning', 'var(--warnbar)', 'Review'], ['Blocked', 'var(--bad)', 'Not selectable']].map(([k, color, sub]) => ({ label: k, color, sub, n: String(base.filter((r) => r.Status === k).length),
+      on: kf === k ? 'true' : 'false', tip: kf === k ? 'Show all statuses' : 'Show ' + k + ' lines only', pick: () => set({ kf: kf === k ? '' : k, pg: 0, sel: {} }) }))
+      .concat([['Sent to GTIMS', 'var(--accent)', 'This month', sentM, 'govt-portal-submissions.html'], ['Awaiting response', 'var(--ai)', 'No response yet', waitN, 'govt-portal-submissions.html?st=awaiting']].map(([label, color, sub, n, href]) => ({ label, color, sub, n: n.toLocaleString('en-US'), on: 'false', tip: 'Open Govt. Portal Submissions', pick: () => { try { location.href = href; } catch (e) {} } })));
 
     // ---- Chargelines Summary
     const cnt = (f) => list.filter(f).length, sumC = (c) => list.filter((r) => r.Cur === c).reduce((a, r) => a + (+r['CHG Amount'] || 0), 0);
@@ -971,22 +1057,21 @@ class GirsPage extends DCLogic {
     const sortBy = (k) => () => set({ sort: cs && cs.k === k ? (cs.d > 0 ? { k, d: -1 } : null) : { k, d: 1 }, pg: 0 });
     const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1), page = list.slice(pg * size, pg * size + size);
     const shown = s.colOrder.filter((h) => s.cols.indexOf(h) >= 0);
-    const isPosted = (r) => r['GTIMS Posted'] === 'Y';
+    const isPosted = (r) => r.Status === 'Sent' || r.Status === 'Blocked';
     const selIds = list.filter((r) => s.sel[r.id] && !isPosted(r)).map((r) => r.id);
     const pageOpen = page.filter((r) => !isPosted(r));
     const flipSel = (ids, on) => { const n = Object.assign({}, s.sel); ids.forEach((id) => { if (on) n[id] = true; else delete n[id]; }); set({ sel: n }); };
-    const res = { empty: !list.length, noPost: !selIds.length, postTip: selIds.length ? 'Post the selected chargelines' : 'Select chargelines to post',
+    const res = { empty: !list.length, noPost: !selIds.length, postTip: selIds.length ? 'Send the selected chargelines to GTIMS' : 'Select Ready or Warning lines to send',
       selT: selIds.length ? selIds.length + ' of ' + list.length + ' selected' : list.length + ' chargelines',
       allOn: pageOpen.length > 0 && pageOpen.every((r) => s.sel[r.id]), allDis: !pageOpen.length, allFlip: (e) => flipSel(pageOpen.map((r) => r.id), e.target.checked),
       cols: shown.map((h) => ({ k: h, l: h, cls: (CW_NUM.indexOf(h) >= 0 ? 'num th-d' : 'th-d') + (cs && cs.k === h ? ' th-on' : ''), sort: sortBy(h), ic: cs && cs.k === h ? (cs.d > 0 ? '↑' : '↓') : '↕', aria: cs && cs.k === h ? (cs.d > 0 ? 'ascending' : 'descending') : 'none' })),
-      rows: page.map((r) => ({ on: !!s.sel[r.id] && !isPosted(r), dis: isPosted(r), tip: isPosted(r) ? 'Already posted' : '', lbl: r['B/L No'] + ' · ' + r.CHG, cls: (s.sel[r.id] && !isPosted(r) ? 'on' : '') + (isPosted(r) ? ' cw-posted' : ''),
+      rows: page.map((r) => ({ on: !!s.sel[r.id] && !isPosted(r), dis: isPosted(r), tip: r.Status === 'Blocked' ? 'Blocked: ' + r._why : r.Status === 'Sent' ? 'Already sent to GTIMS' : '', lbl: r['B/L No'] + ' · ' + r.CHG, cls: (s.sel[r.id] && !isPosted(r) ? 'on' : '') + (isPosted(r) ? ' cw-posted' : ''),
         flip: (e) => flipSel([r.id], e.target.checked),
-        cells: shown.map((h) => { const v = CW_NUM.indexOf(h) >= 0 ? fmtN(r[h], h) : String(r[h]); return { v, tip: v.length > 18 ? v : '', c: 'cw-c ' + (CW_NUM.indexOf(h) >= 0 ? 'num mono' : CW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; }) })),
-      post: () => { if (!selIds.length) return; const bls = new Set(list.filter((r) => selIds.indexOf(r.id) >= 0).map((r) => r['B/L No'])).size;
-        set({ conf: { title: 'Post ' + selIds.length + ' chargeline' + (selIds.length === 1 ? '' : 's') + '?', sub: bls + ' B/L' + (bls === 1 ? '' : 's') + ' · Office ' + qa.off, okL: 'Post',
-          text: 'The selected chargelines are posted. Posted chargelines show Y under GTIMS Posted and GFS Posted and can no longer be selected.',
-          ok: () => { const p = Object.assign({}, s.posted); selIds.forEach((id) => { p[id] = { 'GTIMS Posted': 'Y', 'GFS Posted': 'Y' }; }); try { localStorage.setItem(CW_KEY, JSON.stringify(p)); } catch (e) {}
-            set({ posted: p, sel: {}, conf: null, __toast: selIds.length + ' chargeline' + (selIds.length === 1 ? '' : 's') + ' posted.' }); } } }); },
+        cells: shown.map((h) => { if (h === 'Status') return { isChip: true, isTxt: false, chip: 'chip ' + (GirsChina.TONE[r.Status] || 't-neutral'), v: r.Status, tip: r._why && r.Status !== 'Sent' ? r.Status + ': ' + r._why : '', c: 'cw-c' };
+          const raw = r[h], txt = raw === 'Pending' || (h === 'Bill to Party' && !raw);
+          const v = h === 'Bill to Party' && !raw ? 'Not received' : (h === 'Tax Amt' || h === 'Total Incl. Tax') && raw === '' ? '—' : CW_NUM.indexOf(h) >= 0 && !txt ? fmtN(raw, h) : String(raw);
+          return { isChip: false, isTxt: true, chip: '', v, tip: v.length > 18 ? v : txt && h !== 'Bill to Party' ? 'Tax is returned by GTIMS' : '', c: 'cw-c ' + (txt ? 'mu ' : '') + (CW_NUM.indexOf(h) >= 0 ? 'num mono' : CW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; }) })),
+      post: () => { if (selIds.length) set({ snd: { ok: false } }); },
       draft: () => set({ dr: true }),
       p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: SIZES, onSize: (e) => set({ size: e.target.value, pg: 0 }),
         pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
@@ -1024,7 +1109,21 @@ class GirsPage extends DCLogic {
         sub: (selIds.length ? selIds.length + ' selected chargelines' : 'All ' + src.length + ' chargelines in the search results') + ' · ' + g.length + ' B/L' + (g.length === 1 ? '' : 's') };
     }
     const sm = { counts: sum.slice(0, 2), curs: ['USD', 'CNY'].map((c, i) => ({ nl: sum[2 + i].l, n: sum[2 + i].v, al: sum[4 + i].l, a: sum[4 + i].v })), open: !!s.sm, openA: s.sm ? 'true' : 'false', toggle: () => set({ sm: !s.sm, colsOpen: false, colsDraft: null, ordDraft: null }), close: () => set({ sm: false }) };
-    return { crit, sum, sm, res, cols, dr,
+    // ---- Send to GTIMS: creates a submission batch; the payload is locked until GTIMS responds
+    let snd = { on: false };
+    if (s.snd) {
+      const L = list.filter((r) => selIds.indexOf(r.id) >= 0), by = {}; L.forEach((r) => { by[r.Cur] = (by[r.Cur] || 0) + (+r['CHG Amount'] || 0); });
+      const warnN = L.filter((r) => r.Status === 'Warning').length;
+      snd = { on: true, ok: !!s.snd.ok, okA: s.snd.ok ? 'true' : 'false', dis: !s.snd.ok,
+        stats: [['Selected lines', String(L.length), 'var(--accent)'], ['B/Ls', String(new Set(L.map((r) => r['B/L No'])).size), 'var(--accent)'], ['Warnings', String(warnN), warnN ? 'var(--warnbar)' : 'var(--muted2)']].map(([l, v, c]) => ({ l, v, c })),
+        kv: [['Amount excl. tax', GirsChina.money(by)], ['Tax*', 'Pending · returned by GTIMS'], ['Total incl. tax*', 'Pending · returned by GTIMS'], ['Tax calculation owner', 'GTIMS / China PaaS'], ['Submission type', 'Initial']].map(([k, v]) => ({ k, v })),
+        hasWarn: warnN > 0, warnT: warnN + ' line' + (warnN === 1 ? ' has' : 's have') + ' a warning: ' + Array.from(new Set(L.filter((r) => r.Status === 'Warning').map((r) => r._why))).join('; '),
+        flip: () => set({ snd: { ok: !s.snd.ok } }), cancel: () => set({ snd: null }),
+        send: () => { if (!s.snd.ok) return; const out = GirsChina.send(L.map((r) => ({ id: r.id, bl: r['B/L No'], billTo: r['Bill to Party'], grp: r['Charge Group'] === 'Others' ? 'Misc.' : r['Charge Group'], cur: r.Cur, amt: r['CHG Amount'], port: r.POL })));
+          const p = Object.assign({}, s.posted); L.forEach((r) => { p[r.id] = { batch: out.id }; }); try { localStorage.setItem(CW_KEY, JSON.stringify(p)); } catch (e) {}
+          set({ posted: p, sel: {}, snd: null, __toast: 'Submission created · Batch ' + out.id + ' · Status: Sent' }); } };
+    }
+    return { crit, sum, sm, res, cols, dr, kpis, snd,
       conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', okL: '', ok: () => {}, cancel: () => {} } };
   }
 }
@@ -1043,13 +1142,13 @@ class Component extends GirsPage {
     const f0 = fit();
     try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
     try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
-    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g1' });
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g6' });
   }
   renderVals() {
     const v = super.renderVals();
     const s = this.state;
     const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
-    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual Invoice / Credit Note", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Company Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g6": "Chargeline Invoicing", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual Invoice / Credit Note", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Company Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
     const c = s.__sb && !s.__narrow;
     return Object.assign({}, v, { shell: {
       kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
@@ -1060,10 +1159,10 @@ class Component extends GirsPage {
       logo: c ? 'height:26px;width:30px;object-fit:cover;object-position:left center' : 'height:26px;width:auto',
       logoRow: c ? 'justify-content:center;padding:0' : 'padding:0 20px',
       sbLabel: c ? 'Expand side panel' : 'Collapse side panel', sbIcon: c ? 'M14 9l3 3-3 3' : 'M16 15l-3-3 3-3', sbOpen: c ? 'false' : 'true',
-      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
-      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
-      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
-      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
+      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
+      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
+      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
+      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
       toggleSb: () => { save('girs.sb', c ? '0' : '1'); this.setState({ __sb: !c, __fly: '' }); },
       // collapsed menu: a section icon opens its pages in a flyout beside the rail
       cA: c ? 'true' : 'false', flyOn: !!c && !!s.__fly, flyClose: () => this.setState({ __fly: '' }), subCls: c ? 'ng-fly' : '',
@@ -1097,6 +1196,8 @@ class Component extends GirsPage {
 
 </script>
 <script src="girs-dates.js" data-off="1"></script>
+<script src="girs-masters.js"></script>
+<script src="girs-china.js"></script>
 <script src="runtime.js"></script>
 <script src="girs-search.js"></script>
 <script src="girs-ui.js"></script>
