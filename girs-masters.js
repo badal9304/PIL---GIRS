@@ -36,7 +36,7 @@ const CM_SEED = [
   ['TPB', 'THIRD-PARTY BILLING', 'MS', '3', '1', 'P', 'TPB', 'TRD', '419104', 'N'],
   ['MSC', 'MISCELLANEOUS CHARGE', 'MS', '3', '1', 'P', 'MSC', 'TRD', '419999', 'N']
 ];
-const CM_ALIAS = { OFT: [['CN', 'SHN', 'China Ocean Freight']], BAF: [['CN', 'SHN', 'China Bunker Surcharge']], THO: [['SG', 'SIN', 'Terminal Handling Charge']], DOC: [['IN', 'NSA', 'Documentation Charges']] };
+const CM_ALIAS = { OFT: [['CN', 'SHA', 'China Ocean Freight']], BAF: [['CN', 'SHA', 'China Bunker Surcharge']], THO: [['SG', 'SIN', 'Terminal Handling Charge']], DOC: [['IN', 'NSA', 'Documentation Charges']] };
 const cmBuild = () => CM_SEED.map((r, i) => ({
   code: r[0], name: r[1], type: r[2], grp: cmGrp(r[2]), rev: r[3], app: r[4], pay: r[5], rep: r[6], own: r[7], gl: r[8], auto: r[9],
   alias: (CM_ALIAS[r[0]] || []).map((a) => a.slice()), manual: CM_MANUAL.includes(r[0]), svc: '',

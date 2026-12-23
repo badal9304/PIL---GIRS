@@ -267,6 +267,17 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .cm2-ac{width:1%;text-align:end}
 .cm2-del{color:var(--bad)}
 .cm2-man{margin-top:16px}
+.cm2-ahx{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;box-sizing:border-box;padding-block:10px!important}
+.cm2-ahx .btn{gap:6px}
+.cm2-pk{position:relative;display:inline-block}
+.cm2-pkb{height:32px;font-size:13px;box-sizing:border-box}
+.cm2-pkb:disabled{background:var(--sub);color:var(--muted2);cursor:not-allowed}
+.cm2-ni{width:100%;max-width:420px}
+.cm2-pkc-w{width:220px}.cm2-pkp-w{width:240px}
+.cm2-pkp{position:fixed!important;z-index:401;width:300px}
+.cm2-pkp .hdd-l{max-height:260px}
+.cm2-pkp .hdd-o.hi{background:var(--hover)}
+.cm2-pkp .hdd-o.on.hi{background:var(--tint)}
 
 /* ---- Layout C ---- */
 .cmc-crit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;padding:12px 16px 16px}
@@ -773,30 +784,31 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <section class="card cmc-alias" aria-label="Charge Alias">
 
                   <div class="cm2-alias cmc-at">
-                    <div class="cm2-ah">Charge Alias</div>
+                    <div class="cm2-ah cm2-ahx"><span>Charge Alias</span><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{det.addFirst}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add alias</span></button></sc-if></div>
                     <div class="cm2-atw">
                       <table class="lst">
                         <thead><tr><th scope="col">Country</th><th scope="col">Port</th><th scope="col">Rep.Charge (Alias Name)</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
                         <tbody>
                           <sc-for list="{{det.alias}}" as="a" hint-placeholder-count="1">
                             <tr>
-                              <td><input class="input input-sm cm2-ci" aria-label="{{a.cLbl}}" value="{{a.country}}" readonly="{{det.ro}}" onInput="{{a.onC}}" maxlength="2"></td>
-                              <td><input class="input input-sm cm2-pi" aria-label="{{a.pLbl}}" value="{{a.port}}" readonly="{{det.ro}}" onInput="{{a.onP}}" maxlength="5"></td>
-                              <td><input class="input input-sm" aria-label="{{a.nLbl}}" value="{{a.name}}" readonly="{{det.ro}}" onInput="{{a.onN}}"></td>
+                              <td><div class="cm2-pk"><input id="{{a.cId}}" class="input input-sm cm2-pkb cm2-pkc-w" role="combobox" aria-autocomplete="list" aria-label="{{a.cLbl}}" aria-expanded="{{a.cExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.cAd}}" autocomplete="off" placeholder="{{a.cPh}}" value="{{a.cVal}}" disabled="{{det.ro}}" title="{{a.cTip}}" onFocus="{{a.cFocus}}" onInput="{{a.cInput}}" onKeyDown="{{a.cKey}}" onBlur="{{a.cBlur}}"></div></td>
+                              <td><div class="cm2-pk"><input id="{{a.pId}}" class="input input-sm cm2-pkb cm2-pkp-w" role="combobox" aria-autocomplete="list" aria-label="{{a.pLbl}}" aria-expanded="{{a.pExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.pAd}}" autocomplete="off" placeholder="{{a.pPh}}" value="{{a.pVal}}" disabled="{{a.pDis}}" title="{{a.pTip}}" onFocus="{{a.pFocus}}" onInput="{{a.pInput}}" onKeyDown="{{a.pKey}}" onBlur="{{a.pBlur}}"></div></td>
+                              <td><input class="input input-sm cm2-ni" aria-label="{{a.nLbl}}" value="{{a.name}}" readonly="{{det.ro}}" onInput="{{a.onN}}"></td>
                               <td class="cm2-ac">
                                 <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}">
-                                  <span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy alias" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib" onClick="{{a.add}}" aria-label="Add alias below" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="cm-ib d" onClick="{{a.del}}" aria-label="Delete alias" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span>
+                                  <span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy alias" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib d" onClick="{{a.del}}" aria-label="Delete alias" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span>
                                 </sc-if>
                               </td>
                             </tr>
                           </sc-for>
                           <sc-if value="{{det.noAlias}}" hint-placeholder-val="{{ false }}">
-                            <tr><td colspan="3" class="empty" style="text-align: start">—</td><td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{det.addFirst}}" aria-label="Add alias" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if></td></tr>
+                            <tr><td colspan="4" class="empty" style="text-align: start">{{det.emptyT}}</td></tr>
                           </sc-if>
                         </tbody>
                       </table>
                     </div>
                   </div>
+                  <sc-if value="{{apk.open}}" hint-placeholder-val="{{ false }}"><div class="hdd-p cm2-pkp" style="{{apk.pos}}"><ul class="hdd-l" id="cm2-al-lb" role="listbox" aria-label="{{apk.title}}"><sc-for list="{{apk.items}}" as="o" hint-placeholder-count="6"><li id="{{o.id}}" class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onMouseDown="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></li></sc-for></ul><sc-if value="{{apk.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">{{apk.noneT}}</div></sc-if></div></sc-if>
                   <label class="cm2-ck cm2-man"><input type="checkbox" class="cbx" checked="{{det.manual}}" disabled="{{det.ro}}" onChange="{{det.flipManual}}"><span>Manual Addition Allowed</span></label>
                 
             </section>
@@ -870,7 +882,7 @@ class GirsPage extends DCLogic {
     const q = (() => { try { return new URLSearchParams(location.search).get('q') || ''; } catch (e) { return ''; } })();
     const crit = {}; CM_CRIT.forEach(([k, , kind]) => { crit[k] = kind === 'text' ? '' : []; });
     if (q) crit.code = [q.toUpperCase()];
-    try { document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (this.state.op || this.state.colsOpen) return this.setState({ op: '', opQ: '', colsOpen: false, colsDraft: null }); if (this.state.tab === 'detail' && !document.querySelector('.menu')) this.setState({ tab: 'search', draft: null }); }); } catch (e) {}
+    try { document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (this.state.apk) return this.setState({ apk: null }); if (this.state.op || this.state.colsOpen) return this.setState({ op: '', opQ: '', colsOpen: false, colsDraft: null }); if (this.state.tab === 'detail' && !document.querySelector('.menu')) this.setState({ tab: 'search', draft: null }); }); } catch (e) {}
     this.state = { op: '', cols: cmColsLoad(), colsOpen: false, colsDraft: null, colsQ: '', tab: 'search', crit, applied: JSON.parse(JSON.stringify(crit)), pg: 1, psz: 25, sel: null, mode: 'view', draft: null, recs: GirsMasters.charges() };
   }
   renderVals() {
@@ -986,6 +998,50 @@ class GirsPage extends DCLogic {
     ];
     const layout = [['grid-column: 1 / -1', 'grid-template-columns: repeat(6, minmax(0, 1fr))'], ['', 'grid-template-columns: repeat(2, minmax(0, 1fr))'], ['grid-column: span 2', 'grid-template-columns: repeat(4, minmax(0, 1fr))'],
       ['grid-column: span 2', 'grid-template-columns: repeat(4, minmax(0, 1fr))'], ['', 'grid-template-columns: repeat(2, minmax(0, 1fr))']];
+    const CTRYS = window.GIRS_COUNTRIES || [];
+    // Charge Alias: Country / Port are type-ahead fields. Typing filters the master list under the field.
+    const apkPos = (i, f) => {
+      try { const b = document.getElementById('cm2-al-' + f + i), r = b.getBoundingClientRect(), box = b.closest('.dlg'), br = box ? box.getBoundingClientRect() : { top: 0, left: 0, width: window.innerWidth },
+        z = box && box.offsetWidth ? br.width / box.offsetWidth : 1, up = r.bottom + 280 * z > window.innerHeight && r.top > 280 * z;
+        return { top: ((up ? r.top : r.bottom) - br.top) / z + (up ? -4 : 4), left: (r.left - br.left) / z, w: r.width / z, up }; } catch (e) { return { top: 0, left: 0, w: 240, up: false }; }
+    };
+    const optsFor = (i, f) => {
+      const row = d.alias[i] || blankAlias;
+      if (f === 'c') return CTRYS.map((c) => ({ v: c[0], label: c[1], sub: c[0] }));
+      const c = CTRYS.find((x) => x[0] === row[0]);
+      return [{ v: '', label: 'All ports', sub: '' }].concat((c ? c[2] : []).map((p) => ({ v: p[0].slice(2), label: p[1], sub: p[0] })));
+    };
+    const matchOpts = (i, f, q) => { q = (q || '').trim().toLowerCase(); return optsFor(i, f).filter((o) => !q || (o.label + ' ' + o.sub).toLowerCase().includes(q)); };
+    const choose = (i, f, o) => {
+      const x = d.alias.map((y) => y.slice());
+      if (f === 'c') { if (x[i][0] !== o.v) x[i][1] = ''; x[i][0] = o.v; } else x[i][1] = o.v;
+      self.setState({ apk: null, draft: Object.assign({}, d, { alias: x }) });
+      if (f === 'c') setTimeout(() => { const n = document.getElementById('cm2-al-p' + i); if (n) n.focus(); }, 0);
+    };
+    const fieldFor = (i, f) => {
+      const k = s.apk && s.apk.i === i && s.apk.f === f ? s.apk : null, list = k ? matchOpts(i, f, k.q) : [];
+      return {
+        k, list,
+        focus: () => {},
+        input: (e) => { const v = e.target.value; self.setState({ apk: { i, f, q: v, hi: 0, pos: apkPos(i, f) } }); },
+        blur: () => setTimeout(() => { if (self.state && self.state.apk && self.state.apk.i === i && self.state.apk.f === f) self.setState({ apk: null }); }, 120),
+        key: (e) => {
+          if (!k) { if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ apk: { i, f, q: '', hi: 0, pos: apkPos(i, f) } }); } return; }
+          if (e.key === 'ArrowDown') { e.preventDefault(); self.setState({ apk: Object.assign({}, k, { hi: Math.min((k.hi || 0) + 1, list.length - 1) }) }); }
+          else if (e.key === 'ArrowUp') { e.preventDefault(); self.setState({ apk: Object.assign({}, k, { hi: Math.max((k.hi || 0) - 1, 0) }) }); }
+          else if (e.key === 'Enter' || e.key === 'Tab') { if (list.length && k.q) { if (e.key === 'Enter') e.preventDefault(); choose(i, f, list[k.hi || 0] || list[0]); } else if (e.key === 'Enter') { e.preventDefault(); self.setState({ apk: null }); } }
+          else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); self.setState({ apk: null }); }
+        }
+      };
+    };
+    const apk = (() => {
+      const k = s.apk; if (!k || !d.alias[k.i]) return { open: false, items: [] };
+      const list = matchOpts(k.i, k.f, k.q), cur = d.alias[k.i][k.f === 'c' ? 0 : 1], p = k.pos || {};
+      return { open: true, title: k.f === 'c' ? 'Countries' : 'Ports', none: !list.length, noneT: k.f === 'c' ? 'No country matches “' + k.q + '”' : 'No port matches “' + k.q + '”',
+        pos: 'top: ' + Math.round(p.top || 0) + 'px; left: ' + Math.round(p.left || 0) + 'px; width: ' + Math.max(240, Math.round(p.w || 240)) + 'px' + (p.up ? '; transform: translateY(-100%)' : ''),
+        items: list.map((o, j) => ({ id: 'cm2-al-o' + j, label: o.label, sub: o.sub, on: o.v === cur ? 'true' : 'false', cls: 'hdd-o' + (o.v === cur ? ' on' : '') + (j === (k.hi || 0) ? ' hi' : ''),
+          pick: (e) => { if (e && e.preventDefault) e.preventDefault(); choose(k.i, k.f, o); } })) };
+    })();
     const det = {
       code: d.code, name: d.name, ro: aliasRo, rw: !aliasRo, fro: true,
       main: [0].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '', cols: 'grid-template-columns: repeat(6, minmax(0, 1fr))',
@@ -993,17 +1049,29 @@ class GirsPage extends DCLogic {
       side: [1, 2, 3, 4].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '',
         cols: i === 2 ? 'grid-template-columns: repeat(4, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))',
         fields: secs[i].map((f) => Object.assign({}, f, { span: f.id === 'cm2-d-rd' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' })) })),
-      alias: d.alias.map((a, i) => ({
-        country: a[0], port: a[1], name: a[2],
-        cLbl: 'Country, alias ' + (i + 1), pLbl: 'Port, alias ' + (i + 1), nLbl: 'Rep.Charge (Alias Name), alias ' + (i + 1),
-        onC: (e) => { const x = d.alias.map((y) => y.slice()); x[i][0] = e.target.value.toUpperCase(); setAlias(x); },
-        onP: (e) => { const x = d.alias.map((y) => y.slice()); x[i][1] = e.target.value.toUpperCase(); setAlias(x); },
-        onN: (e) => { const x = d.alias.map((y) => y.slice()); x[i][2] = e.target.value; setAlias(x); },
-        copy: () => { const x = d.alias.map((y) => y.slice()); x.splice(i + 1, 0, a.slice()); setAlias(x); },
-        add: () => { const x = d.alias.map((y) => y.slice()); x.splice(i + 1, 0, blankAlias.slice()); setAlias(x); },
-        del: () => setAlias(d.alias.filter((_, j) => j !== i))
-      })),
-      noAlias: !d.alias.length, addFirst: () => setAlias([blankAlias.slice()]),
+      alias: d.alias.map((a, i) => {
+        const cRec = CTRYS.find((c) => c[0] === a[0]);
+        const pRec = cRec && cRec[2].find((p) => p[0].slice(2) === a[1]);
+        const isC = !!s.apk && s.apk.i === i && s.apk.f === 'c', isP = !!s.apk && s.apk.i === i && s.apk.f === 'p', fc = fieldFor(i, 'c'), fp = fieldFor(i, 'p');
+        return {
+          country: a[0], port: a[1], name: a[2],
+          cId: 'cm2-al-c' + i, pId: 'cm2-al-p' + i,
+          cLbl: 'Country, alias ' + (i + 1), pLbl: 'Port, alias ' + (i + 1), nLbl: 'Rep.Charge (Alias Name), alias ' + (i + 1),
+          cPh: aliasRo ? '' : 'Type country', pPh: aliasRo ? '' : (a[0] ? 'Type port or leave for all' : 'Select country first'),
+          cVal: isC ? s.apk.q : (cRec ? cRec[0] + ' · ' + cRec[1] : a[0]),
+          pVal: isP ? s.apk.q : (pRec ? a[1] + ' · ' + pRec[1] : a[1] ? a[1] : (a[0] && aliasRo ? 'All ports' : '')),
+          pDis: aliasRo || !a[0], pTip: !aliasRo && !a[0] ? 'Select a country first' : '',
+          cExp: isC ? 'true' : 'false', pExp: isP ? 'true' : 'false',
+          cAd: isC ? 'cm2-al-o' + (s.apk.hi || 0) : '', pAd: isP ? 'cm2-al-o' + (s.apk.hi || 0) : '',
+          cFocus: fc.focus, cInput: fc.input, cKey: fc.key, cBlur: fc.blur,
+          pFocus: fp.focus, pInput: fp.input, pKey: fp.key, pBlur: fp.blur,
+          onN: (e) => { const x = d.alias.map((y) => y.slice()); x[i][2] = e.target.value; setAlias(x); },
+          copy: () => { const x = d.alias.map((y) => y.slice()); x.splice(i + 1, 0, a.slice()); setAlias(x); },
+          del: () => setAlias(d.alias.filter((_, j) => j !== i))
+        };
+      }),
+      noAlias: !d.alias.length, emptyT: aliasRo ? '—' : 'No alias yet. Use Add alias to create one.',
+      addFirst: () => { const x = d.alias.map((y) => y.slice()); x.push(blankAlias.slice()); setAlias(x); const n = x.length - 1; setTimeout(() => { const b = document.getElementById('cm2-al-c' + n); if (b) { b.focus(); b.scrollIntoView({ block: 'nearest' }); } }, 0); },
       manual: d.manual, flipManual: () => put({ manual: !d.manual }),
       cancel: () => self.setState({ tab: 'search', draft: null }),
       save: () => {
@@ -1013,6 +1081,7 @@ class GirsPage extends DCLogic {
       }
     };
     return {
+      apk,
       tabs: {
         search: s.tab === 'search' ? 'true' : 'false', detail: s.tab === 'detail' ? 'true' : 'false', isSearch: true, isDetail: s.tab === 'detail',
         toSearch: () => self.setState({ tab: 'search' }), toDetail: () => self.setState({ tab: 'detail' })
