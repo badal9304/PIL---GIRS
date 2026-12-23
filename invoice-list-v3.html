@@ -1614,7 +1614,6 @@ class GirsPage extends DCLogic {
       const it = (label, run, dis, note, extra) => Object.assign({ label, run: dis ? () => {} : run, dis: !!dis, note: dis ? note : '', hasNote: !!(dis && note), cls: '', sep: false }, extra || {});
       return [
         it('View invoice', close(() => ivView(i, toast)), i.files === '—', 'The invoice is created after validation'),
-        it('View invoice details', () => self.dlg('details', i)),
         it('View credit note', () => { if (CNM[i.no]) self.setState({ cnOpen: CNM[i.no].no, menu: null }); else self.dlg('cnv', i); }, !hasCn, 'No credit note for this invoice'),
         it('Download PDF / Interface file', close(() => ivDownload(i, toast)), i.files === '—', 'Files are created after validation'),
         it('e-Mail / Post', () => self.dlg('mail', i, { ch: 'email', to: (IV_CUST[i.cust] || {}).mail || '', msg: '' }), !live, 'Available once the invoice is generated', { sep: true }),
@@ -1624,7 +1623,6 @@ class GirsPage extends DCLogic {
         it('View audit trail', () => self.dlg('audit', i)),
         it('View distribution', () => self.dlg('dist', i)),
         i.type === 'Proforma' ? it('Proforma lifecycle', () => self.dlg('prf', i)) : null,
-        it('Cancel invoice', () => self.dlg('cancel', i, { why: '' }), !cancelOk, st === 'Cancelled' ? 'Already cancelled' : (st === 'Accepted' ? 'E-invoice accepted · raise a credit note instead' : 'Paid or credited invoices are reversed by credit note'), { cls: 'd', sep: true })
       ].filter(Boolean);
     };
     self.__itemsFor = itemsFor; self.__toastFn = toast;

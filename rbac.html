@@ -940,7 +940,7 @@ const RB_CAT = [
     ['Invoice List', [['cil.det', 'Invoice and statutory invoices', 'v,ex']]]]],
   ['inv', 'Invoicing', [
     ['Invoice List', [['inv.det', 'Invoice', 'v,dl,em,ex'], ['inv.rdy', 'Ready to invoice', 'v,a,e,x'], ['inv.post', 'Posting and distribution (GFS)', 'v,x'], ['inv.pay', 'Payment details', 'v'],
-      ['inv.aud', 'Audit trail', 'v'], ['inv.cxl', 'Cancel invoice', 'cx'], ['inv.prf', 'Proforma (convert or cancel)', 'v,x,cx'], ['inv.cnr', 'Request credit note', 'a']]],
+      ['inv.aud', 'Audit trail', 'v'], ['inv.prf', 'Proforma (convert or cancel)', 'v,x,cx'], ['inv.cnr', 'Request credit note', 'a']]],
     ['Manual Invoice / Credit Note', [['man.create', 'Manual / MISC invoice', 'v,a,e,x']]],
     ['Credit Note List', [['cn.det', 'Credit note', 'v,dl,em,ex'], ['cn.dist', 'Distribution', 'v'], ['cn.aud', 'Audit trail', 'v'], ['cn.retry', 'Exceptions (retry / handle manually)', 'v,x']]],
     ['Credit Note Requests', [['cnr.raise', 'Raise request', 'v,a,e,sb,cx,em'], ['cnr.appr', 'Approve or reject request', 'v,ap'], ['cnr.hist', 'Request history', 'v']]]]],
@@ -1020,7 +1020,7 @@ const RB_SEED = {
     { id: 'U10067', name: 'Anita Rao', email: 'anita.rao@pil.com', c: 'IN', off: 'NSA Office', st: 'Active', role: 'BKO', from: '2026-11-15', asgOn: '15 Nov 2026',
       fo: [['inv.det', 'ex', 'deny'], ['man.create', 'a', 'allow'], ['man.create', 'x', 'allow']], dov: [{ k: 'add', c: 'IN', o: 'NSA Office', dir: 'Outbound' }, { k: 'exc', c: 'SG', o: 'SIN Office', dir: 'Outbound' }],
       rsn: 'Raises manual invoices for NSA exports during the year-end peak (ticket SR-26-1184). Export of invoice lists not allowed for this user.', until: '2027-03-31' },
-    { id: 'U10071', name: 'Somchai P.', email: 'somchai.p@pil.com', c: 'TH', off: 'LCH Office', st: 'Active', role: 'AGB', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [['inv.cxl', 'cx', 'allow']], dov: [], rsn: 'Senior billing user: cancels invoices for LCH (PIL request 02 Dec).', until: '' },
+    { id: 'U10071', name: 'Somchai P.', email: 'somchai.p@pil.com', c: 'TH', off: 'LCH Office', st: 'Active', role: 'AGB', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10088', name: 'Nur Aisyah', email: 'nur.aisyah@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'AGB', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10093', name: 'Kumar S.', email: 'kumar.s@pil.com', c: 'MY', off: 'PKG Office', st: 'Active', role: 'MDS', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
     { id: 'U10102', name: 'Thushy', email: 'thushy@pil.com', c: 'SG', off: 'SIN Office', st: 'Active', role: 'AGF', from: '2026-11-01', asgOn: '01 Nov 2026', fo: [], dov: [], rsn: '', until: '' },
