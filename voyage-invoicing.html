@@ -655,6 +655,277 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .dots{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
 .dots:hover{background:var(--hover);color:var(--ink)}
 .dots:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.lst thead .c-act{text-align:center}
+/* Search tab fits the window like the Invoice List: the results table scrolls inside its card, pagination stays in view */
+
+/* View/Update popup */
+
+.dlg.full .dh{align-items:center;min-height:60px;padding:0 12px 0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.dlg.full .db{flex:1 1 auto;min-height:0;background:var(--bg);padding:16px 20px}
+.dlg.full .df .btn{min-width:96px}
+.dh .x{margin-inline-start:auto}
+.dlg.bm-pm{width:min(640px,calc(100vw - 48px))}
+.dlg.dim{z-index:201}
+.scrim{z-index:200}
+.bm1-sh .search .input{height:36px}
+.mback{position:fixed;inset:0;z-index:80;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.er-ms{position:relative}
+.er-msb{width:100%;display:flex;align-items:center;gap:6px;text-align:start;cursor:pointer;padding-inline-end:32px;position:relative;box-sizing:border-box}
+.er-msb svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}
+.er-msb[aria-expanded=true]{border-color:var(--accent)}
+.er-msb .count{margin-inline-start:auto}
+.er-mst{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp{position:absolute;z-index:81;top:calc(100% + 4px);left:0;min-width:100%;width:240px;max-height:360px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.er-msp>.er-mso:first-child,.er-msp>.cols-s:first-child{margin-top:8px}
+.er-msl{flex:1 1 auto;overflow:auto}
+.er-mso{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 14px;font-size:13px;cursor:pointer;flex:none}
+.er-mso:hover{background:var(--hover2)}
+.er-mso input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.er-msf{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2)}
+.fq{position:relative}
+.cols-b{gap:6px}
+.cols-b svg{color:var(--muted)}
+.cols-b[aria-expanded="true"]{border-color:var(--accent)}
+.cols-s{position:relative;padding:4px 12px 8px}
+.cols-s>svg{position:absolute;inset-inline-start:22px;top:50%;margin-top:-10px;color:var(--muted);pointer-events:none}
+.cols-q{width:100%;padding-inline:32px 30px;box-sizing:border-box}
+.cols-x{position:absolute;inset-inline-end:16px;top:50%;margin-top:-14px;width:24px;height:24px;display:grid;place-items:center;border:0;background:none;color:var(--muted);cursor:pointer;border-radius:4px}
+.cols-x:hover{background:var(--hover2);color:var(--ink)}
+.fq .msel-p{position:absolute;z-index:81;top:calc(100% + 4px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(22,26,33,.16);overflow:hidden}
+.cols-p{inset-inline-end:0;width:280px;max-height:480px}
+.cols-h{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 6px;font-weight:600;font-size:14px}
+.cols-h .mu{font-weight:400;font-size:12px}
+.cols-l{flex:1 1 auto;overflow:auto;border-top:1px solid var(--line2);padding-top:4px}
+.fq .msel-o{display:flex;align-items:center;gap:10px;min-height:36px;padding:0 16px;font-size:13px;cursor:pointer;flex:none}
+.fq .msel-o:hover{background:var(--hover2)}
+.fq .msel-o input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.fq .msel-o input:disabled+span{color:var(--muted)}
+.fq .msel-f{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-top:1px solid var(--line2);background:var(--surface)}
+/* Charge Master: actions, highlights, labels */
+.card-head .btn{gap:6px}
+.er-mo{display:flex;flex-direction:column;min-width:0;line-height:16px;padding-block:4px}
+.er-mo b{font-weight:400;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-mo small{font-size:11px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.er-msp.wide{width:340px}
+.cm-acts{display:inline-flex;align-items:center;gap:2px}
+.cm-ibx{display:inline-block;width:30px;height:30px;flex:none}
+.cm-ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.cm-ib:hover{background:var(--hover);color:var(--accent)}
+.cm-ib.d:hover{background:var(--badbg);color:var(--bad)}
+.cm-ib[aria-disabled=true],.cm-ib[aria-disabled=true]:hover{opacity:.35;cursor:not-allowed;background:none;color:var(--muted2)}
+.cm-ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lst td.c-act{padding-block:4px;padding-inline:10px}
+.lst td.c-no .lnk{font-weight:600}
+.cm-tr{display:block;max-width:280px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lst td.nm{font-weight:500;color:var(--ink)}
+.lst td.gl .cm-tr{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.cm-yn{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:600}
+.cm-yn.y{background:var(--okbg);color:var(--ok)}
+.cm-yn.n{background:var(--neutral);color:var(--muted2)}
+/* Tax Set-up E (same patterns as Charge Master) */
+.tx-fn{font-size:12px;color:var(--muted);margin-inline-start:12px;align-self:center}
+.tx-mf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 12px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.tx-mfh{grid-column:1/-1;margin:0}
+.tx-mcp{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 16px;border-bottom:1px solid var(--line2);background:var(--bg2,var(--bg))}
+.tx-chk{display:flex;flex-wrap:wrap;gap:6px 16px;min-height:36px;align-items:center}
+.tx-inh{display:flex;gap:10px;margin-inline-end:12px}
+.tx-inh div{display:flex;flex-direction:column;gap:3px;min-width:104px}
+.tx-inh span{font-size:11px;color:var(--muted)}
+.tx-inh b{font-size:12px;font-weight:500;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg2,var(--bg))}
+.tx-pv{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.tx-pvt td,.tx-pvt th{text-align:end}
+.dlg .cm2-grid{align-items:start}
+.cmc-crit .cmc-act{grid-column:-3 / -1}
+.tx-req{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.tx-row2{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.tx-refs{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.tx-refs .lbl{font-size:12px;font-weight:500;color:var(--muted2)}
+.tx-rl{display:flex;flex-wrap:wrap;gap:6px}
+.tx-rc{all:unset;box-sizing:border-box;cursor:pointer;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:14px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:26px;color:var(--muted2);background:var(--surface)}
+.tx-rc[aria-pressed=true]{background:var(--tint);border-color:var(--tintbd);color:var(--accent2);font-weight:600}
+.tx-rc:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tx-rc[disabled]{cursor:default}
+.tx-notes{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.tx-note{margin:0;font-size:12px;line-height:17px;color:var(--ink)}
+.tx-note.mu{color:var(--muted)}
+.tx-note.w{color:var(--warn);font-weight:500}
+.tx-vs{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+.tx-vs.active{background:var(--okbg);color:var(--ok)}
+.tx-vs.draft{background:var(--warnbg);color:var(--warn)}
+.tx-vs.superseded{background:var(--neutral);color:var(--muted2)}
+.tx-loc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.tx-loc .cm2-lr{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}
+.tx-ms{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tx-msi{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:13px;background:var(--neutral);font-size:12px;color:var(--muted2)}
+.tx-msi b{font-weight:600}
+.tx-msi[aria-current=true]{background:var(--tint);color:var(--accent2)}
+.tx-simt .num{text-align:end}
+.tx-simt tr.tx-me td{background:var(--tint2)}
+.tx-cap{display:block;font-size:11px;color:var(--warn);font-weight:500}
+.tx-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.tx-tot div{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:6px}
+.tx-tot span{font-size:12px;color:var(--muted)}
+.tx-tot b{font-size:16px}
+.lst td.tx-sys{color:var(--muted2)}
+.recst{color:#C77700;font-size:12px;line-height:1}
+.tx-err{font-size:12px;color:var(--bad);font-weight:500}
+.tx-ah{display:flex;align-items:center;gap:10px}
+.tx-ah small{font-size:12px;font-weight:400;color:var(--muted)}
+.tx-pc{display:inline-flex;align-items:center;gap:6px}
+.tx-pc .input{width:90px;text-align:end}
+.tx-pc i{font-style:normal;color:var(--muted)}
+.tx-num{width:110px;text-align:end}
+.tx-dt{width:150px}
+.lst td.tx-chg{white-space:normal;min-width:170px;max-width:220px}
+.lst th.num,.lst td.num{text-align:end}
+.cm-off td{color:var(--muted4)}
+.tx-cc{margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
+.tx-mode{margin:8px 0 6px}
+.tx-mode button{padding:0 14px;min-width:0}
+.tx-hint{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.tx-cg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.tx-g{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tx-gh{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--sub);border-bottom:1px solid var(--line2);cursor:pointer;font-size:13px}
+.tx-gh .mono{margin-inline-start:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.tx-gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 8px;padding:6px 10px}
+.tx-ci{min-height:30px;font-size:12px;min-width:0}
+.tx-ci .mono{font-weight:500;flex:none}
+.tx-cn{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx-rf{width:min(1040px,calc(100vw - 48px))}
+.tx-rf .db{padding:16px 20px}
+.btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn-danger:hover{filter:brightness(.92)}
+.cw-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px 16px 16px}
+.cw-st{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.cw-sl{font-size:12px;color:var(--muted)}
+.cw-sv{font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}
+.lst .cw-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
+.lst th.num,.lst td.num{text-align:end}
+.lst tr.cw-posted td{color:var(--muted)}
+.cw-tiles{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;flex:none}
+.cw-tg{display:flex;align-items:center;gap:8px;min-width:0}
+.cw-tgl{font-size:12px;font-weight:600;color:var(--muted);margin-inline-end:4px;white-space:nowrap}
+.cw-tile{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:8px;background:var(--surface);font-size:13px;color:var(--ink);white-space:nowrap;transition:background-color .12s,border-color .12s,box-shadow .12s}
+.cw-tile i{flex:none;width:8px;height:8px;border-radius:50%}
+.cw-tile .cw-tl{color:var(--muted2);font-weight:500}
+.cw-tile b{font-size:15px;font-weight:600}
+.cw-tile:hover{border-color:var(--accent);background:var(--hover)}
+.cw-tile:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cw-tile .cw-tck{display:none;color:var(--accent)}
+.cw-tile[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.cw-tile[aria-pressed=true] .cw-tl{color:var(--accent2)}
+.cw-tile[aria-pressed=true] .cw-tck{display:block;margin:0 -3px}
+.cw-tile[aria-pressed=true] i{display:none}
+.cw-tile .cw-tar{color:var(--muted);margin-inline-start:-2px}
+.cw-tile-o:hover .cw-tar{color:var(--accent)}
+.cw-gd{width:min(1060px,calc(100vw - 48px))}
+.kpi{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:0;height:80px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);display:flex;flex-direction:column;justify-content:space-between}
+.kpi:hover{border-color:var(--bdh)}
+.kpi:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kpi[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.kpi .kl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.kpi .kvr{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kpi .kv{font-size:26px;line-height:30px;font-weight:600;color:var(--ink)}
+.kpi .ks{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-t td.cw-c .chip{vertical-align:middle}
+.cw-t td.cw-c.mu{color:var(--muted)}
+.cw-snd{width:min(640px,calc(100vw - 48px))}
+.cw-sst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cw-ssc{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+.cw-ssc .kl{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.cw-ssc b{font-size:24px;line-height:28px;font-weight:600}
+.cw-swn{display:flex;gap:8px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-size:13px;line-height:18px}
+.cw-swn svg{flex:none;margin-top:1px}
+.cw-sh{margin:20px 0 4px;font-size:14px;font-weight:600}
+.cw-skv{margin:0}
+.cw-skv > div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line2);font-size:13px}
+.cw-skv dt{color:var(--muted)}
+.cw-skv dd{margin:0;font-weight:600;text-align:end}
+.cw-sfn{margin:8px 0 0;font-size:12px;color:var(--muted)}
+.cw-sck{display:flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:500;cursor:pointer}
+.cw-dr{width:100%}
+.cw-dr td,.cw-dr th{padding-inline:16px}
+.cw-dr tr.cw-grp td{border-top:1px solid var(--line2)}
+.cw-dr tr.cw-gt td{font-weight:700;background:var(--sub);border-top:1px solid var(--line2)}
+.cw-dr tr.cw-gt td:first-child{font-family:inherit}
+.cw-sp{inset-inline-end:0;width:480px}
+.cw-cn span{white-space:nowrap}
+.cw-spb{display:flex;flex-direction:column;gap:12px;padding:6px 16px 16px}
+.cw-spc{display:grid;grid-template-columns:1fr 1fr;background:var(--sub);border-radius:8px}
+.cw-spc>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 14px}
+.cw-spc>div+div{border-inline-start:1px solid var(--line)}
+.cw-spc .cw-sv{font-size:18px;line-height:24px}
+.cw-spm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cw-cc{display:flex;flex-direction:column;gap:4px;padding:12px 14px 10px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;background:linear-gradient(180deg,var(--tint2),var(--surface) 70%)}
+.cw-cc+.cw-cc{border-top-color:var(--accent2)}
+.cw-amt{font-size:22px;line-height:28px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.cw-cn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;padding-top:8px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.cw-cn b{font-size:14px;color:var(--ink);font-weight:600}
+.cw-msb{width:100%;display:flex;align-items:center;gap:6px;text-align:start;cursor:pointer;padding-inline-end:34px;position:relative}
+.cw-mst{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cw-msb .count{flex:none}
+.cw-msc{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;color:var(--muted);pointer-events:none}
+.cw-msp{inset-inline-start:0;min-width:100%;width:max-content;max-width:340px;max-height:360px}
+.cw-msp .cols-l{overflow:auto;flex:1 1 auto;min-height:0}
+/* fixed column width: long values are cut with … (full value on hover) */
+.cw-t td.cw-c{max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* table: sort, drag to move columns, columns panel with drag handles (same as Invoice List) */
+.th-d{cursor:grab;user-select:none}
+.th-d:active{cursor:grabbing}
+.th-d:hover{background:var(--hover2)}
+.th-d.drop-b{box-shadow:inset 2px 0 0 var(--accent)}
+.th-d.drop-a{box-shadow:inset -2px 0 0 var(--accent)}
+.th-s{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font:inherit;color:inherit;white-space:nowrap}
+.th-s:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.th-i{font-size:11px;color:var(--muted);opacity:.45;transition:opacity .12s}
+th:hover .th-i{opacity:1}
+.th-on .th-i{opacity:1;color:var(--accent)}
+.th-on{color:var(--ink)}
+th.num .th-s{justify-content:flex-end;width:100%}
+.col-o{position:relative}
+.col-o .col-l{flex:1}
+.col-h{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:4px;color:var(--muted);cursor:grab;opacity:.55;transition:opacity .12s,background .12s}
+.col-o:hover .col-h{opacity:1;background:var(--hover2)}
+.col-o[draggable=true]{cursor:grab}
+.col-pin{flex:none;font-size:11.5px;color:var(--muted)}
+.col-o.dragging,.th-d.dragging{opacity:.45}
+.col-o.drop-b{box-shadow:inset 0 2px 0 var(--accent)}
+.col-o.drop-a{box-shadow:inset 0 -2px 0 var(--accent)}
+.cw-t thead th{position:sticky;top:0;z-index:2}
+.ddw .cm2-f .select{appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px}
+.ddw .cm2-f .lbl{white-space:normal;overflow:visible}
+.ddw .cm2-grid{align-items:end}
+.ddw{display:flex;flex-direction:column;gap:16px}
+.dw-main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.dw-tw{overflow:auto;max-height:calc(100vh - 360px);min-height:240px}
+.dw-t .c-sel{width:44px;padding-inline:12px 4px}
+.dw-gl{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px}
+.dw-gb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.dw-gb:hover{border-color:var(--accent);background:var(--hover)}
+.dw-gb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dw-gb[aria-pressed=true]{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.dw-gl1{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted2)}
+.dw-gb b{font-size:20px;line-height:26px;font-weight:600;color:var(--ink)}
+.dw-gb small{font-size:12px;color:var(--muted)}
+.dw-st li span{padding-inline-start:0}
+.dw-st li small{padding-inline-start:0}
+.dw-cl{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:8px}
+.dw-cl li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;font-size:13px}.dw-cl li+li{border-top:1px solid var(--line2)}
+.dw-cl li b{font-weight:600;white-space:nowrap}
+.dots{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;color:var(--muted2)}
+.dots:hover,.dots[aria-expanded=true]{background:var(--neutral)}
+.amenu{position:fixed;z-index:81;width:264px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16)}
+.amenu .mi{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:7px 10px;border-radius:6px;font-size:13px;line-height:18px;color:var(--ink);cursor:pointer}
+.amenu .mi:hover:not([disabled]),.amenu .mi:focus-visible{background:var(--hover)}
+.amenu .mi[disabled]{cursor:not-allowed;color:var(--muted)}
+.amenu .mi small{font-size:11px;line-height:14px;color:var(--muted)}
+.amenu .mi.d{color:var(--bad)}
+.amenu .mi.d[disabled]{color:var(--badbd)}
+.amenu .sep{height:1px;margin:4px 0;background:var(--line2)}
+.ddw .input{height:36px}
+table.lst.cw-t.dw-t td.cw-c{max-width:240px}
+.dw-pgp{display:grid;place-items:center;padding:0 12px;min-width:88px;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dw-main > .pager{flex:none;min-height:52px;padding:8px 12px 8px 16px;box-sizing:border-box;border-top:1px solid var(--line2)}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1060,62 +1331,90 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         </sc-if>
 
         <sc-if value="{{tabs.dd}}" hint-placeholder-val="{{ false }}">
-          <div id="hm-p2" role="tabpanel" aria-labelledby="hm-t2" class="hm-panel">
+          <div id="hm-p2" role="tabpanel" aria-labelledby="hm-t2" class="hm-panel ddw">
+            <form class="card" style="flex: none" onSubmit="{{dw.crit.submit}}" aria-labelledby="dw-sc">
+            <div class="card-head"><h2 class="card-title" id="dw-sc">Search D&amp;D</h2></div>
+            <div class="cmc-crit">
+              <sc-for list="{{dw.crit.fields}}" as="f" hint-placeholder-count="16">
+                    <div class="cm2-f" style="{{f.span}}">
+                      <label class="lbl" for="{{f.id}}">{{f.label}}</label>
+                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
+                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}"></sc-if>
+                      <sc-if value="{{f.isMul}}" hint-placeholder-val="{{ false }}"><div class="fq"><button type="button" class="select cw-msb" id="{{f.id}}" aria-haspopup="dialog" aria-expanded="{{f.openA}}" onClick="{{f.toggle}}"><span class="cw-mst">{{f.txt}}</span><sc-if value="{{f.hasN}}" hint-placeholder-val="{{ false }}"><span class="count on">{{f.n}}</span></sc-if><svg class="cw-msc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><button type="button" class="mback" tabindex="-1" aria-label="Close {{f.label}}" onClick="{{f.close}}"></button><div class="msel-p cw-msp" role="dialog" aria-label="{{f.label}}"><sc-if value="{{f.hasS}}" hint-placeholder-val="{{ false }}"><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search {{f.lc}}" aria-label="Search {{f.lc}}" value="{{f.q}}" onInput="{{f.onQ}}"></div></sc-if><sc-if value="{{f.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{f.all}}" onChange="{{f.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{f.mopts}}" as="o" hint-placeholder-count="4"><label class="msel-o"><input type="checkbox" checked="{{o.on}}" onChange="{{o.flip}}"><span class="{{o.cls}}">{{o.l}}</span></label></sc-for><sc-if value="{{f.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No match</div></sc-if></div><div class="msel-f"><button type="button" class="btn btn-sm" onClick="{{f.clr}}" disabled="{{f.noSel}}">Clear</button><button type="button" class="btn btn-sm btn-primary" onClick="{{f.close}}">Done</button></div></div></sc-if></div></sc-if>
+                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
+                    </div>
+              </sc-for>
+              <div class="cmc-act">
+              <button type="button" class="btn btn-sm" onClick="{{dw.crit.clear}}">Cancel</button>
+              <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
+              </div>
+            </div>
+          </form>
             <div class="hm-grid">
-              <section class="card hm-main" aria-labelledby="hm-dc">
-                <div class="hm-th">
-                  <h2 class="card-title" id="hm-dc">Containers · Detention &amp; Demurrage</h2>
-                  <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input class="input" placeholder="Container, B/L or customer" aria-label="Search containers" value="{{dd.q}}" onInput="{{dd.onQ}}" autocomplete="off" spellcheck="false"></div>
+              <section class="card hm-main dw-main" aria-labelledby="dw-sr">
+                <div class="card-head">
+                  <h2 class="card-title" id="dw-sr">D&amp;D charge lines</h2>
+                  <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">{{dw.res.meta}}</span><div class="fq" style="flex: none"><button class="btn cols-b" aria-haspopup="dialog" aria-expanded="{{dw.cols.openA}}" title="Show or hide table columns" onClick="{{dw.cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{dw.cols.n}}</span></button><sc-if value="{{dw.cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{dw.cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{dw.cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q dw-cols-q" placeholder="Search columns" aria-label="Search columns" value="{{dw.cols.q}}" onInput="{{dw.cols.onQ}}"><sc-if value="{{dw.cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{dw.cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{dw.cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{dw.cols.all}}" onChange="{{dw.cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{dw.cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o col-o" title="{{c.tip}}" draggable="{{c.drag}}" data-dwcolk="{{c.k}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span class="col-l">{{c.label}}</span><sc-if value="{{c.hasH}}" hint-placeholder-val="{{ true }}"><span class="col-h" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"></circle><circle cx="15" cy="6" r="1.6"></circle><circle cx="9" cy="12" r="1.6"></circle><circle cx="15" cy="12" r="1.6"></circle><circle cx="9" cy="18" r="1.6"></circle><circle cx="15" cy="18" r="1.6"></circle></svg></span></sc-if><sc-if value="{{c.noH}}" hint-placeholder-val="{{ false }}"><span class="col-pin">{{c.tip}}</span></sc-if></label></sc-for><sc-if value="{{dw.cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{dw.cols.reset}}" disabled="{{dw.cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{dw.cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm btn-primary" onClick="{{dw.res.genSel}}" disabled="{{dw.res.noGen}}" title="{{dw.res.genTip}}">Generate invoice</button></span>
                 </div>
-                <div class="chips hm-fbar" role="group" aria-label="Status">
-                  <sc-for list="{{dd.fil}}" as="f" hint-placeholder-count="5"><button class="chipb" aria-pressed="{{f.cur}}" onClick="{{f.pick}}">{{f.l}}<span>{{f.n}}</span></button></sc-for>
+                <div class="chips hm-fbar" role="group" aria-label="Invoice status">
+                  <sc-for list="{{dw.fil}}" as="f" hint-placeholder-count="5"><button class="chipb" aria-pressed="{{f.cur}}" onClick="{{f.pick}}">{{f.l}}<span>{{f.n}}</span></button></sc-for>
                 </div>
-                <div class="hm-tw">
-                <table class="lst hm-vtab">
-                  <thead><tr><th scope="col" class="c-no">Container</th><th scope="col">Customer</th><th scope="col">B/L</th><th scope="col">Gate-out</th><th scope="col">Returned</th><th scope="col" class="r">Days used / free</th><th scope="col" class="r">Over</th><th scope="col" class="r">Amount</th><th scope="col">Status</th><th scope="col" class="c-act">Action</th></tr></thead>
+                <div class="dw-tw">
+                <table class="lst cw-t dw-t">
+                  <thead><tr><th scope="col" class="c-sel"><input type="checkbox" class="cbx" aria-label="Select all Ready lines on this page" checked="{{dw.res.allOn}}" disabled="{{dw.res.allDis}}" onChange="{{dw.res.allT}}"></th><sc-for list="{{dw.res.cols}}" as="c" hint-placeholder-count="12"><th scope="col" class="{{c.cls}}" draggable="true" data-dwhcol="{{c.k}}" aria-sort="{{c.aria}}" title="Click to sort · drag to move"><button class="th-s" onClick="{{c.sort}}">{{c.l}}<span class="th-i" aria-hidden="true">{{c.ic}}</span></button></th></sc-for><th scope="col" class="c-act">Action</th></tr></thead>
                   <tbody>
-                    <sc-for list="{{dd.rows}}" as="c" hint-placeholder-count="8">
+                    <sc-for list="{{dw.res.rows}}" as="r" hint-placeholder-count="10">
                       <tr>
-                        <td class="c-no"><span class="mono">{{c.cn}}</span><small class="hm-sub">{{c.sz}} · {{c.typeL}}</small></td>
-                        <td>{{c.cust}}<small class="hm-sub">{{c.type}}</small></td><td class="mono">{{c.bl}}</td>
-                        <td>{{c.out}}</td><td class="{{c.backC}}">{{c.back}}</td>
-                        <td class="r">{{c.days}}</td><td class="{{c.overC}}">{{c.over}}</td>
-                        <td class="r">{{c.amt}}<small class="hm-sub">{{c.slab}}</small></td>
-                        <td><span class="{{c.stC}}">{{c.stL}}</span></td>
-                        <td class="c-act">
-                          <sc-if value="{{c.canGen}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{c.gen}}">Generate</button></sc-if>
-                          <sc-if value="{{c.noGen}}" hint-placeholder-val="{{ false }}"><span class="hm-na">{{c.noGenL}}</span></sc-if>
-                        </td>
+                        <td class="c-sel" title="{{r.tip}}"><input type="checkbox" class="cbx" aria-label="{{r.lbl}}" checked="{{r.on}}" disabled="{{r.dis}}" onChange="{{r.chk}}"></td>
+                        <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="12"><td class="{{x.c}}" title="{{x.tip}}"><sc-if value="{{x.isChip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chip}}">{{x.v}}</span></sc-if><sc-if value="{{x.isTxt}}" hint-placeholder-val="{{ true }}">{{x.v}}</sc-if></td></sc-for>
+                        <td class="c-act"><button class="dots" aria-label="{{r.menuL}}" aria-haspopup="menu" aria-expanded="{{r.menuA}}" onClick="{{r.menuT}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="12" cy="19" r="1.8"></circle></svg></button></td>
                       </tr>
                     </sc-for>
                   </tbody>
                 </table>
-                <sc-if value="{{dd.empty}}" hint-placeholder-val="{{ false }}"><div class="empty">No containers match.</div></sc-if>
+                <sc-if value="{{dw.res.empty}}" hint-placeholder-val="{{ false }}"><div class="empty">No D&amp;D lines match these criteria.</div></sc-if>
                 </div>
-                <div class="pager" role="navigation" aria-label="Pages"><span>{{dd.pg.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{dd.pg.size}}" onChange="{{dd.pg.onSize}}"><option value="25">25</option><option value="50">50</option><option value="100">100</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{dd.pg.firstDis}}" onClick="{{dd.pg.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{dd.pg.prevDis}}" onClick="{{dd.pg.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{dd.pg.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{dd.pg.nextDis}}" onClick="{{dd.pg.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{dd.pg.lastDis}}" onClick="{{dd.pg.last}}">»</button></span></div>
+                <div class="pager" role="navigation" aria-label="Pages"><span>{{dw.res.p.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{dw.res.p.size}}" onChange="{{dw.res.p.onSize}}"><sc-for list="{{dw.res.p.sizes}}" as="z" hint-placeholder-count="3"><option value="{{z}}">{{z}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{dw.res.p.firstDis}}" onClick="{{dw.res.p.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{dw.res.p.prevDis}}" onClick="{{dw.res.p.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{dw.res.p.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{dw.res.p.nextDis}}" onClick="{{dw.res.p.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{dw.res.p.lastDis}}" onClick="{{dw.res.p.last}}">»</button></span></div>
+      
+      
               </section>
               <aside class="hm-rail" aria-label="D&amp;D summary">
-                <section class="card hm-gl" aria-labelledby="hm-dg">
-                  <div class="hm-rh"><h2 id="hm-dg">At a glance</h2><span>From LMS gate-out and return dates</span></div>
+                <section class="card hm-gl" aria-labelledby="dw-ag">
+                  <div class="hm-rh"><h2 id="dw-ag">At a glance</h2><span>From LMS gate-out and return dates</span></div>
                   <ul class="hm-gll">
-                    <sc-for list="{{dd.sum}}" as="t" hint-placeholder-count="4"><li><span><i class="{{t.k}}"></i>{{t.l}}</span><b>{{t.v}}</b><small>{{t.sub}}</small></li></sc-for>
+                    <sc-for list="{{dw.glance}}" as="t" hint-placeholder-count="4"><li><span><i class="hm-dot {{t.dot}}"></i>{{t.l}}</span><b>{{t.n}}</b><small>{{t.sub}}</small></li></sc-for>
                   </ul>
-                  <button class="btn btn-primary hm-full" disabled="{{dd.genDis}}" onClick="{{dd.gen}}">{{dd.genL}}</button>
+                  <button class="btn btn-primary hm-full" disabled="{{dw.genDis}}" onClick="{{dw.genAll}}">{{dw.genL}}</button>
                 </section>
-                <section class="card" aria-labelledby="hm-db">
-                  <div class="hm-rh"><h2 id="hm-db">Blocked by reason</h2></div>
+                <section class="card" aria-labelledby="dw-br">
+                  <div class="hm-rh"><h2 id="dw-br">Blocked by reason</h2></div>
                   <ul class="hm-rsn">
-                    <sc-for list="{{dd.reasons}}" as="b" hint-placeholder-count="4">
+                    <sc-for list="{{dw.reasons}}" as="b" hint-placeholder-count="2">
                       <li>
                         <div class="hm-rt"><b>{{b.r}}</b><span>{{b.n}}</span></div>
                         <div class="hm-rm">{{b.amt}} · {{b.own}}</div>
-                        <div class="hm-ra2"><sc-if value="{{b.hasSt}}" hint-placeholder-val="{{ false }}"><span class="hm-fs">{{b.st}}</span></sc-if><button class="btn btn-sm" onClick="{{b.go}}">{{b.act}}</button></div>
+                        <div class="hm-ra2"><button class="btn btn-sm" onClick="{{b.go}}">{{b.act}}</button></div>
                       </li>
                     </sc-for>
                   </ul>
+                  <sc-if value="{{dw.noReasons}}" hint-placeholder-val="{{ false }}"><div class="empty">Nothing blocked.</div></sc-if>
                 </section>
               </aside>
             </div>
+            <sc-if value="{{dw.menu.on}}" hint-placeholder-val="{{ false }}">
+              <button class="mback" tabindex="-1" aria-label="Close menu" onClick="{{dw.menu.close}}"></button>
+              <div class="amenu" role="menu" aria-label="{{dw.menu.label}}" style="{{dw.menu.pos}}">
+                <sc-for list="{{dw.menu.items}}" as="m" hint-placeholder-count="7"><sc-if value="{{m.sep}}" hint-placeholder-val="{{ false }}"><div class="sep" role="separator"></div></sc-if><button class="mi" role="menuitem" disabled="{{m.dis}}" onClick="{{m.run}}"><span>{{m.label}}</span><sc-if value="{{m.hasNote}}" hint-placeholder-val="{{ false }}"><small>{{m.note}}</small></sc-if></button></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{dw.conf.on}}" hint-placeholder-val="{{ false }}">
+              <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{dw.conf.cancel}}"></button>
+              <div class="dlg dim" role="dialog" aria-modal="true" aria-labelledby="dw-ct" style="width: min(560px, 94vw)">
+                <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="dw-ct">{{dw.conf.title}}</h2><p>{{dw.conf.sub}}</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{dw.conf.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+                <div class="db"><ul class="dw-cl"><sc-for list="{{dw.conf.rows}}" as="x" hint-placeholder-count="2"><li><span>{{x.t}}</span><b>{{x.v}}</b></li></sc-for></ul><p class="mu" style="margin: 12px 0 0; font-size: 13px">Final tax invoices are posted to GFS; proforma invoices are not.</p></div>
+                <div class="df"><button class="btn" onClick="{{dw.conf.cancel}}">Cancel</button><button class="btn btn-primary" onClick="{{dw.conf.ok}}">Generate</button></div>
+              </div>
+            </sc-if>
           </div>
         </sc-if>
         <sc-if value="{{tabs.misc}}" hint-placeholder-val="{{ false }}">
@@ -1521,6 +1820,193 @@ const hmXlsx = (sheetName, headers, rows) => {
 const hmDownload = (blob, name) => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); } catch (e) {} };
 const hmSize = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
 
+
+// ---------- D&D Invoicing workbench (client sheet "PIL_GIRS_DD_Detailed_Excel_Wireframes" · 01 Workbench)
+// Rows follow the sheet's transaction grid (scenarios DD-01 … DD-13). LMS owns the charges; proforma is not posted to GFS; final tax is posted.
+const DW_SCN = { 'DD-01': 'Proforma to final', 'DD-02': 'Multiple final invoices', 'DD-03': 'Last return final', 'DD-04': 'Return-event progressive', 'DD-05': 'Periodic progressive', 'DD-06': 'Accumulation then final', 'DD-07': 'Revised estimate',
+  'DD-08': 'Progressive proforma', 'DD-09': 'Actual lower', 'DD-10': 'Actual higher', 'DD-11': 'Waiver', 'DD-12': 'Pre-buy', 'DD-13': 'ROE dates', 'DD-14': 'Cancelled shipment', 'DD-15': 'Collection office' };
+const DW_MODE = { 'DD-01': 'Proforma → Final', 'DD-02': 'Multiple final', 'DD-03': 'Final on last return', 'DD-04': 'Progressive · return event', 'DD-05': 'Progressive · periodic', 'DD-13': 'Final' };
+// [scenario, B/L, customer, issued, issued size, returned, returned size, gate out, free days, estd return, actual return, charge days, charge code, qty, rate, UOM, invoice amount, cumulative, proforma/tax, invoice no, status, GFS, payment]
+const DW_RAW = [
+  ['DD-01', 'BL001', 'Harbourline Foods', 'C01', '40HC', 'C01', '40HC', '2026-11-01', 7, '2026-11-14', '2026-11-14', 6, 'DET', 6, 100, 'Day', 600, '', 'Proforma', 'PINV1', 'Issued', 'N/AP', 'Unpaid'],
+  ['DD-02', 'BL001', 'Harbourline Foods', 'C02', '40HC', 'C02', '40HC', '2026-11-01', 7, '2026-11-18', '2026-11-18', 10, 'DET', 10, 100, 'Day', 1000, '', 'Final Tax', 'TD&D1', 'Ready', '', ''],
+  ['DD-03', 'BL001', 'Harbourline Foods', 'C10', '40HC', 'C10', '40HC', '2026-11-01', 7, '2026-12-18', '2026-12-18', 40, 'DET', 40, 100, 'Day', 4000, '', 'Final Tax', 'Pending', 'Blocked', '', ''],
+  ['DD-13', 'BL002', 'Harbourline Foods', 'C11', '20GP', 'C11', '20GP', '2026-11-15', 5, '2026-12-22', '2026-12-22', 32, 'DET', 32, 75, 'Day', 2400, '', 'Final Tax', '', 'Blocked', '', ''],
+  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 20GP, …', '', '', '2026-11-01', 7, '2026-11-14', '', 10, 'DET', 10, 100, 'Day', 10000, '', 'Proforma', 'PINV1', 'Issued', 'N/AP', 'Unpaid'],
+  ['DD-01', 'BL001', 'Mekong Rice Traders', 'C01 - C10', '40HC, 20GP, …', 'C01 - C10', '40HC, 20GP, …', '2026-11-01', 7, '2026-11-14', '2026-11-15', 8, 'DET', 10, 100, 'Day', 8000, '', 'Final Tax', 'TD&D1', 'Issued', 'Yes', 'Paid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', 2200, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', 3900, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-02, DD-04', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Paid'],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01, C02', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-18', 11, 'DET', 2, 100, 'Day', '', 2200, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C03, C04, C05', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-20', 13, 'DET', 3, 100, 'Day', '', 3900, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', '', 4500, '', '', 'Awaiting last return', 'N/AP', ''],
+  ['DD-03', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 15200, 4600, 'Final Tax', 'TD&D6', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C01 - C10', '40HC, 20GP, …', '2026-11-01', 7, '2026-11-14', '', 7, 'DET', 10, 100, 'Day', 7000, '', 'Final Tax', 'TD&D2', 'Issued', 'Yes', 'Paid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06 - C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '', 15, 'DET', 5, 100, 'Day', 7500, '', 'Final Tax', 'TD&D3', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C06, C07, C08', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-22', 15, 'DET', 3, 100, 'Day', 4500, '', 'Final Tax', 'TD&D4', 'Issued', 'Yes', 'Unpaid'],
+  ['DD-05', 'BL001', 'Pacific Rim Textiles', 'C01 - C10', '40HC, 20GP, …', 'C09, C10', '40HC, 40HC', '2026-11-01', 7, '2026-11-14', '2026-11-30', 23, 'DET', 2, 100, 'Day', 4600, '', 'Final Tax', 'TD&D5', 'Issued', 'Yes', 'Unpaid']
+];
+const DW_BLOCK = { 'DD-03|BL001|C10': 'Waiting for every container on the B/L to return (final on last return)', 'DD-13|BL002|C11': 'ROE not received for the invoice date' };
+const DW_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dwD = (v) => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? m[3] + '-' + DW_MON[+m[2] - 1] + '-' + m[1] : (v || '—'); };
+const dwAdd = (v, n) => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return ''; const d = new Date(+m[1], +m[2] - 1, +m[3] + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const DW_ROWS = DW_RAW.map((r, i) => {
+  const [scn, bl, cust, iss, issSz, ret, retSz, out, free, estd, act, days, code, qty, rate, uom, amt, cum, pt, no, st, gfs, pay] = r;
+  const issued = st === 'Issued', key = scn + '|' + bl + '|' + iss;
+  return { id: 'd' + (i + 1), 'Scenario': scn, 'B/L': bl, 'Customer': cust, 'Container Nos. Issued': iss, 'Container Issued Size Type': issSz, 'Container Returned': ret || '—', 'Container Returned Size Type': retSz || '—',
+    'Gate Out': out, 'Free Days': free, 'Estd. Return Date': estd, 'Actual Return Date': act, 'Charge Days': days, 'Charge Code': code, 'Container Qty': qty, 'Rate': rate, 'UOM': uom,
+    'Invoice Amount': amt, 'Cumulative Charge Amount': cum, 'Proforma / Tax': pt || '—', 'Invoice No': no && no !== 'Pending' ? no : (no === 'Pending' ? 'Pending' : '—'), 'Invoice Status': st,
+    'GFS Status': gfs || '—', 'Payment Status': pay || '—', 'e-Invoice': '—', 'Invoice Type': 'D&D', 'Credit Note Status': '—', 'Credit Note No.': '—', 'Currency': 'USD', 'Due Date': issued ? dwAdd(act || estd, 30) : '',
+    'Booking No': bl === 'BL002' ? 'BKG002' : 'BKG001', 'LMS IF No': 'IF-' + String(i + 1).padStart(3, '0'), 'Direction': 'Import', 'D&D Type': 'Detention', 'Billing Mode': DW_MODE[scn.split(',')[0].trim()] || '—',
+    'Return Status': !ret ? 'Not returned' : ret === iss ? 'Returned' : 'Partially returned', 'Block Reason': DW_BLOCK[key] || '',
+    'Country': 'SG', 'Company': 'PIL', 'Port': 'SGSIN', 'AR Office': 'SIN01' };
+});
+const DW_H = ['Scenario', 'B/L', 'Customer', 'Container Nos. Issued', 'Container Issued Size Type', 'Container Returned', 'Container Returned Size Type', 'Gate Out', 'Free Days', 'Estd. Return Date', 'Actual Return Date',
+  'Charge Days', 'Charge Code', 'Container Qty', 'Rate', 'UOM', 'Invoice Amount', 'Cumulative Charge Amount', 'Proforma / Tax', 'Invoice No', 'Invoice Status', 'GFS Status', 'Payment Status', 'e-Invoice', 'Invoice Type',
+  'Credit Note Status', 'Credit Note No.', 'Currency', 'Due Date', 'Booking No', 'LMS IF No', 'Direction', 'D&D Type', 'Billing Mode', 'Return Status', 'Block Reason'];
+const DW_DEF = ['Scenario', 'B/L', 'Customer', 'Container Nos. Issued', 'Container Returned', 'Charge Days', 'Invoice Amount', 'Currency', 'Proforma / Tax', 'Invoice No', 'Invoice Status'];
+const DW_NUM = ['Free Days', 'Charge Days', 'Container Qty', 'Rate', 'Invoice Amount', 'Cumulative Charge Amount'];
+const DW_MONO = ['B/L', 'Container Nos. Issued', 'Container Returned', 'Charge Code', 'Invoice No', 'Currency', 'Booking No', 'LMS IF No', 'Credit Note No.', 'Gate Out', 'Estd. Return Date', 'Actual Return Date', 'Due Date'];
+const DW_DATE = ['Gate Out', 'Estd. Return Date', 'Actual Return Date', 'Due Date'];
+const DW_CHIP = { 'Invoice Status': { 'Ready': 't-ok', 'Issued': 't-info', 'Blocked': 't-bad', 'Awaiting last return': 't-neutral', 'Generated': 't-info' }, 'Payment Status': { 'Paid': 't-ok', 'Unpaid': 't-warn' } };
+const DW_Q0 = { country: [], company: [], port: [], ar: [], cust: [], bkg: '', bl: '', cntr: '', dir: [], type: [], mode: [], st: [], lms: '', ret: [], code: [], cur: [] };
+const DW_COLS_KEY = 'girs.ddw.cols', DW_ORD_KEY = 'girs.ddw.ord', DW_GEN_KEY = 'girs.ddw.gen';
+const dwMove = (arr, k, to, after) => { const a = arr.filter((x) => x !== k); let i = a.indexOf(to); if (i < 0) return arr; if (after) i += 1; a.splice(i, 0, k); return a; };
+const dwN = (n) => (+n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const dwUsd = (n) => 'USD ' + (+n).toLocaleString('en-US', { maximumFractionDigits: 0 });
+// Column personalisation for the D&D table: drag headers or rows in the Columns panel (same as Invoice List)
+const dwDragInit = (self) => {
+  try {
+    const clr = () => document.querySelectorAll('.drop-b,.drop-a,.dragging').forEach((x) => x.classList.remove('drop-b', 'drop-a', 'dragging'));
+    const tgt = (e) => e.target && e.target.closest ? e.target.closest(self._dwDrag && self._dwDrag.w === 'pop' ? '[data-dwcolk]' : '[data-dwhcol]') : null;
+    const side = (el, e) => { const r = el.getBoundingClientRect(); return self._dwDrag.w === 'pop' ? e.clientY > r.top + r.height / 2 : e.clientX > r.left + r.width / 2; };
+    document.addEventListener('dragstart', (e) => { const el = e.target && e.target.closest ? e.target.closest('[data-dwcolk],[data-dwhcol]') : null; if (!el) return; self._dwDrag = { k: el.dataset.dwcolk || el.dataset.dwhcol, w: el.dataset.dwcolk ? 'pop' : 'head' }; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', self._dwDrag.k); } catch (x) {} setTimeout(() => el.classList.add('dragging'), 0); });
+    document.addEventListener('dragover', (e) => { if (!self._dwDrag) return; const el = tgt(e); if (!el) return; e.preventDefault(); const a = side(el, e); if (!el.classList.contains(a ? 'drop-a' : 'drop-b')) { document.querySelectorAll('.drop-b,.drop-a').forEach((x) => x.classList.remove('drop-b', 'drop-a')); el.classList.add(a ? 'drop-a' : 'drop-b'); } });
+    document.addEventListener('drop', (e) => { const d = self._dwDrag; if (!d) return; const el = tgt(e); if (!el) return; e.preventDefault(); const to = el.dataset.dwcolk || el.dataset.dwhcol, a = side(el, e); clr(); self._dwDrag = null; if (to === d.k) return;
+      if (d.w === 'pop') self.setState({ dwOrdDraft: dwMove(self.state.dwOrdDraft || self.state.dwOrd, d.k, to, a) });
+      else { const o = dwMove(self.state.dwOrd, d.k, to, a); try { localStorage.setItem(DW_ORD_KEY, JSON.stringify(o)); } catch (x) {} self.setState({ dwOrd: o, __toast: 'Column moved · saved for you' }); } });
+    document.addEventListener('dragend', () => { clr(); self._dwDrag = null; });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && (self.state.dwMenu || self.state.dwMs || self.state.dwColsOpen || self.state.dwConf)) { self.setState({ dwMenu: '', dwMs: '', dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwConf: null }); return; }
+      if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; const el = e.target && e.target.closest ? e.target.closest('[data-dwcolk]') : null; if (!el) return; e.preventDefault();
+      const o = (self.state.dwOrdDraft || self.state.dwOrd).slice(), k = el.dataset.dwcolk, i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k);
+      self.setState({ dwOrdDraft: o }); setTimeout(() => { const n = document.querySelector('[data-dwcolk="' + k + '"] input'); if (n) n.focus(); }, 30); });
+  } catch (e) {}
+};
+const dwInitState = () => {
+  let cols = null; try { cols = JSON.parse(localStorage.getItem(DW_COLS_KEY) || 'null'); } catch (e) {}
+  if (!Array.isArray(cols) || !cols.length || !cols.every((h) => DW_H.indexOf(h) >= 0)) cols = DW_DEF.slice();
+  let ord = null; try { ord = JSON.parse(localStorage.getItem(DW_ORD_KEY) || 'null'); } catch (e) {}
+  if (!Array.isArray(ord) || ord.length !== DW_H.length || !DW_H.every((h) => ord.indexOf(h) >= 0)) ord = DW_H.slice();
+  let gen = {}; try { gen = JSON.parse(localStorage.getItem(DW_GEN_KEY) || '{}') || {}; } catch (e) {}
+  return { dwQ: Object.assign({}, DW_Q0), dwQa: Object.assign({}, DW_Q0), dwMs: '', dwMsq: '', dwSel: {}, dwPg: 0, dwSize: '25', dwCols: cols, dwOrd: ord, dwOrdDraft: null, dwColsOpen: false, dwColsDraft: null, dwColsQ: '', dwSort: null, dwMenu: '', dwGen: gen, dwConf: null, dwKf: '' };
+};
+const dwRender = (self) => {
+  const s = self.state, set = (o) => self.setState(o);
+  const all = DW_ROWS.map((r) => s.dwGen[r.id] ? Object.assign({}, r, { 'Invoice Status': 'Issued', 'Invoice No': s.dwGen[r.id], 'Payment Status': 'Unpaid', 'GFS Status': r['Proforma / Tax'] === 'Proforma' ? 'N/AP' : 'Yes', 'Due Date': dwAdd(r['Actual Return Date'] || r['Estd. Return Date'], 30) }) : r);
+  // ---- Search (sheet: screen filters / header attributes)
+  const q = s.dwQ, qa = s.dwQa, setQ = (k) => (e) => set({ dwQ: Object.assign({}, q, { [k]: e.target.value }) });
+  let fid = 0;
+  const F = (label, o) => Object.assign({ id: 'dwf' + (++fid), label, val: '', on: () => {}, isText: false, isMul: false }, o);
+  const uniq = (k) => Array.from(new Set(DW_ROWS.map((r) => r[k]).filter((x) => x && x !== '—'))).sort();
+  const M = (l, k, arr) => { const v = q[k] || [], open = s.dwMs === k, mq = open ? String(s.dwMsq || '').trim().toLowerCase() : '', vis = arr.filter((x) => !mq || String(x).toLowerCase().indexOf(mq) >= 0);
+    const put = (nv) => set({ dwQ: Object.assign({}, q, { [k]: arr.filter((x) => nv.indexOf(x) >= 0) }) });
+    return F(l, { isMul: true, open, openA: open ? 'true' : 'false', txt: v.length ? v.join(', ') : 'ALL', hasN: v.length > 1, n: String(v.length), lc: l.toLowerCase(),
+      toggle: () => set({ dwMs: open ? '' : k, dwMsq: '' }), close: () => set({ dwMs: '', dwMsq: '' }), hasS: arr.length > 6, q: open ? s.dwMsq || '' : '', onQ: (e) => set({ dwMsq: e.target.value }), noQ: !mq, none: !vis.length,
+      all: arr.length > 0 && v.length === arr.length, allFlip: (e) => put(e.target.checked ? arr.slice() : []), noSel: !v.length, clr: () => put([]),
+      mopts: vis.map((x) => ({ l: x, cls: /^[A-Z0-9/.\-]+$/.test(String(x)) ? 'mono' : '', on: v.indexOf(x) >= 0, flip: (e) => put(e.target.checked ? v.concat([x]) : v.filter((y) => y !== x)) })) }); };
+  const T = (l, k) => F(l, { isText: true, val: q[k] || '', on: setQ(k) });
+  const crit = { fields: [M('Country', 'country', uniq('Country')), M('Company', 'company', ['PIL', 'MEL', 'MSC']), M('Port', 'port', uniq('Port')), M('AR Office', 'ar', uniq('AR Office')),
+    M('Customer', 'cust', uniq('Customer')), T('Booking No', 'bkg'), T('B/L No', 'bl'), T('Container No', 'cntr'),
+    M('Direction', 'dir', ['Import', 'Export']), M('D&D Type', 'type', ['Detention', 'Demurrage', 'Combined']), M('Billing Mode', 'mode', uniq('Billing Mode')), M('Invoice Status', 'st', ['Ready', 'Blocked', 'Awaiting last return', 'Issued']),
+    T('LMS IF No', 'lms'), M('Return Status', 'ret', ['Returned', 'Partially returned', 'Not returned']), M('Charge Code', 'code', ['DET', 'DEM']), M('Currency', 'cur', ['USD', 'SGD'])],
+    submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ dwQa: Object.assign({}, q), dwPg: 0, dwMs: '', dwSel: {} }); },
+    clear: () => set({ dwQ: Object.assign({}, DW_Q0), dwQa: Object.assign({}, DW_Q0), dwPg: 0, dwMs: '', dwSel: {}, dwKf: '' }) };
+  const inA = (a, v) => !a || !a.length || a.indexOf(v) >= 0, has = (t, v) => !t || String(v).toLowerCase().indexOf(String(t).trim().toLowerCase()) >= 0;
+  const cntrIn = (r, t) => { if (!t) return true; t = t.trim().toUpperCase(); return (r['Container Nos. Issued'] + ' ' + r['Container Returned']).toUpperCase().indexOf(t) >= 0; };
+  const base = all.filter((r) => inA(qa.country, r.Country) && inA(qa.company, r.Company) && inA(qa.port, r.Port) && inA(qa.ar, r['AR Office']) && inA(qa.cust, r.Customer) && has(qa.bkg, r['Booking No']) && has(qa.bl, r['B/L'])
+    && cntrIn(r, qa.cntr) && inA(qa.dir, r.Direction) && inA(qa.type, r['D&D Type']) && inA(qa.mode, r['Billing Mode']) && inA(qa.st, r['Invoice Status']) && has(qa.lms, r['LMS IF No']) && inA(qa.ret, r['Return Status'])
+    && inA(qa.code, r['Charge Code']) && inA(qa.cur, r.Currency));
+  const list = base.filter((r) => !s.dwKf || r['Invoice Status'] === s.dwKf);
+  const cs = s.dwSort;
+  if (cs) { const num = DW_NUM.indexOf(cs.k) >= 0; list.sort((a, b) => { const x = a[cs.k], y = b[cs.k], e = x === '' || x == null || x === '—', f = y === '' || y == null || y === '—'; if (e !== f) return e ? 1 : -1; return (num ? (+x) - (+y) : String(x).localeCompare(String(y), 'en', { numeric: true })) * cs.d; }); }
+  const sortBy = (k) => () => set({ dwSort: cs && cs.k === k ? (cs.d > 0 ? { k, d: -1 } : null) : { k, d: 1 }, dwPg: 0 });
+  const size = +s.dwSize, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.dwPg, pages - 1), page = list.slice(pg * size, pg * size + size);
+  const shown = s.dwOrd.filter((h) => s.dwCols.indexOf(h) >= 0);
+  const canSel = (r) => r['Invoice Status'] === 'Ready';
+  const selIds = list.filter((r) => s.dwSel[r.id] && canSel(r)).map((r) => r.id), pageSel = page.filter(canSel);
+  const cell = (r, h) => { const raw = r[h];
+    if (DW_CHIP[h] && raw && raw !== '—') return { isChip: true, isTxt: false, chip: 'chip ' + (DW_CHIP[h][raw] || 't-neutral'), v: raw, tip: h === 'Invoice Status' && r['Block Reason'] ? 'Blocked: ' + r['Block Reason'] : '', c: 'cw-c' };
+    const v = raw === '' || raw == null ? '—' : DW_DATE.indexOf(h) >= 0 ? dwD(raw) : h === 'Invoice Amount' || h === 'Cumulative Charge Amount' || h === 'Rate' ? dwN(raw) : h === 'Scenario' ? raw : String(raw);
+    return { isChip: false, isTxt: true, chip: '', v, tip: h === 'Scenario' ? raw.split(',').map((x) => x.trim() + ' · ' + (DW_SCN[x.trim()] || '')).join('\n') : v.length > 18 ? v : '', c: 'cw-c ' + (v === '—' || v === 'Pending' ? 'mu ' : '') + (DW_NUM.indexOf(h) >= 0 ? 'num mono' : DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; };
+  // ---- Row actions (⋮)
+  const toast = (t) => set({ dwMenu: '', __toast: t });
+  const issued = (r) => r['Invoice Status'] === 'Issued';
+  const itemsFor = (r) => { const it = (label, run, dis, note, extra) => Object.assign({ label, run: dis ? () => {} : run, dis: !!dis, note: dis ? note : '', hasNote: !!(dis && note), cls: '', sep: false }, extra || {});
+    return [
+      it('Generate invoice', () => set({ dwMenu: '', dwConf: { ids: [r.id] } }), !canSel(r), r['Invoice Status'] === 'Blocked' ? 'Blocked: ' + r['Block Reason'] : r['Invoice Status'] === 'Awaiting last return' ? 'Billed when the last container returns' : 'Already invoiced'),
+      it('View invoice', () => toast('Opening ' + r['Invoice No'] + ' (' + r['Proforma / Tax'] + ')'), !issued(r), 'No invoice yet', { sep: true }),
+      it('Download PDF / Interface file', () => toast('Downloading ' + r['Invoice No']), !issued(r), 'Files are created with the invoice'),
+      it('e-Mail / Post', () => toast(r['Invoice No'] + ' sent to ' + r.Customer), !issued(r), 'Available once the invoice is issued'),
+      it('Request credit note', () => toast('Credit note request started for ' + r['Invoice No']), !issued(r) || r['Proforma / Tax'] !== 'Final Tax', issued(r) ? 'Only for final tax invoices' : 'No invoice yet', { sep: true }),
+      it('View Payment Details', () => toast(r['Invoice No'] + ' · paid'), r['Payment Status'] !== 'Paid', 'No payment received yet'),
+      it('View audit trail', () => toast('Audit trail for ' + r['B/L'] + ' · ' + r['Container Nos. Issued']), false, '', { sep: true })
+    ]; };
+  // ---- At a glance (right rail)
+  const amt = (rs) => rs.reduce((a, r) => a + (+(r['Invoice Amount'] || r['Cumulative Charge Amount']) || 0), 0);
+  const by = (st) => base.filter((r) => r['Invoice Status'] === st);
+  const rdy = by('Ready'), blk = by('Blocked'), acc = by('Awaiting last return'), iss = by('Issued');
+  const unpaid = iss.filter((r) => r['Payment Status'] === 'Unpaid'), paid = iss.filter((r) => r['Payment Status'] === 'Paid'), prof = iss.filter((r) => r['Proforma / Tax'] === 'Proforma');
+  const kf = s.dwKf;
+  const glance = [['Awaiting last return', 'Awaiting last return', acc, 'nd', ' building up'], ['Ready', 'Ready to invoice', rdy, 'rdy', ''], ['Blocked', 'Blocked', blk, 'blk', ''], ['Issued', 'Invoiced', iss, 'inv', '']].map(([k, l, rs, dot, x]) => ({ l, dot, n: String(rs.length), sub: dwUsd(amt(rs)) + x,
+    on: kf === k ? 'true' : 'false', tip: kf === k ? 'Show all lines' : 'Show ' + l.toLowerCase() + ' lines only', pick: () => set({ dwKf: kf === k ? '' : k, dwPg: 0, dwSel: {} }) }));
+  const stats = [['Issued · unpaid', unpaid.length, dwUsd(amt(unpaid))], ['Issued · paid', paid.length, dwUsd(amt(paid))], ['Proforma issued', prof.length, 'Not posted to GFS']].map(([l, n, sub]) => ({ l, n: String(n), sub }));
+  const rs = {}; blk.forEach((r) => { const k = r['Block Reason'] || 'Other'; (rs[k] = rs[k] || []).push(r); });
+  const ACT = { 'ROE not received for the invoice date': ['Request ROE', 'Treasury · ROE feed'], 'Waiting for every container on the B/L to return (final on last return)': ['Check returns', 'Equipment control · LMS'] };
+  const reasons = Object.keys(rs).map((k) => ({ r: k, n: rs[k].length + (rs[k].length === 1 ? ' line' : ' lines'), amt: dwUsd(amt(rs[k])), own: (ACT[k] || ['', 'Billing'])[1], act: (ACT[k] || ['Review'])[0],
+    go: () => set({ __toast: (ACT[k] || ['Review'])[0] + ' sent · ' + (ACT[k] || ['', 'Billing'])[1] }) }));
+  // ---- Generate invoice (confirm)
+  let conf = { on: false };
+  if (s.dwConf) { const L = all.filter((r) => s.dwConf.ids.indexOf(r.id) >= 0 && canSel(r));
+    conf = { on: true, title: 'Generate ' + (L.length === 1 ? 'D&D invoice' : L.length + ' D&D invoices') + '?', sub: Array.from(new Set(L.map((r) => r['B/L']))).join(', ') + ' · ' + dwUsd(amt(L)),
+      rows: L.map((r) => ({ t: r['B/L'] + ' · ' + r['Container Nos. Issued'] + ' · ' + r.Customer, v: r['Proforma / Tax'] + ' · ' + dwUsd(amt([r])) })),
+      cancel: () => set({ dwConf: null }),
+      ok: () => { const g = Object.assign({}, s.dwGen); L.forEach((r) => { g[r.id] = r['Invoice No'] && r['Invoice No'] !== '—' && r['Invoice No'] !== 'Pending' ? r['Invoice No'] : 'TD&D' + (7 + Object.keys(g).length); }); try { localStorage.setItem(DW_GEN_KEY, JSON.stringify(g)); } catch (e) {}
+        set({ dwGen: g, dwConf: null, dwSel: {}, __toast: L.length + (L.length === 1 ? ' D&D invoice' : ' D&D invoices') + ' generated · ' + L.map((r) => g[r.id]).join(', ') }); } };
+  }
+  // ---- Columns panel (same as Invoice List)
+  const dr0 = s.dwColsDraft || s.dwCols, ordD = s.dwOrdDraft || s.dwOrd, cq = String(s.dwColsQ || '').trim().toLowerCase();
+  const cList = ordD.map((h) => ({ k: h, label: h, on: dr0.indexOf(h) >= 0, drag: cq ? 'false' : 'true', lock: false, hasH: !cq, noH: false, tip: 'Drag to reorder, or Alt + ↑ / ↓', flip: () => set({ dwColsDraft: dr0.indexOf(h) >= 0 ? dr0.filter((x) => x !== h) : dr0.concat([h]) }) })).filter((c) => !cq || c.label.toLowerCase().indexOf(cq) >= 0);
+  const cols = { open: !!s.dwColsOpen, openA: s.dwColsOpen ? 'true' : 'false', n: s.dwCols.length + ' of ' + DW_H.length, dn: dr0.length + ' of ' + DW_H.length,
+    toggle: () => { set({ dwColsOpen: !s.dwColsOpen, dwColsQ: '', dwColsDraft: s.dwColsOpen ? null : s.dwCols.slice(), dwOrdDraft: null, dwMs: '', dwMenu: '' }); if (!s.dwColsOpen) setTimeout(() => { const x = document.querySelector('.dw-cols-q'); if (x) x.focus(); }, 30); },
+    cancel: () => set({ dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwColsQ: '' }),
+    done: () => { const c = DW_H.filter((h) => dr0.indexOf(h) >= 0), use = c.length ? c : s.dwCols; try { localStorage.setItem(DW_COLS_KEY, JSON.stringify(use)); localStorage.setItem(DW_ORD_KEY, JSON.stringify(ordD)); } catch (e) {} set({ dwCols: use, dwOrd: ordD, dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwColsQ: '' }); },
+    q: s.dwColsQ || '', onQ: (e) => set({ dwColsQ: e.target.value }), none: !cList.length, hasQ: !!cq, noQ: !cq, clrQ: () => set({ dwColsQ: '' }),
+    all: dr0.length === DW_H.length, allFlip: () => set({ dwColsDraft: dr0.length === DW_H.length ? [] : DW_H.slice() }),
+    isDef: dr0.length === DW_DEF.length && DW_DEF.every((h) => dr0.indexOf(h) >= 0) && ordD.every((h, n) => h === DW_H[n]), reset: () => set({ dwColsDraft: DW_DEF.slice(), dwOrdDraft: DW_H.slice() }), list: cList };
+  return {
+    crit, cols, conf, glance, stats, reasons, noReasons: !reasons.length,
+    fil: [['', 'All', base.length], ['Ready', 'Ready', rdy.length], ['Blocked', 'Blocked', blk.length], ['Awaiting last return', 'Awaiting last return', acc.length], ['Issued', 'Invoiced', iss.length]].map(([k, l, n]) => ({ l, n: String(n), cur: kf === k ? 'true' : 'false', pick: () => set({ dwKf: k, dwPg: 0, dwSel: {} }) })),
+    menu: (() => { const r = s.dwMenu && all.find((x) => x.id === s.dwMenu); if (!r) return { on: false, items: [] }; const p = s.dwMenuPos || { x: 0, y: 0 };
+      return { on: true, pos: 'left:' + p.x + 'px;top:' + p.y + 'px', label: 'Actions for ' + r['B/L'] + ' ' + r['Container Nos. Issued'], close: () => set({ dwMenu: '' }), items: itemsFor(r) }; })(),
+    genL: 'Generate all ready (' + rdy.length + ')', genDis: !rdy.length, genAll: () => set({ dwConf: { ids: rdy.map((r) => r.id) } }),
+    res: { empty: !list.length, meta: list.length + (list.length === 1 ? ' line' : ' lines'), selN: String(selIds.length), noGen: !selIds.length, genSel: () => set({ dwConf: { ids: selIds } }),
+      genTip: selIds.length ? 'Generate invoices for the selected lines' : 'Select Ready lines to generate',
+      allOn: pageSel.length > 0 && pageSel.every((r) => s.dwSel[r.id]), allDis: !pageSel.length, allT: (e) => { const sel = Object.assign({}, s.dwSel); pageSel.forEach((r) => { if (e.target.checked) sel[r.id] = true; else delete sel[r.id]; }); set({ dwSel: sel }); },
+      cols: shown.map((h) => ({ k: h, l: h, cls: (DW_NUM.indexOf(h) >= 0 ? 'num th-d' : 'th-d') + (cs && cs.k === h ? ' th-on' : ''), sort: sortBy(h), ic: cs && cs.k === h ? (cs.d > 0 ? '↑' : '↓') : '↕', aria: cs && cs.k === h ? (cs.d > 0 ? 'ascending' : 'descending') : 'none' })),
+      rows: page.map((r) => ({ on: !!s.dwSel[r.id], dis: !canSel(r), tip: canSel(r) ? '' : r['Invoice Status'] === 'Blocked' ? 'Blocked: ' + r['Block Reason'] : 'Not ready to invoice',
+        chk: (e) => { const sel = Object.assign({}, s.dwSel); if (e.target.checked) sel[r.id] = true; else delete sel[r.id]; set({ dwSel: sel }); }, lbl: 'Select ' + r['B/L'] + ' ' + r['Container Nos. Issued'],
+        cells: shown.map((h) => cell(r, h)), menuOpen: s.dwMenu === r.id, menuA: s.dwMenu === r.id ? 'true' : 'false', menuL: 'Actions for ' + r['B/L'] + ' ' + r['Container Nos. Issued'],
+        menuT: (e) => { let pos = { x: 0, y: 0 }; try { const z = parseFloat(s.__z || 1) || 1, b = e.currentTarget.getBoundingClientRect(), vh = window.innerHeight / z, top = b.bottom / z + 4, h = 340; pos = { x: Math.max(8, b.right / z - 264), y: top + h > vh ? Math.max(8, b.top / z - h - 4) : top }; } catch (er) {}
+          set({ dwMenu: s.dwMenu === r.id ? '' : r.id, dwMenuPos: pos, dwMs: '', dwColsOpen: false }); } })),
+      p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length + (list.length === 1 ? ' line' : ' lines') : 'No lines', size: s.dwSize, sizes: ['10', '25', '50', '100'], onSize: (e) => set({ dwSize: e.target.value, dwPg: 0 }),
+        pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
+        first: () => set({ dwPg: 0 }), prev: () => set({ dwPg: Math.max(0, pg - 1) }), next: () => set({ dwPg: Math.min(pages - 1, pg + 1) }), last: () => set({ dwPg: pages - 1 }) } },
+    tabN: (rdy.length + blk.length) + ' to bill'
+  };
+};
+
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -1533,6 +2019,7 @@ class GirsPage extends DCLogic {
       drw: '', drwF: '', drwQ: '', drwPg: 1, blSel: {}, confirm: null, rateFor: '', rateVal: '', done: null, alertOff: false,
       ddF: 'all', ddQ: '', ddPg: 1, miscF: 'all', miscQ: '', miscPg: 1
     };
+    Object.assign(this.state, dwInitState()); dwDragInit(this);
     // links from Home: ?d=<date> opens that day, &v=<voyage id> opens the voyage, ?tab=dd opens D&D Invoicing, ?tab=misc opens Misc. Invoicing
     try {
       const q = new URLSearchParams(location.search), d = q.get('d'), v = q.get('v'), t = q.get('tab');
@@ -2056,11 +2543,13 @@ class GirsPage extends DCLogic {
     dBlk.forEach((c) => { (ddRs[c.status] = ddRs[c.status] || []).push(c); });
     const genBL = (bl) => { const cs = dd.filter((x) => x.bl === bl && x.status === 'ready'); self.setState({ confirm: { kind: 'dd', cns: cs.map((x) => x.cn), bls: 1, amt: am(cs) } }); };
 
+    const dw = dwRender(self);
     const voyOpenToday = tally(day(HM_TODAY), 'open') + tally(overdue, 'open');
     return {
+      dw,
       greet: 'Voyage Invoicing', ctx: cty + ' (' + port + ') · ' + ent + ' · LMS data received 2 min ago',
       tabs: { voy: s.tab === 'voy', dd: s.tab === 'dd', voyA: s.tab === 'voy' ? 'true' : 'false', ddA: s.tab === 'dd' ? 'true' : 'false', misc: s.tab === 'misc', miscA: s.tab === 'misc' ? 'true' : 'false', miscN: String(((window.GirsInv && window.GirsInv.all()) || []).filter((i) => i.type === 'MISC' && i.port === port).length), toMisc: () => self.setState({ tab: 'misc' }),
-        voyN: hmN(voyOpenToday) + ' open', ddN: (dReady.length + dBlk.length) + ' to bill', toVoy: () => self.setState({ tab: 'voy' }), toDd: () => self.setState({ tab: 'dd' }) },
+        voyN: hmN(voyOpenToday) + ' open', ddN: dw.tabN, toVoy: () => self.setState({ tab: 'voy' }), toDd: () => self.setState({ tab: 'dd' }) },
       alert: !s.alertOff && s.tab === 'voy' && !Object.keys(s.roeSet).length && day(HM_TODAY).some((v) => v.roe), alertOff: () => self.setState({ alertOff: true }),
       done: s.done ? { show: true, txt: s.done.n + ' invoices generated for ' + s.done.nos + '.', href: 'invoice-list-v3.html' + (s.done.q ? '?q=' + s.done.q : ''), close: () => self.setState({ done: null }) } : { show: false },
       nav, ribbon,
