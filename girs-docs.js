@@ -103,7 +103,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     return {
       kind: credit ? 'credit' : 'invoice', no: inv.no, file: (credit ? 'Credit-note-' : 'Invoice-') + inv.no,
-      title: credit ? 'Credit Note' : (taxInv ? 'Tax Invoice' : 'Proforma Invoice'), qr: taxInv ? 'PIL TAX INVOICE ' + inv.no + ' | ' + dShort(inv.date) + ' | ' + cur + ' ' + fmt(G.incl) : '',
+      title: credit ? 'Credit Note' : (taxInv ? 'Tax Invoice' : 'Proforma Invoice'), qr: taxInv && !isDraftDoc(inv) ? 'PIL TAX INVOICE ' + inv.no + ' | ' + dShort(inv.date) + ' | ' + cur + ' ' + fmt(G.incl) : '',
       txn: credit ? (inv.ctype === 'Partial' ? 'Partial credit' : 'Full credit') : (TXN[inv.type] || 'B/L Released'), badge: credit ? (inv.status && inv.status !== 'Generated' ? 'DRAFT' : '') : badge,
       from: ['Pacific International Lines (China) Ltd. / PIL Logistics', 'Block 5, PIL Building, No. 18 Gongping Road,', 'Hongkou District, Shanghai 200082, China', 'Phone: +86-21-80138801 / +86-21-61235709'],
       to: [ph(cust.name, '—')].concat(cust.addr ? [cust.addr] : []),
@@ -444,7 +444,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cuAlias(code) { var d = null, hit = ''; if (!code) return ''; try { d = JSON.parse(localStorage.getItem('girs.customer.v3') || 'null'); } catch (e) {}
     (d || []).forEach(function (c) { if (c && c.f && c.f.code === code && c.f.alias) hit = c.f.alias; (c && c.br || []).forEach(function (b) { if (b && b.f && b.f.code === code && b.f.alias) hit = b.f.alias; }); }); return hit; }
   function entOf(inv) { if (inv.ent && ENT_NAME[inv.ent]) return inv.ent; try { return localStorage.getItem('girs.ent') || 'PIL'; } catch (e) { return 'PIL'; } }
-  function invoiceV2(inv, m) { var x = invoiceV2Base(inv, m); if (x.sub) { x.title = x.sub; x.sub = ''; } return inv.kind === 'credit' ? creditV2(inv, x) : inv.type === 'DET / DEM' ? detdemV2(inv, x) : inv.type === 'MISC' ? miscV2(inv, x) : x; }
+  // review 23-Dec: the QR code is printed only on a generated document, not on a draft or a preview
+  function isDraftDoc(inv) { return /^draft$/i.test(String(inv.status || '')) || /^\[Draft\]/.test(String(inv.no || '')) || !!inv.preview; }
+  function invoiceV2(inv, m) { var x = invoiceV2Base(inv, m); if (isDraftDoc(inv)) x.qr = ''; if (x.sub) { x.title = x.sub; x.sub = ''; } return inv.kind === 'credit' ? creditV2(inv, x) : inv.type === 'DET / DEM' ? detdemV2(inv, x) : inv.type === 'MISC' ? miscV2(inv, x) : x; }
   // DET / DEM invoice: charges per container with the free-time calculation (free days per tariff are sample values)
   var FREE = { DET: 4, DEM: 5 };
   function detdemV2(inv, x) {
