@@ -898,8 +898,8 @@ th.num .th-s{justify-content:flex-end;width:100%}
 .ddw{display:flex;flex-direction:column;gap:16px}
 .dw-main{display:flex;flex-direction:column;min-width:0;overflow:hidden}
 .dw-tw{overflow:auto;max-height:calc(100vh - 360px);min-height:240px}
-.dw-t .c-sel{width:44px;padding-inline:12px 4px}
-.dw-t .c-sel{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface)}.dw-t thead .c-sel{z-index:3;background:var(--sub)}.dw-t tbody tr:hover .c-sel{background:var(--hover2)}.dw-t tr.on .c-sel{background:var(--tint2)}
+.dw-t .c-sel{width:44px;min-width:44px;padding-inline:14px;text-align:center}
+.dw-t .c-sel{position:sticky;inset-inline-start:0;z-index:1;background:var(--surface);box-shadow:inset -1px 0 0 var(--line2)}.dw-t thead .c-sel{z-index:3;background:var(--sub)}.dw-t tbody tr:hover .c-sel{background:var(--hover2)}.dw-t tr.on .c-sel{background:var(--tint2)}
 .dw-gl{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 12px}
 .dw-gb{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 .dw-gb:hover{border-color:var(--accent);background:var(--hover)}
@@ -952,6 +952,10 @@ table.lst.cw-t.dw-t td.cw-c{max-width:240px}
 table.lst.dw-dt{width:100%}table.lst.dw-dt td{white-space:normal;vertical-align:top}
 .dw-dlg .select{width:100%;appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px}.dw-dlg .input{height:36px}.dw-dlg textarea.input{height:auto}
 .dw-dlg .fl{display:flex;align-items:baseline;gap:6px}
+/* checkbox column frozen with the first column, same as Invoice List / Chargeline Workbench */
+.lst th.hm-cb,.lst td.hm-cb{position:sticky;inset-inline-start:0;z-index:1;width:44px;min-width:44px;box-sizing:border-box;padding-inline:14px !important;text-align:center;background:var(--surface)}
+.lst thead th.hm-cb{z-index:3;background:var(--sub)}.lst tbody tr:hover td.hm-cb{background:var(--hover2)}.lst tr.on td.hm-cb{background:var(--tint2)}
+.lst:has(.hm-cb) .c-no{inset-inline-start:44px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
