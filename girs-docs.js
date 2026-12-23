@@ -93,7 +93,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var voyage = vm ? vm[2] + ' ' + dShort(sail) + '  ' + (VESSEL[vm[1]] || 'KOTA LAYANG') : ph(inv.vvd, '—');
     var extBl = String(inv.port || 'SGSIN').slice(2, 5) + 'SL' + String(60000000 + h * 37 % 39999999);
     var bank = BANK[cc] || BANK.SG, digits = String(cust.code || '').replace(/\D/g, '') || String(h);
-    var taxInv = !credit && !(inv.type === 'Proforma' || /PRF$/.test(String(inv.no || '')));
+    var taxInv = !credit && !inv.proforma && !(inv.type === 'Proforma' || /PRF$/.test(String(inv.no || '')));
     var G = { ex: 0, disc: 0, net: 0, tax: 0, incl: 0 };
     var rows = (inv.lines || []).map(function (l, i) {
       var r = rateOf(l.tax), amt = sign * l.amt, tx = r == null ? 0 : Math.round(amt * r) / 100, roe = parseFloat(l.roe), k = l.cur === cur || isNaN(roe) ? 1 : roe;

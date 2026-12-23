@@ -938,6 +938,19 @@ table.lst.cw-t.dw-t td.cw-c{max-width:240px}
 .dw-mvh{padding:2px 12px 6px;font-size:12px;font-weight:600;color:var(--muted2);border-bottom:1px solid var(--line2);margin-bottom:4px}
 .dw-mvpop ul{list-style:none;margin:0;padding:0}.dw-mvpop li{padding:4px 12px;white-space:nowrap}
 .dw-mvp{margin:0;padding:4px 12px 2px;line-height:1.6;white-space:normal}
+.kv3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 24px}.kv3 div{display:flex;flex-direction:column;gap:3px;min-width:0}.kv3 .l{font-size:12px;color:var(--muted)}.kv3 .v{font-size:14px;font-weight:500}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500}.fld .hint{font-size:12px;font-weight:400;color:var(--muted)}.fld .err{font-size:12px;font-weight:400;color:var(--bad)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pst{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.pst-r{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line2);cursor:pointer;font-weight:400}.pst-r:first-child{border-top:0}.pst-r:hover{background:var(--hover2)}
+.pst-r[data-dis=true]{cursor:default;opacity:.6}.pst-r[data-dis=true]:hover{background:none}.pst-n2{flex:1;font-size:13.5px;color:var(--ink)}
+.pst-s{flex:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap}.pst-s.ok{background:var(--okbg);color:var(--ok)}.pst-s.warn{background:var(--warnbg);color:var(--warn)}.pst-s.mu{background:var(--neutral);color:var(--muted2)}
+.dw-db{display:flex;flex-direction:column;gap:16px}
+.dw-tt{font-size:13px;font-weight:600;color:var(--ink)}
+.dw-dtw{border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:340px}
+table.lst.dw-dt{width:100%}table.lst.dw-dt td{white-space:normal;vertical-align:top}
+.dw-dlg .select{width:100%;appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px}.dw-dlg .input{height:36px}.dw-dlg textarea.input{height:auto}
+.dw-dlg .fl{display:flex;align-items:baseline;gap:6px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -1417,6 +1430,37 @@ table.lst.cw-t.dw-t td.cw-c{max-width:240px}
               <button class="mback" tabindex="-1" aria-label="Close menu" onClick="{{dw.menu.close}}"></button>
               <div class="amenu" role="menu" aria-label="{{dw.menu.label}}" style="{{dw.menu.pos}}">
                 <sc-for list="{{dw.menu.items}}" as="m" hint-placeholder-count="7"><sc-if value="{{m.sep}}" hint-placeholder-val="{{ false }}"><div class="sep" role="separator"></div></sc-if><button class="mi" role="menuitem" disabled="{{m.dis}}" onClick="{{m.run}}"><span>{{m.label}}</span><sc-if value="{{m.hasNote}}" hint-placeholder-val="{{ false }}"><small>{{m.note}}</small></sc-if></button></sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{dw.dlg.on}}" hint-placeholder-val="{{ false }}">
+              <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{dw.dlg.cancel}}"></button>
+              <div class="dlg dim dw-dlg" role="dialog" aria-modal="true" aria-labelledby="dw-dt" style="{{dw.dlg.w}}">
+                <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="dw-dt">{{dw.dlg.title}}</h2><p>{{dw.dlg.sub}}</p></div><button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{dw.dlg.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+                <div class="db dw-db">
+                  <sc-if value="{{dw.dlg.hasKv}}" hint-placeholder-val="{{ false }}"><div class="kv3"><sc-for list="{{dw.dlg.kv}}" as="k" hint-placeholder-count="3"><div><span class="l">{{k.k}}</span><span class="v" style="{{k.st}}">{{k.v}}</span></div></sc-for></div></sc-if>
+                  <sc-if value="{{dw.dlg.isMail}}" hint-placeholder-val="{{ false }}">
+                    <div class="fld">Channel<div class="seg" role="group" aria-label="Channel" style="margin-top: 2px"><sc-for list="{{dw.dlg.chans}}" as="c" hint-placeholder-count="2"><button aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for></div></div>
+                    <sc-if value="{{dw.dlg.mEmail}}" hint-placeholder-val="{{ true }}">
+                      <label class="fld">To<input class="input" type="email" value="{{dw.dlg.to}}" onInput="{{dw.dlg.onTo}}" autocomplete="off" spellcheck="false" aria-invalid="{{dw.dlg.toErr}}"><sc-if value="{{dw.dlg.toErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">{{dw.dlg.toErrT}}</span></sc-if></label>
+                      <label class="fld"><span class="fl">Message <span class="hint">Optional</span></span><textarea class="input" style="height: 80px; padding-top: 8px; resize: vertical" value="{{dw.dlg.msg}}" onInput="{{dw.dlg.onMsg}}"></textarea></label>
+                    </sc-if>
+                    <sc-if value="{{dw.dlg.mPost}}" hint-placeholder-val="{{ false }}">
+                      <div class="fld">Post to<div class="pst" role="group" aria-label="Post to"><sc-for list="{{dw.dlg.targets}}" as="t" hint-placeholder-count="6"><label class="pst-r" data-dis="{{t.dis}}"><input type="checkbox" class="cbx" checked="{{t.on}}" disabled="{{t.disB}}" onChange="{{t.flip}}"><span class="pst-n2">{{t.n}}</span><span class="{{t.tone}}">{{t.st}}</span></label></sc-for></div>
+                      <sc-if value="{{dw.dlg.pErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Select at least one destination</span></sc-if></div>
+                    </sc-if>
+                    <span class="mu" style="font-size: 13px">Attachments: {{dw.dlg.attach}}</span>
+                  </sc-if>
+                  <sc-if value="{{dw.dlg.isCn}}" hint-placeholder-val="{{ false }}">
+                    <div class="g2">
+                      <label class="fld">Credit type<div style="position: relative"><select class="select" value="{{dw.dlg.type}}" onChange="{{dw.dlg.onType}}"><option value="Full">Full</option><option value="Partial">Partial</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></label>
+                      <label class="fld"><span class="fl">Credit amount <span class="hint">{{dw.dlg.amtHint}}</span></span><input class="input mono" value="{{dw.dlg.amt}}" disabled="{{dw.dlg.amtDis}}" onInput="{{dw.dlg.onAmt}}" inputmode="decimal" aria-invalid="{{dw.dlg.amtErr}}"><sc-if value="{{dw.dlg.amtErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Enter an amount up to the invoice amount</span></sc-if></label>
+                      <label class="fld">Reason for the credit<div style="position: relative"><select class="select" value="{{dw.dlg.reason}}" onChange="{{dw.dlg.onReason}}" aria-invalid="{{dw.dlg.rErr}}"><option value="">Select a reason</option><option value="FCA approval">FCA approval</option><option value="DAR waiver">DAR waiver</option><option value="Pricing correction">Pricing correction</option><option value="Invoice amendment">Invoice amendment</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{dw.dlg.rErr}}" hint-placeholder-val="{{ false }}"><span class="err" role="alert">Choose a reason code</span></sc-if></label>
+                      <label class="fld" style="grid-column: 1 / -1"><span class="fl">Remarks <span class="hint">Optional</span></span><textarea class="input" style="height: 72px; padding-top: 8px; resize: vertical" value="{{dw.dlg.note}}" onInput="{{dw.dlg.onNote}}"></textarea></label>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{dw.dlg.hasTbl}}" hint-placeholder-val="{{ false }}"><sc-if value="{{dw.dlg.tblT}}" hint-placeholder-val="{{ false }}"><span class="dw-tt">{{dw.dlg.tblT}}</span></sc-if><div class="dw-dtw"><table class="lst dw-dt"><thead><tr><sc-for list="{{dw.dlg.cols}}" as="c" hint-placeholder-count="3"><th scope="col">{{c}}</th></sc-for></tr></thead><tbody><sc-for list="{{dw.dlg.rows}}" as="r" hint-placeholder-count="4"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="3"><td class="{{c.c}}">{{c.v}}</td></sc-for></tr></sc-for></tbody></table></div></sc-if>
+                </div>
+                <div class="df"><button class="btn" onClick="{{dw.dlg.cancel}}">{{dw.dlg.cancelL}}</button><sc-if value="{{dw.dlg.hasOk}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{dw.dlg.ok}}">{{dw.dlg.okL}}</button></sc-if></div>
               </div>
             </sc-if>
             <sc-if value="{{dw.conf.on}}" hint-placeholder-val="{{ false }}">
@@ -1927,7 +1971,7 @@ const dwDragInit = (self) => {
       else { const o = dwMove(self.state.dwOrd, d.k, to, a); try { localStorage.setItem(DW_ORD_KEY, JSON.stringify(o)); } catch (x) {} self.setState({ dwOrd: o, __toast: 'Column moved · saved for you' }); } });
     document.addEventListener('dragend', () => { clr(); self._dwDrag = null; });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && (self.state.dwMenu || self.state.dwMs || self.state.dwColsOpen || self.state.dwConf)) { self.setState({ dwMenu: '', dwMs: '', dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwConf: null }); return; }
+      if (e.key === 'Escape' && (self.state.dwMenu || self.state.dwMs || self.state.dwColsOpen || self.state.dwConf || self.state.dwDlg)) { self.setState({ dwMenu: '', dwMs: '', dwColsOpen: false, dwColsDraft: null, dwOrdDraft: null, dwConf: null, dwDlg: null }); return; }
       if (!e.altKey || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return; const el = e.target && e.target.closest ? e.target.closest('[data-dwcolk]') : null; if (!el) return; e.preventDefault();
       const o = (self.state.dwOrdDraft || self.state.dwOrd).slice(), k = el.dataset.dwcolk, i = o.indexOf(k), j = i + (e.key === 'ArrowUp' ? -1 : 1); if (j < 0 || j >= o.length) return; o.splice(i, 1); o.splice(j, 0, k);
       self.setState({ dwOrdDraft: o }); setTimeout(() => { const n = document.querySelector('[data-dwcolk="' + k + '"] input'); if (n) n.focus(); }, 30); });
@@ -1939,11 +1983,13 @@ const dwInitState = () => {
   let ord = null; try { ord = JSON.parse(localStorage.getItem(DW_ORD_KEY) || 'null'); } catch (e) {}
   if (!Array.isArray(ord) || ord.length !== DW_H.length || !DW_H.every((h) => ord.indexOf(h) >= 0)) ord = DW_H.slice();
   let gen = {}; try { gen = JSON.parse(localStorage.getItem(DW_GEN_KEY) || '{}') || {}; } catch (e) {}
-  return { dwQ: Object.assign({}, DW_Q0), dwQa: Object.assign({}, DW_Q0), dwMs: '', dwMsq: '', dwSel: {}, dwPg: 0, dwSize: '25', dwCols: cols, dwOrd: ord, dwOrdDraft: null, dwColsOpen: false, dwColsDraft: null, dwColsQ: '', dwSort: null, dwMenu: '', dwGen: gen, dwConf: null, dwKf: '' };
+  const ld = (k) => { try { const v = JSON.parse(localStorage.getItem(k) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
+  return { dwQ: Object.assign({}, DW_Q0), dwQa: Object.assign({}, DW_Q0), dwMs: '', dwMsq: '', dwSel: {}, dwPg: 0, dwSize: '25', dwCols: cols, dwOrd: ord, dwOrdDraft: null, dwColsOpen: false, dwColsDraft: null, dwColsQ: '', dwSort: null, dwMenu: '', dwGen: gen, dwConf: null, dwKf: '', dwDlg: null, dwEv: ld('girs.ddw.ev'), dwCn: ld('girs.ddw.cn') };
 };
 const dwRender = (self) => {
   const s = self.state, set = (o) => self.setState(o);
-  const all = DW_ROWS.map((r) => s.dwGen[r.id] ? Object.assign({}, r, { 'Invoice Status': 'Issued', 'Invoice No': s.dwGen[r.id], 'Payment Status': 'Unpaid', 'GFS Status': r['Proforma / Tax'] === 'Proforma' ? 'N/AP' : 'Yes', 'Due Date': dwAdd(r['Actual Return Date'] || r['Estd. Return Date'], 30) }) : r);
+  let all = DW_ROWS.map((r) => s.dwGen[r.id] ? Object.assign({}, r, { 'Invoice Status': 'Issued', 'Invoice No': s.dwGen[r.id], 'Payment Status': 'Unpaid', 'GFS Status': r['Proforma / Tax'] === 'Proforma' ? 'N/AP' : 'Yes', 'Due Date': dwAdd(r['Actual Return Date'] || r['Estd. Return Date'], 30) }) : r);
+  all.forEach((r, n) => { const c = (s.dwCn || {})[r.id]; if (c) all[n] = Object.assign({}, r, { 'Credit Note Status': 'Pending approval', 'Credit Note No.': '—' }); });
   // ---- Search (sheet: screen filters / header attributes)
   const q = s.dwQ, qa = s.dwQa, setQ = (k) => (e) => set({ dwQ: Object.assign({}, q, { [k]: e.target.value }) });
   let fid = 0;
@@ -1981,18 +2027,31 @@ const dwRender = (self) => {
       return { isChip: false, isTxt: false, isMv: true, items: parts.map((t) => ({ t })), all: full.join('||'), moreL: 'Show all ' + parts.length + ' ' + h, chip: '', v: raw, tip: '', c: 'cw-c ' + (DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; }
     const v = raw === '' || raw == null ? '—' : DW_DATE.indexOf(h) >= 0 ? dwD(raw) : h === 'Invoice Amount' || h === 'Cumulative Charge Amount' || h === 'Rate' ? dwN(raw) : h === 'Scenario' ? raw : String(raw);
     return { isChip: false, isTxt: true, isMv: false, items: [], all: '', moreL: '', chip: '', v, tip: h === 'Scenario' ? raw.split(',').map((x) => x.trim() + ' · ' + (DW_SCN[x.trim()] || '')).join('\n') : v.length > 18 ? v : '', c: 'cw-c ' + (v === '—' || v === 'Pending' ? 'mu ' : '') + (DW_NUM.indexOf(h) >= 0 ? 'num mono' : DW_MONO.indexOf(h) >= 0 ? 'mono' : '') }; };
-  // ---- Row actions (⋮)
+  // ---- Row actions (⋮): invoice document, files, e-Mail / Post, credit note, payment, audit trail
+  const DW_EV_KEY = 'girs.ddw.ev', DW_CN_KEY = 'girs.ddw.cn';
+  const now = () => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '-' + DW_MON[d.getMonth()] + '-' + d.getFullYear() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  const evAdd = (ids, ev) => { const e = Object.assign({}, s.dwEv || {}); [].concat(ids).forEach((id) => { e[id] = (e[id] || []).concat([[now(), ev, 'You']]); }); try { localStorage.setItem(DW_EV_KEY, JSON.stringify(e)); } catch (x) {} return e; };
+  const isTax = (r) => r['Proforma / Tax'] === 'Final Tax';
+  const invDate = (r) => r['Actual Return Date'] || r['Estd. Return Date'];
+  const doc = (r) => ({ no: r['Invoice No'], type: 'DET / DEM', proforma: !isTax(r), status: 'Generated', pay: r['Payment Status'], date: invDate(r), due: r['Due Date'], bkg: r['Booking No'], bl: r['B/L'],
+    cntr: r['Container Returned'] !== '—' ? r['Container Returned'] : r['Container Nos. Issued'], vvd: '', port: r.Port,
+    cust: { code: '', name: r.Customer, tax: '', addr: '' }, lines: [{ code: r['Charge Code'], name: r['D&D Type'], amt: +r['Invoice Amount'] || 0, cur: r.Currency, roe: '—', tax: isTax(r) ? 'SG-SR-9' : '—', qty: String(r['Charge Days']), uom: r.UOM }] });
+  const viewInv = (r) => { set({ dwMenu: '' }); try { window.GirsDocs.invoice(doc(r), { json: isTax(r) ? doc(r) : null, onDone: (m) => set({ __toast: m }) }); } catch (e) { set({ __toast: 'Could not open ' + r['Invoice No'] }); } };
+  const dlFiles = (r) => { try { window.GirsDocs.invoicePdf(doc(r)); if (isTax(r)) setTimeout(() => { try { window.GirsDocs.json('Invoice-' + r['Invoice No'], doc(r)); } catch (e) {} }, 400); } catch (e) {}
+    set({ dwMenu: '', dwEv: evAdd(r.id, 'Downloaded ' + (isTax(r) ? 'PDF and interface file' : 'PDF')), __toast: r['Invoice No'] + ' downloaded as ' + (isTax(r) ? 'PDF and interface file' : 'PDF') }); };
+  const openDlg = (kind, r, f) => { set({ dwMenu: '', dwDlg: { kind, id: r.id, f: f || {} } }); setTimeout(() => { const x = document.querySelector('.dw-dlg input:not([type=checkbox]), .dw-dlg select, .dw-dlg .df .btn'); if (x) x.focus(); }, 40); };
+  const cnOf = (r) => (s.dwCn || {})[r.id];
   const toast = (t) => set({ dwMenu: '', __toast: t });
   const issued = (r) => r['Invoice Status'] === 'Issued';
   const itemsFor = (r) => { const it = (label, run, dis, note, extra) => Object.assign({ label, run: dis ? () => {} : run, dis: !!dis, note: dis ? note : '', hasNote: !!(dis && note), cls: '', sep: false }, extra || {});
     return [
       it('Generate invoice', () => set({ dwMenu: '', dwConf: { ids: [r.id] } }), !canSel(r), r['Invoice Status'] === 'Blocked' ? 'Blocked: ' + r['Block Reason'] : r['Invoice Status'] === 'Awaiting last return' ? 'Billed when the last container returns' : 'Already invoiced'),
-      it('View invoice', () => toast('Opening ' + r['Invoice No'] + ' (' + r['Proforma / Tax'] + ')'), !issued(r), 'No invoice yet', { sep: true }),
-      it('Download PDF / Interface file', () => toast('Downloading ' + r['Invoice No']), !issued(r), 'Files are created with the invoice'),
-      it('e-Mail / Post', () => toast(r['Invoice No'] + ' sent to ' + r.Customer), !issued(r), 'Available once the invoice is issued'),
-      it('Request credit note', () => toast('Credit note request started for ' + r['Invoice No']), !issued(r) || r['Proforma / Tax'] !== 'Final Tax', issued(r) ? 'Only for final tax invoices' : 'No invoice yet', { sep: true }),
-      it('View Payment Details', () => toast(r['Invoice No'] + ' · paid'), r['Payment Status'] !== 'Paid', 'No payment received yet'),
-      it('View audit trail', () => toast('Audit trail for ' + r['B/L'] + ' · ' + r['Container Nos. Issued']), false, '', { sep: true })
+      it('View invoice', () => viewInv(r), !issued(r), 'No invoice yet', { sep: true }),
+      it('Download PDF / Interface file', () => dlFiles(r), !issued(r), 'Files are created with the invoice'),
+      it('e-Mail / Post', () => openDlg('mail', r, { ch: 'email', to: '', msg: '' }), !issued(r), 'Available once the invoice is issued'),
+      it('Request credit note', () => openDlg('cn', r, { type: 'Full' }), !issued(r) || !isTax(r) || !!cnOf(r), !issued(r) ? 'No invoice yet' : cnOf(r) ? 'A credit note request is pending approval' : 'Only for final tax invoices', { sep: true }),
+      it('View Payment Details', () => openDlg('pay', r), r['Payment Status'] !== 'Paid', 'No payment received yet'),
+      it('View audit trail', () => openDlg('audit', r), false, '', { sep: true })
     ]; };
   // ---- At a glance (right rail)
   const amt = (rs) => rs.reduce((a, r) => a + (+(r['Invoice Amount'] || r['Cumulative Charge Amount']) || 0), 0);
@@ -2014,7 +2073,52 @@ const dwRender = (self) => {
       rows: L.map((r) => ({ t: r['B/L'] + ' · ' + r['Container Nos. Issued'] + ' · ' + r.Customer, v: r['Proforma / Tax'] + ' · ' + dwUsd(amt([r])) })),
       cancel: () => set({ dwConf: null }),
       ok: () => { const g = Object.assign({}, s.dwGen); L.forEach((r) => { g[r.id] = r['Invoice No'] && r['Invoice No'] !== '—' && r['Invoice No'] !== 'Pending' ? r['Invoice No'] : 'TD&D' + (7 + Object.keys(g).length); }); try { localStorage.setItem(DW_GEN_KEY, JSON.stringify(g)); } catch (e) {}
-        set({ dwGen: g, dwConf: null, dwSel: {}, __toast: L.length + (L.length === 1 ? ' D&D invoice' : ' D&D invoices') + ' generated · ' + L.map((r) => g[r.id]).join(', ') }); } };
+        set({ dwGen: g, dwConf: null, dwSel: {}, dwEv: evAdd(L.map((r) => r.id), (L.length ? (isTax(L[0]) ? 'Tax' : 'Proforma') : '') + ' invoice generated'), __toast: L.length + (L.length === 1 ? ' D&D invoice' : ' D&D invoices') + ' generated · ' + L.map((r) => g[r.id]).join(', ') }); } };
+  }
+  // ---- Row action dialogs
+  let dlg = { on: false };
+  const dR = s.dwDlg ? all.find((r) => r.id === s.dwDlg.id) : null;
+  if (s.dwDlg && dR) { const d = s.dwDlg, f = d.f || {}, setF = (o) => set({ dwDlg: Object.assign({}, d, { f: Object.assign({}, f, o) }) }), close = () => set({ dwDlg: null });
+    const KV = (a) => a.map(([k, v, st]) => ({ k, v, st: st || '' }));
+    dlg = { on: true, title: '', sub: dR.Customer, kv: [], hasKv: false, isMail: false, isCn: false, hasTbl: false, tblT: '', cols: [], rows: [], okL: '', hasOk: false, ok: () => {}, cancel: close, cancelL: 'Cancel', w: 'width: min(640px, 94vw)' };
+    if (d.kind === 'pay') {
+      Object.assign(dlg, { title: 'Payment · ' + dR['Invoice No'], cancelL: 'Close', w: 'width: min(760px, 94vw)',
+        kv: KV([['Payment ref.', '[Payment ref.]'], ['Source', '[Payment source]'], ['Received', dwD(dR['Due Date'])], ['Amount received', dwUsd(dR['Invoice Amount'])], ['Matched invoice', dR['Invoice No']], ['Payment Status', dR['Payment Status'], 'color:var(--ok)']]),
+        hasTbl: true, tblT: 'Reconciliation', cols: ['Step', 'Status'], rows: [['GIRS', 'Receipt created'], ['GFS', 'Posted · matched'], ['Bank transaction', 'Cleared funds'], ['Receipt to customer', 'Emailed']].map((x) => ({ cells: x.map((v) => ({ v, c: '' })) })) });
+    } else if (d.kind === 'audit') {
+      const ev = [[dwD(dR['Gate Out']), 'Gate-out received from LMS · ' + dR['Container Nos. Issued'], 'LMS interface']];
+      if (dR['Actual Return Date']) ev.push([dwD(dR['Actual Return Date']), 'Return received from LMS · ' + (dR['Container Returned'] !== '—' ? dR['Container Returned'] : dR['Container Nos. Issued']), 'LMS interface']);
+      if (dR['Invoice Status'] === 'Blocked') ev.push([dwD(invDate(dR)), 'Blocked · ' + dR['Block Reason'], 'GIRS']);
+      if (dR['Invoice Status'] === 'Awaiting last return') ev.push([dwD(invDate(dR)), 'Charge building up · billed when the last container returns', 'GIRS']);
+      if (dR['Invoice Status'] === 'Issued' && !s.dwGen[dR.id]) { ev.push([dwD(invDate(dR)), (isTax(dR) ? 'Tax invoice ' : 'Proforma invoice ') + dR['Invoice No'] + ' generated', 'GIRS']);
+        if (dR['GFS Status'] === 'Yes') ev.push([dwD(invDate(dR)), 'Posted to GFS', 'GIRS']); if (dR['Payment Status'] === 'Paid') ev.push([dwD(dR['Due Date']), 'Payment matched', 'GFS']); }
+      const all2 = ev.concat((s.dwEv || {})[dR.id] || []);
+      Object.assign(dlg, { title: 'Audit trail · ' + dR['B/L'] + ' · ' + dR['Container Nos. Issued'], sub: dR.Customer + ' · events, newest last', cancelL: 'Close', w: 'width: min(760px, 94vw)',
+        hasTbl: true, tblT: '', cols: ['When', 'Event', 'By'], rows: all2.map((x) => ({ cells: [{ v: x[0], c: 'mono' }, { v: x[1], c: '' }, { v: x[2], c: '' }] })) });
+    } else if (d.kind === 'mail') {
+      const ch = f.ch || 'email', tax = isTax(dR), gfsSt = dR['GFS Status'] === 'Yes' ? 'Posted' : tax ? 'Not posted yet' : 'Proforma · not posted';
+      const tg = ['ODeX', 'Qwiik', 'FAM', 'PocketPIL / MELL / MSC'].map((n, i) => ({ k: 'p' + i, n, st: 'Not uploaded yet', tone: 'warn', dis: false }))
+        .concat([{ k: 'gfs', n: 'GFS', st: gfsSt, tone: dR['GFS Status'] === 'Yes' ? 'ok' : tax ? 'warn' : 'mu', dis: !tax || dR['GFS Status'] === 'Yes' }, { k: 'gov', n: 'Govt. Portal', st: 'Not required', tone: 'mu', dis: true }]);
+      const pt = f.pt || tg.filter((t) => !t.dis).map((t) => t.k), pSel = tg.filter((t) => !t.dis && pt.indexOf(t.k) >= 0);
+      Object.assign(dlg, { title: 'e-Mail / Post · ' + dR['Invoice No'], isMail: true, hasOk: true, okL: ch === 'post' ? 'Post' + (pSel.length ? ' (' + pSel.length + ')' : '') : 'Send',
+        chans: [['email', 'e-Mail'], ['post', 'Post']].map(([k, label]) => ({ label, on: ch === k ? 'true' : 'false', pick: () => setF({ ch: k, toErr: false }) })), mEmail: ch !== 'post', mPost: ch === 'post',
+        to: f.to || '', onTo: (e) => setF({ to: e.target.value, toErr: false }), msg: f.msg || '', onMsg: (e) => setF({ msg: e.target.value }), toErr: !!f.toErr && ch !== 'post', toErrT: 'Enter a valid e-mail address',
+        pErr: !!f.toErr && ch === 'post', targets: tg.map((t) => ({ n: t.n, st: t.st, tone: 'pst-s ' + t.tone, dis: t.dis ? 'true' : 'false', disB: t.dis, on: !t.dis && pt.indexOf(t.k) >= 0, flip: (e) => setF({ pt: e.target.checked ? pt.concat([t.k]) : pt.filter((x) => x !== t.k), toErr: false }) })),
+        attach: dR['Invoice No'] + '.pdf' + (tax ? ' · ' + dR['Invoice No'] + '.json' : ''),
+        ok: () => { if (ch === 'post') { if (!pSel.length) { setF({ toErr: true }); return; } const names = pSel.map((t) => t.n).join(', '); set({ dwDlg: null, dwEv: evAdd(dR.id, 'Posted to ' + names), __toast: dR['Invoice No'] + ' posted to ' + names }); return; }
+          const to = String(f.to || '').trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+(\s*[,;]\s*[^\s@]+@[^\s@]+\.[^\s@]+)*$/.test(to)) { setF({ toErr: true }); return; }
+          set({ dwDlg: null, dwEv: evAdd(dR.id, 'e-mailed to ' + to), __toast: dR['Invoice No'] + ' sent to ' + to }); } });
+    } else if (d.kind === 'cn') {
+      const full = (f.type || 'Full') === 'Full', tot = +dR['Invoice Amount'] || 0, a = parseFloat(String(f.amt || '').replace(/,/g, ''));
+      Object.assign(dlg, { title: 'Request credit note', sub: dR['Invoice No'] + ' · ' + dR.Customer, isCn: true, hasOk: true, okL: 'Submit for approval',
+        kv: KV([['Invoice No.', dR['Invoice No']], ['Invoice amount', dwN(tot) + ' ' + dR.Currency], ['Payment Status', dR['Payment Status']]]),
+        type: full ? 'Full' : 'Partial', onType: (e) => setF({ type: e.target.value, amtErr: false }), full, amt: full ? dwN(tot) : f.amt || '', onAmt: (e) => setF({ amt: e.target.value, amtErr: false }), amtDis: full, amtHint: dR.Currency + ' · up to ' + dwN(tot), amtErr: !!f.amtErr,
+        reason: f.reason || '', onReason: (e) => setF({ reason: e.target.value, rErr: false }), rErr: !!f.rErr, note: f.note || '', onNote: (e) => setF({ note: e.target.value }),
+        ok: () => { const err = { amtErr: !full && !(a > 0 && a <= tot + 0.001), rErr: !f.reason }; if (err.amtErr || err.rErr) { setF(err); return; }
+          const val = full ? tot : a, cn = Object.assign({}, s.dwCn || {}, { [dR.id]: { type: full ? 'Full' : 'Partial', amt: val, reason: f.reason } }); try { localStorage.setItem(DW_CN_KEY, JSON.stringify(cn)); } catch (x) {}
+          set({ dwDlg: null, dwCn: cn, dwEv: evAdd(dR.id, 'Credit note requested · ' + (full ? 'Full' : 'Partial') + ' · ' + dR.Currency + ' ' + dwN(val) + ' · ' + f.reason + (f.note ? ' · ' + f.note : '')), __toast: 'Credit note request for ' + dR['Invoice No'] + ' submitted for approval' }); } });
+    }
+    dlg.hasKv = dlg.kv.length > 0;
   }
   // ---- Columns panel (same as Invoice List)
   const dr0 = s.dwColsDraft || s.dwCols, ordD = s.dwOrdDraft || s.dwOrd, cq = String(s.dwColsQ || '').trim().toLowerCase();
@@ -2027,7 +2131,7 @@ const dwRender = (self) => {
     all: dr0.length === DW_H.length, allFlip: () => set({ dwColsDraft: dr0.length === DW_H.length ? [] : DW_H.slice() }),
     isDef: dr0.length === DW_DEF.length && DW_DEF.every((h) => dr0.indexOf(h) >= 0) && ordD.every((h, n) => h === DW_H[n]), reset: () => set({ dwColsDraft: DW_DEF.slice(), dwOrdDraft: DW_H.slice() }), list: cList };
   return {
-    crit, cols, conf, glance, stats, reasons, noReasons: !reasons.length,
+    crit, cols, conf, dlg, glance, stats, reasons, noReasons: !reasons.length,
     fil: [['', 'All', base.length], ['Ready', 'Ready', rdy.length], ['Blocked', 'Blocked', blk.length], ['Awaiting last return', 'Awaiting last return', acc.length], ['Issued', 'Invoiced', iss.length]].map(([k, l, n]) => ({ l, n: String(n), cur: kf === k ? 'true' : 'false', pick: () => set({ dwKf: k, dwPg: 0, dwSel: {} }) })),
     menu: (() => { const r = s.dwMenu && all.find((x) => x.id === s.dwMenu); if (!r) return { on: false, items: [] }; const p = s.dwMenuPos || { x: 0, y: 0 };
       return { on: true, pos: 'left:' + p.x + 'px;top:' + p.y + 'px', label: 'Actions for ' + r['B/L'] + ' ' + r['Container Nos. Issued'], close: () => set({ dwMenu: '' }), items: itemsFor(r) }; })(),
