@@ -140,18 +140,30 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .mi-cdd .mi-cdd-b{width:100%;text-align:start}.mi-cdd .mi-cdd-b:disabled{background:var(--sub);color:var(--muted2);cursor:default}.mi-bp-p{min-width:340px}.mi-bp-h{display:block;margin-top:4px;font-size:12px;color:var(--muted)}.mi-py{grid-column:1 / -1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 16px;padding:12px 14px;border:1px dashed var(--line);border-radius:8px}.mi-py > div{min-width:0}.mi-tf{display:block;font-size:11px;color:var(--muted)}.lst .err{display:block;margin-top:4px;font-size:12px;color:var(--bad);white-space:normal}.mi-cdd .mi-cdd-p{width:100%;min-width:260px}
 .mi-roes{display:block;font-size:12px;color:var(--muted)}.mi-roebad{color:var(--bad);font-weight:600}
 .mi-roeb{display:flex;flex-direction:column;gap:2px;margin:12px 16px 0;padding:10px 14px;border-radius:8px;background:var(--badbg);color:var(--bad);font-size:13px}.mi-roeb span{color:var(--ink)}
-.si-kv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 16px;padding:14px 16px 16px}
+.si-how{list-style:none;margin:0;padding:12px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.si-how li{display:flex;align-items:flex-start;gap:10px}.si-how li>span{display:flex;flex-direction:column;gap:2px}
+.si-how i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--tint2);color:var(--accent);font-style:normal;font-weight:700;font-size:12px}
+.si-wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+.si-q{position:sticky;top:16px}
+.si-ql{display:flex;flex-direction:column;padding:8px}
+.si-qi{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:6px;cursor:pointer;border-left:3px solid transparent}
+.si-qi:hover{background:var(--sub)}.si-qi[aria-selected="true"]{background:var(--tint2);border-left-color:var(--accent)}.si-qi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.si-qt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.si-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 16px;padding:14px 16px}
 .si-kv .lbl{display:block;margin-bottom:4px}
-.si-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
-.si-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:16px}
-.si-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
-.si-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
-.si-party{font-weight:600}.si-amt{font-size:15px;font-weight:600}
-.si-oc{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px 0 4px;border-radius:14px;background:var(--tint2);color:var(--accent);font-weight:600}
-.si-oc i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--accent);font-style:normal;font-size:12px}
+.si-why{display:flex;flex-wrap:wrap;gap:4px 10px;margin:0 16px 16px;padding:10px 14px;border-radius:6px}
+.si-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.si-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:16px}
+.si-card{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);border-top:3px solid var(--accent)}
+.si-card .lbl{display:block;margin-bottom:2px}
+.si-ch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.si-party{font-weight:600}
+.si-ln{border-top:1px solid var(--line2)}.si-ln>div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line2)}
+.si-tot{display:flex;justify-content:space-between;align-items:baseline}.si-tot b{font-size:15px}
+.si-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 16px;position:sticky;bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
 .mu{color:var(--muted)}
-.si-chk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.si-chk li{display:flex;gap:8px}.si-chk span{color:var(--ok);font-weight:700}
-@media (max-width:1100px){.si-grid{grid-template-columns:1fr}.si-kv{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.si-chk{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.si-chk li{display:flex;gap:8px}.si-chk span{color:var(--ok);font-weight:700}
+@media (max-width:1200px){.si-wrap{grid-template-columns:1fr}.si-q{position:static}.si-grid{grid-template-columns:1fr}.si-how{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -448,78 +460,93 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
         <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
           <div style="min-width: 0">
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Split Invoice</h1>
-            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">Group a B/L’s charge lines into separate invoices by the configured split rule, then reconcile totals before generating</p>
-          </div>
-          <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
-            <a href="invoice-list-v3.html" class="btn" style="text-decoration: none">Cancel</a>
-            <button class="btn" onClick="{{saveDraft}}" disabled="{{done}}">Save draft</button>
-            <button class="btn btn-primary" onClick="{{openReview}}" disabled="{{cantReview}}">Review split invoices</button>
+            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">B/Ls whose charges are paid by more than one party or in more than one currency get one invoice per group</p>
           </div>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+        <ol class="si-how" aria-label="How splitting works">
+          <li><i>1</i><span><b>LMS sends the charge lines</b><span class="mu">Each line carries its Paying Party (PP / CC) and currency</span></span></li>
+          <li><i>2</i><span><b>GIRS groups them by the split rule</b><span class="mu">{{ruleShort}}</span></span></li>
+          <li><i>3</i><span><b>You check and generate</b><span class="mu">Every line in one invoice, totals match per currency</span></span></li>
+        </ol>
         <sc-if value="{{hasNotice}}" hint-placeholder-val="{{ false }}">
           <div role="status" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--okbg); border: 1px solid var(--ok); color: var(--ink)"><span>{{notice}}</span><button class="btn btn-icon btn-sm" aria-label="Dismiss" onClick="{{closeNotice}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
         </sc-if>
-        <section class="card" aria-labelledby="si-h1">
-          <div class="card-head"><h2 class="card-title" id="si-h1">Booking / B/L</h2><span class="chip" style="{{stChip}}">{{stText}}</span></div>
-          <div class="si-kv">
-            <sc-for list="{{kv}}" as="k" hint-placeholder-count="5"><div><span class="lbl">{{k.k}}</span><span class="{{k.cls}}" style="font-weight: 600">{{k.v}}</span></div></sc-for>
-          </div>
-        </section>
-        <section class="card" aria-labelledby="si-h2">
-          <div class="card-head"><h2 class="card-title" id="si-h2">Split criteria <span class="card-meta" style="font-weight: 400; margin-inline-start: 8px">{{ruleMeta}}</span></h2><a class="btn btn-sm" style="text-decoration: none" href="business-rule-engine-v8.html?cat=split">View rule</a></div>
-          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 14px 16px 16px">
-            <span class="lbl" style="margin: 0 8px 0 0">Group charge lines by</span>
-            <sc-for list="{{crit}}" as="c" hint-placeholder-count="2"><span class="si-oc"><i>{{c.n}}</i>{{c.t}}</span></sc-for>
-            <sc-if value="{{noCrit}}" hint-placeholder-val="{{ false }}"><span class="mu">No criteria · one invoice for the B/L</span></sc-if>
-            <span class="mu" style="margin-inline-start: auto">Criteria are set in the Business Rule Engine. Tax is evaluated for each billing party.</span>
-          </div>
-        </section>
-        <div class="si-grid">
-          <section class="card" aria-labelledby="si-h3" style="min-width: 0">
-            <div class="card-head"><h2 class="card-title" id="si-h3">Source charge lines <span class="card-meta" style="font-weight: 400; margin-inline-start: 8px">As received from LMS</span></h2><span class="card-meta">{{lineCount}}</span></div>
-            <div style="overflow: auto">
-              <table class="lst">
-                <thead><tr><th scope="col">Line</th><th scope="col">Charge Code</th><th scope="col">PP/CC</th><th scope="col">Paying Party</th><th scope="col">Currency</th><th scope="col" class="r">Amount incl. tax</th><th scope="col">Split</th></tr></thead>
-                <tbody><sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><tr><td class="mono">{{l.id}}</td><td class="mono">{{l.code}}</td><td>{{l.ppcc}}</td><td>{{l.party}}</td><td>{{l.cur}}</td><td class="r mono">{{l.amt}}</td><td><span class="chip" style="background: var(--tint2); color: var(--accent)">{{l.split}}</span></td></tr></sc-for></tbody>
-              </table>
-            </div>
-          </section>
-          <section class="card" aria-labelledby="si-h4" style="min-width: 0">
-            <div class="card-head"><h2 class="card-title" id="si-h4">Split preview</h2><span class="card-meta">{{splitCount}}</span></div>
-            <div class="si-cards">
-              <sc-for list="{{splits}}" as="g" hint-placeholder-count="3">
-                <div class="si-card">
-                  <div class="si-ch"><b>{{g.no}}</b><span class="chip" style="background: var(--neutral); color: var(--muted2)">{{g.nl}}</span></div>
-                  <div class="si-party">{{g.party}}</div>
-                  <div class="si-amt mono">{{g.amt}}</div>
-                  <div class="mu">Lines {{g.ids}} · {{g.codes}}</div>
-                </div>
+        <div class="si-wrap">
+          <aside class="card si-q" aria-labelledby="si-qh">
+            <div class="card-head"><h2 class="card-title" id="si-qh">B/Ls to split</h2><span class="card-meta">{{qCount}}</span></div>
+            <div style="padding: 12px 12px 4px; position: relative"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="position: absolute; inset-inline-start: 24px; top: 22px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><input class="input" style="height: 36px; width: 100%; box-sizing: border-box; padding-inline-start: 36px" placeholder="Search B/L or booking" aria-label="Search B/L or booking" value="{{q}}" onInput="{{setQ}}" /></div>
+            <div role="listbox" aria-label="B/Ls" class="si-ql">
+              <sc-for list="{{queue}}" as="b" hint-placeholder-count="3">
+                <button class="si-qi" role="option" aria-selected="{{b.on}}" onClick="{{b.go}}">
+                  <span class="si-qt"><b class="mono">{{b.bl}}</b><span class="chip" style="{{b.st}}">{{b.stT}}</span></span>
+                  <span class="mu">{{b.bk}} · {{b.cat}}</span>
+                  <span class="mu">{{b.why}}</span>
+                </button>
               </sc-for>
+              <sc-if value="{{qNone}}" hint-placeholder-val="{{ false }}"><p class="mu" style="margin: 0; padding: 12px 16px">No B/L matches “{{q}}”.</p></sc-if>
             </div>
-            <p class="mu" style="margin: 0; padding: 0 16px 14px">Preview groups, not invoice numbers. Invoice numbers are given when the invoices are generated.</p>
-          </section>
-        </div>
-        <section class="card" aria-labelledby="si-h5">
-          <div class="card-head"><h2 class="card-title" id="si-h5">Reconciliation by currency</h2><span class="chip" style="{{recChip}}">{{recText}}</span></div>
-          <div style="overflow: auto">
-            <table class="lst">
-              <thead><tr><th scope="col">Currency</th><th scope="col" class="r">Source total</th><th scope="col" class="r">Split total</th><th scope="col" class="r">Difference</th><th scope="col">Result</th></tr></thead>
-              <tbody><sc-for list="{{rec}}" as="r" hint-placeholder-count="2"><tr><td>{{r.cur}}</td><td class="r mono">{{r.src}}</td><td class="r mono">{{r.spl}}</td><td class="r mono">{{r.diff}}</td><td>{{r.res}}</td></tr></sc-for></tbody>
-            </table>
+          </aside>
+          <div style="display: flex; flex-direction: column; gap: 16px; min-width: 0">
+            <section class="card" aria-labelledby="si-h1">
+              <div class="card-head"><h2 class="card-title" id="si-h1">B/L <span class="mono">{{cur.bl}}</span></h2><span class="chip" style="{{cur.st}}">{{cur.stT}}</span></div>
+              <div class="si-kv">
+                <sc-for list="{{kv}}" as="k" hint-placeholder-count="4"><div><span class="lbl">{{k.k}}</span><span class="{{k.cls}}" style="font-weight: 600">{{k.v}}</span></div></sc-for>
+              </div>
+              <div class="si-why" style="{{whyStyle}}"><b>{{whyHead}}</b><span>{{whyText}}</span></div>
+            </section>
+            <section class="card" aria-labelledby="si-h2">
+              <div class="card-head"><h2 class="card-title" id="si-h2">Invoices that will be created</h2><span class="card-meta">{{ruleMeta}} · <a href="business-rule-engine-v8.html?cat=split" style="color: var(--accent)">View rule</a></span></div>
+              <div class="si-cards">
+                <sc-for list="{{splits}}" as="g" hint-placeholder-count="3">
+                  <article class="si-card" aria-label="{{g.no}}">
+                    <div class="si-ch"><span class="chip" style="background: var(--tint2); color: var(--accent)">{{g.no}}</span><span class="mu">{{g.terms}}</span></div>
+                    <div><span class="lbl">Bill to</span><div class="si-party">{{g.party}}</div></div>
+                    <div><span class="lbl">Invoicing office</span><div>{{g.office}}</div></div>
+                    <div class="si-ln"><sc-for list="{{g.lines}}" as="l" hint-placeholder-count="2"><div><span><span class="mono">{{l.code}}</span> <span class="mu">{{l.id}}</span></span><span class="mono">{{l.amt}}</span></div></sc-for></div>
+                    <div class="si-tot"><span>Total</span><b class="mono">{{g.amt}}</b></div>
+                  </article>
+                </sc-for>
+              </div>
+              <p class="mu" style="margin: 0; padding: 0 16px 14px">Invoice numbers are given when the invoices are generated. Tax is worked out for each Bill-to party and its invoicing office.</p>
+            </section>
+            <div class="si-grid">
+              <section class="card" aria-labelledby="si-h3" style="min-width: 0">
+                <div class="card-head"><h2 class="card-title" id="si-h3">Charge lines from LMS</h2><span class="card-meta">{{lineCount}}</span></div>
+                <div style="overflow: auto">
+                  <table class="lst">
+                    <thead><tr><th scope="col">Line</th><th scope="col">Charge</th><th scope="col">PP/CC</th><th scope="col">Paying Party</th><th scope="col" class="r">Amount</th><th scope="col">Goes to</th></tr></thead>
+                    <tbody><sc-for list="{{lines}}" as="l" hint-placeholder-count="4"><tr><td class="mono">{{l.id}}</td><td class="mono">{{l.code}}</td><td>{{l.ppcc}}</td><td>{{l.party}}</td><td class="r mono">{{l.cur}} {{l.amt}}</td><td><span class="chip" style="background: var(--tint2); color: var(--accent)">{{l.split}}</span></td></tr></sc-for></tbody>
+                  </table>
+                </div>
+              </section>
+              <section class="card" aria-labelledby="si-h4" style="min-width: 0">
+                <div class="card-head"><h2 class="card-title" id="si-h4">Totals check</h2><span class="chip" style="{{recChip}}">{{recText}}</span></div>
+                <table class="lst">
+                  <thead><tr><th scope="col">Currency</th><th scope="col" class="r">From LMS</th><th scope="col" class="r">In invoices</th><th scope="col" class="r">Difference</th></tr></thead>
+                  <tbody><sc-for list="{{rec}}" as="r" hint-placeholder-count="2"><tr><td>{{r.cur}}</td><td class="r mono">{{r.src}}</td><td class="r mono">{{r.spl}}</td><td class="r mono">{{r.diff}}</td></tr></sc-for></tbody>
+                </table>
+                <p class="mu" style="margin: 0; padding: 12px 16px 14px">{{recNote}}</p>
+              </section>
+            </div>
+            <div class="card si-bar">
+              <span class="mu">{{barText}}</span>
+              <span style="flex: 1"></span>
+              <button class="btn" onClick="{{saveDraft}}" disabled="{{cantDraft}}">Save draft</button>
+              <button class="btn btn-primary" onClick="{{openReview}}" disabled="{{cantReview}}">{{reviewL}}</button>
+            </div>
           </div>
-          <p class="mu" style="margin: 0; padding: 12px 16px 14px">{{recNote}}</p>
-        </section>
+        </div>
       </main>
       <sc-if value="{{rv.on}}" hint-placeholder-val="{{ false }}">
         <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{rv.close}}"></button>
         <div class="dlg dim" role="dialog" aria-modal="true" aria-labelledby="si-rt" style="width: min(720px, 94vw)">
-          <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="si-rt" style="margin: 0; font-size: 16px">Review split invoices</h2><p class="mu" style="margin: 2px 0 0">B/L {{rv.bl}} · {{rv.sub}}</p></div><button class="btn btn-icon btn-sm" aria-label="Close" onClick="{{rv.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+          <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="si-rt" style="margin: 0; font-size: 16px">Generate split invoices</h2><p class="mu" style="margin: 2px 0 0">B/L {{cur.bl}} · {{rv.sub}}</p></div><button class="btn btn-icon btn-sm" aria-label="Close" onClick="{{rv.close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
           <div class="db">
             <table class="lst">
-              <thead><tr><th scope="col">Split</th><th scope="col">Billing Party</th><th scope="col">Lines</th><th scope="col" class="r">Amount</th></tr></thead>
-              <tbody><sc-for list="{{splits}}" as="g" hint-placeholder-count="3"><tr><td>{{g.no}}</td><td>{{g.party}}</td><td class="mono">{{g.ids}}</td><td class="r mono">{{g.amt}}</td></tr></sc-for></tbody>
+              <thead><tr><th scope="col">Invoice</th><th scope="col">Bill to</th><th scope="col">Invoicing office</th><th scope="col" class="r">Total</th></tr></thead>
+              <tbody><sc-for list="{{splits}}" as="g" hint-placeholder-count="3"><tr><td>{{g.no}}</td><td>{{g.party}}</td><td>{{g.office}}</td><td class="r mono">{{g.amt}}</td></tr></sc-for></tbody>
             </table>
             <ul class="si-chk"><sc-for list="{{rv.checks}}" as="c" hint-placeholder-count="3"><li><span aria-hidden="true">✓</span>{{c}}</li></sc-for></ul>
           </div>
@@ -539,53 +566,64 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    let st = ''; try { st = localStorage.getItem('girs.split.BL-260142') || ''; } catch (e) {}
-    this.state = { st, rv: false, notice: '' };
+    let q = {}; try { q = Object.fromEntries(new URLSearchParams(location.search)); } catch (e) {}
+    const st = {}; ['BL-260142', 'BL-260155', 'BL-260168'].forEach((b) => { try { st[b] = localStorage.getItem('girs.split.' + b) || ''; } catch (e) { st[b] = ''; } });
+    this.state = { bl: q.bl || 'BL-260142', st, q: '', rv: false, notice: '' };
     try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.rv) this.setState({ rv: false }); }); } catch (e) {}
   }
   rule() {
-    // criteria come from the configured split rule in the Business Rule Engine (BR-SPL-001); its default when nothing is stored
+    // criteria come from the configured split rule in the Business Rule Engine (BR-SPL-001)
     const R = { id: 'BR-SPL-001', name: 'Split by paying party, then currency', crit: ['party', 'cur'] };
     try { const d = JSON.parse(localStorage.getItem('girs.bre.v8f') || 'null'); const r = d && d.R && d.R['BR-SPL-001']; const c = r && r.act && r.act.gl && r.act.gl.a && r.act.gl.a.crit; if (Array.isArray(c)) { R.crit = c.filter((x) => typeof x === 'string'); R.name = r.act.name || R.name; } } catch (e) {}
     return R;
   }
   renderVals() {
-    const s = this.state, self = this;
+    const s = this.state, self = this, set = (x) => self.setState(x);
     const NM = { party: 'Paying Party', cur: 'Currency', ppcc: 'PP / CC', chg: 'Charge Code / Charge Group', per: 'Billing Period', cat: 'Customer Category' };
     const fmt = (n) => Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    // source charge lines for B/L BL-260142 (client mock-up sample)
-    const L = [['CL-01', 'OCF', 'PP', 'Customer SIN', 'USD', 1000], ['CL-02', 'BAF', 'PP', 'Customer SIN', 'USD', 200], ['CL-03', 'THC', 'CC', 'Consignee MAA', 'INR', 8000], ['CL-04', 'DOC', 'CC', 'Clearing Agent MAA', 'INR', 2000]];
+    // sample B/Ls (BL-260142 is the client mock-up; the other two are illustrative samples)
+    const BL = [
+      { bl: 'BL-260142', bk: 'BKG-260142', cn: '2', cat: 'Freight', L: [['CL-01', 'OCF', 'PP', 'Customer SIN', 'USD', 1000], ['CL-02', 'BAF', 'PP', 'Customer SIN', 'USD', 200], ['CL-03', 'THC', 'CC', 'Consignee MAA', 'INR', 8000], ['CL-04', 'DOC', 'CC', 'Clearing Agent MAA', 'INR', 2000]] },
+      { bl: 'BL-260155', bk: 'BKG-260155', cn: '1', cat: 'Freight', L: [['CL-01', 'OCF', 'PP', 'Shipper SIN', 'USD', 1500], ['CL-02', 'THC', 'PP', 'Shipper SIN', 'SGD', 350], ['CL-03', 'DOC', 'CC', 'Consignee MAA', 'INR', 2500]] },
+      { bl: 'BL-260168', bk: 'BKG-260168', cn: '3', cat: 'Freight', L: [['CL-01', 'OCF', 'PP', 'Customer SIN', 'USD', 2400], ['CL-02', 'BAF', 'PP', 'Customer SIN', 'USD', 300]] }];
+    // invoicing office follows the paying party's location (rule: a Chennai consignee is billed through the Mumbai set-up)
+    const office = (p) => /SIN/.test(p) ? 'PIL Singapore' : /MAA/.test(p) ? 'PIL Mumbai (for Chennai)' : '—';
     const R = this.rule(), crit = R.crit.filter((k) => NM[k]);
-    // Billing Period and Customer Category are the same for every line of one B/L here, so they don't split it further
     const kf = { party: (l) => l[3], cur: (l) => l[4], ppcc: (l) => l[2], chg: (l) => l[1], per: () => '', cat: () => '' };
-    const G = [];
-    L.forEach((l) => { const k = crit.map((c) => kf[c](l)).join('|'); let g = G.find((x) => x.k === k); if (!g) { g = { k, lines: [] }; G.push(g); } g.lines.push(l); });
-    G.forEach((g, i) => { g.no = 'Split ' + String(i + 1).padStart(2, '0'); });
-    const splitOf = (l) => G.find((g) => g.lines.includes(l)).no;
+    const group = (L) => { const G = []; L.forEach((l) => { const k = crit.map((c) => kf[c](l)).join('|'); let g = G.find((x) => x.k === k); if (!g) { g = { k, lines: [] }; G.push(g); } g.lines.push(l); }); G.forEach((g, i) => { g.no = 'Invoice ' + (i + 1) + ' of ' + G.length; }); return G; };
+    const why = (L) => { const p = new Set(L.map((l) => l[3])).size, c = new Set(L.map((l) => l[4])).size; return { p, c, t: p + (p === 1 ? ' paying party' : ' paying parties') + ' · ' + c + (c === 1 ? ' currency' : ' currencies') }; };
+    const STT = (b, n) => ({ draft: ['Draft saved', 'background: var(--tint2); color: var(--accent)'], sent: ['Sent for generation', 'background: var(--okbg); color: var(--ok)'] })[s.st[b]] || (n > 1 ? ['To review', 'background: var(--warnbg); color: var(--warn)'] : ['No split needed', 'background: var(--neutral); color: var(--muted2)']);
+    const qq = s.q.trim().toUpperCase(), Q = BL.filter((b) => !qq || b.bl.includes(qq) || b.bk.includes(qq));
+    const B = BL.find((b) => b.bl === s.bl) || BL[0], L = B.L, G = group(L), W = why(L), stB = STT(B.bl, G.length);
     const amtOf = (ls) => { const cs = [...new Set(ls.map((l) => l[4]))]; return cs.map((c) => c + ' ' + fmt(ls.filter((l) => l[4] === c).reduce((x, l) => x + l[5], 0))).join(' + '); };
     const curs = [...new Set(L.map((l) => l[4]))];
     const rec = curs.map((c) => { const a = L.filter((l) => l[4] === c).reduce((x, l) => x + l[5], 0), b = G.reduce((x, g) => x + g.lines.filter((l) => l[4] === c).reduce((y, l) => y + l[5], 0), 0); return { cur: c, src: fmt(a), spl: fmt(b), diff: fmt(a - b), ok: Math.abs(a - b) < 0.005 }; });
     const allocated = G.reduce((x, g) => x + g.lines.length, 0) === L.length, recOk = allocated && rec.every((r) => r.ok);
-    const done = s.st === 'sent', mixed = G.some((g) => new Set(g.lines.map((l) => l[4])).size > 1);
-    const save = (st) => { try { localStorage.setItem('girs.split.BL-260142', st); } catch (e) {} };
-    const STT = { '': ['Draft · Not issued', 'background: var(--neutral); color: var(--muted2)'], draft: ['Draft saved · Not issued', 'background: var(--tint2); color: var(--accent)'], sent: ['Sent for invoice generation', 'background: var(--okbg); color: var(--ok)'] }[s.st] || ['Draft · Not issued', ''];
+    const sent = s.st[B.bl] === 'sent', single = G.length < 2, mixed = G.some((g) => new Set(g.lines.map((l) => l[4])).size > 1);
+    const save = (v) => { try { localStorage.setItem('girs.split.' + B.bl, v); } catch (e) {} };
+    const setSt = (v, notice) => set({ st: Object.assign({}, s.st, { [B.bl]: v }), notice });
     return {
-      kv: [['Booking No.', 'BKG-260142', 'mono'], ['B/L No.', 'BL-260142', 'mono'], ['Containers', '2', ''], ['Invoice Category', 'Freight', ''], ['Source', 'LMS charge lines', '']].map(([k, v, cls]) => ({ k, v, cls })),
-      stText: STT[0], stChip: STT[1],
-      ruleMeta: R.id + ' · ' + R.name, crit: crit.map((k, i) => ({ n: String(i + 1), t: NM[k] })), noCrit: !crit.length,
-      lineCount: L.length + ' charge lines', splitCount: G.length + (G.length === 1 ? ' invoice' : ' invoices'),
-      lines: L.map((l) => ({ id: l[0], code: l[1], ppcc: l[2], party: l[3], cur: l[4], amt: fmt(l[5]), split: splitOf(l) })),
-      splits: G.map((g) => { const ps = [...new Set(g.lines.map((l) => l[3]))]; return { no: g.no, party: ps.length > 1 ? ps.join(', ') : ps[0], amt: amtOf(g.lines), ids: g.lines.map((l) => l[0]).join(', '), codes: g.lines.map((l) => l[1]).join(', '), nl: g.lines.length + (g.lines.length === 1 ? ' line' : ' lines') }; }),
-      rec: rec.map((r) => Object.assign({}, r, { res: r.ok ? 'Matches' : 'Difference' })), recText: recOk ? 'Reconciled' : 'Not reconciled', recChip: recOk ? 'background: var(--okbg); color: var(--ok)' : 'background: var(--badbg); color: var(--bad)',
-      recNote: (allocated ? 'All ' + L.length + ' charge lines allocated once.' : 'Some charge lines are not allocated.') + (mixed ? ' One split carries more than one currency: add Currency as a criterion in the rule to separate them.' : ''),
-      done, cantReview: done || !recOk,
-      saveDraft: () => { save('draft'); self.setState({ st: 'draft', notice: 'Split draft saved for B/L BL-260142. No invoice has been issued.' }); },
-      openReview: () => { self.setState({ rv: true }); setTimeout(() => { try { const b = document.querySelector('.dlg .df .btn-primary'); if (b) b.focus(); } catch (e) {} }, 30); },
-      rv: { on: !!s.rv, bl: 'BL-260142', sub: G.length + (G.length === 1 ? ' invoice' : ' invoices') + ' from ' + L.length + ' charge lines', close: () => self.setState({ rv: false }),
-        checks: ['Every charge line is allocated to exactly one split', 'Split totals equal the source totals for each currency', 'Each split keeps its link to the Booking, B/L, charge lines and Paying Party'],
-        goL: 'Generate ' + G.length + (G.length === 1 ? ' invoice' : ' invoices'),
-        go: () => { save('sent'); self.setState({ rv: false, st: 'sent', notice: G.length + (G.length === 1 ? ' split invoice' : ' split invoices') + ' sent for generation for B/L BL-260142.' }); } },
-      hasNotice: !!s.notice, notice: s.notice, closeNotice: () => self.setState({ notice: '' })
+      ruleShort: crit.length ? crit.map((k, i) => (i + 1) + '. ' + NM[k]).join('   ') : 'No criteria set', ruleMeta: R.id + ' · ' + R.name,
+      q: s.q, setQ: (e) => set({ q: e.target.value }), qNone: !Q.length, qCount: BL.filter((b) => group(b.L).length > 1 && s.st[b.bl] !== 'sent').length + ' to review',
+      queue: Q.map((b) => { const n = group(b.L).length, t = STT(b.bl, n); return { bl: b.bl, bk: b.bk, cat: b.cat, why: why(b.L).t + ' → ' + n + (n === 1 ? ' invoice' : ' invoices'), stT: t[0], st: t[1], on: b.bl === B.bl ? 'true' : 'false', go: () => set({ bl: b.bl, notice: '' }) }; }),
+      cur: { bl: B.bl, stT: stB[0], st: stB[1] },
+      kv: [['Booking No.', B.bk, 'mono'], ['Containers', B.cn, ''], ['Invoice Category', B.cat, ''], ['Charge lines', L.length + ' from LMS', '']].map(([k, v, cls]) => ({ k, v, cls })),
+      whyHead: single ? 'No split needed' : 'Why this B/L is split', whyText: single ? 'All charge lines have the same paying party and currency, so GIRS issues one invoice.' : W.t + ' on one B/L. One invoice can only be addressed to one payer in one currency, so GIRS creates ' + G.length + ' invoices.',
+      whyStyle: single ? 'background: var(--sub); border: 1px solid var(--line)' : 'background: var(--warnbg); border: 1px solid var(--warn)',
+      lineCount: L.length + ' lines',
+      lines: L.map((l) => ({ id: l[0], code: l[1], ppcc: l[2] === 'PP' ? 'Prepaid' : 'Collect', party: l[3], cur: l[4], amt: fmt(l[5]), split: 'Invoice ' + (G.findIndex((g) => g.lines.includes(l)) + 1) })),
+      splits: G.map((g) => { const ps = [...new Set(g.lines.map((l) => l[3]))], pc = [...new Set(g.lines.map((l) => l[2]))]; return { no: g.no, party: ps.join(', '), office: [...new Set(ps.map(office))].join(', '), terms: pc.map((x) => x === 'PP' ? 'Prepaid' : 'Collect').join(' + '), amt: amtOf(g.lines), lines: g.lines.map((l) => ({ id: l[0], code: l[1], amt: l[4] + ' ' + fmt(l[5]) })) }; }),
+      rec: rec, recText: recOk ? 'Totals match' : 'Totals differ', recChip: recOk ? 'background: var(--okbg); color: var(--ok)' : 'background: var(--badbg); color: var(--bad)',
+      recNote: (allocated ? 'All ' + L.length + ' charge lines are in exactly one invoice.' : 'Some charge lines are not in any invoice.') + (mixed ? ' One invoice carries more than one currency: add Currency as a criterion in the rule.' : ''),
+      barText: sent ? 'Sent for invoice generation.' : single ? 'This B/L is invoiced normally; no split is needed.' : recOk ? 'Ready: ' + G.length + ' invoices from ' + L.length + ' charge lines.' : 'Fix the totals before generating.',
+      cantDraft: sent || single, cantReview: sent || single || !recOk, reviewL: single ? 'Generate split invoices' : 'Generate ' + G.length + ' invoices',
+      saveDraft: () => { save('draft'); setSt('draft', 'Split draft saved for B/L ' + B.bl + '. No invoice has been issued.'); },
+      openReview: () => { set({ rv: true }); setTimeout(() => { try { const b = document.querySelector('.dlg .df .btn-primary'); if (b) b.focus(); } catch (e) {} }, 30); },
+      rv: { on: !!s.rv, sub: G.length + ' invoices from ' + L.length + ' charge lines', close: () => set({ rv: false }),
+        checks: ['Every charge line is in exactly one invoice', 'Invoice totals equal the LMS totals for each currency', 'Each invoice stays linked to its Booking, B/L, charge lines and Paying Party'],
+        goL: 'Generate ' + G.length + ' invoices',
+        go: () => { save('sent'); set({ rv: false, st: Object.assign({}, s.st, { [B.bl]: 'sent' }), notice: G.length + ' split invoices sent for generation for B/L ' + B.bl + '.' }); } },
+      hasNotice: !!s.notice, notice: s.notice, closeNotice: () => set({ notice: '' })
     };
   }
 }
