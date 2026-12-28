@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer Master · GIRS</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="girs-seg.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-dc-template" id="tpl">
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root,.theme{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;--selbg:#0071B7;--selfg:#FFFFFF;--selbd:#0071B7}
+.theme[data-theme=dark]{--ink:#ECEEF1;--muted:#9DA3AC;--muted2:#C5CAD1;--muted3:#C5CAD1;--muted4:#878D96;--line:#2E3135;--line2:#25272A;--bd:#43474D;--bdh:#646A72;--line3:#383B40;--bg:#0D0E0F;--sub:#202225;--hover:#26292D;--hover2:#1E2023;--hover3:#1D1F22;--neutral:#2B2E32;--canvas:#09090A;--accent:#4BA0DD;--accent2:#8FC5EC;--tint:#172636;--tintbd:#264A6B;--tint2:#152230;--ok:#5BC48A;--okbg:#122A1E;--ok2:#86D7A8;--okdot:#3DB471;--okbar:#3DB471;--okbd:#1F4B33;--okrow:#111D16;--warn:#D9A449;--warnbg:#241E13;--warn2:#E6B865;--warnbar:#C08A26;--warnbd:#4A3B18;--bad:#F07A7F;--badbg:#2E1719;--badbar:#E04B51;--bad2:#F7A1A4;--badbd:#5A2629;--badrow:#1E1415;--aibg:#231D36;--ai:#B4A2F0;--surface:#191A1C;--brand:#E31D1A;--onaccent:#0B1620;--accenth:#6CB3E6;--gold:#E2C063;--goldbg:#2A2412;--selbg:#172636;--selfg:#9CCBEE;--selbd:#4BA0DD;color-scheme:dark}
+/* dark: filled buttons keep white text on a deeper PIL blue; overlays get real depth */
+.glogo{background:#fff}.theme[data-theme=dark] .glogo{background:transparent}.theme[data-theme=dark] img[src="pil-logo.png"]{content:url(pil-logo-dark.png)}/* dark polish: one 'selected' style, true disabled state, outlined checkboxes, visible focus */.theme[data-theme=dark] .chipb[aria-pressed=true]{background:var(--selbg);border-color:var(--selbd);color:var(--selfg)}.theme[data-theme=dark] .btn:disabled,.theme[data-theme=dark] .btn[disabled],.theme[data-theme=dark] .btn-primary:disabled{opacity:1;background:#232528;border-color:#2E3135;color:#6B7079;box-shadow:none}.theme[data-theme=dark] input[type=checkbox]{-webkit-appearance:none;appearance:none;width:16px;height:16px;flex:none;border:1.5px solid #8A9099;border-radius:3px;background:transparent center/12px no-repeat;box-sizing:border-box}.theme[data-theme=dark] input[type=checkbox]:hover{border-color:#C5CAD1}.theme[data-theme=dark] input[type=checkbox]:checked{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:indeterminate{background-color:#2580C3;border-color:#2580C3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}.theme[data-theme=dark] input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.theme[data-theme=dark] input[type=checkbox]:disabled{opacity:.35}.theme[data-theme=dark] :is(.input,.select,textarea):is(:focus,:focus-visible){box-shadow:0 0 0 3px rgba(75,160,221,.42)!important;border-color:var(--accent)!important}.theme[data-theme=dark] .select:open{box-shadow:0 0 0 3px rgba(75,160,221,.42)}.theme[data-theme=dark] :is(button,a,[tabindex]):focus-visible{outline-color:#6CB3E6}.theme[data-theme=dark] .btn-primary{background:#1B6FAE;border-color:#1B6FAE;color:#fff}.theme[data-theme=dark] .btn-primary:hover{background:#2580C3;border-color:#2580C3}.theme[data-theme=dark] .menu,.theme[data-theme=dark] .ri-sug,.theme[data-theme=dark] .ng-fly,.theme[data-theme=dark] .amenu,.gs-panel[data-theme=dark]{box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.theme[data-theme=dark] .paper,.paper{--ink:#161A21;--muted:#5A6170;--muted2:#3A4556;--muted3:#33405A;--muted4:#6B7280;--line:#DADDE3;--line2:#ECEEF2;--bd:#C5CAD3;--bdh:#8C95A3;--line3:#C9CED6;--bg:#F4F5F7;--sub:#F7F8FA;--hover:#F1F3F6;--hover2:#F7F9FC;--hover3:#FBFCFD;--neutral:#EEF1F5;--canvas:#E4E7EC;--accent:#0071B7;--accent2:#005C96;--tint:#EAF4FB;--tintbd:#B9D9EE;--tint2:#F2F8FC;--ok:#1F6B45;--okbg:#E6F3EC;--ok2:#1A5C3B;--okdot:#1F8A55;--okbar:#2E8B57;--okbd:#BFE0CC;--okrow:#F1F8F4;--warn:#8A4200;--warnbg:#FDF0E3;--warn2:#7A3A00;--warnbar:#C86B10;--warnbd:#F0C899;--bad:#A3262A;--badbg:#FBEAEA;--badbar:#B3363A;--bad2:#8E1F23;--badbd:#E9B7B9;--badrow:#FFF8F8;--aibg:#F1ECFB;--ai:#5B3BA8;--surface:#FFFFFF;--brand:#E31D1A;--onaccent:#FFFFFF;--accenth:#005C96;color-scheme:light;color:var(--ink)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:13px;line-height:20px}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.nav-item{position:relative;display:flex;align-items:center;height:32px;padding-inline:42px 12px;border-radius:6px;color:var(--muted2);text-decoration:none;font-size:13px;font-weight:400;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item:hover{background:var(--hover);color:var(--ink)}
+.nav-grp{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;height:36px;padding:0 8px 0 12px;border-radius:6px;color:var(--muted2);font-size:13px;font-weight:600;line-height:18px}.nav-grp .ng-ic{flex:none;width:22px;height:22px;color:var(--muted)}nav[data-c=true] .nav-grp{height:44px}.nav-grp .ng-l{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}.nav-grp .ng-ch{flex:none;color:var(--muted);transition:transform .15s}.nav-grp:hover .ng-ic,.nav-grp-on .ng-ic{color:var(--accent)}.nav-grp-on{color:var(--ink)}.ng-sub{display:flex;flex-direction:column;gap:2px}.ng-fly{position:fixed;left:68px;z-index:61;width:280px;overflow:auto;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.18);box-sizing:border-box}.ng-fly .ng-sub,.ng-fly{gap:2px}.ng-fly .nav-item{height:40px;padding-inline:14px;font-size:14px;line-height:20px;border-radius:6px}.ng-fly .nav-on::before{display:none}.ng-fh{padding:8px 14px 8px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}.ng-bd{position:fixed;top:0;right:0;bottom:0;left:64px;z-index:60}nav[data-c=true] .nav-grp[aria-expanded=true]{background:var(--hover)}nav[data-c=true] .nav-grp-on{background:var(--tint)}nav[data-c=true] .nav-grp-on .ng-ic{color:var(--accent)}
+.nav-grp:hover{background:var(--hover);color:var(--ink)}
+.nav-grp:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-on,.nav-on:hover{background:var(--tint);color:var(--accent);font-weight:600}.nav-on::before{content:"";position:absolute;inset-inline-start:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--accent)}
+.nav-item svg{flex:none}
+.sbtoggle{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;height:44px;padding-inline:12px;border-radius:6px;color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden}
+.sbtoggle:hover{background:var(--hover);color:var(--ink)}
+.sbtoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--bd);background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;font-weight:500;line-height:1;cursor:pointer;white-space:nowrap;box-sizing:border-box}
+.btn:hover{background:var(--hover)}
+.btn-sm{height:32px;padding:0 12px}
+.btn-icon{width:36px;padding:0}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn-primary:hover{background:var(--accenth);border-color:var(--accenth)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav-item:focus-visible,.select:focus-visible,.input:focus-visible,.seg:focus-visible,.opt:focus-visible,.tile:focus-visible,.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.select{appearance:none;-webkit-appearance:none;height:36px;padding-block:0;padding-inline:12px 32px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;line-height:34px;cursor:pointer;box-sizing:border-box}
+.select-sm{height:32px;line-height:30px;font-size:12px}
+.select:hover,.input:hover{border-color:var(--bdh)}
+.input{height:36px;padding:0 12px;border:1px solid var(--bd);border-radius:6px;background:var(--surface);color:var(--ink);font-family:inherit;font-size:13px;box-sizing:border-box}
+.input::placeholder{color:var(--muted4)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;white-space:nowrap;box-sizing:border-box}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line);box-sizing:border-box}
+.card-title{margin:0;font-size:14px;font-weight:600;line-height:20px}
+.card-meta{font-size:12px;color:var(--muted)}
+.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);line-height:16px;margin-bottom:6px}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;line-height:16px}
+.r{text-align:end}
+table{border-collapse:separate;border-spacing:0;width:100%}
+th{position:sticky;top:0;z-index:1;height:36px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--sub);box-sizing:border-box}
+td{height:40px;padding:0 12px;border-bottom:1px solid var(--line2);vertical-align:middle;white-space:nowrap;text-align:start;box-sizing:border-box}
+tbody tr:hover td{background:var(--hover2)}
+th.r,td.r{text-align:end}
+input[type=checkbox],input[type=radio]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer;vertical-align:middle}
+input[type=range]{width:100%;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.gsearch{position:relative;flex:0 1 480px;min-width:220px}
+.gsearch .input{width:100%;padding-inline:36px 12px;background:var(--sub)}
+.grow{flex:1 1 auto}
+
+.select:focus,.select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:active{background:var(--sub)}
+.select:disabled{background:var(--bg);color:var(--muted4);border-color:var(--line);cursor:not-allowed}
+.input:focus,.input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+@supports (appearance: base-select){
+.select,.select::picker(select){appearance:base-select}
+.select{display:inline-flex;align-items:center;line-height:normal}
+.select::picker-icon{display:none}
+.select::picker(select){margin-top:4px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(22,26,33,.16);max-height:min(360px,60vh);min-width:anchor-size(width)}
+.select option{display:flex;align-items:center;gap:8px;min-height:32px;padding:5px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;outline:none}
+.select option::checkmark{order:2;margin-inline-start:auto;color:var(--accent);font-weight:700}
+.select option:hover{background:var(--hover)}
+.select option:focus-visible{background:var(--hover);box-shadow:inset 0 0 0 2px var(--accent)}
+.select option:active{background:var(--neutral)}
+.select option:checked{background:var(--tint);color:var(--accent2);font-weight:600}
+.select option:disabled{color:var(--muted4);cursor:not-allowed}
+.select:open{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.select:open + svg{transform:rotate(180deg)}
+}
+.select + svg{transition:transform .15s ease}
+.menu{position:absolute;top:44px;inset-inline-end:0;z-index:30;width:296px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(22,26,33,.16);padding:6px;box-sizing:border-box}
+.ap-row{cursor:default}.ap-row:hover{background:transparent}.ap-seg{display:inline-flex;flex:none;margin-inline-start:auto;padding:2px;gap:2px;border-radius:6px;background:var(--neutral)}.ap-seg button{all:unset;box-sizing:border-box;cursor:pointer;height:26px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.ap-seg button:hover{color:var(--ink)}.ap-seg button[aria-checked=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.18)}.ap-seg button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}.lg-list{max-height:280px;overflow-y:auto;overscroll-behavior:contain}.menu-sep{height:1px;background:var(--line2);margin:6px 4px}
+.mi{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 10px;border-radius:6px;color:var(--ink);font-size:13px;line-height:18px;cursor:pointer;text-decoration:none;text-align:start}
+.mi:hover{background:var(--hover);color:var(--ink)}
+.mi:active{background:var(--neutral)}
+.mi:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mi[aria-checked=true]{background:var(--tint);color:var(--accent2)}
+.mi[aria-checked=true] .mi-sub{color:var(--accent2)}
+.mi svg{flex:none;color:var(--muted)}
+.mi[aria-checked=true] svg{color:var(--accent)}
+.mi-txt{display:flex;flex-direction:column;min-width:0;flex:1 1 auto}
+.mi-lbl{font-weight:500;white-space:normal}
+.mi-sub{font-size:12px;line-height:16px;color:var(--muted);white-space:normal}
+.mi-danger{color:var(--bad)}.mi-danger svg{color:var(--bad)}.mi-danger:hover{background:var(--badbg);color:var(--bad)}
+.ubtn{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;height:36px;padding:0 10px 0 4px;border:1px solid var(--line);border-radius:18px;box-sizing:border-box;transition:background .12s,border-color .12s}
+.ubtn:hover{background:var(--hover);border-color:var(--bd)}
+.ubtn:active{background:var(--neutral)}
+.ubtn[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,183,.20)}
+.ubtn[aria-expanded=true] .uchev{transform:rotate(180deg)}
+.ubtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uchev{transition:transform .15s ease}
+tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
+@keyframes gfound{0%,40%{background:rgba(255,190,0,.30)}100%{background:transparent}}
+.gfind{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 8px 0 14px;border-radius:8px;background:var(--tint);border:1px solid var(--tintbd);color:var(--accent2);box-sizing:border-box;flex-wrap:wrap}
+.gmenu,.gdclose,.gdctx,.gscrim{display:none !important}
+.lay{white-space:nowrap;display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+.lay:hover{color:var(--ink)}
+.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gmain{flex:1 1 0 !important;min-height:0 !important}
+.ro{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:6px;background:var(--neutral);color:var(--muted2);font-size:12px;font-weight:500}
+.ph{color:var(--muted4)}
+.gbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:40px;padding:0 12px;border-radius:6px;font-weight:600}
+.gbtn:hover,.cbtn:hover{background:var(--hover)}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:0 12px 0 36px;border-radius:6px;font-size:13px}
+.gbtn:focus-visible,.cbtn:focus-visible,.anc:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;height:48px;padding:0 2px;display:inline-flex;align-items:center;gap:6px;font-weight:500;white-space:nowrap}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.anc{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;height:36px;line-height:36px;padding:0 12px;border-radius:6px;font-size:13px}
+.anc:hover{background:var(--hover)}
+.sect{padding:24px 0;border-bottom:1px solid var(--line2)}
+.sect:last-child{border-bottom:0}
+.sect h3{margin:0 0 16px;font-size:16px;font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.col{display:flex;flex-direction:column}
+.sech{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.row{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line2)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:12px;color:var(--muted)}
+.row .v{font-size:14px;line-height:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.g3 .l{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+.g3 .v{display:block;font-size:14px}.lay.rec{gap:5px}.lay.rec .recst{color:#C77700;font-size:12px;line-height:1}.lay.rec:not([aria-current=page]){color:var(--muted2);font-weight:600}nav[aria-label='Layout options']:has(.lay.rec)::after{content:'\2605  Present first';font-size:12px;font-weight:600;color:var(--warn);white-space:nowrap;padding-left:2px}.kbar{display:inline-flex;align-items:center;gap:6px;flex:none;margin-inline-start:auto}
+.kbar .btn{gap:6px}
+.kmore{position:relative;display:inline-flex}
+.kmorebtn[aria-expanded=true]{background:var(--hover);border-color:var(--bdh)}
+.kmback{position:fixed;inset:0;z-index:58;background:transparent;border:0;padding:0;margin:0;cursor:default}
+.kmenu{position:absolute;top:calc(100% + 6px);inset-inline-end:0;z-index:59;width:280px;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 12px 32px rgba(14,17,22,.16);text-align:start}
+.kmi{display:flex;align-items:flex-start;gap:10px;width:100%;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:18px;text-align:start;cursor:pointer}
+.kmi svg{flex:none;margin-top:2px}
+.kmi:hover:not(:disabled),.kmi:focus-visible{background:var(--hover);outline:0}
+.kmt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kmt>span{font-weight:500}
+.kmt small{font-size:12px;line-height:16px;color:var(--muted);font-weight:400}
+.kmi-d{color:var(--bad)}
+.kmi-d:hover:not(:disabled){background:var(--badbg)}
+.kmi:disabled{cursor:not-allowed;color:var(--bad);opacity:.55}
+.kmenu.up{top:auto;bottom:calc(100% + 6px)}
+section:has(.kmenu.up),.card:has(.kmenu.up){overflow:visible!important;position:relative;z-index:6}
+.ksep{height:1px;margin:4px 0;background:var(--line2)}
+.fct .v{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:20px}
+.dcol .kvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 20px}
+table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > td{height:auto;padding-block:8px}
+.kib{width:32px;padding:0}
+.kdanger{color:var(--bad)}
+.kdanger:hover:not(:disabled){background:var(--badbg);border-color:var(--badbd)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.ktool{display:flex;align-items:center;gap:8px;padding:12px 24px;border-bottom:1px solid var(--line2);background:var(--hover2);font-size:12px;color:var(--muted)}
+.ktbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ktbl th{height:36px;padding:0 12px;text-align:start;font-size:12px;font-weight:600;color:var(--muted);background:var(--sub);border-bottom:1px solid var(--line)}
+.ktbl td{white-space:normal;padding:10px 12px;border-bottom:1px solid var(--line2);font-size:13px;line-height:18px;overflow-wrap:anywhere;vertical-align:top}
+.ktbl tr:first-child td{font-weight:500}
+.kfs{border:0;margin:0 0 22px;padding:0}
+.kfs legend{padding:0;margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.kf{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kf.w{grid-column:span 2}
+.kf .kl{font-size:12px;font-weight:500;color:var(--muted2)}
+.kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
+.kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
+.kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 0 1px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:14px;line-height:20px;box-sizing:border-box;word-break:break-word}
+.kf .kh{font-size:12px;color:var(--muted)}
+.kf .ke{font-size:12px;color:var(--bad);font-weight:500}
+.kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:var(--onaccent)}
+.kbtn-danger:hover:not(:disabled){background:#8A1F23;border-color:#8A1F23;color:var(--onaccent)}
+.kbtn-danger:focus-visible{outline:2px solid var(--bad);outline-offset:2px}
+/* Office Master */
+.ib{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--muted2)}
+.ib:hover{background:var(--hover);color:var(--accent)}
+.ib.d:hover{background:var(--badbg);color:var(--bad)}
+.ib:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lnk{all:unset;cursor:pointer;color:var(--accent);font-weight:500}
+.lnk:hover{text-decoration:underline}
+.lnk:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.wt td{vertical-align:middle}
+.gwrap{display:flex;align-items:center;gap:2px}
+.gtg{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:40px;border-radius:6px;color:var(--muted)}
+.gtg:hover:not(:disabled){background:var(--hover)}
+.gtg:disabled{cursor:default}
+.gtg:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.gbtn.co{flex:1 1 auto;min-width:0;padding:0 10px 0 6px;gap:8px}
+.co-c{flex:none;font-weight:500;color:var(--ink)}
+.co-n{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot-off{width:7px;height:7px;border-radius:50%;background:var(--bdh)}
+.empty-t{margin:16px;font-size:13px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin:0 28px 4px;padding:14px 18px;border-radius:8px;background:var(--hover2);border:1px solid var(--line2)}
+.sx-e{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.sx-e b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-pen{all:unset;cursor:pointer;flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;color:var(--accent)}
+.sx-pen:hover{background:var(--tint)}
+.sx-pen:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.sx-in{display:flex;align-items:center;gap:6px;min-width:0}
+.sx-ib{width:32px;padding:0;flex:none;justify-content:center}
+.sx-in .input{height:32px;flex:1 1 auto;min-width:0;width:auto}
+.sx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sx span{font-size:12px;color:var(--muted)}
+.sx b{font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ttl h3{margin:0;font-size:14px;font-weight:600}
+.ttl .btn,.act .btn{gap:6px}
+.tw{overflow:auto}
+.wt{width:max-content;min-width:100%;border-collapse:collapse}
+.wt th,.wt td{white-space:nowrap}
+.wt td.wa,.wt th.wa{width:280px;min-width:280px;max-width:280px}
+.ct-em{max-width:240px}
+.ph-f{display:flex;gap:8px}
+.ph-cc{position:relative;flex:0 0 104px}
+.ph-cc .select{width:100%;padding-inline-end:30px}
+.ph-cc svg{position:absolute;inset-inline-end:10px;top:50%;margin-top:-8px;pointer-events:none;color:var(--muted)}
+.ph-f .input{flex:1 1 auto;min-width:0}
+.trunc{display:block;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.wt .act{position:sticky;inset-inline-end:0;background:var(--surface);box-shadow:inset 1px 0 0 var(--line),-10px 0 12px -10px rgba(22,26,33,.22);text-align:center;width:116px;min-width:116px;padding-inline:8px}
+.wt th.act{background:var(--sub)}
+.wt td.act{padding-block:4px;white-space:nowrap}
+.wt td.act .ibs{display:inline-flex;gap:2px;vertical-align:middle}
+.kchk{display:inline-flex;align-items:center;gap:8px;min-height:36px;font-size:13px;cursor:pointer}
+.kf:has(.kchk) .kl{visibility:hidden}
+.kfile{display:inline-flex;align-items:center;gap:10px;min-height:36px;cursor:pointer}
+.kfile input{position:absolute;width:1px;height:1px;opacity:0}
+.kfile:focus-within .btn{outline:2px solid var(--accent);outline-offset:2px}
+.kfn{font-size:13px;color:var(--muted)}
+.kbtn-danger{background:var(--bad);border-color:var(--bad);color:#fff}
+/* Customer Master */
+.secs{display:flex;flex-direction:column;gap:28px}
+.sec h3{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--ink)}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
+.sgrid .row .v{overflow-wrap:anywhere}
+.row .v.none{color:var(--muted)}
+.lay{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:4px;font-size:12px;font-weight:500;color:var(--muted);text-decoration:none}
+.lay:hover{color:var(--ink)}
+.lay[aria-current=page]{background:var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(22,26,33,.12)}
+.lay:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.kgrid.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kgrid.k4 .kf.w2{grid-column:span 2}
+.kgrid .kf.w2{grid-column:span 2}
+.kgrid:not(.k4) .kf.w2{grid-column:1 / -1}
+.kf.kh{grid-column:1 / -1;padding-top:10px;border-top:1px solid var(--line2)}
+.kf.kh:first-child{padding-top:0;border-top:0}
+.kf.kh .kl{font-size:14px;font-weight:600;color:var(--ink)}
+.kchks{display:flex;flex-wrap:wrap;gap:4px 18px}
+.kf:has(.kchks) .kl{visibility:visible}
+.ivs{display:inline-flex;gap:6px}
+</style>
+<link rel="stylesheet" href="girs-ui.css">
+</helmet>
+<div class="theme groot" data-theme="{{shell.theme}}"  style="zoom: {{shell.zoom}}; height: {{shell.rootH}}; min-height: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font-family: 'IBM Plex Sans', system-ui, sans-serif">
+  <div aria-hidden="true" style="height: 3px; background: var(--brand); flex: none"></div>
+  <div style="flex: 1 1 auto; min-height: 0; display: flex">
+    <sc-if value="{{shell.drawerOpen}}" hint-placeholder-val="{{ false }}"><div class="gscrim" onClick="{{shell.closeDrawer}}" aria-hidden="true"></div></sc-if>
+    <aside id="gside" class="gside" data-drawer="{{shell.drawer}}" aria-label="Side panel" style="flex: none; width: {{shell.sbW}}; background: var(--surface); border-inline-end: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; transition: width .18s ease">
+      <div style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--line2); box-sizing: border-box; {{shell.logoRow}}">
+        <span class="glogo" style="display: inline-flex; border-radius: 4px; padding: 2px 4px"><img src="pil-logo.png" alt="PIL" style="display: block; {{shell.logo}}"></span>
+        <span style="width: 1px; height: 20px; background: var(--line); {{shell.hide}}"></span>
+        <span style="font-size: 15px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); {{shell.hide}}">GIRS</span>
+        <button class="btn btn-icon btn-sm gdclose" onClick="{{shell.closeDrawer}}" aria-label="Close menu" style="margin-inline-start: auto; width: 32px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="gdctx" style="flex: none; flex-direction: column; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line2)">
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 8px">
+          <div style="position: relative"><label for="dhub" class="sr">Hub</label><select id="dhub" class="select select-sm" value="{{shell.hub}}" onChange="{{shell.setHub}}" style="width: 100%"><option value="SIN">Singapore · SIN</option><option value="NSA">India · NSA</option><option value="LCH">Thailand · LCH</option><option value="PKG">Malaysia · PKG</option><option value="JED">Saudi Arabia · JED</option><option value="ZLO">Mexico · ZLO</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+          <div style="position: relative"><label for="dent" class="sr">Entity</label><select id="dent" class="select select-sm" value="{{shell.ent}}" onChange="{{shell.setEnt}}" style="width: 100%"><option value="PIL">PIL</option><option value="MELL">MELL</option><option value="MSC">MSC</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <span class="chip" title="Fiscal period" style="background: var(--okbg); color: var(--ok); height: 28px; border-radius: 6px"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--okdot)"></span>[Fiscal period] · Open</span>
+        </div>
+      </div>
+      <nav aria-label="Screens" data-c="{{shell.cA}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 4px; padding: 10px 10px 16px">
+        <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-bd" onClick="{{shell.flyClose}}" aria-hidden="true"></div></sc-if>
+        <a href="index.html" class="nav-grp" title="{{shell.l.nHome}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 001 1h4v-6h4v6h4a1 1 0 001-1V9.5"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nHome}}</span></a>
+        <a href="voyage-invoicing.html" class="nav-grp" title="{{shell.l.nVoy}}" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0"></path><path d="M4 17l-1-5h18l-1 5"></path><path d="M6 12V7h12v5"></path><path d="M12 3v4"></path></svg><span class="ng-l" style="{{shell.hide}}">{{shell.l.nVoy}}</span></a>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g6}}" aria-controls="ng-g6" onClick="{{shell.accT.g6}}" title="{{shell.l.g6}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path><path d="M3 17.5l9 5 9-5"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g6}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g6}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g6}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g6" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g6}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g6}}</div></sc-if>
+          <a href="chargeline-workbench.html" class="nav-item" title="Chargeline Workbench">Chargeline Workbench
+          </a>
+          <a href="govt-portal-submissions.html" class="nav-item" title="Govt. Portal Submissions">Govt. Portal Submissions
+          </a>
+          <a href="chargeline-invoice-list.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g1}}" aria-controls="ng-g1" onClick="{{shell.accT.g1}}" title="{{shell.l.g1}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"></path><path d="M14 3v5h5M8.5 12.5h7M8.5 16.5h7"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g1}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g1}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g1}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g1" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g1}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g1}}</div></sc-if>
+          <a href="invoice-list-v3.html" class="nav-item" title="Invoice List">Invoice List
+          </a>
+          <a href="manual-invoice.html" class="nav-item" title="{{shell.l.nManualInvoice}}">{{shell.l.nManualInvoice}}
+          </a>
+          <a href="split-invoice.html" class="nav-item" title="Split Invoice">Split Invoice
+          </a>
+          <a href="credit-note-list-v3.html" class="nav-item" title="{{shell.l.nCreditNoteList}}">{{shell.l.nCreditNoteList}}
+          </a>
+          <a href="refund-requests.html" class="nav-item" title="Credit Note Requests">Credit Note Requests
+          </a>
+          <a href="invoice-templates-v2.html" class="nav-item" title="Invoice Templates">Invoice Templates
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g3}}" aria-controls="ng-g3" onClick="{{shell.accT.g3}}" title="{{shell.l.g3}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g3}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g3}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g3}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g3" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g3}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g3}}</div></sc-if>
+          <a href="integration-monitor.html" class="nav-item" title="{{shell.l.nIntegrationMonitor}}">{{shell.l.nIntegrationMonitor}}
+          </a>
+          <a href="mis-reports-v2.html" class="nav-item" title="MIS Reports">MIS Reports
+          </a>
+          <a href="exception-control-tower.html" class="nav-item" title="Exception Control Tower">Exception Control Tower
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp nav-grp-on" aria-expanded="{{shell.accA.g4}}" aria-controls="ng-g4" onClick="{{shell.accT.g4}}" title="{{shell.l.g4}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h10M17 6h4M3 12h4M11 12h10M3 18h12M19 18h2"></path><circle cx="15" cy="6" r="2"></circle><circle cx="9" cy="12" r="2"></circle><circle cx="17" cy="18" r="2"></circle></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g4}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g4}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g4}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g4" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g4}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g4}}</div></sc-if>
+          <a href="company-master.html" class="nav-item" title="{{shell.l.nCompanyMaster}}">{{shell.l.nCompanyMaster}}
+          </a>
+          <a href="customer-master-v2.html" class="nav-item nav-on" aria-current="page" title="{{shell.l.nCustomerMaster}}">{{shell.l.nCustomerMaster}}
+          </a>
+          <a href="bank-master-v1.html" class="nav-item" title="{{shell.l.nBankMaster}}">{{shell.l.nBankMaster}}
+          </a>
+          <a href="charge-master-v2c.html" class="nav-item" title="{{shell.l.nChargeMaster}}">{{shell.l.nChargeMaster}}
+          </a>
+          <a href="tax-setup.html" class="nav-item" title="{{shell.l.nTaxSetup}}">{{shell.l.nTaxSetup}}
+          </a>
+          <a href="tariff-setup.html" class="nav-item" title="Tariff Setup">Tariff Setup
+          </a>
+          <a href="sequence-master.html" class="nav-item" title="Sequence Master">Sequence Master
+          </a>
+          <a href="exchange-rate-master.html" class="nav-item" title="{{shell.l.nExchangeRate}}">{{shell.l.nExchangeRate}}
+          </a>
+          <a href="rbac.html" class="nav-item" title="Role Based Access Control">Role Based Access Control
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g7}}" aria-controls="ng-g7" onClick="{{shell.accT.g7}}" title="{{shell.l.g7}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><path d="M6.5 10v2.5a3 3 0 0 0 3 3H14"></path><path d="M17.5 3.5v6M14.5 6.5h6"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g7}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g7}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g7}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g7" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g7}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g7}}</div></sc-if>
+          <a href="business-rule-engine-v8.html?cat=inv" class="nav-item" title="Invoice Creation &amp; Posting Configuration" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Invoice Creation &amp; Posting Configuration
+          </a>
+          <a href="business-rule-engine-v8.html?cat=cur" class="nav-item" title="Exchange Rate (ROE) Configuration" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Exchange Rate (ROE) Configuration
+          </a>
+          <a href="business-rule-engine-v8.html?cat=trg" class="nav-item" title="Invoice Generation Trigger Configuration" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Invoice Generation Trigger Configuration
+          </a>
+          <a href="business-rule-engine-v8.html?cat=pfl" class="nav-item" title="Proforma Invoice &amp; Tax Invoice Lifecycle" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Proforma Invoice &amp; Tax Invoice Lifecycle
+          </a>
+          <a href="business-rule-engine-v8.html?cat=ddp" class="nav-item" title="D&amp;D Progressive Invoicing &amp; Final Invoice Generation" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">D&amp;D Progressive Invoicing &amp; Final Invoice Generation
+          </a>
+          <a href="business-rule-engine-v8.html?cat=ddc" class="nav-item" title="D&amp;D Charges, Discounts &amp; Invoice Presentation" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">D&amp;D Charges, Discounts &amp; Invoice Presentation
+          </a>
+          <a href="business-rule-engine-v8.html?cat=fmt" class="nav-item" title="Invoice Format, Principal &amp; Company Details" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Invoice Format, Principal &amp; Company Details
+          </a>
+          <a href="business-rule-engine-v8.html?cat=rnd" class="nav-item" title="Currency Rounding, Tolerance &amp; Threshold" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Currency Rounding, Tolerance &amp; Threshold
+          </a>
+          <a href="business-rule-engine-v8.html?cat=split" class="nav-item" title="Split Invoice" style="white-space: normal; height: auto; min-height: 32px; padding-block: 7px; line-height: 17px">Split Invoice
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <button class="nav-grp" aria-expanded="{{shell.accA.g5}}" aria-controls="ng-g5" onClick="{{shell.accT.g5}}" title="{{shell.l.g5}}" style="{{shell.grp}}">
+            <svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+            <span class="ng-l" style="{{shell.hide}}">{{shell.l.g5}}</span>
+            <svg class="ng-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{shell.accR.g5}}); {{shell.hide}}"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <sc-if value="{{shell.acc.g5}}" hint-placeholder-val="{{ true }}">
+            <div id="ng-g5" class="ng-sub {{shell.subCls}}" style="{{shell.subSt}}" role="group" aria-label="{{shell.l.g5}}">
+              <sc-if value="{{shell.flyOn}}" hint-placeholder-val="{{ false }}"><div class="ng-fh">{{shell.l.g5}}</div></sc-if>
+          <a href="country-master.html" class="nav-item" title="{{shell.l.nCountryMaster}}">{{shell.l.nCountryMaster}}
+          </a>
+          <a href="currency-master.html" class="nav-item" title="{{shell.l.nCurrencyMaster}}">{{shell.l.nCurrencyMaster}}
+          </a>
+          <a href="city-master.html" class="nav-item" title="{{shell.l.nCityMaster}}">{{shell.l.nCityMaster}}
+          </a>
+          <a href="port-master.html" class="nav-item" title="{{shell.l.nPortMaster}}">{{shell.l.nPortMaster}}
+          </a>
+            </div>
+          </sc-if>
+        </div>
+        <a href="lms-sar-interface.html" class="nav-grp" title="JSON" style="{{shell.grp}}"><svg class="ng-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"></path><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"></path></svg><span class="ng-l" style="{{shell.hide}}">JSON</span></a>
+      </nav>
+      <div class="gsbfoot" style="flex: none; padding: 8px 10px; border-top: 1px solid var(--line2)">
+        <button class="sbtoggle" onClick="{{shell.toggleSb}}" aria-expanded="{{shell.sbOpen}}" aria-label="{{shell.sbLabel}}" title="{{shell.sbLabel}}" style="{{shell.item}}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path><path d="{{shell.sbIcon}}"></path></svg>
+          <span style="{{shell.hide}}">Collapse side panel</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="gcontent" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; overflow-y: auto">
+      <div style="position: sticky; top: 0; z-index: 20; flex: none">
+        <div class="gtop" style="height: 52px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--line2); box-sizing: border-box">
+          <button class="btn btn-icon gmenu" onClick="{{shell.toggleDrawer}}" aria-label="Open menu" aria-controls="gside" aria-expanded="{{shell.drawerAria}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <div class="gsearch">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-start: 12px; top: 10px; color: var(--muted)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <label for="gq" class="sr">Search</label>
+            <input id="gq" class="input" placeholder="{{shell.ph}}" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="grow"></div>
+          <sc-for list="{{shell.ctx.dds}}" as="d" hint-placeholder-count="3">
+          <div class="hdd gctx hdd-{{d.key}}">
+            <button class="{{d.btn}}" style="{{d.w}}" aria-haspopup="listbox" aria-expanded="{{d.aria}}" aria-label="{{d.name}}: {{d.label}}" title="{{d.name}}: {{d.tip}}" onClick="{{d.toggle}}"><span class="hdd-v">{{d.label}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+            <sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}">
+              <button class="hdd-scrim" tabindex="-1" aria-hidden="true" onClick="{{d.close}}"></button>
+              <div class="hdd-p" role="dialog" aria-label="Select {{d.lname}}">
+                <sc-if value="{{d.search}}" hint-placeholder-val="{{ true }}"><div class="hdd-s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="hdd-q" placeholder="Search {{d.lname}}" aria-label="Search {{d.lname}}" autocomplete="off" value="{{d.q}}" onInput="{{d.setQ}}" onKeyDown="{{d.key2}}"></div></sc-if>
+                <ul class="hdd-l" role="listbox" aria-label="{{d.name}}"><sc-for list="{{d.items}}" as="o" hint-placeholder-count="6"><li><button class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onClick="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></button></li></sc-for></ul>
+                <sc-if value="{{d.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">No {{d.lname}} matches your search</div></sc-if>
+              </div>
+            </sc-if>
+          </div>
+          </sc-for>
+          <div class="ghl">
+            <button class="{{shell.health.cls}}" aria-haspopup="dialog" aria-expanded="{{shell.health.aria}}" aria-label="{{shell.health.label}}" title="{{shell.health.label}}" onClick="{{shell.health.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>
+              <sc-if value="{{shell.health.hasN}}" hint-placeholder-val="{{ true }}"><span class="ghl-n">{{shell.health.n}}</span></sc-if>
+            </button>
+            <sc-if value="{{shell.health.open}}" hint-placeholder-val="{{ false }}">
+              <button class="ghl-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.health.close}}"></button>
+              <div class="ghl-p" role="dialog" aria-label="System health">
+                <div class="ghl-h"><div><b>System health</b><small>{{shell.health.upd}}</small></div><span class="{{shell.health.tone}}">{{shell.health.sum}}</span></div>
+                <ul><sc-for list="{{shell.health.items}}" as="h" hint-placeholder-count="10"><sc-if value="{{h.isHead}}" hint-placeholder-val="{{ false }}"><li class="ghl-g">{{h.head}}</li></sc-if><sc-if value="{{h.isRow}}" hint-placeholder-val="{{ true }}"><li class="ghl-r"><i class="{{h.dot}}" aria-hidden="true"></i><span class="ghl-b"><b>{{h.name}}</b><small>{{h.detail}}</small></span><span class="{{h.sc}}">{{h.state}}</span></li></sc-if></sc-for></ul>
+                <a class="ghl-f lnk" href="integration-monitor.html">Open Integration Monitor</a>
+              </div>
+            </sc-if>
+          </div>
+          <div class="gnt">
+            <button class="btn btn-icon" aria-haspopup="dialog" aria-expanded="{{shell.ctx.nt.aria}}" aria-label="Notifications" title="Notifications" onClick="{{shell.ctx.nt.toggle}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg>
+            </button>
+            <sc-if value="{{shell.ctx.nt.open}}" hint-placeholder-val="{{ false }}">
+              <button class="gnt-scrim" tabindex="-1" aria-hidden="true" onClick="{{shell.ctx.nt.close}}"></button>
+              <div class="gnt-p" role="dialog" aria-label="Notifications">
+                <div class="gnt-h">Notifications</div>
+                <div class="gnt-b">Under discussion</div>
+              </div>
+            </sc-if>
+          </div>
+          <div style="position: relative">
+            <button class="ubtn" onClick="{{shell.toggleUm}}" aria-expanded="{{shell.umAria}}" aria-haspopup="menu" aria-label="User menu: {{shell.curLogin}}, {{shell.curRole}}">
+              <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">{{shell.initials}}</span>
+              <span class="gutxt" style="display: flex; flex-direction: column; line-height: 14px"><span style="font-size: 12px; font-weight: 600">{{shell.curLogin}}</span><span style="font-size: 12px; color: var(--muted)">{{shell.curRole}}</span></span>
+              <svg class="gutxt uchev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg>
+            </button>
+            <sc-if value="{{shell.um}}" hint-placeholder-val="{{ false }}">
+              <div aria-hidden="true" onClick="{{shell.closeUm}}" style="position: fixed; inset: 0; z-index: 29"></div>
+              <div class="menu" role="menu" aria-label="User menu">
+                <sc-if value="{{shell.menuMain}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px 10px">
+                  <span style="width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--onaccent); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">{{shell.initials}}</span>
+                  <span class="mi-txt"><span style="font-weight: 600; line-height: 20px">{{shell.userName}}</span><span class="mi-sub">2 logins · roles from LMS IAM</span></span>
+                </div>
+                <div class="menu-sep"></div>
+                <div class="k" style="padding: 6px 10px 4px">Switch login</div>
+                <sc-for list="{{shell.logins}}" as="g" hint-placeholder-count="2">
+                  <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    <span class="mi-txt"><span class="mi-lbl">{{g.label}}</span><span class="mi-sub">{{g.role}}</span></span>
+                    <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                  </button>
+                </sc-for>
+                <div class="menu-sep"></div>
+                <button class="mi" role="menuitem" aria-haspopup="true" onClick="{{shell.toggleLang}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Language</span><span class="mi-sub" translate="no">{{shell.langName}}</span></span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--muted)"><path d="M9 6l6 6-6 6"></path></svg>
+                </button>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 3v18" ></path><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Appearance</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Theme">
+                    <button role="radio" aria-checked="{{shell.lightOn}}" onClick="{{shell.setLight}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><span>Light</span></button>
+                    <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
+                  </div>
+                </div>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h11v2"></path><path d="M8.5 5v14"></path><path d="M6.5 19h4"></path><path d="M14 13v-1.5h7V13"></path><path d="M17.5 11.5V19"></path><path d="M16 19h3"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Text size</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Text size">
+                    <button role="radio" aria-checked="{{shell.tsS}}" onClick="{{shell.setTsS}}" aria-label="Small" title="Small" style="font-size: 11px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsM}}" onClick="{{shell.setTsM}}" aria-label="Default" title="Default" style="font-size: 13px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsL}}" onClick="{{shell.setTsL}}" aria-label="Large" title="Large" style="font-size: 16px">A</button>
+                  </div>
+                </div>
+                <div class="menu-sep"></div>
+                <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
+                  <span class="mi-lbl">Sign out</span>
+                </button>
+                </sc-if>
+                <sc-if value="{{shell.langOpen}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px">
+                    <button class="btn btn-icon btn-sm" aria-label="Back to profile menu" onClick="{{shell.toggleLang}}" style="width: 32px; padding: 0; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                    <span style="font-weight: 600">Language</span>
+                  </div>
+                  <div style="padding: 0 6px 6px"><input class="input lg-q" style="width: 100%; height: 34px" placeholder="Search language" aria-label="Search language" autocomplete="off" value="{{shell.lgQ}}" onInput="{{shell.setLgQ}}"></div>
+                  <div class="lg-list" role="group" aria-label="Languages" translate="no">
+                    <sc-for list="{{shell.langs}}" as="g" hint-placeholder-count="4">
+                      <button class="mi" role="menuitemradio" aria-checked="{{g.on}}" onClick="{{g.pick}}">
+                        <span class="mi-txt"><span class="mi-lbl" lang="{{g.code}}">{{g.label}}</span><span class="mi-sub">{{g.en}}</span></span>
+                        <span aria-hidden="true" style="flex: none; width: 16px; color: var(--accent); font-weight: 700; text-align: center">{{g.mark}}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{shell.lgNone}}" hint-placeholder-val="{{ false }}"><div style="padding: 12px 10px; color: var(--muted)">No language matches “{{shell.lgQ}}”</div></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+        <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
+          <div style="min-width: 0">
+            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Customer Master</h1>
+          </div>
+          <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
+          <nav aria-label="Versions" style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; color: var(--muted)">Version</span><div style="display: flex; gap: 2px; padding: 2px; border-radius: 6px; background: var(--neutral)"><a class="lay" href="customer-master-v1.html" aria-current="page">1</a><a class="lay" href="customer-master-v2.html">2</a></div></nav>
+          <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Customer</button>
+          </div>
+        </div>
+      </div>
+      <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+        <div class="r-wrap" style="flex: 1 1 auto; min-height: 0; display: flex; gap: 16px; align-items: stretch">
+          <section class="card r-col" style="flex: 0 0 340px; min-width: 0; overflow: hidden; display: flex; flex-direction: column">
+            <div style="padding: 16px; border-bottom: 1px solid var(--line)"><input class="input" style="width: 100%" placeholder="Search customer code or name" value="{{q}}" onInput="{{onQ}}" aria-label="Search customers"></div>
+            <div style="padding: 12px 16px 4px; font-size: 12px; color: var(--muted)">{{treeCount}}</div>
+            <nav aria-label="Customers" style="flex: 1 1 auto; overflow: auto; padding: 0 8px 12px">
+              <sc-for list="{{tree}}" as="g" hint-placeholder-count="6">
+                <div>
+                  <div class="gwrap">
+                    <button class="gtg" aria-label="{{g.tgL}}" aria-expanded="{{g.open}}" onClick="{{g.toggle}}" disabled="{{g.noKids}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="transform: rotate({{g.rot}}); transition: transform .15s; opacity: {{g.chev}}"><path d="M9 6l6 6-6 6"></path></svg></button>
+                    <button class="gbtn co" aria-current="{{g.cur}}" onClick="{{g.pick}}" style="{{g.sel}}"><span class="mono co-c">{{g.code}}</span><span class="co-n">{{g.name}}</span><span class="mono" style="font-size: 12px; color: var(--muted); font-weight: 400">{{g.n}}</span></button>
+                  </div>
+                  <sc-if value="{{g.isOpen}}" hint-placeholder-val="{{ true }}">
+                    <sc-for list="{{g.kids}}" as="k" hint-placeholder-count="2">
+                      <button class="cbtn" aria-current="{{k.cur}}" onClick="{{k.pick}}" style="{{k.sel}}"><span class="mono" style="flex: 0 0 auto">{{k.code}}</span><span style="flex: 1 1 auto; color: var(--muted)">{{k.port}}</span><sc-if value="{{k.off}}" hint-placeholder-val="{{ false }}"><span class="dot-off" title="Inactive"></span></sc-if></button>
+                    </sc-for>
+                  </sc-if>
+                </div>
+              </sc-for>
+              <sc-if value="{{noHits}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No customer matches “{{q}}”.</p></sc-if>
+            </nav>
+          </section>
+
+          <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+            <section class="card" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden">
+              <div class="r-wrap" style="padding: 20px 28px 18px; display: flex; align-items: center; gap: 16px">
+                <div aria-hidden="true" style="width: 48px; height: 48px; border-radius: 10px; background: var(--tint); color: var(--accent2); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex: 0 0 auto">{{c.ini}}</div>
+                <div style="flex: 1 1 auto; min-width: 0">
+                  <div style="display: flex; align-items: center; gap: 10px"><h2 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 28px">{{c.name}}</h2><span class="chip" style="{{c.chip}}">{{c.act}}</span></div>
+                  <div style="margin-top: 2px; font-size: 13px; color: var(--muted)"><span class="mono" style="color: var(--ink)">{{c.code}}</span> · {{c.loc}} · {{c.cls}}</div>
+                </div>
+                <div style="display: flex; gap: 32px; flex: 0 0 auto">
+                  <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: var(--muted)">Customer Role</span><span style="font-weight: 500">{{c.role}}</span></div>
+                  <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: var(--muted)">Tax Payer ID</span><span class="mono" style="font-weight: 500">{{c.tax}}</span></div>
+                </div>
+                <span class="kbar" role="group" aria-label="Record actions">
+                  <button class="btn btn-sm btn-primary" onClick="{{c.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Edit</button>
+                  <span class="kmore"><button class="btn btn-sm kmorebtn" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+                    <sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}"><button class="kmback" tabindex="-1" aria-label="Close menu" onClick="{{closeMenu}}"></button><div class="kmenu" role="menu" aria-label="More actions">
+                      <button class="kmi" role="menuitem" onClick="{{c.copy}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg><span class="kmt"><span>{{c.copyL}}</span></span></button>
+                      <div class="ksep" role="separator"></div>
+                      <button class="kmi kdanger" role="menuitem" onClick="{{c.del}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg><span class="kmt"><span>{{c.delL}}</span></span></button>
+                    </div></sc-if>
+                  </span>
+                </span>
+              </div>
+              <div class="strip" role="group" aria-label="Summary">
+                <sc-for list="{{strip}}" as="x" hint-placeholder-count="12">
+                  <div class="sx"><span>{{x.l}}</span>
+                    <sc-if value="{{x.ro}}" hint-placeholder-val="{{ true }}"><b class="{{x.c}}">{{x.v}}</b></sc-if>
+                    <sc-if value="{{x.edView}}" hint-placeholder-val="{{ false }}"><span class="sx-e"><b>{{x.v}}</b><button class="sx-pen" aria-label="Edit Company Alias Name" title="Edit Company Alias Name" onClick="{{x.edit}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button></span></sc-if>
+                    <sc-if value="{{x.edOn}}" hint-placeholder-val="{{ false }}"><span class="sx-in"><input class="input" aria-label="Company Alias Name" value="{{x.val}}" onInput="{{x.onIn}}" onKeyDown="{{x.onKey}}"><button class="btn btn-sm btn-primary sx-ib" aria-label="Save Company Alias Name" title="Save" onClick="{{x.save}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><button class="btn btn-sm sx-ib" aria-label="Cancel" title="Cancel" onClick="{{x.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <div class="r-wrap" role="tablist" aria-label="Customer sections" style="display: flex; gap: 28px; padding: 0 28px; border-bottom: 1px solid var(--line)">
+                <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+                  <button class="tab" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="color: {{t.fg}}; box-shadow: inset 0 -2px 0 {{t.line}}">{{t.label}}<span class="mono" style="font-size: 12px; color: var(--muted)">{{t.count}}</span></button>
+                </sc-for>
+              </div>
+              <div role="tabpanel" style="flex: 1 1 auto; overflow: auto; padding: 24px 28px">
+                <sc-if value="{{tab1}}" hint-placeholder-val="{{ true }}">
+                  <div class="secs">
+                    <sc-for list="{{secs}}" as="sec" hint-placeholder-count="10">
+                      <section class="sec"><h3>{{sec.t}}</h3>
+                        <div class="sgrid"><sc-for list="{{sec.f}}" as="r" hint-placeholder-count="6"><div class="row"><span class="l">{{r.l}}</span><span class="{{r.c}}">{{r.v}}</span></div></sc-for></div>
+                      </section>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}">
+                  <div class="ttl"><h3>Branch Details</h3><button class="btn btn-sm" onClick="{{addBr}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div>
+                  <div class="card tw">
+                    <table class="wt">
+                      <thead><tr><th>Location</th><th>Customer Code</th><th>Company Code (A/C Number)</th><th>Company Name</th><th>Company Alias Name</th><th class="wa">Company Address</th><th>Mobile</th><th>Telephone</th><th>e-mail</th><th>Tax Payer ID</th><th>Customer Role</th><th>Customer Type</th><th>Location Code</th><th>Admin Office</th><th>Sales Rep. Code</th><th>Active</th><th class="act">Action</th></tr></thead>
+                      <tbody>
+                        <sc-for list="{{brs}}" as="b" hint-placeholder-count="3">
+                          <tr><td>{{b.loc}}</td><td><button class="lnk mono" onClick="{{b.open}}">{{b.code}}</button></td><td class="mono">{{b.acNo}}</td><td>{{b.name}}</td><td>{{b.alias}}</td><td class="wa"><span class="trunc" title="{{b.addr}}">{{b.addr}}</span></td><td class="mono">{{b.mob}}</td><td class="mono">{{b.tel}}</td><td>{{b.email}}</td><td class="mono">{{b.tax}}</td><td>{{b.role}}</td><td>{{b.ctype}}</td><td class="mono">{{b.lc}}</td><td class="mono">{{b.admin}}</td><td class="mono">{{b.rep}}</td><td>{{b.act}}</td>
+                            <td class="act"><span class="ibs"><button class="ib" onClick="{{b.edit}}" aria-label="Edit branch office {{b.code}}" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="ib" onClick="{{b.copy}}" aria-label="Copy branch office {{b.code}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="ib d" onClick="{{b.del}}" aria-label="Delete branch office {{b.code}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td></tr>
+                        </sc-for>
+                      </tbody>
+                    </table>
+                    <sc-if value="{{noBrs}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No branch offices recorded for this customer.</p></sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{tab4}}" hint-placeholder-val="{{ false }}">
+                  <div class="ttl"><h3>Contacts</h3><button class="btn btn-sm" onClick="{{addCt}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div>
+                  <div class="card tw">
+                    <table class="wt">
+                      <thead><tr><th>Primary Contact</th><th>e-Mail Invoice Type</th><th>Invoice Type</th><th>Department</th><th>Salutation</th><th>First Name</th><th>Last Name</th><th>Phone</th><th>e-mail</th><th class="wa">Address</th><th class="act">Action</th></tr></thead>
+                      <tbody>
+                        <sc-for list="{{cts}}" as="c" hint-placeholder-count="3">
+                          <tr><td><sc-if value="{{c.isPri}}" hint-placeholder-val="{{ false }}"><span class="chip t-ok">Yes</span></sc-if><sc-if value="{{c.notPri}}" hint-placeholder-val="{{ true }}"><span class="mu">No</span></sc-if></td><td><span class="ivs"><sc-for list="{{c.invs}}" as="t" hint-placeholder-count="1"><span class="chip t-info">{{t.t}}</span></sc-for><sc-if value="{{c.noInv}}" hint-placeholder-val="{{ false }}"><span class="mu">—</span></sc-if></span></td><td><span class="ivs"><sc-for list="{{c.ityps}}" as="t" hint-placeholder-count="1"><span class="chip t-info">{{t.t}}</span></sc-for><sc-if value="{{c.noItyp}}" hint-placeholder-val="{{ false }}"><span class="mu">—</span></sc-if></span></td><td>{{c.dept}}</td><td>{{c.sal}}</td><td>{{c.first}}</td><td>{{c.last}}</td><td class="mono">{{c.phone}}</td><td><span class="trunc ct-em" title="{{c.email}}">{{c.email}}</span></td><td class="wa"><span class="trunc" title="{{c.addr}}">{{c.addr}}</span></td>
+                            <td class="act"><span class="ibs"><button class="ib" onClick="{{c.edit}}" aria-label="Update contact {{c.who}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="ib d" onClick="{{c.del}}" aria-label="Delete contact {{c.who}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td></tr>
+                        </sc-for>
+                      </tbody>
+                    </table>
+                    <sc-if value="{{noCts}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No contacts recorded for this customer.</p></sc-if>
+                  </div>
+                </sc-if>
+                <sc-if value="{{tab3}}" hint-placeholder-val="{{ false }}">
+                  <div class="ttl"><h3>Bank Details</h3><button class="btn btn-sm" onClick="{{addBk}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add</button></div>
+                  <div class="card tw">
+                    <table class="wt">
+                      <thead><tr><th>Country</th><th>Location</th><th>Carrier</th><th>Bank Name</th><th>Currency</th><th>Account Name</th><th>IBAN / Account No.</th><th>Account Type</th><th>Swift Code</th><th>Tax Registration No (PIN No.)</th><th>VAT No.</th><th class="wa">Bank Address</th><th>Bank Code</th><th>Branch Code</th><th class="act">Action</th></tr></thead>
+                      <tbody>
+                        <sc-for list="{{bks}}" as="b" hint-placeholder-count="2">
+                          <tr><td>{{b.ctry}}</td><td>{{b.loc}}</td><td>{{b.carrier}}</td><td>{{b.bank}}</td><td class="mono">{{b.cur}}</td><td>{{b.accName}}</td><td class="mono">{{b.accNo}}</td><td>{{b.accType}}</td><td class="mono">{{b.swift}}</td><td class="mono">{{b.pin}}</td><td class="mono">{{b.vat}}</td><td class="wa"><span class="trunc" title="{{b.addr}}">{{b.addr}}</span></td><td class="mono">{{b.bankCode}}</td><td class="mono">{{b.brCode}}</td>
+                            <td class="act"><span class="ibs"><button class="ib" onClick="{{b.edit}}" aria-label="Edit bank account {{b.lbl}}" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="ib" onClick="{{b.copy}}" aria-label="Copy bank account {{b.lbl}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="ib d" onClick="{{b.del}}" aria-label="Delete bank account {{b.lbl}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td></tr>
+                        </sc-for>
+                      </tbody>
+                    </table>
+                    <sc-if value="{{noBks}}" hint-placeholder-val="{{ false }}"><p class="empty-t">No bank accounts recorded for this customer.</p></sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <sc-if value="{{form.on}}" hint-placeholder-val="{{ false }}">
+    <button class="ov" aria-label="Close" onClick="{{closeK}}"></button>
+    <aside class="{{form.dcls}}" role="dialog" aria-modal="true" aria-labelledby="cform-t">
+      <div class="dh">
+        <div style="flex: 1 1 auto; min-width: 0"><h2 id="cform-t">{{form.title}}</h2><p>{{form.sub}}</p></div>
+        <button class="btn btn-sm kib" onClick="{{closeK}}" aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div class="db">
+        <sc-if value="{{form.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{form.errText}}</div></sc-if>
+        <div class="{{form.gcls}}">
+          <sc-for list="{{form.fields}}" as="f" hint-placeholder-count="10">
+            <div class="{{f.cls}}"><span class="kl" id="{{f.id}}">{{f.label}}</span>
+              <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv {{f.rvc}}">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}"></sc-if>
+              <sc-if value="{{f.isArea}}" hint-placeholder-val="{{ false }}"><textarea class="input" rows="2" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}"></textarea></sc-if>
+              <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: block"><select class="select" aria-labelledby="{{f.id}}" value="{{f.v}}" onChange="{{f.on}}" disabled="{{f.dis}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></span></sc-if>
+              <sc-if value="{{f.isPhone}}" hint-placeholder-val="{{ false }}"><div class="ph-f"><span class="ph-cc"><select class="select" aria-label="Country code" value="{{f.cc}}" onChange="{{f.onCc}}"><sc-for list="{{f.ccOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.t}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span><input class="input mono" aria-labelledby="{{f.id}}" value="{{f.num}}" onInput="{{f.onNum}}" placeholder="Phone number" aria-invalid="{{f.bad}}" inputmode="tel" autocomplete="off"></div></sc-if>
+              <sc-if value="{{f.isRadio}}" hint-placeholder-val="{{ false }}"><div class="seg" role="radiogroup" aria-labelledby="{{f.id}}" style="align-self: flex-start"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div></sc-if>
+              <sc-if value="{{f.isChk}}" hint-placeholder-val="{{ false }}"><label class="kchk"><input type="checkbox" class="cbx" checked="{{f.v}}" onChange="{{f.on}}"><span>{{f.label}}</span></label></sc-if>
+              <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" aria-labelledby="{{f.id}}" value="{{f.v}}" onInput="{{f.on}}"></sc-if>
+              <sc-if value="{{f.isChks}}" hint-placeholder-val="{{ false }}"><div class="kchks" role="group" aria-labelledby="{{f.id}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><label class="kchk"><input type="checkbox" class="cbx" checked="{{o.on}}" onChange="{{o.flip}}"><span>{{o.t}}</span></label></sc-for></div></sc-if>
+              <sc-if value="{{f.isFile}}" hint-placeholder-val="{{ false }}"><label class="kfile"><input type="file" accept="image/*" onChange="{{f.on}}"><span class="btn btn-sm">Browse</span><span class="kfn">{{f.v}}</span></label></sc-if>
+              <sc-if value="{{f.isRO}}" hint-placeholder-val="{{ false }}"><span class="kro">{{f.v}}</span></sc-if>
+              <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="ke">{{f.err}}</span></sc-if>
+              <sc-if value="{{f.hasHint}}" hint-placeholder-val="{{ false }}"><span class="kh">{{f.hint}}</span></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div class="df">
+        <span style="flex: 1 1 auto"></span>
+        <button class="btn" onClick="{{closeK}}">Cancel</button>
+        <button class="btn btn-primary" onClick="{{form.save}}">Save</button>
+      </div>
+    </aside>
+  </sc-if>
+  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
+    <button class="ov" aria-label="Close" onClick="{{closeK}}"></button>
+    <div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cconf-t">
+      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="cconf-t">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
+      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
+      <div class="df">
+        <button class="btn" onClick="{{closeK}}">Cancel</button>
+        <button class="btn kbtn-danger" onClick="{{conf.ok}}">Delete</button>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+  </sc-if>
+</div>
+</script>
+<script type="text/x-dc" id="logic">
+const GTK = () => { try { return ({ s: 0.9, l: 1.15 })[localStorage.getItem('girs.ts')] || 1; } catch (e) { return 1; } };
+const GTS = (v) => { let c = 'm'; try { c = localStorage.getItem('girs.ts') || 'm'; } catch (e) {} return c === v ? 'true' : 'false'; };
+// Customer Master — fields and values from the client sheet "WF_Customer Master" (2. PIL GIRS Function List_1)
+// Detail sections and fields: [key, label, kind] — kind: text | yn (Y / N) | date | sel:<list> | sub (sub-class checkboxes) | chk (checked / unchecked)
+const CU_SECS = [
+  ['1. Customer Identification', [['code', 'Customer Code'], ['reg', 'Registry Id'], ['legacy', 'Legacy Debtor Code'], ['duns', 'D-U-N-S Number'], ['coda', 'CODA Code'], ['ccd', 'CCD Code'],
+    ['role', 'Customer Role'], ['ccls', 'Customer Class'], ['sub', 'Customer Sub-Class', 'sub'], ['bill', 'Bill-to-Party', 'chk'], ['cls', 'Classified As', 'cls'], ['link', 'Corresponding Corporate Office (For Branch Office)', 'link'], ['ent', 'Entity Type', 'sel:ent']]],
+  ['2. Customer Name & Address', [['name', 'Legal English Name'], ['alias', 'Company Alias Name'], ['local', 'Local Language Name'], ['addr', 'Address', 'area'], ['abbr', 'Abbreviation']]],
+  ['3. Tax & Registration', [['tax', 'Tax Payer ID'], ['credit', 'Local G/S Credit Term/Day'], ['compReg', 'Company Registration ID'], ['crm', 'CRM ID'], ['custCat', 'Customer Category', 'sel:custCat'], ['taxCat', 'Customer Tax Category', 'sel:taxCat']]],
+  ['4. Organization & Location', [['loc', 'Location Code'], ['admin', 'Admin Office'], ['rep', 'Sales Rep. Code'], ['ei', 'Entity/Individual', 'sel:ei'], ['ctype', 'Customer Type', 'sel:ctype'], ['dom', 'Domestic / International', 'sel:dom'], ['grp', 'Group Customer Code'], ['glob', 'Global Account'], ['hier', 'Office Hierarchy']]],
+  ['5. Sequence, Vendor & Account Controls', [['nb1', 'Need Base Seq. Class1'], ['nb2', 'Need Base Seq. Class2'], ['nb3', 'Need Base Seq. Class3'], ['vb', 'Value Base Seq. Class'], ['vendor', 'Vendor Code'], ['mta', 'Multi Trade Account', 'yn'], ['named', 'Named Customer Flag', 'yn']]],
+  ['6. Key Account Management', [['ka', 'Key Account Flag', 'yn'], ['kaEff', 'Key Account Effective Date', 'date'], ['kaExp', 'Key Account Expire Date', 'date']]],
+  ['7. Corporate & Financial Profile', [['found', 'Foundation Date', 'date'], ['fin', 'Finance Status', 'yn'], ['emp', 'Employees'], ['ind', 'Industry Type'], ['teu', 'Yearly Volume (TEU)'], ['listed', 'Listed Stock', 'yn'], ['cts', 'CTS No.'], ['rail', 'Priority for Rail Road', 'chk'],
+    ['capCur', 'Capital Currency'], ['capAmt', 'Capital Amount'], ['remark', 'Remark', 'area']]],
+  ['8. FMC & Intercompany Information', [['scac', 'Standard Carrier Alpha Code'], ['fmcOrg', 'FMC Org.(Off) No.'], ['fmcLic', 'FMC License No.'], ['ic', 'Inter Company'], ['bond', 'FMC Bond Amount'], ['bondEff', 'Bond Effective Date', 'date'], ['bondExp', 'Bond Expire Date', 'date'],
+    ['gfsIc', 'GFS Inter Company'], ['iaco', 'IA CO'], ['fyw', 'FY/WDR FMC File No']]],
+  ['9. Payment & Invoice Controls', [['sde', 'Sales Delete Effective Date', 'date'], ['prl', 'Payment Request Letter'], ['spl', 'Suppress Payment Letter', 'yn'], ['prf', 'Payment Request Letter Format'], ['edi', 'Invoice EDI Level'], ['defInv', 'Default Invoice'], ['ddType', 'D&D Invoicing Type', 'radio:ddType'], ['crLimit', 'Credit Limit (Local Currency)', 'money'], ['crDays', 'Credit Days', 'days'], ['crFrom', 'Credit Days From', 'sel:crFrom']]],
+  ['10. Compliance & Lifecycle Controls', [['cons', 'Consolidated Customer ID'], ['delf', 'Delete Flag', 'yn'], ['black', 'Black List', 'yn'], ['sanc', 'Sanction List', 'yn'], ['ibr', 'Inv Bottom Remark'], ['ibrc', 'Inv Bottom Remark Code']]]
+];
+// Branch details (View Branch Details): kept on each branch record
+const CU_BRF = [['locName', 'Location'], ['acNo', 'Company Code (A/C Number)'], ['alias', 'Company Alias Name'], ['mob', 'Mobile', 'phone'], ['tel', 'Telephone', 'phone'], ['email', 'e-mail'], ['act', 'Active', 'yn']];
+const CU_ENT = ['Customer - Contract Party', 'Shipper', 'Consignee', 'Notify Party', 'Forwarder', 'Clearing Agent', 'Trucker'];
+const CU_SUB = ['Shipper', 'Consignee', 'Forwarder', 'Clearing Agent'];
+const CU_LISTS = { ent: CU_ENT, ei: ['ENTITY', 'INDIVIDUAL'], ctype: ['NonBCO', 'BCO'],
+  // review 07-Dec (PIL): customer category, tax category (picks the tax code per charge in Tax Setup), domestic / international, D&D invoicing type, credit days basis
+  custCat: ['B2B', 'B2NB'], taxCat: ['Registered', 'Unregistered', 'SEZ', 'EPZ', 'NGO'], dom: ['Domestic', 'International', 'Both'], ddType: ['Container Return', 'Progressive'], crFrom: ['Invoice Date', 'Start of Next Month'] };
+// local currency of the customer's country (first two letters of the customer code), for the credit limit
+const CU_LCUR = { AU: 'AUD', HK: 'HKD', LK: 'LKR', SG: 'SGD', MY: 'MYR', IN: 'INR', TH: 'THB', CN: 'CNY', ID: 'IDR', VN: 'VND', PH: 'PHP', AE: 'AED', JP: 'JPY', KR: 'KRW' };
+const CU_NEW = { custCat: '', taxCat: '', dom: '', ddType: '', crLimit: '', crDays: '', crFrom: '' };
+const CU_ACCT = ['FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'CASH/CHEQUE DEPOSIT MACHINE/ATM'];
+const CU_INVT = ['Tax Invoice', 'Proforma Invoice'];
+// review 22-Dec: invoice types the contact receives
+const CU_ITYP = ['Freight', 'D&D', 'Misc'];
+// Values shared by the sheet's two detail examples (AU00355 and its branch)
+const CU_AU = { ccls: 'Customer', sub: ['Shipper', 'Consignee'], local: '', addr: '70 KENT STREET PO. BOX 811, WARRAVILLE VIC 3013 AUSTRALIA', abbr: '', credit: '', ei: 'ENTITY', ctype: 'NonBCO', grp: '', glob: '', hier: '',
+  nb1: '', nb2: '', nb3: '', vb: '', vendor: '', mta: 'N', named: 'N', ka: 'N', kaEff: '', kaExp: '', found: '2001-01-31', fin: 'Y', emp: '', ind: 'Accounting', teu: '', listed: 'N', cts: '', rail: false, capCur: 'AUD', capAmt: '1', remark: '',
+  scac: '', fmcOrg: '', fmcLic: '', ic: '', bond: '', bondEff: '', bondExp: '', gfsIc: '', iaco: '', fyw: '', sde: '', prl: '', spl: 'N', prf: 'PDF', edi: 'BL', defInv: 'LC', cons: '', delf: 'N', black: 'N', sanc: 'N', ibr: '', ibrc: 'MT CCD', ccd: '', duns: '', coda: '',
+  custCat: 'B2B', taxCat: 'Registered', dom: 'International', ddType: 'Container Return', crLimit: '100000', crDays: '30', crFrom: 'Invoice Date' };
+const cuRec = (o) => Object.assign({}, CU_AU, o);
+// [primary, e-mail invoice types, department, salutation, first, last, phone, e-mail, address]
+const cuCt = (r) => ({ pri: r[0], inv: r[1], dept: r[2], sal: r[3], first: r[4], last: r[5], phone: r[6], email: r[7], addr: r[8] });
+// [country, location, carrier, bank, currency, account name, IBAN / account no., account type, swift, tax reg (PIN), VAT, bank address, bank code, branch code]
+const CU_BKK = ['ctry', 'loc', 'carrier', 'bank', 'cur', 'accName', 'accNo', 'accType', 'swift', 'pin', 'vat', 'addr', 'bankCode', 'brCode'];
+const CU_BKL = ['Country', 'Location', 'Carrier', 'Bank Name', 'Currency', 'Account Name', 'IBAN / Account No.', 'Account Type', 'Swift Code', 'Tax Registration No (PIN No.)', 'VAT No.', 'Bank Address', 'Bank Code', 'Branch Code'];
+const cuBk = (r) => Object.fromEntries(CU_BKK.map((k, i) => [k, r[i] || '']));
+const CU_SEED = [
+  { id: 'AU00355', f: cuRec({ code: 'AU00355', reg: 'LMSZA104616', legacy: 'ZA104616', role: 'CNPT (Contract Party)', bill: true, cls: 'Corporate Office', ent: 'Customer - Contract Party',
+      name: 'AUSTRALIA SEA FREIGHT PTY LTD', tax: '53086843831', compReg: '53086843831', crm: '4230', loc: 'AUMEL', admin: 'AU00', rep: 'AU320' }),
+    ct: [['Yes', ['Tax Invoice'], 'Finance', 'Mr.', 'Ethan', 'McAllister', '+61 4 8123 5590', 'ethan.mcallister@example.com', '22 Collins Street, Melbourne, VIC 3000'],
+      ['No', ['Tax Invoice', 'Proforma Invoice'], 'Sales', 'Ms.', 'Harper', 'Winslow', '+61 4 9772 4418', 'harper.winslow@example.com', '14 Rivergum Drive, Brisbane, QLD 4000'],
+      ['No', ['Proforma Invoice'], 'Operations', 'Dr.', 'Oliver', 'Keating', '+61 4 6301 8824', 'oliver.keating@example.com', '8 Kookaburra Lane, Perth, WA 6000']].map(cuCt),
+    bk: [['Australia', 'Melbourne', 'PIL', 'Bank of Australia', 'AUD', 'AUSTRALIA SEA FREIGHT PTY LTD', '12345678', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'SWFT12345678', 'P051101234A'],
+      ['Australia', 'Melbourne', 'PIL', 'HSBC', 'USD', 'AUSTRALIA SEA FREIGHT PTY LTD', '87654321', 'CASH/CHEQUE DEPOSIT MACHINE/ATM', 'SWFT12345678', 'P051101234A']].map(cuBk),
+    br: [
+      { f: cuRec({ code: 'AU00355-1', reg: 'LMSZA104616-ZA00', legacy: 'ZA104616', role: 'SHIPPER, CONSIGNEE', bill: false, cls: 'Branch Office', ent: 'Shipper', name: 'AUSTRALIA SEA FREIGHT PTY LTD-MEL',
+          tax: '56938730007', compReg: '56938730007', crm: '4247', loc: 'AUMEL', admin: 'AU03', rep: 'AU030', addr: 'Level 4, 600 Collins Street, Melbourne VIC 3000, Australia',
+          locName: 'Melbourne', acNo: 'LMSZA104616-ZA00', alias: 'ASF Melbourne', mob: '+61 4 1203 5501', tel: '+61 3 9614 5501', email: 'melbourne@ausseafreight.example', act: 'Y' }),
+        ct: [['Yes', ['Tax Invoice'], 'Operations', 'Mr.', 'Lachlan', 'Brooks', '+61 4 1203 5511', 'lachlan.brooks@ausseafreight.example', 'Level 4, 600 Collins Street, Melbourne VIC 3000'],
+          ['No', ['Tax Invoice', 'Proforma Invoice'], 'Finance', 'Ms.', 'Chloe', 'Nguyen', '+61 4 1203 5512', 'chloe.nguyen@ausseafreight.example', 'Level 4, 600 Collins Street, Melbourne VIC 3000']].map(cuCt),
+        bk: [['Australia', 'Melbourne', 'PIL', 'Bank of Australia', 'AUD', 'AUSTRALIA SEA FREIGHT PTY LTD-MEL', '12345690', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'SWFT12345678', '56938730007']].map(cuBk) },
+      { f: cuRec({ code: 'AU00355-2', reg: 'LMSZA104616-ZA01', legacy: 'ZA104616', role: 'SHIPPER', bill: false, cls: 'Branch Office', ent: 'Shipper', name: 'AUSTRALIA SEA FREIGHT PTY LTD-SYD',
+          tax: '57940929839', compReg: '57940929839', crm: '4388', loc: 'AUSYD', admin: 'AU04', rep: 'AU040', addr: 'Suite 12.02, 1 Market Street, Sydney NSW 2000, Australia',
+          locName: 'Sydney', acNo: 'LMSZA104616-ZA01', alias: 'ASF Sydney', mob: '+61 4 1203 5502', tel: '+61 2 9267 5502', email: 'sydney@ausseafreight.example', act: 'Y' }),
+        ct: [['Yes', ['Tax Invoice'], 'Operations', 'Ms.', 'Isla', 'Murphy', '+61 4 1203 5521', 'isla.murphy@ausseafreight.example', 'Suite 12.02, 1 Market Street, Sydney NSW 2000']].map(cuCt),
+        bk: [['Australia', 'Sydney', 'PIL', 'HSBC', 'AUD', 'AUSTRALIA SEA FREIGHT PTY LTD-SYD', '87654390', 'CASH/CHEQUE DEPOSIT MACHINE/ATM', 'SWFT12345678', '57940929839']].map(cuBk) },
+      { f: cuRec({ code: 'AU00355-3', reg: 'LMSZA104616-ZA02', legacy: 'ZA104616', role: 'CONSIGNEE', bill: false, cls: 'Branch Office', ent: 'Notify Party', name: 'AUSTRALIA SEA FREIGHT PTY LTD-BNE', sub: ['Consignee'],
+          tax: '58904782981', compReg: '58904782981', crm: '7832', loc: 'AUBNE', admin: 'AU05', rep: 'AU050', addr: 'Level 9, 123 Eagle Street, Brisbane QLD 4000, Australia',
+          locName: 'Brisbane', acNo: 'LMSZA104616-ZA02', alias: 'ASF Brisbane', mob: '+61 4 1203 5503', tel: '+61 7 3221 5503', email: 'brisbane@ausseafreight.example', act: 'Y' }),
+        ct: [['Yes', ['Proforma Invoice'], 'Operations', 'Mr.', 'Cooper', 'Walsh', '+61 4 1203 5531', 'cooper.walsh@ausseafreight.example', 'Level 9, 123 Eagle Street, Brisbane QLD 4000']].map(cuCt),
+        bk: [] }
+    ] },
+  { id: 'HK00288', f: cuRec({ code: 'HK00288', reg: 'LMSHK288104', legacy: 'HK288104', role: 'CNPT, FWDR', bill: true, cls: 'Corporate Office', ent: 'Forwarder', sub: ['Forwarder'], name: 'HONGKONG YU FA INTERNATIONAL',
+      tax: '89387287620', compReg: '89387287620', crm: '7461', loc: 'HKHKG', admin: 'HK00', rep: 'HK421', addr: 'Unit 1608, 16/F, Tower 1, Grand Century Place, 193 Prince Edward Road West, Mong Kok, Kowloon, Hong Kong',
+      found: '2008-06-12', ind: 'Freight Forwarding', capCur: 'HKD', capAmt: '10000000' }),
+    ct: [['Yes', ['Tax Invoice'], 'Finance', 'Ms.', 'Winnie', 'Ho', '+852 9123 6601', 'winnie.ho@yufa-intl.example', 'Unit 1608, Tower 1, Grand Century Place, Mong Kok, Hong Kong'],
+      ['No', ['Tax Invoice', 'Proforma Invoice'], 'Operations', 'Mr.', 'Eric', 'Lam', '+852 9123 6602', 'eric.lam@yufa-intl.example', 'Unit 1608, Tower 1, Grand Century Place, Mong Kok, Hong Kong']].map(cuCt),
+    bk: [['Hong Kong', 'Hong Kong', 'PIL', 'The Hongkong and Shanghai Banking Corporation', 'HKD', 'HONGKONG YU FA INTERNATIONAL', '004-512-345678-001', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'HSBCHKHHHKH', '89387287620', '', "1 Queen's Road Central, Hong Kong", '004', '512'],
+      ['Hong Kong', 'Hong Kong', 'PIL', 'The Hongkong and Shanghai Banking Corporation', 'USD', 'HONGKONG YU FA INTERNATIONAL', '004-512-345678-274', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'HSBCHKHHHKH', '89387287620', '', "1 Queen's Road Central, Hong Kong", '004', '512']].map(cuBk),
+    br: [] },
+  { id: 'LK09287', f: cuRec({ code: 'LK09287', reg: 'LMSLK092871', legacy: 'LK092871', role: 'CUST', bill: true, cls: 'Corporate Office', ent: 'Clearing Agent', sub: ['Clearing Agent'], name: 'SALOTA INTERNATIONAL (PRIVATE) LIMITED',
+      tax: '23873984692', compReg: '23873984692', crm: '2893', loc: 'LKCMB', admin: 'CB02', rep: 'CB022', addr: 'No. 46/38, Nawam Mawatha, Colombo 00200, Sri Lanka',
+      found: '1995-03-20', ind: 'Customs Clearing', capCur: 'LKR', capAmt: '25000000' }),
+    ct: [['Yes', ['Tax Invoice'], 'Finance', 'Mr.', 'Nuwan', 'Perera', '+94 77 312 4401', 'nuwan.perera@salota.example', 'No. 46/38, Nawam Mawatha, Colombo 00200'],
+      ['No', ['Proforma Invoice'], 'Operations', 'Ms.', 'Dilini', 'Fernando', '+94 77 312 4402', 'dilini.fernando@salota.example', 'No. 46/38, Nawam Mawatha, Colombo 00200']].map(cuCt),
+    bk: [['Sri Lanka', 'Colombo', 'PIL', 'Commercial Bank of Ceylon PLC', 'LKR', 'SALOTA INTERNATIONAL (PRIVATE) LIMITED', '1000245678', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'CCEYLKLX', '23873984692', '', 'Commercial House, 21 Sir Razik Fareed Mawatha, Colombo 01', '7056', '001']].map(cuBk),
+    br: [] }
+];
+
+// Prototype values for fields the sheet leaves blank (filled only where a record has no value)
+const CU_FILL = {
+  'AU00355': { local: 'Australia Sea Freight Pty Ltd', abbr: 'ASF', credit: '30', duns: '75-412-8890', coda: 'AU0035500', ccd: 'AU355', grp: 'AU00355', glob: 'GA-AU-0355', hier: 'Corporate Office',
+    nb1: 'A', nb2: 'B1', nb3: 'C2', vb: 'V1', vendor: 'VAU00355', emp: '120', teu: '4,800', cts: 'CTS-AU-2041', remark: 'Contract party for Australia trade lanes. Invoices issued from Melbourne.',
+    scac: 'ASFP', fmcOrg: '028815', fmcLic: '028815N', ic: 'N', bond: '75,000', bondEff: '2025-01-01', bondExp: '2026-12-31', gfsIc: 'N', iaco: 'AU00', fyw: 'FMC-AU-0355', prl: 'Y', ibr: 'Please quote the invoice number when making payment.' },
+  'AU00355-1': { local: 'Australia Sea Freight Pty Ltd - Melbourne', abbr: 'ASF-MEL', credit: '30', duns: '75-412-8891', coda: 'AU0035501', ccd: 'AU355M', grp: 'AU00355', glob: 'GA-AU-0355', hier: 'Branch Office (Level 2)',
+    nb1: 'A', nb2: 'B1', nb3: 'C1', vb: 'V1', vendor: 'VAU00355M', emp: '45', teu: '2,100', cts: 'CTS-AU-2042', remark: 'Melbourne branch. Shipper and consignee for Port of Melbourne.',
+    scac: 'ASFP', fmcOrg: '028815', fmcLic: '028815N', ic: 'N', bond: '25,000', bondEff: '2025-01-01', bondExp: '2026-12-31', gfsIc: 'N', iaco: 'AU03', fyw: 'FMC-AU-0355-1', prl: 'Y', ibr: 'Please quote the invoice number when making payment.' },
+  'AU00355-2': { local: 'Australia Sea Freight Pty Ltd - Sydney', abbr: 'ASF-SYD', credit: '30', duns: '75-412-8892', coda: 'AU0035502', ccd: 'AU355S', grp: 'AU00355', glob: 'GA-AU-0355', hier: 'Branch Office (Level 2)',
+    nb1: 'A', nb2: 'B2', nb3: 'C1', vb: 'V2', vendor: 'VAU00355S', emp: '38', teu: '1,650', cts: 'CTS-AU-2043', remark: 'Sydney branch. Shipper for Port Botany exports.',
+    scac: 'ASFP', fmcOrg: '028815', fmcLic: '028815N', ic: 'N', bond: '25,000', bondEff: '2025-01-01', bondExp: '2026-12-31', gfsIc: 'N', iaco: 'AU04', fyw: 'FMC-AU-0355-2', prl: 'Y', ibr: 'Please quote the invoice number when making payment.' },
+  'AU00355-3': { local: 'Australia Sea Freight Pty Ltd - Brisbane', abbr: 'ASF-BNE', credit: '21', duns: '75-412-8893', coda: 'AU0035503', ccd: 'AU355B', grp: 'AU00355', glob: 'GA-AU-0355', hier: 'Branch Office (Level 2)',
+    nb1: 'A', nb2: 'B2', nb3: 'C3', vb: 'V2', vendor: 'VAU00355B', emp: '22', teu: '950', cts: 'CTS-AU-2044', remark: 'Brisbane branch. Consignee for Port of Brisbane imports.',
+    scac: 'ASFP', fmcOrg: '028815', fmcLic: '028815N', ic: 'N', bond: '15,000', bondEff: '2025-01-01', bondExp: '2026-12-31', gfsIc: 'N', iaco: 'AU05', fyw: 'FMC-AU-0355-3', prl: 'N', ibr: 'Please quote the invoice number when making payment.' },
+  'HK00288': { local: '香港裕發國際有限公司', abbr: 'HKYF', credit: '45', duns: '66-305-1182', coda: 'HK0028800', ccd: 'HK288', grp: 'HK00288', glob: 'GA-HK-0288', hier: 'Corporate Office',
+    nb1: 'A', nb2: 'B1', nb3: 'C1', vb: 'V1', vendor: 'VHK00288', ka: 'Y', kaEff: '2025-04-01', kaExp: '2027-03-31', emp: '85', teu: '6,200', listed: 'N', cts: 'CTS-HK-1188', remark: 'Key account forwarder for Hong Kong – Southeast Asia lanes.',
+    scac: 'HKYF', fmcOrg: '031247', fmcLic: '031247F', ic: 'N', bond: '50,000', bondEff: '2025-04-01', bondExp: '2027-03-31', gfsIc: 'N', iaco: 'HK00', fyw: 'FMC-HK-0288', prl: 'Y', ibr: 'Payment by telegraphic transfer within 45 days.', ibrc: 'TT45' },
+  'LK09287': { local: 'සලෝටා ඉන්ටර්නැෂනල් (පුද්ගලික) සමාගම', abbr: 'SIPL', credit: '30', duns: '64-918-2207', coda: 'LK0928700', ccd: 'LK9287', grp: 'LK09287', glob: 'GA-LK-9287', hier: 'Corporate Office',
+    nb1: 'B', nb2: 'B1', nb3: 'C2', vb: 'V3', vendor: 'VLK09287', emp: '60', teu: '1,300', cts: 'CTS-LK-0421', remark: 'Clearing agent for Colombo port imports.',
+    scac: 'SIPL', fmcOrg: '029904', fmcLic: '029904N', ic: 'N', bond: '20,000', bondEff: '2025-07-01', bondExp: '2027-06-30', gfsIc: 'N', iaco: 'CB02', fyw: 'FMC-LK-9287', prl: 'Y', ibr: 'Payment in LKR to the account shown on this invoice.', ibrc: 'LKR30' }
+};
+// Bank fields the sheet leaves blank: [VAT No., Bank Address, Bank Code, Branch Code] by bank name
+const CU_BKFILL = {
+  'Bank of Australia': ['AU53086843831', '275 Kent Street, Sydney NSW 2000, Australia', '032', '003-001'],
+  'HSBC': ['AU48006434162', 'Level 36, 1 O\'Connell Street, Sydney NSW 2000, Australia', '342', '342-011'],
+  'The Hongkong and Shanghai Banking Corporation': ['HK89387287620'],
+  'Commercial Bank of Ceylon PLC': ['LK238739846-7000']
+};
+(() => {
+  const empty = (v) => v === undefined || v === null || String(v).trim() === '';
+  const fillRec = (r) => { const f = CU_FILL[r.f.code] || {}; Object.keys(f).forEach((k) => { if (empty(r.f[k]) || ['ka', 'kaEff', 'kaExp'].includes(k)) r.f[k] = f[k]; });
+    (r.bk || []).forEach((b) => { const x = CU_BKFILL[b.bank] || []; ['vat', 'addr', 'bankCode', 'brCode'].forEach((k, i) => { if (empty(b[k]) && x[i]) b[k] = x[i]; }); }); };
+  CU_SEED.forEach((c) => { fillRec(c); c.br.forEach(fillRec); [c].concat(c.br).forEach((r) => { if (empty(r.f.cons)) r.f.cons = 'C' + c.f.code; }); });
+  const b3 = CU_SEED[0].br.find((b) => b.f.code === 'AU00355-3');
+  if (b3 && !b3.bk.length) b3.bk.push(cuBk(['Australia', 'Brisbane', 'PIL', 'Bank of Australia', 'AUD', 'AUSTRALIA SEA FREIGHT PTY LTD-BNE', '12345712', 'FPS/RTGS/CROSS BORDER FUNDS TRANSFER', 'SWFT12345678', '58904782981', 'AU58904782981', '240 Queen Street, Brisbane QLD 4000, Australia', '032', '004-010']));
+})();
+const CU_LS = 'girs.customer.v3';
+const cuLoad = () => { let d = null; try { d = JSON.parse(localStorage.getItem(CU_LS) || 'null'); } catch (e) {} if (d && Array.isArray(d)) { const fill = (f) => { Object.keys(CU_NEW).forEach((k) => { if (f && f[k] === undefined) f[k] = CU_AU[k]; }); }; d.forEach((c) => { fill(c.f); (c.br || []).forEach((b) => fill(b.f)); }); return d; } return JSON.parse(JSON.stringify(CU_SEED)); };
+const cuStore = (d) => { try { localStorage.setItem(CU_LS, JSON.stringify(d)); } catch (e) {} };
+// Phone country codes (same picker as Office Master)
+const CU_CC = [['+61', 'AU'], ['+65', 'SG'], ['+60', 'MY'], ['+852', 'HK'], ['+94', 'LK'], ['+86', 'CN'], ['+62', 'ID'], ['+66', 'TH'], ['+84', 'VN'], ['+63', 'PH'], ['+91', 'IN'], ['+971', 'AE'], ['+966', 'SA'], ['+253', 'DJ'], ['+254', 'KE'], ['+228', 'TG'], ['+673', 'BN'], ['+44', 'GB'], ['+1', 'US']];
+const cuSplitPhone = (p, dflt) => { const s = String(p || '').trim(); const hit = CU_CC.map((c) => c[0]).sort((a, b) => b.length - a.length).find((c) => s.startsWith(c + ' ') || s === c);
+  return hit ? { cc: hit, num: s.slice(hit.length).trim() } : { cc: dflt || '+61', num: s }; };
+const CU_CC_BY_CODE = { AU: '+61', HK: '+852', LK: '+94', SG: '+65', MY: '+60' };
+const CU_SAL = ['Mr.', 'Ms.', 'Mrs.', 'Dr.'];
+
+
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true' || f.dis === true || f.dis === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  r.rvc = '';
+  if (/^(active|is active|active status)$/i.test(String(r.label || '').trim()) && /^(y|yes|n|no|true|false)$/i.test(r.dv)) { const on = /^(y|yes|true)$/i.test(r.dv); r.dv = on ? 'Active' : 'Inactive'; r.rvc = on ? 'rv-on' : 'rv-off'; }
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
+class GirsPage extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { d: cuLoad(), sel: 'AU00355', br: '', q: '', open: { AU00355: true }, tab: '1', menu: false, k: null };
+  }
+  renderVals() {
+    const s = this.state, self = this, D = s.d;
+    const set = (o) => self.setState(o);
+    const save = (d, extra) => { cuStore(d); set(Object.assign({ d, k: null, menu: false }, extra || {})); };
+    const dash = (v) => (v === undefined || v === null || v === false || String(v).trim() === '' ? '—' : String(v));
+    const corp = D.find((c) => c.id === s.sel) || D[0];
+    const br = corp && s.br ? corp.br.find((b) => b.f.code === s.br) : null;
+    const isBr = !!br;
+    const own = isBr ? br : corp, F0 = own.f;
+    const ownIn = (d) => { const c = d.find((x) => x.id === corp.id); return isBr ? c.br.find((x) => x.f.code === br.f.code) : c; };
+    const ctryCode = String(corp.f.code || '').slice(0, 2);
+
+    // ---------- tree (corporate offices with their branch offices)
+    const q = s.q.trim().toLowerCase();
+    const hit = (t) => String(t || '').toLowerCase().includes(q);
+    const tree = D.filter((c) => !q || hit(c.f.code) || hit(c.f.name) || c.br.some((b) => hit(b.f.code) || hit(b.f.name) || hit(b.f.locName))).map((c) => {
+      const kids = c.br.filter((b) => !q || hit(c.f.code) || hit(c.f.name) || hit(b.f.code) || hit(b.f.name) || hit(b.f.locName));
+      const open = !!q || !!s.open[c.id];
+      const cur = c.id === corp.id && !isBr;
+      return { code: c.f.code, name: c.f.name, n: String(c.br.length), open: open ? 'true' : 'false', isOpen: open && kids.length > 0, rot: open ? '90deg' : '0deg',
+        noKids: !c.br.length, chev: c.br.length ? '1' : '0.3', tgL: (open ? 'Collapse ' : 'Expand ') + c.f.code,
+        toggle: () => set({ open: Object.assign({}, s.open, { [c.id]: !s.open[c.id] }) }),
+        pick: () => set({ sel: c.id, br: '', tab: '1', menu: false, open: Object.assign({}, s.open, { [c.id]: true }) }),
+        cur: cur ? 'page' : 'false', sel: cur ? 'background: var(--tint2); box-shadow: inset 3px 0 0 var(--accent)' : '',
+        kids: kids.map((b) => { const on = c.id === corp.id && b.f.code === s.br;
+          return { code: b.f.code, port: b.f.locName, off: b.f.act !== 'Y', cur: on ? 'page' : 'false', sel: on ? 'background: var(--tint2); box-shadow: inset 3px 0 0 var(--accent)' : '',
+            pick: () => set({ sel: c.id, br: b.f.code, tab: '1', menu: false }) }; }) };
+    });
+
+    // ---------- selected record
+    const ini = String(F0.name || '').replace(/[^A-Za-z ]/g, ' ').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    const flag = F0.black === 'Y' ? ['Blacklisted', 'background: var(--badbg); color: var(--bad)'] : F0.sanc === 'Y' ? ['Sanctioned', 'background: var(--badbg); color: var(--bad)']
+      : F0.delf === 'Y' || (isBr && F0.act === 'N') ? ['Inactive', 'background: var(--neutral); color: var(--muted2)'] : ['Active', 'background: var(--okbg); color: var(--ok)'];
+    const show = (key, kind) => {
+      const v = F0[key];
+      if (kind === 'sub') return (v || []).length ? v.join(', ') : '—';
+      if (kind === 'chk') return v ? 'Checked' : 'Unchecked';
+      if (kind === 'cls') return isBr ? 'Branch Office' : 'Corporate Office';
+      if (kind === 'link') return isBr ? corp.f.code + ' · ' + corp.f.name : '—';
+      if (kind === 'money' && v !== '' && v != null) { const cc = String(F0.code || '').slice(0, 2), n = +String(v).replace(/,/g, ''); return isNaN(n) ? dash(v) : n.toLocaleString(cc === 'IN' ? 'en-IN' : 'en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (CU_LCUR[cc] || ''); }
+      if (kind === 'days' && v !== '' && v != null) return v + (String(v) === '1' ? ' Day' : ' Days');
+      if (kind === 'date' && v) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v); const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return m ? +m[3] + ' ' + M[+m[2] - 1] + ' ' + m[1] : v; }
+      return dash(v);
+    };
+    const MONO = ['code', 'reg', 'legacy', 'duns', 'coda', 'ccd', 'tax', 'compReg', 'crm', 'loc', 'admin', 'rep', 'grp', 'vendor', 'cons', 'ibrc'];
+    const secs = CU_SECS.map(([t, fs]) => ({ t, f: fs.map(([key, l, kind]) => { const v = show(key, kind); return { l, v, c: 'v' + (MONO.includes(key) ? ' mono' : '') + (v === '—' ? ' none' : '') }; }) }));
+    const strip = [['Entity Type', F0.ent], ['Office Type', isBr ? 'Branch Office' : 'Corporate Office'], ['Customer Code', F0.code, 'mono'], ['Legal English Name', F0.name], ['Customer Role', F0.role], ['Customer Type', F0.ctype],
+      ['Location Code', F0.loc, 'mono'], ['Admin Office', F0.admin, 'mono'], ['Sales Rep. Code', F0.rep, 'mono'], ['CRM ID', F0.crm, 'mono'], ['Tax Payer ID', F0.tax, 'mono'], ['Company Registration ID', F0.compReg, 'mono']]
+      .map(([l, v, c]) => ({ l, v: dash(v), c: c || '', ro: true, edView: false, edOn: false }));
+
+    // ---------- forms
+    const closeK = () => set({ k: null });
+    const k = s.k;
+    const allCodes = [].concat(...D.map((c) => [c.f.code].concat(c.br.map((b) => b.f.code))));
+    const blankF = () => Object.assign({}, CU_AU, CU_NEW, { code: '', reg: '', legacy: '', role: '', bill: false, sub: [], name: '', addr: '', tax: '', compReg: '', crm: '', loc: '', admin: '', rep: '', ent: '', found: '', ind: '', capCur: '', capAmt: '', fin: '', prf: '', edi: '', defInv: '', ibrc: '' });
+    const openRec = (mode, kind, base) => {
+      const v = Object.assign({}, base ? JSON.parse(JSON.stringify(base.f)) : blankF());
+      if (mode !== 'edit') { v.code = ''; v.reg = ''; }
+      v.cls = kind; v.link = kind === 'Branch Office' ? corp.f.code : '';
+      if (kind === 'Branch Office' && !base) Object.assign(v, { act: 'Y', locName: '', acNo: '', alias: '', mob: '', tel: '', email: '' });
+      set({ menu: false, k: { m: 'rec', mode, kind, tried: false, v, orig: base ? base.f.code : '' } });
+    };
+
+    let form = { on: false };
+    if (k && k.m === 'rec') {
+      const V = k.v, mode = k.mode, brMode = V.cls === 'Branch Office';
+      const setV = (o) => set({ k: Object.assign({}, k, { v: Object.assign({}, V, o) }) });
+      const code = String(V.code || '').trim(), errs = {};
+      if (!code) errs.code = 'Enter the customer code';
+      else if (code !== k.orig && allCodes.includes(code)) errs.code = 'Customer code ' + code + ' already exists';
+      if (!String(V.name || '').trim()) errs.name = 'Enter the Legal English Name';
+      if (brMode && !V.link) errs.link = 'Select the corporate office';
+      if (String(V.crLimit || '').trim() && isNaN(+String(V.crLimit).replace(/,/g, ''))) errs.crLimit = 'Enter the credit limit as a number';
+      if (String(V.crDays || '').trim() && !/^\d+$/.test(String(V.crDays).trim())) errs.crDays = 'Enter the credit days as a whole number';
+      // Add branch office: pick the customer by code or name; the rest fills in read-only from it (client comment, 28 Nov)
+      const auto = brMode && mode === 'new';
+      const src = auto ? D.find((c) => c.f.code === V.link) : null;
+      if (auto) { delete errs.code; delete errs.name; if (!V.link) errs.link = 'Select the customer'; }
+      const fmtSrc = (key, kind) => { if (!src) return '—'; const v = src.f[key];
+        if (kind === 'sub') return (v || []).length ? v.join(', ') : '—';
+        if (kind === 'chk') return v ? 'Checked' : 'Unchecked';
+        if (kind === 'cls') return 'Branch Office';
+        if (kind === 'link') return src.f.code + ' · ' + src.f.name;
+        return dash(v); };
+      let i = 0;
+      const head = (t) => ({ id: 'cuh' + i++, label: t, cls: 'kf kh', isHead: true });
+      let brPart = false;
+      const field = (key, label, kind) => {
+        const err = k.tried ? errs[key] || '' : '', t = kind || 'text';
+        const f = { id: 'cuf' + i++, label, cls: 'kf' + (t === 'area' || t === 'sub' ? ' w2' : '') + (err ? ' bad' : ''), isText: false, isArea: false, isSel: false, isRadio: false, isChk: false, isChks: false, isRO: false, isPhone: false, isDate: false, isHead: false,
+          v: V[key] == null ? '' : V[key], opts: [], dis: false, bad: err ? 'true' : 'false', err, hasErr: !!err, on: (e) => setV({ [key]: e.target.value }), hint: key === 'alias' ? 'Displayed in the invoices generated' : '', hasHint: key === 'alias' && !err };
+        if (key === 'code' && mode === 'edit') return Object.assign(f, { isRO: true, v: dash(V.code) });
+        if (auto && !brPart) {
+          const pick = (e) => setV({ link: e.target.value });
+          const lerr = k.tried ? errs.link || '' : '';
+          if (key === 'code' || key === 'name') return Object.assign(f, { isSel: true, v: V.link || '', on: pick, cls: 'kf' + (lerr ? ' bad' : ''), err: lerr, hasErr: !!lerr, bad: lerr ? 'true' : 'false',
+            opts: [{ v: '', t: key === 'code' ? 'Select customer code' : 'Select customer name' }].concat(D.map((c) => ({ v: c.f.code, t: key === 'code' ? c.f.code : c.f.name }))) });
+          if (t !== 'cls') return Object.assign(f, { isRO: true, v: fmtSrc(key, t) });
+        }
+        if (t === 'text') f.isText = true;
+        else if (t === 'area') f.isArea = true;
+        else if (t === 'date') f.isDate = true;
+        else if (t === 'yn') Object.assign(f, { isSel: true, opts: [{ v: '', t: 'Select' }, { v: 'Y', t: 'Y' }, { v: 'N', t: 'N' }] });
+        else if (t === 'money' || t === 'days') Object.assign(f, { isText: true, label: t === 'money' ? label.replace('(Local Currency)', '(' + (CU_LCUR[String(V.code || V.link || '').slice(0, 2)] || 'Local Currency') + ')') : label + ' (number of days)' });
+        else if (t.startsWith('radio:')) Object.assign(f, { isRadio: true, opts: CU_LISTS[t.slice(6)].map((x) => ({ t: x, on: V[key] === x ? 'true' : 'false', pick: () => setV({ [key]: x }) })) });
+        else if (t.startsWith('sel:')) Object.assign(f, { isSel: true, opts: [{ v: '', t: 'Select' }].concat(CU_LISTS[t.slice(4)].map((x) => ({ v: x, t: x }))) });
+        else if (t === 'chk') Object.assign(f, { isChk: true, v: V[key] ? 'true' : '', on: (e) => setV({ [key]: e.target.checked }) });
+        else if (t === 'sub') Object.assign(f, { isChks: true, opts: CU_SUB.map((x) => { const on = (V.sub || []).includes(x); return { t: x, on: on ? 'true' : '', flip: () => setV({ sub: on ? V.sub.filter((y) => y !== x) : (V.sub || []).concat([x]) }) }; }) });
+        else if (t === 'cls') Object.assign(f, mode === 'edit' ? { isRO: true, v: V.cls } : { isRadio: true, opts: ['Corporate Office', 'Branch Office'].map((x) => ({ t: x, on: V.cls === x ? 'true' : 'false', pick: () => setV({ cls: x, link: x === 'Branch Office' ? V.link || corp.f.code : '' }) })) });
+        else if (t === 'link') Object.assign(f, mode === 'edit' ? { isRO: true, v: brMode ? V.link : '—' } : { isSel: true, dis: !brMode, opts: [{ v: '', t: 'Select corporate office' }].concat(D.map((c) => ({ v: c.f.code, t: c.f.code + ' · ' + c.f.name }))) });
+        else if (t === 'phone') { const ph = cuSplitPhone(V[key], CU_CC_BY_CODE[ctryCode]);
+          Object.assign(f, { isPhone: true, cc: ph.cc, num: ph.num, ccOpts: CU_CC.map(([c, n]) => ({ v: c, t: c + ' ' + n })),
+            onCc: (e) => setV({ [key]: (e.target.value + ' ' + ph.num).trim() }), onNum: (e) => setV({ [key]: (ph.cc + ' ' + e.target.value).trim() }) }); }
+        return f;
+      };
+      const fields = [];
+      // review 22-Dec: Company Alias Name is captured here and displayed in the invoices generated (a branch keeps its own under Branch Details)
+      CU_SECS.forEach(([t, fs]) => { fields.push(head(t)); fs.forEach(([key, l, kind]) => { if (key === 'alias' && brMode) return; fields.push(field(key, l, kind)); }); });
+      if (brMode) { brPart = true; fields.push(head('Branch Details')); CU_BRF.forEach(([key, l, kind]) => fields.push(field(key, l, kind))); }
+      const nErr = Object.keys(errs).length;
+      form = { on: true, dcls: 'dlg full', gcls: 'kgrid k4', fields, title: mode === 'edit' ? 'Update customer · ' + k.orig : mode === 'copy' ? 'Copy customer' : brMode ? 'Add branch office' : 'Add customer',
+        sub: mode === 'copy' ? 'From ' + k.orig : mode === 'edit' ? V.name : 'Customer Master',
+        hasErr: k.tried && nErr > 0, errText: nErr === 1 ? '1 field needs attention.' : nErr + ' fields need attention.',
+        save: () => {
+          if (nErr) return set({ k: Object.assign({}, k, { tried: true }) });
+          const d = JSON.parse(JSON.stringify(D)), f = Object.assign({}, V, { code });
+          if (auto) {
+            const parent = d.find((c) => c.f.code === V.link);
+            const nums = parent.br.map((b) => parseInt(String(b.f.code).split('-').pop(), 10)).filter((x) => !isNaN(x));
+            const bcode = parent.f.code + '-' + ((nums.length ? Math.max.apply(null, nums) : 0) + 1);
+            const bf = Object.assign(JSON.parse(JSON.stringify(parent.f)), Object.fromEntries(CU_BRF.map(([key]) => [key, V[key]])), { code: bcode, cls: 'Branch Office', link: parent.f.code });
+            parent.br.push({ f: bf, ct: [], bk: [] });
+            return save(d, { __toast: 'Branch office ' + bcode + ' saved under ' + parent.f.code + '.', sel: parent.id, br: bcode, tab: '1', open: Object.assign({}, s.open, { [parent.id]: true }) });
+          }
+          if (mode === 'edit') {
+            const c = d.find((x) => x.id === corp.id);
+            const tgt = isBr ? c.br.find((x) => x.f.code === k.orig) : c;
+            tgt.f = f; return save(d, { __toast: (isBr ? 'Branch office ' : 'Customer ') + code + ' saved.' });
+          }
+          if (brMode) {
+            const parent = d.find((c) => c.f.code === V.link);
+            const src = mode === 'copy' && isBr ? br : null;
+            parent.br.push({ f, ct: src ? JSON.parse(JSON.stringify(src.ct || [])) : [], bk: src ? JSON.parse(JSON.stringify(src.bk || [])) : [] });
+            return save(d, { __toast: 'Branch office ' + code + ' saved under ' + parent.f.code + '.', sel: parent.id, br: code, tab: '1', open: Object.assign({}, s.open, { [parent.id]: true }) });
+          }
+          const src = mode === 'copy' && !isBr ? corp : null;
+          d.push({ id: code, f, br: [], ct: src ? JSON.parse(JSON.stringify(src.ct || [])) : [], bk: src ? JSON.parse(JSON.stringify(src.bk || [])) : [] });
+          return save(d, { __toast: 'Customer ' + code + ' saved.', sel: code, br: '', tab: '1' });
+        } };
+    }
+
+    // bank form
+    if (k && k.m === 'bk') {
+      const V = k.v, setV = (o) => set({ k: Object.assign({}, k, { v: Object.assign({}, V, o) }) });
+      let i = 0;
+      const fields = CU_BKK.map((key, j) => { const sel = key === 'accType';
+        return { id: 'bf' + i++, label: CU_BKL[j], cls: 'kf' + (key === 'addr' ? ' w2' : ''), isText: key !== 'addr' && !sel, isArea: key === 'addr', isSel: sel, isRadio: false, isChk: false, isChks: false, isRO: false, isPhone: false, isDate: false, isHead: false,
+          v: V[key] || '', opts: sel ? [{ v: '', t: 'Select' }].concat(CU_ACCT.map((x) => ({ v: x, t: x }))) : [], dis: false, bad: 'false', err: '', hasErr: false, on: (e) => setV({ [key]: e.target.value }) }; });
+      form = { on: true, dcls: 'dlg wide', gcls: 'kgrid', fields, title: k.mode === 'edit' ? 'Update bank details' : k.mode === 'copy' ? 'Copy bank account' : 'Add bank account', sub: F0.code + ' · ' + F0.name, hasErr: false, errText: '',
+        save: () => { const d = JSON.parse(JSON.stringify(D)), c = ownIn(d); c.bk = c.bk || [];
+          if (k.mode === 'edit') c.bk[k.idx] = V; else c.bk.push(V);
+          save(d, { __toast: 'Bank details saved for ' + F0.code + '.', tab: '3' }); } };
+    }
+
+    // contact form
+    if (k && k.m === 'ct') {
+      const V = k.v, setV = (o) => set({ k: Object.assign({}, k, { v: Object.assign({}, V, o) }) });
+      const blank = (x) => (x === 'phone' ? !cuSplitPhone(V.phone).num : !String(V[x] || '').trim());
+      const need = ['first', 'phone', 'email'], miss = k.tried ? need.filter(blank) : [];
+      const L = { pri: 'Primary Contact', inv: 'e-Mail Invoice Type', ityp: 'Invoice Type', dept: 'Department', sal: 'Salutation', first: 'First Name', last: 'Last Name', phone: 'Phone', email: 'e-mail', addr: 'Address' };
+      let i = 0;
+      const fields = Object.keys(L).map((key) => {
+        const err = miss.includes(key) ? 'Enter ' + L[key] : '';
+        const f = { id: 'cf' + i++, label: L[key], cls: 'kf' + (key === 'addr' ? ' w2' : '') + (err ? ' bad' : ''), isText: false, isArea: false, isSel: false, isRadio: false, isChk: false, isChks: false, isRO: false, isPhone: false, isDate: false, isHead: false,
+          v: V[key] || '', opts: [], dis: false, bad: err ? 'true' : 'false', err, hasErr: !!err, on: (e) => setV({ [key]: e.target.value }) };
+        if (key === 'pri') return Object.assign(f, { isRadio: true, opts: ['Yes', 'No'].map((x) => ({ t: x, on: (V.pri || 'No') === x ? 'true' : 'false', pick: () => setV({ pri: x }) })) });
+        if (key === 'inv') return Object.assign(f, { isChks: true, opts: CU_INVT.map((x) => { const on = (V.inv || []).includes(x); return { t: x, on: on ? 'true' : '', flip: () => setV({ inv: on ? V.inv.filter((y) => y !== x) : (V.inv || []).concat([x]) }) }; }) });
+        if (key === 'ityp') return Object.assign(f, { isChks: true, opts: CU_ITYP.map((x) => { const on = (V.ityp || []).includes(x); return { t: x, on: on ? 'true' : '', flip: () => setV({ ityp: on ? V.ityp.filter((y) => y !== x) : (V.ityp || []).concat([x]) }) }; }) });
+        if (key === 'sal') return Object.assign(f, { isSel: true, opts: [{ v: '', t: 'Select' }].concat(CU_SAL.map((x) => ({ v: x, t: x }))) });
+        if (key === 'addr') return Object.assign(f, { isArea: true });
+        if (key === 'phone') { const ph = cuSplitPhone(V.phone, CU_CC_BY_CODE[ctryCode]);
+          return Object.assign(f, { isPhone: true, cc: ph.cc, num: ph.num, ccOpts: CU_CC.map(([c, n]) => ({ v: c, t: c + ' ' + n })),
+            onCc: (e) => setV({ phone: (e.target.value + ' ' + ph.num).trim() }), onNum: (e) => setV({ phone: (ph.cc + ' ' + e.target.value).trim() }) }); }
+        return Object.assign(f, { isText: true });
+      });
+      form = { on: true, dcls: 'dlg wide', gcls: 'kgrid', fields, title: k.mode === 'edit' ? 'Update contact' : 'Add contact', sub: F0.code + ' · ' + F0.name, hasErr: miss.length > 0, errText: 'Enter First Name, Phone and e-mail.',
+        save: () => {
+          if (need.some(blank)) return set({ k: Object.assign({}, k, { tried: true }) });
+          const d = JSON.parse(JSON.stringify(D)), c = ownIn(d), rec = Object.assign({ pri: 'No', inv: [], ityp: [] }, V); delete rec.tried;
+          c.ct = c.ct || [];
+          if (rec.pri === 'Yes') c.ct.forEach((x) => { x.pri = 'No'; });
+          if (k.mode === 'edit') c.ct[k.idx] = rec; else c.ct.push(rec);
+          save(d, { __toast: 'Contact ' + [rec.first, rec.last].filter(Boolean).join(' ') + ' saved for ' + F0.code + '.', tab: '4' }); } };
+    }
+
+    // delete confirmation
+    let conf = { on: false };
+    if (k && k.m === 'del') conf = { on: true, title: k.title, sub: k.sub, text: k.text, ok: () => { const d = JSON.parse(JSON.stringify(D)); k.run(d); save(d, k.after); } };
+    const delCorp = () => set({ menu: false, k: { m: 'del', title: 'Delete customer ' + corp.f.code + '?', sub: corp.f.name, text: 'The customer' + (corp.br.length ? ' and its ' + corp.br.length + ' branch offices' : '') + ' will be removed from Customer Master.',
+      run: (d) => { d.splice(d.findIndex((c) => c.id === corp.id), 1); }, after: { sel: (D.find((c) => c.id !== corp.id) || {}).id, br: '', __toast: 'Customer ' + corp.f.code + ' deleted.' } } });
+    const delBr = (b) => set({ menu: false, k: { m: 'del', title: 'Delete branch office ' + b.f.code + '?', sub: b.f.name, text: 'The branch office will be removed from ' + corp.f.code + '.',
+      run: (d) => { const c = d.find((x) => x.id === corp.id); c.br = c.br.filter((x) => x.f.code !== b.f.code); }, after: { br: '', tab: '2', __toast: 'Branch office ' + b.f.code + ' deleted.' } } });
+    const delBk = (b, idx) => set({ k: { m: 'del', title: 'Delete bank account?', sub: [b.bank, b.cur, b.accNo].filter(Boolean).join(' · '), text: 'The bank account will be removed from ' + F0.code + '.',
+      run: (d) => { ownIn(d).bk.splice(idx, 1); }, after: { tab: '3', __toast: 'Bank account deleted.' } } });
+    const delCt = (c, idx) => set({ k: { m: 'del', title: 'Delete contact?', sub: [c.sal, c.first, c.last].filter(Boolean).join(' ') + (c.dept ? ' · ' + c.dept : ''),
+      text: 'The contact will be removed from ' + F0.code + '.' + (c.pri === 'Yes' ? ' This is the primary contact, so ' + F0.code + ' will have no primary contact until you set one.' : ''),
+      run: (d) => { ownIn(d).ct.splice(idx, 1); }, after: { tab: '4', __toast: 'Contact ' + [c.first, c.last].filter(Boolean).join(' ') + ' deleted.' } } });
+
+    // ---------- tabs (Customer, Branch Details, Bank Details, Contacts — Bank moved before Contacts per PIL, 28 Nov)
+    const nCt = (own.ct || []).length, nBk = (own.bk || []).length;
+    const T = isBr ? [['1', 'Customer details', ''], ['3', 'Bank Details', String(nBk)], ['4', 'Contacts', String(nCt)]]
+      : [['1', 'Customer details', ''], ['2', 'Branch Details', String(corp.br.length)], ['3', 'Bank Details', String(nBk)], ['4', 'Contacts', String(nCt)]];
+    const tab = T.some((t) => t[0] === s.tab) ? s.tab : '1';
+    const tabs = T.map(([key, label, count]) => { const on = tab === key; return { label, count, on: on ? 'true' : 'false', fg: on ? 'var(--accent)' : 'var(--muted)', line: on ? 'var(--accent)' : 'transparent', pick: () => set({ tab: key }) }; });
+
+    return {
+      q: s.q, onQ: (e) => set({ q: e.target.value }), tree, noHits: !tree.length, treeCount: D.length + (D.length === 1 ? ' customer' : ' customers'),
+      strip, secs,
+      c: { ini, name: F0.name, code: F0.code, loc: dash(F0.loc), cls: isBr ? 'Branch Office' : 'Corporate Office', role: dash(F0.role), tax: dash(F0.tax), act: flag[0], chip: flag[1],
+        edit: () => openRec('edit', isBr ? 'Branch Office' : 'Corporate Office', own),
+        copy: () => openRec('copy', isBr ? 'Branch Office' : 'Corporate Office', own), copyL: isBr ? 'Copy branch office' : 'Copy customer',
+        del: () => (isBr ? delBr(br) : delCorp()), delL: isBr ? 'Delete branch office' : 'Delete customer' },
+      menuOn: s.menu, menuOpen: s.menu ? 'true' : 'false', toggleMenu: () => set({ menu: !s.menu }), closeMenu: () => set({ menu: false }),
+      tabs, tab1: tab === '1', tab2: tab === '2', tab3: tab === '3', tab4: tab === '4',
+      brs: corp.br.map((b) => ({ loc: dash(b.f.locName), acNo: dash(b.f.acNo), code: b.f.code, name: dash(b.f.name), alias: dash(b.f.alias), addr: dash(b.f.addr), mob: dash(b.f.mob), tel: dash(b.f.tel), email: dash(b.f.email),
+        tax: dash(b.f.tax), role: dash(b.f.role), ctype: dash(b.f.ctype), lc: dash(b.f.loc), admin: dash(b.f.admin), rep: dash(b.f.rep), act: dash(b.f.act),
+        open: () => set({ br: b.f.code, tab: '1' }), edit: () => openRec('edit', 'Branch Office', b), copy: () => openRec('copy', 'Branch Office', b), del: () => delBr(b) })),
+      noBrs: !corp.br.length, addBr: () => openRec('new', 'Branch Office', null),
+      bks: (own.bk || []).map((b, idx) => Object.assign(Object.fromEntries(CU_BKK.map((key) => [key, dash(b[key])])), { lbl: [b.cur, b.accNo].filter(Boolean).join(' '),
+        edit: () => set({ k: { m: 'bk', mode: 'edit', idx, v: Object.assign({}, b) } }), copy: () => set({ k: { m: 'bk', mode: 'copy', v: Object.assign({}, b, { accNo: '' }) } }), del: () => delBk(b, idx) })),
+      noBks: !nBk, addBk: () => set({ k: { m: 'bk', mode: 'new', v: { ctry: '', loc: isBr ? F0.locName : '', carrier: 'PIL', accName: F0.name } } }),
+      cts: (own.ct || []).map((c, idx) => Object.assign(Object.fromEntries(['dept', 'sal', 'first', 'last', 'phone', 'email', 'addr'].map((key) => [key, dash(c[key])])), {
+        isPri: c.pri === 'Yes', notPri: c.pri !== 'Yes', who: [c.sal, c.first, c.last].filter(Boolean).join(' '),
+        invs: (c.inv || []).map((t) => ({ t })), noInv: !(c.inv || []).length, ityps: (c.ityp || []).map((t) => ({ t })), noItyp: !(c.ityp || []).length,
+        edit: () => set({ k: { m: 'ct', mode: 'edit', idx, v: JSON.parse(JSON.stringify(c)) } }), del: () => delCt(c, idx) })),
+      noCts: !nCt, addCt: () => set({ k: { m: 'ct', mode: 'new', v: { pri: nCt ? 'No' : 'Yes', inv: ['Tax Invoice'] } } }),
+      create: () => openRec('new', 'Corporate Office', null),
+      form, conf, closeK
+    };
+  }
+}
+
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
+const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
+const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
+const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];
+class Component extends GirsPage {
+  constructor(p) {
+    super(p);
+    let sb = false, th = 'light', hub = 'SIN', ent = 'PIL', lang = 'en';
+    try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
+    let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
+    const narrow = false;
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920) * GTK(); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const f0 = fit();
+    try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
+    try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
+    this.state = Object.assign({}, this.state, { __sb: sb, __th: th, __lang: lang, __hub: hub, __ent: ent, __q: '', __um: false, __lg: lg, __toast: '', __narrow: narrow, __drawer: false, __z: f0.z, __vh: f0.h, __acc: 'g4' });
+  }
+  renderVals() {
+    const v = super.renderVals();
+    const s = this.state;
+    const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g6": "Chargeline Invoicing", "g7": "Business Rule Engine", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual Invoice / Credit Note", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Office Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Accounts"}, v.navT || {});
+    const c = s.__sb && !s.__narrow;
+    return Object.assign({}, v, { shell: {
+      kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
+      theme: s.__th, dark: s.__th === 'dark', zoom: String(s.__z || 1), rootH: Math.round(s.__vh || 1080) + 'px',
+      drawer: s.__drawer ? 'open' : 'closed', drawerOpen: s.__drawer, drawerAria: s.__drawer ? 'true' : 'false',
+      toggleDrawer: () => this.setState({ __drawer: !s.__drawer, __um: false }), closeDrawer: () => this.setState({ __drawer: false }),
+      sbW: c ? '64px' : '240px', hide: c ? 'display:none' : '', item: c ? 'justify-content:center;padding-inline:0' : '', grp: c ? 'justify-content:center;padding:0' : '',
+      logo: c ? 'height:26px;width:30px;object-fit:cover;object-position:left center' : 'height:26px;width:auto',
+      logoRow: c ? 'justify-content:center;padding:0' : 'padding:0 20px',
+      sbLabel: c ? 'Expand side panel' : 'Collapse side panel', sbIcon: c ? 'M14 9l3 3-3 3' : 'M16 15l-3-3 3-3', sbOpen: c ? 'false' : 'true',
+      acc: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'].map((g) => [g, c ? s.__fly === g : s.__acc === g])),
+      accA: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? 'true' : 'false'])),
+      accR: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'].map((g) => [g, (c ? s.__fly : s.__acc) === g ? '180deg' : '0deg'])),
+      accT: Object.fromEntries(['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'].map((g) => [g, (e) => { if (c) { const t = e && e.currentTarget ? Math.round(e.currentTarget.getBoundingClientRect().top) : 0; this.setState({ __fly: s.__fly === g ? '' : g, __flyT: t }); } else this.setState({ __acc: s.__acc === g ? '' : g }); }])),
+      toggleSb: () => { save('girs.sb', c ? '0' : '1'); this.setState({ __sb: !c, __fly: '' }); },
+      // collapsed menu: a section icon opens its pages in a flyout beside the rail
+      cA: c ? 'true' : 'false', flyOn: !!c && !!s.__fly, flyClose: () => this.setState({ __fly: '' }), subCls: c ? 'ng-fly' : '',
+      subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
+      lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
+      lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      tsS: GTS('s'), tsM: GTS('m'), tsL: GTS('l'), setTsS: () => { if (window.GirsTextSize) window.GirsTextSize.set('s'); this.setState({ __ts: 's' }); }, setTsM: () => { if (window.GirsTextSize) window.GirsTextSize.set('m'); this.setState({ __ts: 'm' }); }, setTsL: () => { if (window.GirsTextSize) window.GirsTextSize.set('l'); this.setState({ __ts: 'l' }); },
+      setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
+      setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
+      hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },
+      ent: s.__ent, setEnt: (e) => { save('girs.ent', e.target.value); this.setState({ __ent: e.target.value }); },
+      ctx: (typeof GIRS_CTX === 'function' ? GIRS_CTX(this, s) : { dds: [], nt: { open: false, aria: 'false', toggle: () => {}, close: () => {} } }),
+      q: s.__q, setQ: (e) => this.setState({ __q: e.target.value }), goFind: () => save('girs.find', (s.__q || '').trim()), hasQ: !!s.__q, clearQ: () => this.setState({ __q: '' }),
+      pending: 10, health: (typeof GIRS_HEALTH === 'function' ? GIRS_HEALTH(this, s) : { items: [], cls: 'btn btn-icon', n: '', hasN: false, open: false, aria: 'false', label: 'System health', sum: '', toggle: () => {}, close: () => {} }), l: L, ph: s.__narrow ? 'Search anything…' : 'Search anything: invoice, B/L, customer, container, screen…  (Ctrl K)',
+      um: s.__um, umAria: s.__um ? 'true' : 'false', toggleUm: () => this.setState({ __um: !s.__um, __lgo: false, __lgq: '' }), closeUm: () => this.setState({ __um: false, __lgo: false, __lgq: '' }),
+      logins: LOGINS.map((g, i) => ({ label: g.role, role: g.agency, on: s.__lg === i ? 'true' : 'false', mark: s.__lg === i ? '✓' : '',
+        pick: () => { save('girs.lg', String(i)); this.setState({ __lg: i, __um: false, __toast: 'Switched to ' + g.role + ' · ' + g.agency + '. Screens and actions follow this login.' }); } })),
+      menuMain: !s.__lgo, langOpen: !!s.__lgo, lgQ: s.__lgq || '', setLgQ: (e) => this.setState({ __lgq: e.target.value }),
+      toggleLang: () => { this.setState({ __lgo: !s.__lgo, __lgq: '' }); if (!s.__lgo) setTimeout(() => { const i = document.querySelector('.lg-q'); if (i) i.focus(); }, 30); },
+      langName: (GIRS_LANGS.find((x) => x[0] === s.__lang) || GIRS_LANGS[0])[1],
+      lgNone: !GIRS_LANGS.some(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())),
+      langs: GIRS_LANGS.filter(([c, l, e]) => (c + ' ' + l + ' ' + e).toLowerCase().includes((s.__lgq || '').trim().toLowerCase())).map(([code, label, en]) => ({ code, label, en, on: s.__lang === code ? 'true' : 'false', mark: s.__lang === code ? '✓' : '',
+        pick: () => { if (code === s.__lang) return this.setState({ __lgo: false, __um: false }); save('girs.lang', code); location.reload(); } })),
+      userName: USER_NAME, initials: USER_INITIALS, curLogin: USER_NAME, curRole: (LOGINS[s.__lg] || LOGINS[0]).role + ' · ' + (LOGINS[s.__lg] || LOGINS[0]).code,
+      exp: (e) => { const v = e.target.value; if (!v) return; e.target.value = ''; this.setState({ __toast: 'Export to ' + ({ xlsx: 'Excel', csv: 'CSV', pdf: 'PDF' })[v] + ' prepared — current filters applied.' }); },
+      hasToast: !!s.__toast, toast: s.__toast, closeToast: () => this.setState({ __toast: '' }),
+      elevate: () => this.setState({ __um: false, __toast: 'Elevated access request sent to your manager. Access is time-bound and needs MFA once approved.' }),
+      signOut: () => this.setState({ __um: false, __toast: 'Signed out of GIRS (prototype — no session is ended).' })
+    } });
+  }
+}
+
+</script>
+<script src="girs-dates.js"></script>
+<script src="runtime.js"></script>
+<script src="girs-search.js"></script>
+<script src="girs-ui.js"></script>
+<script src="girs-i18n.js"></script>
+</body>
+</html>
