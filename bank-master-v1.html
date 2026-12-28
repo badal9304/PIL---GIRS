@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GIRS Bank Master</title>
+<title>GIRS Bank Accounts</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="girs-seg.css">
@@ -718,7 +718,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         </div>
         <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
           <div style="min-width: 0">
-            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Bank Master</h1>
+            <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Bank Accounts</h1>
           </div>
           <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
             <button class="btn btn-sm btn-primary" onClick="{{newBank}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New Bank Account</button>
@@ -753,7 +753,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 
 
             <section class="card" aria-labelledby="bm1-ba">
-              <div class="card-head"><h2 class="card-title" id="bm1-ba">Bank Accounts</h2>
+              <div class="card-head"><h2 class="card-title" id="bm1-ba">Accounts</h2>
                 <div class="fq"><button class="btn cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o" title="{{c.tip}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span>{{c.label}}</span></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div>
               </div>
               <div class="bm-tw">
@@ -937,8 +937,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 <script type="text/x-dc" id="logic">
 const GTK = () => { try { return ({ s: 0.9, l: 1.15 })[localStorage.getItem('girs.ts')] || 1; } catch (e) { return 1; } };
 const GTS = (v) => { let c = 'm'; try { c = localStorage.getItem('girs.ts') || 'm'; } catch (e) {} return c === v ? 'true' : 'false'; };
-// Bank Master — one country can hold several bank accounts, each assigned to a purpose
-// (Receiving, Paying, Invoice, Refund) per currency. Sample data.
+// Bank Accounts — PIL's own bank accounts. Each belongs to an office and is printed on one or more invoice types (purposes).
+// per currency. Sample data.
 const BM_COUNTRY = { SG: 'Singapore', MY: 'Malaysia', IN: 'India', TH: 'Thailand', SA: 'Saudi Arabia', MX: 'Mexico', CN: 'China' };
 const BM_CCY = ['SGD', 'USD', 'MYR', 'INR', 'THB', 'SAR', 'MXN', 'CNY', 'EUR'];
 const BM_ENT = ['PIL', 'MELL', 'MSC'];
@@ -946,20 +946,22 @@ const BM_OFF = { SIN: 'Singapore · SIN', PKG: 'Malaysia · PKG', NSA: 'India ·
 const BM_TYPE = ['Current', 'Collection', 'Virtual'];
 const BM_FMT = ['MT940', 'CAMT.053', 'CSV'];
 const BM_STAT = ['Active', 'Inactive'];
+// Purpose = the invoice type the account is printed on (GIRS handles receivables only). Madan review, Dec 2026.
+// An office keeps 2 to 4 accounts; local currency vs USD is the account's currency.
 const BM_PURP = [
-  ['rec', 'Receiving', 'Customer receipts & cash application'],
-  ['pay', 'Paying', 'Vendor, agent & port payments'],
-  ['inv', 'Invoice', 'Remittance details printed on invoices'],
-  ['ref', 'Refund', 'Customer refunds & overpayments']
+  ['frt', 'Freight', 'Freight invoices'],
+  ['dd', 'D&D', 'Detention & demurrage invoices'],
+  ['misc', 'Miscellaneous', 'Miscellaneous invoices']
 ];
+const BM_OFF_CC = { SIN: 'SG', PKG: 'MY', NSA: 'IN', MAA: 'IN', LCH: 'TH', JED: 'SA', ZLO: 'MX', SHA: 'CN' };
+const BM_MAX = 4, BM_MIN = 2;
 const BM_PL = Object.fromEntries(BM_PURP.map((p) => [p[0], p[1]]));
 const BM_SECS = [
   ['Bank Identification', 'Which bank and branch holds the account?'],
   ['Account Details', 'Which account receives or pays the money?'],
-  ['Usage & Assignment', 'Where is the account used?'],
+  ['Usage & Assignment', 'Which office uses the account, and on which invoice types?'],
   ['Accounting & Integration', 'How is the account posted and reconciled?'],
-  ['Record Control', 'Is the account active and for which period?'],
-  ['T&C', 'Terms and conditions for this account']
+  ['Record Control', 'Is the account active and for which period?']
 ];
 const BM_KEYS = ['code', 'bank', 'branch', 'swift', 'local', 'country', 'city', 'addr', 'holder', 'acct', 'iban', 'ccy', 'type', 'ent', 'off', 'gl', 'cgl', 'gfs', 'fmt', 'st', 'from', 'to', 'org', 'carrier', 'brCode', 'pin', 'vat', 'tnc', 'ifsc'];
 // Fields from the client sheet WF_Bank Master: Organization Type, Carrier, Branch Code, Tax Registration No (PIN No.), VAT No., T&C
@@ -997,20 +999,20 @@ const BM_SEED = [
   ['BOCCN01', 'Bank of China', 'Shanghai Branch', 'BKCHCNBJ300', '104290003033', 'CN', 'Shanghai', '200 Yincheng Middle Road, Pudong, Shanghai 200120', 'PIL Shipping (China) Co., Ltd', '4520 6011 8899', '', 'CNY', 'Current', 'PIL', 'SHA', '107110', '657110', 'CN-BOC-CNY', 'MT940', 'Active', '2024-01-01', '', 'Company', 'PIL', '300', '91310000MA1FL12345', '91310000MA1FL12345', '', ''],
   ['SBIIN01', 'State Bank of India', 'Chennai Main Branch', 'SBININBB104', '', 'IN', 'Chennai', 'Rajaji Salai, George Town, Chennai 600001', IN_A[2], '32145678901', '', 'INR', 'Collection', 'PIL', 'MAA', '103140', '653130', 'IN-SBI-INR', 'CSV', 'Active', '2025-04-01', '', 'Company', 'PIL', '000800', 'AABCP1234C', '33AABCP1234C1Z9', '', 'SBIN0000800']
 ];
-// Country → currency → purpose → account code ('' = not assigned yet)
+// Country → currency → purpose (invoice type) → account code ('' = not assigned yet). Sample data.
 const BM_ASG = {
-  SG: { SGD: { rec: 'DBSSG01', pay: 'DBSSG02', inv: 'DBSSG01', ref: 'OCBCSG01' }, USD: { rec: 'CITISG01', pay: 'DBSSG03', inv: 'DBSSG03', ref: 'DBSSG03' } },
-  MY: { MYR: { rec: 'MBBMY01', pay: 'CIMBMY01', inv: 'MBBMY01', ref: 'MBBMY01' }, USD: { rec: 'MBBMY02', pay: 'MBBMY02', inv: 'MBBMY02', ref: '' } },
-  IN: { INR: { rec: 'ICICIN01', pay: 'HDFCIN01', inv: 'ICICIN01', ref: 'HDFCIN01' }, USD: { rec: 'HDFCIN02', pay: '', inv: 'HDFCIN02', ref: '' } },
-  TH: { THB: { rec: 'BBLTH01', pay: 'BBLTH01', inv: 'BBLTH01', ref: 'BBLTH01' }, USD: { rec: 'BBLTH02', pay: 'BBLTH02', inv: 'BBLTH02', ref: 'BBLTH02' } },
-  SA: { SAR: { rec: 'SNBSA01', pay: 'SNBSA01', inv: 'SNBSA01', ref: '' } },
-  MX: { MXN: { rec: 'BBVAMX01', pay: 'BBVAMX01', inv: 'BBVAMX01', ref: 'BBVAMX01' } },
-  CN: { CNY: { rec: 'BOCCN01', pay: 'BOCCN01', inv: 'BOCCN01', ref: '' } }
+  SG: { SGD: { frt: 'DBSSG01', dd: 'DBSSG01', misc: 'OCBCSG01' }, USD: { frt: 'DBSSG03', dd: 'CITISG01', misc: 'DBSSG03' } },
+  MY: { MYR: { frt: 'MBBMY01', dd: 'MBBMY01', misc: 'MBBMY01' }, USD: { frt: 'MBBMY02', dd: 'MBBMY02', misc: '' } },
+  IN: { INR: { frt: 'ICICIN01', dd: 'ICICIN01', misc: 'HDFCIN01' }, USD: { frt: 'HDFCIN02', dd: 'HDFCIN02', misc: '' } },
+  TH: { THB: { frt: 'BBLTH01', dd: 'BBLTH01', misc: 'BBLTH01' }, USD: { frt: 'BBLTH02', dd: 'BBLTH02', misc: 'BBLTH02' } },
+  SA: { SAR: { frt: 'SNBSA01', dd: 'SNBSA01', misc: '' } },
+  MX: { MXN: { frt: 'BBVAMX01', dd: 'BBVAMX01', misc: 'BBVAMX01' } },
+  CN: { CNY: { frt: 'BOCCN01', dd: 'BOCCN01', misc: '' } }
 };
 const bmBuild = () => BM_SEED.map((r) => { const o = {}; BM_KEYS.forEach((k, i) => { o[k] = r[i]; }); o.tnc = o.tnc || BM_TNC; return o; });
 const bmLoad = () => {
   let v = null;
-  try { v = JSON.parse(localStorage.getItem('girs.bm3') || 'null'); } catch (e) {}
+  try { v = JSON.parse(localStorage.getItem('girs.bm4') || 'null'); } catch (e) {}
   if (v && Array.isArray(v.recs) && v.asg) {
     const seed = bmBuild();
     v.recs = v.recs.map((r) => { const s0 = seed.find((x) => x.code === r.code) || {}; const o = Object.assign({}, r); ['org', 'carrier', 'brCode', 'pin', 'vat', 'tnc', 'ifsc'].forEach((k) => { if (o[k] === undefined || (k === 'tnc' && !o[k])) o[k] = s0[k] || ''; }); return o; });
@@ -1018,7 +1020,7 @@ const bmLoad = () => {
   }
   return { recs: bmBuild(), asg: JSON.parse(JSON.stringify(BM_ASG)) };
 };
-const bmStore = (recs, asg) => { try { localStorage.setItem('girs.bm3', JSON.stringify({ recs, asg })); } catch (e) {} };
+const bmStore = (recs, asg) => { try { localStorage.setItem('girs.bm4', JSON.stringify({ recs, asg })); } catch (e) {} };
 const bmShort = (b) => (/\((.+)\)/.exec(String(b || '')) || [])[1] || String(b || '').replace(/\s*\(.*\)/, '').replace(/ (Public Company|Berhad|Bank Ltd|Ltd|N\.A\.).*$/, '').trim();
 // Currencies a country uses = assigned currencies + currencies of its accounts
 const bmCcys = (recs, asg, c) => { const set = new Set(Object.keys(asg[c] || {})); recs.forEach((r) => { if (r.country === c) set.add(r.ccy); }); return Array.from(set); };
@@ -1032,7 +1034,7 @@ const bmStatSt = (st) => (st === 'Active' ? 'background: var(--okbg); color: var
 
 // View / Update account popup (shared by both versions)
 const bmDetail = (self, s) => {
-  const blank = () => { const o = {}; BM_KEYS.forEach((k) => { o[k] = ''; }); return Object.assign(o, { country: s.cty || 'SG', ccy: 'USD', type: 'Current', ent: 'PIL', off: 'SIN', fmt: 'MT940', st: 'Active' }); };
+  const blank = () => { const o = {}; BM_KEYS.forEach((k) => { o[k] = ''; }); return Object.assign(o, { country: s.cty || 'SG', ccy: 'USD', type: 'Current', ent: 'PIL', off: Object.keys(BM_OFF_CC).find((k) => BM_OFF_CC[k] === (s.cty || 'SG')) || 'SIN', fmt: 'MT940', st: 'Active' }); };
   const d = s.draft || blank();
   const put = (patch) => self.setState({ draft: Object.assign({}, d, patch) });
   const id = (k) => ({ id: 'bm-d-' + k, lid: 'bm-l-' + k });
@@ -1041,12 +1043,12 @@ const bmDetail = (self, s) => {
   const coded = (map) => Object.keys(map).map((c) => ({ v: c, l: c + ' · ' + map[c] }));
   const plain = (arr) => arr.map((c) => ({ v: c, l: c }));
   const uses = s.isNew ? [] : bmUses(s.asg, d.code);
-  const usesTxt = uses.length ? uses.map((u) => u.l + ' (' + u.ccy + ')').join(', ') : 'Not assigned to any purpose';
+  const usesTxt = uses.length ? uses.map((u) => u.l + ' (' + u.ccy + ')').join(', ') : 'Not assigned to any invoice type';
   const asgC = ((s.asg || {})[d.country] || {})[d.ccy] || {};
   const cur0 = BM_PURP.map(([k]) => k).filter((k) => d.code && asgC[k] === d.code);
   const picked = Array.isArray(d.__uses) ? d.__uses : cur0;
-  const usesF = Object.assign(id('uses'), { label: 'Assigned Purposes', help: '', isMulti: true, span: 'grid-column: 1 / -1',
-    txt: picked.length ? BM_PURP.filter(([k]) => picked.includes(k)).map(([, l]) => l + ' (' + d.ccy + ')').join(', ') : 'Not assigned to any purpose',
+  const usesF = Object.assign(id('uses'), { label: 'Purpose', help: 'Invoice types this account is printed on', isMulti: true, span: 'grid-column: 1 / -1',
+    txt: picked.length ? BM_PURP.filter(([k]) => picked.includes(k)).map(([, l]) => l + ' (' + d.ccy + ')').join(', ') : 'Not assigned to any invoice type',
     open: !!s.__pu, openA: s.__pu ? 'true' : 'false',
     toggle: () => self.setState({ __pu: !s.__pu }), close: () => self.setState({ __pu: false }),
     clear: () => put({ __uses: [] }),
@@ -1054,29 +1056,28 @@ const bmDetail = (self, s) => {
       return { l: l, sub: holder && holder !== d.code ? 'Currently ' + holder : (on ? '' : desc), on: on ? 'true' : 'false',
         flip: () => put({ __uses: on ? picked.filter((x) => x !== k) : picked.concat([k]) }) }; }) });
   const secs = [
-    [txt('code', 'Bank Code', { ro: !s.isNew }), txt('bank', 'Bank Name', { span: 'grid-column: span 2' }), txt('branch', 'Branch Name', { span: 'grid-column: span 2' }), txt('brCode', 'Branch Code'),
-      txt('swift', 'SWIFT / BIC'), txt('ifsc', 'IFSC Code'), txt('local', 'Local Bank Code'), sel('country', 'Country', coded(BM_COUNTRY), { ro: !s.isNew }), txt('city', 'Location'), txt('addr', 'Bank Address', { span: 'grid-column: 1 / -1' })],
-    [txt('holder', 'Account Holder Name', { span: 'grid-column: 1 / -1' }), txt('acct', 'Account No.'), sel('ccy', 'Account Currency', plain(BM_CCY), { ro: !s.isNew }), txt('iban', 'IBAN'), sel('type', 'Account Type', plain(BM_TYPE)),
-      txt('pin', 'Tax Registration No (PIN No.)'), txt('vat', 'VAT No.')],
-    [sel('org', 'Organization Type', [{ v: '', l: 'Select' }].concat(plain(BM_ORG))), sel('ent', 'Entity', plain(BM_ENT)), txt('carrier', 'Carrier'), sel('off', 'Office', Object.keys(BM_OFF).map((o) => ({ v: o, l: BM_OFF[o] }))), usesF],
+    [txt('code', 'Account Code', { ro: !s.isNew }), txt('bank', 'Bank Name', { span: 'grid-column: span 2' }), txt('branch', 'Branch Name', { span: 'grid-column: span 2' }), txt('brCode', 'Branch Code'),
+      txt('swift', 'SWIFT / BIC'), txt('ifsc', 'IFSC Code'), txt('local', 'Local Bank Code'), txt('addr', 'Bank Address', { span: 'grid-column: span 3' })],
+    [txt('holder', 'Account Holder Name', { span: 'grid-column: 1 / -1' }), txt('acct', 'Account Number'), sel('ccy', 'Account Currency', plain(BM_CCY), { ro: !s.isNew }), txt('iban', 'IBAN'), sel('type', 'Account Type', plain(BM_TYPE))],
+    [sel('off', 'Office', Object.keys(BM_OFF).map((o) => ({ v: o, l: BM_OFF[o] })), { ro: !s.isNew, span: 'grid-column: 1 / -1', on: (e) => put({ off: e.target.value, country: BM_OFF_CC[e.target.value] || d.country, __uses: [] }) }), usesF],
     [txt('gl', 'Bank G/L Account'), txt('cgl', 'Bank Charges G/L'), txt('gfs', 'GFS Bank Code'), sel('fmt', 'Statement Format', plain(BM_FMT))],
-    [sel('st', 'Status', plain(BM_STAT), { span: 'grid-column: 1 / -1' }), txt('from', 'Effective From'), txt('to', 'Effective To')],
-    [Object.assign(id('tnc'), { label: '', help: '', isArea: true, val: d.tnc || '', ro: false, span: 'grid-column: 1 / -1', on: (e) => put({ tnc: e.target.value }) })]
+    [sel('st', 'Status', plain(BM_STAT), { span: 'grid-column: 1 / -1' }), txt('from', 'Effective From'), txt('to', 'Effective To')]
   ];
-  const sec = (i) => ({ hid: 'bm-s' + i, title: BM_SECS[i][0], sub: BM_SECS[i][1], span: i === 5 ? 'grid-column: 1 / -1' : '', cols: i === 0 ? 'grid-template-columns: repeat(6, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))', fields: secs[i] });
+  const sec = (i) => ({ hid: 'bm-s' + i, title: BM_SECS[i][0], sub: BM_SECS[i][1], span: '', cols: i === 0 ? 'grid-template-columns: repeat(6, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))', fields: secs[i] });
   return {
     code: s.isNew ? 'New' : d.code, name: s.isNew ? (s.copyOf ? 'Copy of ' + s.copyOf : 'New Bank Account') : d.bank + ' · ' + d.ccy, ro: false, rw: true,
-    main: [sec(0)], side: [sec(1), sec(2), sec(3), sec(4), sec(5)],
+    main: [sec(0)], side: [sec(1), sec(2), sec(3), sec(4)],
     cancel: () => self.setState({ open: false, draft: null, copyOf: '', __pu: false }),
     save: () => {
       const code = String(d.code || '').trim().toUpperCase();
-      if (!code || !String(d.bank || '').trim() || !String(d.acct || '').trim()) return self.setState({ __toast: 'Enter Bank Code, Bank Name and Account No.' });
-      if (s.isNew && s.recs.some((r) => r.code === code)) return self.setState({ __toast: 'Bank Code ' + code + ' already exists.' });
-      const rec = Object.assign({}, d, { code }); delete rec.__uses;
+      if (!code || !String(d.bank || '').trim() || !String(d.acct || '').trim()) return self.setState({ __toast: 'Enter Account Code, Bank Name and Account Number.' });
+      if (s.isNew && s.recs.some((r) => r.code === code)) return self.setState({ __toast: 'Account Code ' + code + ' already exists.' });
+      if (s.isNew && s.recs.filter((r) => r.off === d.off).length >= BM_MAX) return self.setState({ __toast: (BM_OFF[d.off] || d.off) + ' already has ' + BM_MAX + ' bank accounts, the most an office can keep.' });
+      const rec = Object.assign({}, d, { code, country: BM_OFF_CC[d.off] || d.country }); delete rec.__uses;
       const recs = s.isNew ? s.recs.concat([rec]) : s.recs.map((r) => (r.code === code ? rec : r));
       const asg = JSON.parse(JSON.stringify(s.asg));
       asg[rec.country] = asg[rec.country] || {};
-      asg[rec.country][rec.ccy] = asg[rec.country][rec.ccy] || { rec: '', pay: '', inv: '', ref: '' };
+      asg[rec.country][rec.ccy] = asg[rec.country][rec.ccy] || { frt: '', dd: '', misc: '' };
       if (Array.isArray(d.__uses)) {
         Object.keys(asg).forEach((c) => Object.keys(asg[c]).forEach((y) => BM_PURP.forEach(([k]) => { if (asg[c][y][k] === code && !(c === rec.country && y === rec.ccy && d.__uses.includes(k))) asg[c][y][k] = ''; })));
         d.__uses.forEach((k) => { asg[rec.country][rec.ccy][k] = code; });
@@ -1090,14 +1091,15 @@ const bmOpen = (self, s, code) => { const r = s.recs.find((x) => x.code === code
 const bmEsc = (self) => { try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('.menu')) self.setState({ open: false, draft: null, pick: null, colsOpen: false, colsDraft: null, colsQ: '', __pu: false }); }); } catch (e) {} };
 
 // Table columns the user can show or hide (Action is always shown). The first 13 are the default view, in the agreed order.
-const BM_COLS = [['country', 'Country'], ['city', 'Location'], ['code', 'Bank Code', 'mono'], ['brCode', 'Branch Code', 'mono'], ['bank', 'Bank Name'], ['branch', 'Branch Name'], ['ifsc', 'IFSC Code', 'mono'],
-  ['type', 'Account Type'], ['ibanAcct', 'Bank IBAN / Account No.', 'mono'], ['swift', 'Bank Swift Code', 'mono'], ['pin', 'Bank Tax Registration No (PIN No.)', 'mono'], ['vat', 'Bank VAT No.', 'mono'], ['addr', 'Bank Address'],
-  ['st', 'Status'], ['ccy', 'Currency'], ['holder', 'Account Holder Name'], ['acct', 'Account No.', 'mono'], ['iban', 'IBAN', 'mono'], ['local', 'Local Bank Code', 'mono'],
-  ['org', 'Organization Type'], ['ent', 'Entity'], ['carrier', 'Carrier'], ['off', 'Office'], ['uses', 'Used For'],
+// Account list: Currency, Purpose, Bank Name, Branch, Account Number by default (Madan review). Fields that come from the office
+// (country, location, organisation type, entity, carrier) and Tax/VAT numbers are no longer kept on the account.
+const BM_COLS = [['ccy', 'Currency'], ['uses', 'Purpose'], ['bank', 'Bank Name'], ['branch', 'Branch'], ['acct', 'Account Number', 'mono'],
+  ['code', 'Account Code', 'mono'], ['off', 'Office'], ['brCode', 'Branch Code', 'mono'], ['swift', 'SWIFT / BIC', 'mono'], ['ifsc', 'IFSC Code', 'mono'], ['local', 'Local Bank Code', 'mono'],
+  ['type', 'Account Type'], ['iban', 'IBAN', 'mono'], ['holder', 'Account Holder Name'], ['addr', 'Bank Address'], ['st', 'Status'],
   ['gl', 'Bank G/L Account', 'mono'], ['cgl', 'Bank Charges G/L', 'mono'], ['gfs', 'GFS Bank Code', 'mono'], ['fmt', 'Statement Format'], ['from', 'Effective From', 'mono'], ['to', 'Effective To', 'mono']];
-const BM_COLS_DEF = ['country', 'city', 'code', 'brCode', 'bank', 'branch', 'ifsc', 'type', 'ibanAcct', 'swift', 'pin', 'vat', 'addr', 'st'];
-const bmColsLoad = () => { try { const v = JSON.parse(localStorage.getItem('girs.bm.cols2') || 'null'); if (Array.isArray(v)) return v.filter((k) => BM_COLS.some((c) => c[0] === k)); } catch (e) {} return BM_COLS_DEF.slice(); };
-const bmColsSave = (arr) => { const v = BM_COLS.map((c) => c[0]).filter((k) => arr.includes(k)); try { localStorage.setItem('girs.bm.cols2', JSON.stringify(v)); } catch (e) {} return v; };
+const BM_COLS_DEF = ['ccy', 'uses', 'bank', 'branch', 'acct'];
+const bmColsLoad = () => { try { const v = JSON.parse(localStorage.getItem('girs.bm.cols3') || 'null'); if (Array.isArray(v)) return v.filter((k) => BM_COLS.some((c) => c[0] === k)); } catch (e) {} return BM_COLS_DEF.slice(); };
+const bmColsSave = (arr) => { const v = BM_COLS.map((c) => c[0]).filter((k) => arr.includes(k)); try { localStorage.setItem('girs.bm.cols3', JSON.stringify(v)); } catch (e) {} return v; };
 
 // Version 1 — Country workspace: pick a country, set the account for each purpose per currency, see its accounts.
 // Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
@@ -1154,7 +1156,7 @@ class GirsPage extends DCLogic {
     const accts = s.recs.filter((r) => r.country === s.cty);
     const setAsg = (ccy, k, v) => {
       const asg = JSON.parse(JSON.stringify(s.asg));
-      asg[s.cty] = asg[s.cty] || {}; asg[s.cty][ccy] = Object.assign({ rec: '', pay: '', inv: '', ref: '' }, asg[s.cty][ccy] || {}, { [k]: v });
+      asg[s.cty] = asg[s.cty] || {}; asg[s.cty][ccy] = Object.assign({ frt: '', dd: '', misc: '' }, asg[s.cty][ccy] || {}, { [k]: v });
       bmStore(s.recs, asg);
       self.setState({ asg, __toast: BM_PL[k] + ' account for ' + BM_COUNTRY[s.cty] + ' ' + ccy + (v ? ' set to ' + v + '.' : ' cleared.') });
     };
@@ -1177,7 +1179,7 @@ class GirsPage extends DCLogic {
       }),
       accts: accts.map((r) => ({
         code: r.code, bank: r.bank, branch: r.branch, acct: r.acct, ccy: r.ccy, type: r.type, st: r.st, stSt: bmStatSt(r.st), cls: r.code === s.sel ? 'on' : '',
-        tags: bmUses(s.asg, r.code).filter((u) => u.ccy === r.ccy).map((u) => ({ l: u.l, cls: 'chip ' + ({ rec: 't-info', pay: 't-neutral', inv: 't-ok', ref: 't-warn' }[u.k] || 't-neutral') })), none: !bmUses(s.asg, r.code).length,
+        tags: bmUses(s.asg, r.code).filter((u) => u.ccy === r.ccy).map((u) => ({ l: u.l, cls: 'chip ' + ({ frt: 't-info', dd: 't-warn', misc: 't-neutral' }[u.k] || 't-neutral') })), none: !bmUses(s.asg, r.code).length,
         upd: () => bmOpen(self, s, r.code), updLbl: 'View/Update ' + r.code,
         cells: BM_COLS.filter(([k]) => s.cols.includes(k)).map(([k, , mono]) => {
           const raw = k === 'off' ? (BM_OFF[r.off] || r.off) : k === 'country' ? (BM_COUNTRY[r.country] || r.country) : k === 'ibanAcct' ? (r.iban || r.acct) : r[k];
@@ -1240,7 +1242,7 @@ class Component extends GirsPage {
     const v = super.renderVals();
     const s = this.state;
     const save = (k, val) => { try { localStorage.setItem(k, val); } catch (e) {} };
-    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g6": "Chargeline Invoicing", "g7": "Business Rule Engine", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual Invoice / Credit Note", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Office Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Master"}, v.navT || {});
+    const L = Object.assign({}, {"nHome": "Home", "nVoy": "Voyage Invoicing", "g6": "Chargeline Invoicing", "g7": "Business Rule Engine", "g0": "Operations", "nMain": "Operations Cockpit", "nChargeProcessing": "Charge Processing", "nDDEngine": "D&D Engine", "nIntegrationMonitor": "Integration Monitor", "nDocumentIntake": "Document Intake", "g1": "Invoicing", "nInvoicesHub": "Invoices Hub", "nInvoiceList": "Invoice List", "nSplitBilling": "Split B/L & Billed-To", "nManualInvoice": "Manual Invoice / Credit Note", "nInvoicePreviewer": "Invoice Previewer", "nCreditNotes": "Credit Notes", "nCreditNoteList": "Credit Note List", "nDARConsole": "DAR Console", "nEInvoiceExceptions": "E-invoice Exceptions", "g2": "Receivables", "nReceipting": "Receipting", "nCashAppWorkbench": "CashApp Workbench", "nToleranceCOREOR": "Tolerance & COREOR", "nSOADashboard": "SOA & Aging", "nCreditManagement": "Credit Management", "g3": "Monitoring & Reports", "nApprovalsInbox": "Approvals Inbox", "nEnquiry": "Enquiry & Monitoring", "nReconciliation": "Reconciliation", "nMonthEnd": "Month-End Close", "nReports": "Reports & Analytics", "g4": "System Master", "nCompanyMaster": "Office Master", "nCompanyBranchMaster": "Company Branch Master", "nCustomerMaster": "Customer Master", "nCustomerBranchMaster": "Customer Branch Master", "nContractMaster": "Contract Master", "nChargeMaster": "Charge Master", "g5": "Industry Master", "nCountryMaster": "Country Master", "nCurrencyMaster": "Currency Master", "nCityMaster": "City Master", "nPortMaster": "Port Master", "nTaxSetup": "Tax Set-up", "nExchangeRate": "Exchange Rate Master", "nAccountingConfig": "Accounting Configuration", "nBankMaster": "Bank Accounts"}, v.navT || {});
     const c = s.__sb && !s.__narrow;
     return Object.assign({}, v, { shell: {
       kit: (typeof KIT_VALS === 'function' ? KIT_VALS(this, s, v) : null),
