@@ -84,17 +84,66 @@ const TF_SEED = [
 
 const load = (key) => { try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return Array.isArray(v) ? v : null; } catch (e) { return null; } };
 const merge = (saved, seed, id) => { if (!saved || !saved.length) return seed; const have = {}; saved.forEach((r) => { have[r[id]] = 1; }); return saved.concat(seed.filter((r) => !have[r[id]])); };
+// ---- Offices (from Office Master; sample subset) · code, name, country, currency, port (3-letter) for branch offices, parent
+const OFFICES = [
+  ['SG01', 'PIL Singapore', 'SG', 'SGD', '', ''], ['SG01-01', 'Tanjong Pagar', 'SG', 'SGD', 'SIN', 'SG01'], ['SG01-02', 'Keppel', 'SG', 'SGD', 'SIN', 'SG01'], ['SG01-03', 'Brani', 'SG', 'SGD', 'SIN', 'SG01'],
+  ['SG01-04', 'Pasir Panjang', 'SG', 'SGD', 'SIN', 'SG01'], ['SG01-05', 'Tuas Port', 'SG', 'SGD', 'SIN', 'SG01'],
+  ['MY01', 'MSC Malaysia', 'MY', 'MYR', '', ''], ['MY01-01', 'Port Klang', 'MY', 'MYR', 'PKG', 'MY01'], ['MY01-02', 'Penang', 'MY', 'MYR', 'PEN', 'MY01'], ['MY01-03', 'Tanjung Pelepas', 'MY', 'MYR', 'TPP', 'MY01'],
+  ['IN01', 'PIL India', 'IN', 'INR', '', ''], ['IN01-01', 'Nhava Sheva', 'IN', 'INR', 'NSA', 'IN01'], ['IN01-02', 'Mundra', 'IN', 'INR', 'MUN', 'IN01'], ['IN01-03', 'Chennai', 'IN', 'INR', 'MAA', 'IN01'],
+  ['IN01-04', 'Kolkata', 'IN', 'INR', 'CCU', 'IN01'], ['IN01-05', 'Tuticorin', 'IN', 'INR', 'TUT', 'IN01'], ['IN01-06', 'Tughlakabad ICD', 'IN', 'INR', 'TKD', 'IN01'],
+  ['CN01', 'PIL Shanghai', 'CN', 'CNY', 'SHA', ''], ['CN01-01', 'Waigaoqiao', 'CN', 'CNY', 'SHA', 'CN01'], ['CN01-02', 'Yangshan', 'CN', 'CNY', 'SHA', 'CN01'], ['CN02', 'PIL Ningbo', 'CN', 'CNY', 'NGB', '']
+].map(([code, name, cc, cur, port, parent]) => ({ code, name, cc, cur, port, parent }));
+const office = (code) => OFFICES.find((o) => o.code === code) || null;
+// offices under a chosen office (itself and its sub-offices) · search by office covers the whole branch of the hierarchy
+const officeScope = (code) => OFFICES.filter((o) => o.code === code || o.parent === code).map((o) => o.code);
+
+// ---- Local charges: an LMS charge set up for an office, with its own name and rating (sample)
+const LC = (id, chg, off, name, rating) => ({ id, chg, off, name, rating });
+const LC_SEED = [
+  LC('lc1', 'OFT', 'CN01', 'China Ocean Freight', 'Auto'), LC('lc2', 'BAF', 'CN01', 'China Bunker Surcharge', 'Auto'),
+  LC('lc3', 'DOC', 'SG01', 'Documentation Fee', 'Auto'), LC('lc4', 'DOC', 'IN01', 'Documentation Charges', 'Auto'),
+  LC('lc5', 'ISP', 'MY01-01', 'ISPS Security Charge', 'Auto'), LC('lc6', 'SEA', 'IN01', 'Seal Fee', 'Auto'),
+  LC('lc7', 'CDEP', 'IN01', 'Container Deposit', 'Manual'), LC('lc8', 'ADMF', 'MY01', 'Administrative Fee', 'Manual'), LC('lc9', 'ADMF', 'SG01', 'Admin Fee', 'Manual'),
+  LC('lc10', 'CDEP', 'CN01', 'Container Deposit', 'Manual'), LC('lc11', 'VINS', 'SG01', 'Vessel Inspection Charge', 'Manual')
+].concat(['SG01-01', 'SG01-02', 'SG01-03', 'SG01-04', 'SG01-05', 'MY01-01', 'MY01-02', 'MY01-03', 'IN01-01', 'IN01-02', 'IN01-03', 'IN01-04', 'IN01-05', 'CN01-01', 'CN01-02']
+  .map((o, i) => LC('lct' + (i + 1), 'THO', o, 'Terminal Handling Charge · ' + office(o).name, 'Auto')));
+const localCharges = () => merge(load('girs.lc.v1'), LC_SEED, 'id').filter((x) => !x.del);
+
+// ---- Tariffs: how GIRS calculates a local charge · one tariff per validity period (sample)
+// type: Percentage | Fixed amount | Per unit · basis: Charge code | Invoice amount (Percentage), Per B/L | Per container (Per unit)
+const Y = (n, m, d) => [String(2000 + n), String(m).padStart(2, '0'), String(d).padStart(2, '0')].join('-');
+const TF2 = (id, code, lc, type, val, basis, basisChg, from, to, status, by) => ({ id, code, lc, type, val, basis, basisChg, from, to, status, by, mod: by });
+const TF2_SEED = [
+  TF2('t1', 'TRF-SG000101', 'lc3', 'Fixed Amount', '45.00', '', '', Y(25, 1, 1), Y(25, 12, 31), 'Active', 'jdoe 10-Jan-2025 10:02'),
+  TF2('t2', 'TRF-SG000102', 'lc3', 'Fixed Amount', '50.00', '', '', Y(26, 1, 1), '', 'Active', 'asmith 28-Nov-2025 16:40'),
+  TF2('t3', 'TRF-SG000103', 'lc3', 'Fixed Amount', '55.00', '', '', Y(27, 7, 1), '', 'Draft', 'asmith 20-Dec-2026 11:05'),
+  TF2('t4', 'TRF-IN000101', 'lc4', 'Fixed Amount', '1500.00', '', '', Y(26, 1, 1), '', 'Active', 'rkumar 02-Dec-2025 10:20'),
+  TF2('t5', 'TRF-MY000101', 'lc5', 'Per Unit', '30.00', 'Per Container', '', Y(25, 3, 1), Y(26, 2, 28), 'Active', 'mtan 01-Mar-2025 11:20'),
+  TF2('t6', 'TRF-MY000102', 'lc5', 'Per Unit', '35.00', 'Per Container', '', Y(26, 3, 1), '', 'Active', 'mtan 25-Feb-2026 16:30'),
+  TF2('t7', 'TRF-IN000102', 'lc6', 'Per Unit', '500.00', 'Per Container', '', Y(26, 1, 1), '', 'Active', 'rkumar 05-Jan-2026 09:10'),
+  TF2('t8', 'TRF-IN000103', 'lc7', 'Per Unit', '15000.00', 'Per Container', '', Y(26, 1, 1), '', 'Active', 'rkumar 02-Dec-2025 10:00'),
+  TF2('t9', 'TRF-MY000103', 'lc8', 'Fixed Amount', '60.00', '', '', Y(26, 1, 1), '', 'Active', 'mtan 02-Dec-2025 10:25'),
+  TF2('t10', 'TRF-SG000104', 'lc9', 'Fixed Amount', '50.00', '', '', Y(26, 1, 1), '', 'Active', 'jdoe 02-Dec-2025 10:15'),
+  TF2('t11', 'TRF-CN000101', 'lc10', 'Per Unit', '2000.00', 'Per Container', '', Y(26, 1, 1), '', 'Active', 'lwei 02-Dec-2025 10:10'),
+  TF2('t12', 'TRF-CN000102', 'lc2', 'Percentage', '5.00', 'Charge Code', 'OFT', Y(27, 7, 1), '', 'Draft', 'lwei 22-Dec-2026 14:05'),
+  TF2('t13', 'TRF-SG000105', 'lct1', 'Per Unit', '120.00', 'Per Container', '', Y(26, 1, 1), '', 'Active', 'jdoe 03-Jan-2026 09:00'),
+  TF2('t14', 'TRF-IN000104', 'lct9', 'Per Unit', '7500.00', 'Per Container', '', Y(26, 1, 1), '', 'Active', 'rkumar 03-Jan-2026 09:30')
+];
+const tariffs2 = () => merge(load('girs.tariff.v2'), TF2_SEED, 'id').filter((x) => !x.del);
+const todayISO = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-'); };
+// where a tariff stands today: Draft, Upcoming, Current or Past
+const tariffState = (t, today) => { today = today || todayISO(); if (t.status === 'Draft') return 'Draft'; if (t.status === 'Inactive') return 'Inactive'; if (t.from && t.from > today) return 'Upcoming'; if (t.to && t.to < today) return 'Past'; return 'Current'; };
+
 const charges = () => merge(load('girs.cm2'), cmBuild(), 'code').map((r) => r.grp ? r : Object.assign({}, r, { grp: cmGrp(r.type) }));
 const tariffs = () => merge(load('girs.tariff.v1'), TF_SEED, 'id');
-// the tariff for a charge in a country (port-specific first, then country-wide), active today; fixed amount or per unit only
+// the current tariff of a charge in a country (the branch office for the port first, then any office in the country); fixed amount or per unit only
 const tariffFor = (cc, code, port) => {
-  const today = new Date().toISOString().slice(0, 10), P = String(port || '');
-  const ok = tariffs().filter((t) => t.cc === cc && t.chg === code && t.status === 'Active' && !t.cust && (t.type === 'Fixed Amount' || t.type === 'Per Unit') && (!t.port || (P && t.port.indexOf(P) === 0)));
-  ok.sort((a, b) => (b.port ? 1 : 0) - (a.port ? 1 : 0));
-  for (const t of ok) { const r = (t.rows || []).filter((x) => x.act !== false && x.amt && (!x.from || x.from <= today) && (!x.to || x.to >= today)).sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0]; if (r) return { code: t.code, amt: +r.amt, cur: r.cur, type: t.type }; }
+  const P3 = String(port || '').slice(2), T = tariffs2(), L = localCharges().filter((l) => l.chg === code && office(l.off) && office(l.off).cc === cc);
+  L.sort((a, b) => ((office(b.off).port === P3) ? 1 : 0) - ((office(a.off).port === P3) ? 1 : 0));
+  for (const l of L) { const t = T.find((x) => x.lc === l.id && tariffState(x) === 'Current' && (x.type === 'Fixed Amount' || x.type === 'Per Unit')); if (t) return { code: t.code, amt: +t.val, cur: office(l.off).cur, type: t.type }; }
   return null;
 };
-// alias name of a charge for a country / port (Charge Master · Charge Alias)
-const aliasFor = (c, cc, port3) => { const a = (c.alias || []).find((x) => x[0] === cc && (!x[1] || x[1] === port3)) || (c.alias || []).find((x) => x[0] === cc); return a ? a[2] : ''; };
-window.GirsMasters = { CM_SEED, CM_ALIAS, CM_MANUAL, cmBuild, cmGrp, ROW, TF_SEED, charges, tariffs, tariffFor, aliasFor };
+// local name of a charge for a country / port (Charge Master · Local charges)
+const aliasFor = (c, cc, port3) => { const L = localCharges().filter((l) => l.chg === c.code && office(l.off) && office(l.off).cc === cc); const a = L.find((l) => office(l.off).port === port3) || L.find((l) => !office(l.off).parent) || L[0]; return a ? a.name : ''; };
+window.GirsMasters = { CM_SEED, CM_ALIAS, CM_MANUAL, cmBuild, cmGrp, ROW, TF_SEED, charges, tariffs, tariffFor, aliasFor, OFFICES, office, officeScope, LC_SEED, localCharges, TF2_SEED, tariffs2, tariffState, todayISO };
 })();

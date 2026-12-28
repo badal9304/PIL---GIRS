@@ -353,6 +353,23 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .cm-yn.n{background:var(--neutral);color:var(--muted2)}
 .cm2-f .lbl{white-space:normal;overflow:visible}
 .cm2-grid{align-items:end}
+.lc-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 16px 12px}
+.lc-t{margin:0;font-size:14px;font-weight:600;line-height:20px;display:flex;align-items:center;gap:8px}
+.lc-n{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:9px;background:var(--neutral);color:var(--muted2);font-size:11.5px;font-weight:600}
+.lc-s{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:16px}
+.lc-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lc-q{position:relative;display:block;width:240px}.lc-q svg{position:absolute;left:10px;top:50%;margin-top:-7px;color:var(--muted)}.lc-q .input{width:100%;padding-inline-start:30px;box-sizing:border-box}
+.lc-tw{max-height:330px;overflow:auto;border-top:1px solid var(--line2)}
+.lc-tbl thead th{position:sticky;top:0;z-index:1;background:var(--sub)}
+.lc-tbl td{vertical-align:middle}
+.lc-tbl .lc-ac{width:190px;text-align:end}.lc-tbl .lc-ac .cm-acts{justify-content:flex-end}
+.lc-tf{display:block;font-size:12px;line-height:16px}
+.lc-tb{gap:6px;text-decoration:none}.lc-c{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--neutral);color:var(--muted2);font-size:11px;font-weight:600;box-sizing:border-box}
+.lc-ed td{background:var(--hover2);vertical-align:top;padding-block:8px}
+.lc-err{display:block;margin-top:4px;font-size:12px;color:var(--bad)}
+.lc-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;padding:0 16px;box-sizing:border-box;border-top:1px solid var(--line2)}
+.lc-man{display:inline-flex;align-items:center;gap:10px}
+.seg-sm button{height:28px;padding:0 10px;font-size:12.5px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -663,7 +680,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         <sc-if value="{{tabs.isSearch}}" hint-placeholder-val="{{ true }}">
         <section id="cm2-p1" role="tabpanel" aria-labelledby="cm2-t1" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 16px">
           <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="cm2-sc">
-            <div class="card-head"><h2 class="card-title" id="cm2-sc">Search Criteria</h2></div>
+            <div class="card-head sc-head"><h2 class="card-title" id="cm2-sc"><button type="button" class="sc-tog" aria-expanded="{{__sc.ex}}" aria-controls="cm2-sc-b" onClick="{{__sc.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span>Search Criteria</span></button></h2><sc-if value="{{__sc.hasN}}" hint-placeholder-val="{{ false }}"><span class="chip sc-n">{{__sc.nT}}</span></sc-if><button type="button" class="btn btn-sm sc-act" aria-expanded="{{__sc.ex}}" aria-controls="cm2-sc-b" onClick="{{__sc.toggle}}">{{__sc.act}}<svg class="sc-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div><sc-if value="{{__sc.open}}" hint-placeholder-val="{{ false }}"><div id="cm2-sc-b">
             <div class="cmc-crit">
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="10">
                 <div class="cm2-f">
@@ -693,7 +710,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
               </div>
             </div>
-          </form>
+          </div></sc-if></form>
 
           <section class="card" aria-labelledby="cm2-sr" style="flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; overflow: hidden">
             <div class="card-head">
@@ -827,42 +844,47 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               </section>
             </sc-for>
             </div>
-            <section class="card cmc-alias" aria-label="Charge Alias">
-
-                  <div class="cm2-alias cmc-at">
-                    <div class="cm2-ah cm2-ahx"><span>Charge Alias</span><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{det.addFirst}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add alias</span></button></sc-if></div>
-                    <div class="cm2-atw">
-                      <table class="lst">
-                        <thead><tr><th scope="col">Country</th><th scope="col">Port</th><th scope="col">Rep.Charge (Alias Name)</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
-                        <tbody>
-                          <sc-for list="{{det.alias}}" as="a" hint-placeholder-count="1">
-                            <tr>
-                              <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><td>{{a.cTxt}}</td><td>{{a.pTxt}}</td><td>{{a.nTxt}}</td><td class="cm2-ac"></td></sc-if><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><td><div class="cm2-pk"><input id="{{a.cId}}" class="input input-sm cm2-pkb cm2-pkc-w" role="combobox" aria-autocomplete="list" aria-label="{{a.cLbl}}" aria-expanded="{{a.cExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.cAd}}" autocomplete="off" placeholder="{{a.cPh}}" value="{{a.cVal}}" disabled="{{det.ro}}" title="{{a.cTip}}" onFocus="{{a.cFocus}}" onInput="{{a.cInput}}" onKeyDown="{{a.cKey}}" onBlur="{{a.cBlur}}"></div></td>
-                              <td><div class="cm2-pk"><input id="{{a.pId}}" class="input input-sm cm2-pkb cm2-pkp-w" role="combobox" aria-autocomplete="list" aria-label="{{a.pLbl}}" aria-expanded="{{a.pExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.pAd}}" autocomplete="off" placeholder="{{a.pPh}}" value="{{a.pVal}}" disabled="{{a.pDis}}" title="{{a.pTip}}" onFocus="{{a.pFocus}}" onInput="{{a.pInput}}" onKeyDown="{{a.pKey}}" onBlur="{{a.pBlur}}"></div></td>
-                              <td><input class="input input-sm cm2-ni" aria-label="{{a.nLbl}}" value="{{a.name}}" readonly="{{det.ro}}" onInput="{{a.onN}}"></td>
-                              <td class="cm2-ac">
-                                <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}">
-                                  <span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy alias" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib d" onClick="{{a.del}}" aria-label="Delete alias" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span>
-                                </sc-if>
-                              </td></sc-if>
-                            </tr>
-                          </sc-for>
-                          <sc-if value="{{det.noAlias}}" hint-placeholder-val="{{ false }}">
-                            <tr><td colspan="4" class="empty" style="text-align: start">{{det.emptyT}}</td></tr>
-                          </sc-if>
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                  <sc-if value="{{apk.open}}" hint-placeholder-val="{{ false }}"><div class="hdd-p cm2-pkp" style="{{apk.pos}}"><ul class="hdd-l" id="cm2-al-lb" role="listbox" aria-label="{{apk.title}}"><sc-for list="{{apk.items}}" as="o" hint-placeholder-count="6"><li id="{{o.id}}" class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onMouseDown="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></li></sc-for></ul><sc-if value="{{apk.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">{{apk.noneT}}</div></sc-if></div></sc-if>
-                  <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><div style="max-width: 260px; padding: 12px 16px 16px"><span class="lbl">Manual Addition Allowed</span><div class="rv">{{det.manualT}}</div></div></sc-if>
-                  <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><label class="cm2-ck cm2-man"><input type="checkbox" class="cbx" checked="{{det.manual}}" onChange="{{det.flipManual}}"><span>Manual Addition Allowed</span></label></sc-if>
-                
+            <section class="card cmc-alias" aria-labelledby="lc-h">
+              <div class="lc-head">
+                <div style="min-width: 0"><h3 id="lc-h" class="lc-t">Local Charges <span class="lc-n">{{lc.countT}}</span></h3><p class="lc-s">How each office names and rates this charge. A tariff makes GIRS calculate the amount.</p></div>
+                <div class="lc-tools">
+                  <span class="lc-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input input-sm" type="search" placeholder="Search office or name" aria-label="Search local charges" value="{{lc.q}}" onInput="{{lc.setQ}}"></span>
+                  <sc-if value="{{lc.canAdd}}" hint-placeholder-val="{{ true }}"><button class="btn btn-sm" onClick="{{lc.add}}" disabled="{{lc.busy}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg><span>Add Local Charge</span></button></sc-if>
+                </div>
+              </div>
+              <div class="lc-tw">
+                <table class="lst lc-tbl">
+                  <thead><tr><th scope="col" style="width: 26%">Office</th><th scope="col">Local Charge Name</th><th scope="col" style="width: 148px">Rating</th><th scope="col" style="width: 26%">Current Tariff</th><th scope="col" class="lc-ac">Action</th></tr></thead>
+                  <tbody>
+                    <sc-for list="{{lc.rows}}" as="r" hint-placeholder-count="3">
+                      <sc-if value="{{r.view}}" hint-placeholder-val="{{ true }}"><tr>
+                        <td><span class="mono">{{r.off}}</span> <span class="mu">{{r.offN}}</span></td>
+                        <td>{{r.name}}</td>
+                        <td><span class="chip" style="{{r.rSt}}">{{r.rating}}</span></td>
+                        <td><sc-if value="{{r.hasT}}" hint-placeholder-val="{{ true }}"><span>{{r.tT}}</span><span class="mu lc-tf">{{r.tF}}</span></sc-if><sc-if value="{{r.noT}}" hint-placeholder-val="{{ false }}"><span class="mu">{{r.tNone}}</span></sc-if></td>
+                        <td class="lc-ac"><span class="cm-acts"><a class="btn btn-sm lc-tb" href="{{r.href}}">Tariffs<span class="lc-c">{{r.nT}}</span></a><sc-if value="{{lc.rw}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{r.edit}}" aria-label="Edit local charge {{r.off}}" title="Edit" disabled="{{lc.busy}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib" onClick="{{r.del}}" aria-label="Delete local charge {{r.off}}" title="Delete" disabled="{{lc.busy}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg></button></sc-if></span></td>
+                      </tr></sc-if>
+                      <sc-if value="{{r.editing}}" hint-placeholder-val="{{ false }}"><tr class="lc-ed">
+                        <td><div class="cm2-sel"><select class="select select-sm" aria-label="Office" value="{{r.eOff}}" onChange="{{r.onOff}}" aria-invalid="{{r.offBad}}"><sc-for list="{{r.offOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div><sc-if value="{{r.offErr}}" hint-placeholder-val="{{ false }}"><span class="lc-err">{{r.offErrT}}</span></sc-if></td>
+                        <td><input class="input input-sm" style="width: 100%" aria-label="Local charge name" placeholder="Name shown on the invoice" value="{{r.eName}}" onInput="{{r.onName}}" aria-invalid="{{r.nameBad}}"><sc-if value="{{r.nameErr}}" hint-placeholder-val="{{ false }}"><span class="lc-err">Enter a name</span></sc-if></td>
+                        <td><div class="seg seg-sm" role="radiogroup" aria-label="Rating"><sc-for list="{{r.rOpts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.go}}" title="{{o.tip}}">{{o.l}}</button></sc-for></div></td>
+                        <td><span class="mu">{{r.tHint}}</span></td>
+                        <td class="lc-ac"><span class="cm-acts"><button class="btn btn-sm" onClick="{{r.cancel}}">Cancel</button><button class="btn btn-sm btn-primary" onClick="{{r.save}}">Save</button></span></td>
+                      </tr></sc-if>
+                    </sc-for>
+                    <sc-if value="{{lc.none}}" hint-placeholder-val="{{ false }}"><tr><td colspan="5" class="empty" style="text-align: start">{{lc.noneT}}</td></tr></sc-if>
+                  </tbody>
+                </table>
+              </div>
+              <div class="lc-foot"><span class="mu">{{lc.footT}}</span>
+                <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><span class="lc-man"><span class="lbl" style="margin: 0">Manual Addition Allowed</span><b>{{det.manualT}}</b></span></sc-if>
+                <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><label class="cm2-ck cm2-man" style="margin: 0"><input type="checkbox" class="cbx" checked="{{det.manual}}" onChange="{{det.flipManual}}"><span>Manual Addition Allowed</span></label></sc-if>
+              </div>
             </section>
           </div>
       </div>
       <div class="df">
-        <button class="btn" onClick="{{det.cancel}}">Cancel</button>
+        <button class="btn" onClick="{{det.cancel}}">{{det.closeL}}</button>
         <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn btn-primary" onClick="{{det.save}}">Save</button></sc-if>
       </div>
     </div>
@@ -949,6 +971,17 @@ const RVW = (x, seen) => {
   for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
   return x;
 };
+// Search panels start collapsed: a one-line bar shows how many filters are applied; it opens on demand and closes after Search.
+const SC_EMPTY = (v) => v == null || v === '' || v === false || (Array.isArray(v) && !v.length) || /^(all|any|select)$/i.test(String(v).trim());
+const SCW = (self, out) => {
+  if (!out || !out.crit) return out;
+  const open = !!(self.state && self.state.__scOpen), F = Array.isArray(out.crit.fields) ? out.crit.fields : [];
+  const n = F.filter((f) => f && !SC_EMPTY(f.sel !== undefined ? f.sel : f.val !== undefined ? f.val : f.v !== undefined ? f.v : f.txt)).length;
+  const sub = out.crit.submit;
+  out.crit.submit = (e) => { if (sub) sub(e); try { self.setState({ __scOpen: false }); } catch (x) {} };
+  out.__sc = { open, closed: !open, ex: open ? 'true' : 'false', toggle: () => self.setState({ __scOpen: !open }), hasN: n > 0, nT: n + (n === 1 ? ' filter applied' : ' filters applied'), act: open ? 'Hide search' : 'Show search' };
+  return out;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -977,7 +1010,7 @@ class GirsPage extends DCLogic {
       size: String(size), sizes: ['25', '50', '100'], onSize: (e) => self.setState({ psz: parseInt(e.target.value, 10), pg: 1 }) };
     const open = (code, mode) => {
       const r = s.recs.find((x) => x.code === code);
-      self.setState({ tab: 'detail', sel: code, mode, draft: JSON.parse(JSON.stringify(r)) });
+      self.setState({ tab: 'detail', sel: code, mode, draft: JSON.parse(JSON.stringify(r)), lcEd: null, lcQ: '' });
       try { document.querySelector('.gcontent').scrollTop = 0; } catch (e) {}
     };
 
@@ -1117,37 +1150,53 @@ class GirsPage extends DCLogic {
         items: list.map((o, j) => ({ id: 'cm2-al-o' + j, label: o.label, sub: o.sub, on: o.v === cur ? 'true' : 'false', cls: 'hdd-o' + (o.v === cur ? ' on' : '') + (j === (k.hi || 0) ? ' hi' : ''),
           pick: (e) => { if (e && e.preventDefault) e.preventDefault(); choose(k.i, k.f, o); } })) };
     })();
+
+    // ---- Local charges: this charge set up per office (name + manual/auto rating); tariffs hang off each local charge
+    const G = window.GirsMasters, OFF = G.OFFICES, LCK = 'girs.lc.v1', today = G.todayISO();
+    const lcAll = G.localCharges(), lcMine = lcAll.filter((l) => l.chg === d.code), TFS = G.tariffs2();
+    const dmy = (x) => { if (!x) return ''; const p = String(x).split('-'); return p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; };
+    const tSum = (t, cur) => t.type === 'Percentage' ? Number(t.val).toFixed(2) + '% of ' + (t.basis === 'Charge Code' ? (t.basisChg || 'a charge') : 'invoice amount') : cur + ' ' + Number(t.val).toLocaleString('en-US', { minimumFractionDigits: 2 }) + (t.type === 'Per Unit' ? ' ' + String(t.basis || 'per unit').toLowerCase() : ' · fixed');
+    const lcSave = (list) => { try { const ids = new Set(list.map((x) => x.id)); const keep = G.localCharges().filter((x) => !ids.has(x.id)); localStorage.setItem(LCK, JSON.stringify(keep.concat(list))); } catch (e) {} };
+    const E = s.lcEd, q = String(s.lcQ || '').trim().toLowerCase();
+    const shown = lcMine.filter((l) => { const o = G.office(l.off) || {}; return !q || (l.off + ' ' + (o.name || '') + ' ' + l.name).toLowerCase().includes(q); })
+      .sort((x, y) => x.off.localeCompare(y.off));
+    const editRow = (base) => {
+      const used = new Set(lcMine.filter((l) => !base || l.id !== base.id).map((l) => l.off)), offBad = !!(E.tried && (!E.off || used.has(E.off))), nameBad = !!(E.tried && !String(E.name || '').trim());
+      const setE = (o) => self.setState({ lcEd: Object.assign({}, E, o) });
+      return { view: false, editing: true, eOff: E.off || '', eName: E.name || '', offBad: offBad ? 'true' : 'false', nameBad: nameBad ? 'true' : 'false', offErr: offBad, offErrT: !E.off ? 'Select an office' : 'This office already has this charge', nameErr: nameBad,
+        offOpts: [{ v: '', l: 'Select office' }].concat(OFF.filter((o) => !used.has(o.code)).map((o) => ({ v: o.code, l: o.code + ' · ' + o.name }))),
+        onOff: (e) => setE({ off: e.target.value }), onName: (e) => setE({ name: e.target.value }),
+        rOpts: [['Auto', 'GIRS adds this charge when its tariff applies'], ['Manual', 'A user adds this charge to the invoice']].map(([v, tip]) => ({ l: v, tip, on: (E.rating || 'Auto') === v ? 'true' : 'false', go: () => setE({ rating: v }) })),
+        tHint: base ? 'Tariffs stay with this local charge' : 'Add tariffs after saving',
+        cancel: () => self.setState({ lcEd: null }),
+        save: () => {
+          if (!E.off || used.has(E.off) || !String(E.name || '').trim()) return setE({ tried: true });
+          const rec = { id: base ? base.id : 'lcu' + Date.now().toString(36), chg: d.code, off: E.off, name: String(E.name).trim(), rating: E.rating || 'Auto' };
+          lcSave([rec]); self.setState({ lcEd: null, lcV: (s.lcV || 0) + 1, __toast: 'Local charge saved for ' + rec.off + '.' });
+        } };
+    };
+    const rows = shown.map((l) => {
+      if (E && E.id === l.id) return editRow(l);
+      const o = G.office(l.off) || { name: '', cur: '' }, mine = TFS.filter((t) => t.lc === l.id), cur = mine.find((t) => G.tariffState(t, today) === 'Current'), up = mine.filter((t) => G.tariffState(t, today) === 'Upcoming').length;
+      return { view: true, editing: false, off: l.off, offN: o.name, name: l.name, rating: l.rating, rSt: l.rating === 'Auto' ? 'background: var(--tint2); color: var(--accent)' : 'background: var(--neutral); color: var(--muted2)',
+        hasT: !!cur, noT: !cur, tT: cur ? tSum(cur, o.cur) : '', tF: cur ? 'from ' + dmy(cur.from) + (cur.to ? ' to ' + dmy(cur.to) : '') : '', tNone: up ? 'No current tariff · ' + up + ' upcoming' : 'No tariff',
+        nT: String(mine.length), href: 'tariff-setup.html?lc=' + encodeURIComponent(l.id),
+        edit: () => self.setState({ lcEd: { id: l.id, off: l.off, name: l.name, rating: l.rating } }),
+        del: () => { if (mine.length) return self.setState({ __toast: 'Local charge ' + l.off + ' has ' + mine.length + (mine.length === 1 ? ' tariff' : ' tariffs') + '. End or delete them in Tariff Setup first.' });
+          lcSave([Object.assign({}, l, { del: true })]); self.setState({ lcV: (s.lcV || 0) + 1, __toast: 'Local charge ' + l.off + ' deleted.' }); } };
+    });
+    if (E && E.id === 'new') rows.unshift(editRow(null));
+    const lc = { rows, q: s.lcQ || '', setQ: (e) => self.setState({ lcQ: e.target.value }), rw: !aliasRo, canAdd: !aliasRo, busy: !!E,
+      add: () => self.setState({ lcEd: { id: 'new', off: '', name: d.name.toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase()), rating: 'Auto' }, lcQ: '' }),
+      countT: String(lcMine.length), none: !rows.length, noneT: lcMine.length ? 'No local charge matches “' + (s.lcQ || '') + '”.' : (aliasRo ? 'No office has set up this charge yet.' : 'No office has set up this charge yet. Use Add Local Charge.'),
+      footT: (q ? shown.length + ' of ' + lcMine.length + ' local charges' : lcMine.length + (lcMine.length === 1 ? ' local charge' : ' local charges')) + ' · one per office' };
     const det = {
-      code: d.code, name: d.name, ro: aliasRo, rw: !aliasRo, fro: true, manualT: d.manual ? 'Yes' : 'No',
+      code: d.code, name: d.name, closeL: aliasRo ? 'Close' : 'Cancel', ro: aliasRo, rw: !aliasRo, fro: true, manualT: d.manual ? 'Yes' : 'No',
       main: [0].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '', cols: 'grid-template-columns: repeat(6, minmax(0, 1fr))',
         fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-name' ? 'grid-column: span 2' : '' }))) })),
       side: [1, 2, 3, 4].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '',
         cols: i === 2 ? 'grid-template-columns: repeat(4, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))',
         fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-rd' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' }))) })),
-      alias: d.alias.map((a, i) => {
-        const cRec = CTRYS.find((c) => c[0] === a[0]);
-        const pRec = cRec && cRec[2].find((p) => p[0].slice(2) === a[1]);
-        const isC = !!s.apk && s.apk.i === i && s.apk.f === 'c', isP = !!s.apk && s.apk.i === i && s.apk.f === 'p', fc = fieldFor(i, 'c'), fp = fieldFor(i, 'p');
-        return {
-          country: a[0], port: a[1], name: a[2],
-          cTxt: cRec ? cRec[0] + ' · ' + cRec[1] : (a[0] || '—'), pTxt: pRec ? a[1] + ' · ' + pRec[1] : (a[1] || (a[0] ? 'All ports' : '—')), nTxt: a[2] || '—',
-          cId: 'cm2-al-c' + i, pId: 'cm2-al-p' + i,
-          cLbl: 'Country, alias ' + (i + 1), pLbl: 'Port, alias ' + (i + 1), nLbl: 'Rep.Charge (Alias Name), alias ' + (i + 1),
-          cPh: aliasRo ? '' : 'Type country', pPh: aliasRo ? '' : (a[0] ? 'Type port or leave for all' : 'Select country first'),
-          cVal: isC ? s.apk.q : (cRec ? cRec[0] + ' · ' + cRec[1] : a[0]),
-          pVal: isP ? s.apk.q : (pRec ? a[1] + ' · ' + pRec[1] : a[1] ? a[1] : (a[0] && aliasRo ? 'All ports' : '')),
-          pDis: aliasRo || !a[0], pTip: !aliasRo && !a[0] ? 'Select a country first' : '',
-          cExp: isC ? 'true' : 'false', pExp: isP ? 'true' : 'false',
-          cAd: isC ? 'cm2-al-o' + (s.apk.hi || 0) : '', pAd: isP ? 'cm2-al-o' + (s.apk.hi || 0) : '',
-          cFocus: fc.focus, cInput: fc.input, cKey: fc.key, cBlur: fc.blur,
-          pFocus: fp.focus, pInput: fp.input, pKey: fp.key, pBlur: fp.blur,
-          onN: (e) => { const x = d.alias.map((y) => y.slice()); x[i][2] = e.target.value; setAlias(x); },
-          copy: () => { const x = d.alias.map((y) => y.slice()); x.splice(i + 1, 0, a.slice()); setAlias(x); },
-          del: () => setAlias(d.alias.filter((_, j) => j !== i))
-        };
-      }),
-      noAlias: !d.alias.length, emptyT: aliasRo ? '—' : 'No alias yet. Use Add alias to create one.',
-      addFirst: () => { const x = d.alias.map((y) => y.slice()); x.push(blankAlias.slice()); setAlias(x); const n = x.length - 1; setTimeout(() => { const b = document.getElementById('cm2-al-c' + n); if (b) { b.focus(); b.scrollIntoView({ block: 'nearest' }); } }, 0); },
       manual: d.manual, flipManual: () => put({ manual: !d.manual }),
       cancel: () => self.setState({ tab: 'search', draft: null }),
       save: () => {
@@ -1162,12 +1211,12 @@ class GirsPage extends DCLogic {
         search: s.tab === 'search' ? 'true' : 'false', detail: s.tab === 'detail' ? 'true' : 'false', isSearch: true, isDetail: s.tab === 'detail',
         toSearch: () => self.setState({ tab: 'search' }), toDetail: () => self.setState({ tab: 'detail' })
       },
-      crit, res, det, cols
+      crit, res, det, cols, lc
     };
   }
 }
 
-{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(SCW(this, _rv0.apply(this, arguments))); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

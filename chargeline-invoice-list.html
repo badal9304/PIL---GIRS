@@ -766,7 +766,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
           <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="cw-sc">
-            <div class="card-head"><h2 class="card-title" id="cw-sc">{{crit.title}}</h2></div>
+            <div class="card-head sc-head"><h2 class="card-title" id="cw-sc"><button type="button" class="sc-tog" aria-expanded="{{__sc.ex}}" aria-controls="cw-sc-b" onClick="{{__sc.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span>{{crit.title}}</span></button></h2><sc-if value="{{__sc.hasN}}" hint-placeholder-val="{{ false }}"><span class="chip sc-n">{{__sc.nT}}</span></sc-if><button type="button" class="btn btn-sm sc-act" aria-expanded="{{__sc.ex}}" aria-controls="cw-sc-b" onClick="{{__sc.toggle}}">{{__sc.act}}<svg class="sc-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div><sc-if value="{{__sc.open}}" hint-placeholder-val="{{ false }}"><div id="cw-sc-b">
             <div class="cmc-crit">
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="16">
                     <div class="cm2-f" style="{{f.span}}">
@@ -782,7 +782,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
               <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
               </div>
             </div>
-          </form>
+          </div></sc-if></form>
           <sc-if value="{{hasK}}" hint-placeholder-val="{{ true }}"><div class="cw-kpis" role="group" aria-label="Status">
             <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5"><button class="kpi" aria-pressed="{{k.on}}" title="{{k.tip}}" onClick="{{k.pick}}"><span class="kl"><i style="width: 8px; height: 8px; border-radius: 50%; background: {{k.color}}"></i>{{k.label}}</span><span class="kvr"><span class="kv mono">{{k.n}}</span><span class="ks">{{k.sub}}</span></span></button></sc-for>
           </div></sc-if>
@@ -883,6 +883,17 @@ const RVW = (x, seen) => {
   const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
   for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
   return x;
+};
+// Search panels start collapsed: a one-line bar shows how many filters are applied; it opens on demand and closes after Search.
+const SC_EMPTY = (v) => v == null || v === '' || v === false || (Array.isArray(v) && !v.length) || /^(all|any|select)$/i.test(String(v).trim());
+const SCW = (self, out) => {
+  if (!out || !out.crit) return out;
+  const open = !!(self.state && self.state.__scOpen), F = Array.isArray(out.crit.fields) ? out.crit.fields : [];
+  const n = F.filter((f) => f && !SC_EMPTY(f.sel !== undefined ? f.sel : f.val !== undefined ? f.val : f.v !== undefined ? f.v : f.txt)).length;
+  const sub = out.crit.submit;
+  out.crit.submit = (e) => { if (sub) sub(e); try { self.setState({ __scOpen: false }); } catch (x) {} };
+  out.__sc = { open, closed: !open, ex: open ? 'true' : 'false', toggle: () => self.setState({ __scOpen: !open }), hasN: n > 0, nT: n + (n === 1 ? ' filter applied' : ' filters applied'), act: open ? 'Hide search' : 'Show search' };
+  return out;
 };
 class GirsPage extends DCLogic {
   constructor(p) {
@@ -1000,7 +1011,7 @@ class GirsPage extends DCLogic {
   }
 }
 
-{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(SCW(this, _rv0.apply(this, arguments))); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

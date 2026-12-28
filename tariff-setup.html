@@ -386,6 +386,18 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .tx-rf{width:min(1040px,calc(100vw - 48px))}
 .tx-rf .db{padding:16px 20px}
 .btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn-danger:hover{filter:brightness(.92)}
+.tf2-ctx{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;padding:12px 16px}
+.tf2-kv{display:flex;flex-direction:column;gap:2px;min-width:0}.tf2-kv .lbl{margin:0}.tf2-kv b{font-size:13px;font-weight:500;color:var(--ink)}
+.tf2-c{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-inline-start:4px;border-radius:9px;background:var(--neutral);color:var(--muted2);font-size:11px;font-weight:600;box-sizing:border-box}
+.tf2-h{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--muted)}
+.tf2-seg{display:flex;align-self:stretch}.tf2-seg button{flex:1 1 0}
+.tf2-in{position:relative;display:block}.tf2-in .input{width:100%;padding-inline-end:52px;text-align:end}.tf2-in i{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted)}
+.tf2-how{display:flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px;border-radius:6px;background:var(--sub);border:1px solid var(--line2);font-size:13px}
+.tf2-how span{font-size:12px;font-weight:600;color:var(--muted)}.tf2-how b{font-weight:600}
+.tf2-note{padding:10px 14px;border-radius:6px;background:var(--warnbg);border:1px solid var(--warn);color:var(--ink);font-size:13px;line-height:18px}
+.tf2-del{color:var(--bad)}
+.tf2-ph{visibility:hidden}
+.tf-meta .chip{height:22px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -682,405 +694,290 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
         <div class="ghead" style="min-height: 56px; flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 8px 20px; background: var(--surface); border-bottom: 1px solid var(--line); box-sizing: border-box">
           <div style="min-width: 0">
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Tariff Setup</h1>
+            <p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--muted)">How GIRS calculates local charges · every tariff belongs to a local charge set up in Charge Master</p>
           </div>
           <div class="gright" style="display: flex; align-items: center; gap: 10px; margin-inline-start: auto">
-            <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Tariff</button>
+            <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{createL}}</button>
           </div>
         </div>
       </div>
       <main class="gmain" style="flex: 1 0 auto; padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
-        <div class="tabs" role="tablist" aria-label="Tariff Setup">
-          <button class="tabb" role="tab" id="tx-t1" aria-controls="tx-p1" aria-selected="true">Search Tariff</button>
-        </div>
-        <section id="tx-p1" role="tabpanel" aria-labelledby="tx-t1" style="flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 16px">
-          <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="tx-sc">
-            <div class="card-head"><h2 class="card-title" id="tx-sc">Search Criteria</h2></div>
-            <div class="cmc-crit">
-              <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="8">
-                    <div class="cm2-f" style="{{f.span}}">
-                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if></label>
-                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
-                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
-                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
-                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
-                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
-                    </div>
+        <sc-if value="{{ctx.on}}" hint-placeholder-val="{{ false }}">
+          <section class="card tf2-ctx" aria-label="Local charge">
+            <a class="btn btn-sm" href="charge-master-v2c.html" style="text-decoration: none; align-self: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Charge Master</a>
+            <sc-for list="{{ctx.kv}}" as="k" hint-placeholder-count="5"><div class="tf2-kv"><span class="lbl">{{k.k}}</span><b class="{{k.c}}">{{k.v}}</b></div></sc-for>
+            <button class="btn btn-sm" style="margin-inline-start: auto; align-self: center" onClick="{{ctx.clear}}">Show All Tariffs</button>
+          </section>
+        </sc-if>
+        <sc-if value="{{ctx.off}}" hint-placeholder-val="{{ true }}">
+          <form class="card" style="flex: none" onSubmit="{{crit.submit}}" aria-labelledby="tf2-sc">
+            <div class="card-head sc-head"><h2 class="card-title" id="tf2-sc"><button type="button" class="sc-tog" aria-expanded="{{__sc.ex}}" aria-controls="tf2-sc-b" onClick="{{__sc.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg><span>Search Criteria</span></button></h2><sc-if value="{{__sc.hasN}}" hint-placeholder-val="{{ false }}"><span class="chip sc-n">{{__sc.nT}}</span></sc-if><button type="button" class="btn btn-sm sc-act" aria-expanded="{{__sc.ex}}" aria-controls="tf2-sc-b" onClick="{{__sc.toggle}}">{{__sc.act}}<svg class="sc-ch" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></div>
+            <sc-if value="{{__sc.open}}" hint-placeholder-val="{{ false }}"><div id="tf2-sc-b" class="cmc-crit">
+              <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="3">
+                <div class="cm2-f" style="{{f.span}}"><label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b></sc-if></label><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></div>
               </sc-for>
-              <div class="cmc-act">
-              <button type="button" class="btn btn-sm" onClick="{{crit.clear}}">Clear</button>
-              <button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
-              </div>
-            </div>
+              <div class="cmc-act" style="grid-column: -2 / -1"><button type="button" class="btn btn-sm" onClick="{{crit.clear}}">Clear</button><button type="submit" class="btn btn-sm btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>Search</button></div>
+            </div></sc-if>
           </form>
-
-          <section class="card" aria-labelledby="tx-sr" style="flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; overflow: hidden">
-            <div class="card-head">
-              <h2 class="card-title" id="tx-sr">Search Results</h2>
-              <span style="display: inline-flex; align-items: center; gap: 12px"><span class="card-meta">Records found <b style="color: var(--ink); font-weight: 600">{{res.found}}</b></span><div class="fq"><button class="btn btn-sm cols-b" aria-haspopup="dialog" aria-expanded="{{cols.openA}}" title="Show or hide table columns" onClick="{{cols.toggle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="1.5"></rect><path d="M9.5 4v16M14.5 4v16"></path></svg><span>Columns</span><span class="count on">{{cols.n}}</span></button><sc-if value="{{cols.open}}" hint-placeholder-val="{{ false }}"><button class="mback" tabindex="-1" aria-label="Close columns" onClick="{{cols.cancel}}"></button><div class="msel-p cols-p" role="dialog" aria-label="Columns"><div class="cols-h"><span>Columns</span><span class="mu">{{cols.dn}}</span></div><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search columns" aria-label="Search columns" value="{{cols.q}}" onInput="{{cols.onQ}}"><sc-if value="{{cols.hasQ}}" hint-placeholder-val="{{ false }}"><button class="cols-x" aria-label="Clear search" onClick="{{cols.clrQ}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div><sc-if value="{{cols.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{cols.all}}" onChange="{{cols.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{cols.list}}" as="c" hint-placeholder-count="8"><label class="msel-o" title="{{c.tip}}"><input type="checkbox" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}"><span>{{c.label}}</span></label></sc-for><sc-if value="{{cols.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No columns match</div></sc-if></div><div class="msel-f"><button class="btn btn-sm" onClick="{{cols.reset}}" disabled="{{cols.isDef}}">Reset to default</button><button class="btn btn-sm btn-primary" onClick="{{cols.done}}">Done</button></div></div></sc-if></div><button class="btn btn-sm" onClick="{{res.exportXl}}" disabled="{{res.empty}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Export to Excel</button></span>
-            </div>
-            <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
+        </sc-if>
+        <section class="card" aria-labelledby="tf2-sr" style="flex: 1 1 auto; min-height: 160px; display: flex; flex-direction: column; overflow: hidden">
+          <div class="card-head">
+            <h2 class="card-title" id="tf2-sr">Tariffs</h2>
+            <div class="seg" role="group" aria-label="Filter by status"><sc-for list="{{res.st}}" as="t" hint-placeholder-count="5"><button aria-pressed="{{t.on}}" onClick="{{t.go}}">{{t.l}} <span class="tf2-c">{{t.n}}</span></button></sc-for></div>
+          </div>
+          <div style="flex: 1 1 auto; min-height: 0; overflow: auto">
             <table class="lst">
-              <thead><tr><sc-for list="{{res.cols}}" as="c" hint-placeholder-count="10"><th scope="col" class="{{c.cls}}">{{c.l}}</th></sc-for></tr></thead>
+              <thead><tr><th scope="col">Tariff ID</th><th scope="col">Charge</th><th scope="col">Office</th><th scope="col">Local Charge Name</th><th scope="col">Tariff Type</th><th scope="col" class="r">Rate</th><th scope="col">Applies To</th><th scope="col">Effective From</th><th scope="col">Effective To</th><th scope="col">Status</th><th scope="col" class="c-act">Action</th></tr></thead>
               <tbody>
                 <sc-for list="{{res.rows}}" as="r" hint-placeholder-count="8">
-                  <tr class="{{r.cls}} cmc-row" onClick="{{r.view}}">
-                    <td class="c-no"><button class="lnk mono" onClick="{{r.view}}" title="View tariff {{r.code}}">{{r.code}}</button></td>
-                    <sc-for list="{{r.cells}}" as="x" hint-placeholder-count="9"><td class="{{x.c}}"><sc-if value="{{x.chip}}" hint-placeholder-val="{{ false }}"><span class="{{x.chipC}}">{{x.v}}</span></sc-if><sc-if value="{{x.plain}}" hint-placeholder-val="{{ true }}"><span class="cm-tr" title="{{x.v}}">{{x.v}}</span></sc-if></td></sc-for>
-                    <td class="c-act"><span class="cm-acts"><button class="cm-ib" onClick="{{r.view}}" aria-label="View tariff {{r.code}}" title="View"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button><button class="cm-ib" onClick="{{r.upd}}" aria-label="Update tariff {{r.code}}" title="Update"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button><button class="cm-ib d" onClick="{{r.del}}" aria-label="Delete tariff {{r.code}}" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span></td>
+                  <tr class="{{r.cls}}">
+                    <td><button class="lnk mono" onClick="{{r.view}}" title="View tariff {{r.code}}">{{r.code}}</button></td>
+                    <td><span class="mono">{{r.chg}}</span> <span class="mu">{{r.chgN}}</span></td>
+                    <td><span class="mono">{{r.off}}</span></td>
+                    <td>{{r.name}}</td>
+                    <td>{{r.type}}</td>
+                    <td class="r mono">{{r.rate}}</td>
+                    <td>{{r.basis}}</td>
+                    <td>{{r.from}}</td>
+                    <td>{{r.to}}</td>
+                    <td><span class="chip" style="{{r.stSt}}">{{r.st}}</span></td>
+                    <td class="c-act"><span class="cm-acts">
+                      <button class="cm-ib" onClick="{{r.view}}" aria-label="View tariff {{r.code}}" title="View"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></button>
+                      <sc-if value="{{r.canEdit}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{r.edit}}" aria-label="Edit tariff {{r.code}}" title="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></button></sc-if><sc-if value="{{r.noEdit}}" hint-placeholder-val="{{ false }}"><span class="cm-ib tf2-ph" aria-hidden="true"></span></sc-if>
+                      <button class="cm-ib" onClick="{{r.copy}}" aria-label="Copy tariff {{r.code}} as a new tariff" title="Copy as new tariff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button>
+                    </span></td>
                   </tr>
                 </sc-for>
               </tbody>
             </table>
-            <sc-if value="{{res.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--muted)">No tariff matches these criteria</div></sc-if>
-            </div>
-          </section>
+            <sc-if value="{{res.empty}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: var(--muted)">{{res.emptyT}}</div></sc-if>
+          </div>
           <div class="pager" role="navigation" aria-label="Pages"><span>{{res.p.text}}</span><span style="margin-inline-start: auto; display: inline-flex; align-items: center; gap: 6px"><span class="mu" style="font-size: 12px">Rows per page</span><div style="position: relative"><select class="select select-sm" style="width: 76px" aria-label="Rows per page" value="{{res.p.size}}" onChange="{{res.p.onSize}}"><sc-for list="{{res.p.sizes}}" as="z" hint-placeholder-count="3"><option value="{{z}}">{{z}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div><button class="btn btn-sm pbtn" aria-label="First page" disabled="{{res.p.firstDis}}" onClick="{{res.p.first}}">«</button><button class="btn btn-sm pbtn" aria-label="Previous page" disabled="{{res.p.prevDis}}" onClick="{{res.p.prev}}">‹</button><span class="mono" style="font-size: 13px; min-width: 64px; text-align: center">{{res.p.pos}}</span><button class="btn btn-sm pbtn" aria-label="Next page" disabled="{{res.p.nextDis}}" onClick="{{res.p.next}}">›</button><button class="btn btn-sm pbtn" aria-label="Last page" disabled="{{res.p.lastDis}}" onClick="{{res.p.last}}">»</button></span></div>
         </section>
       </main>
     </div>
   </div>
 
-
   <sc-if value="{{det.on}}" hint-placeholder-val="{{ false }}">
     <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{det.cancel}}"></button>
-    <div class="dlg full dim" role="dialog" aria-modal="true" aria-labelledby="tx-mt">
+    <div class="dlg full dim" role="dialog" aria-modal="true" aria-labelledby="tf2-mt">
       <div class="dh">
-        <sc-if value="{{det.hasCode}}" hint-placeholder-val="{{ true }}"><span class="cm2-code">{{det.code}}</span></sc-if>
-        <h2 id="tx-mt">{{det.name}}</h2>
+        <span class="cm2-code">{{det.code}}</span>
+        <h2 id="tf2-mt">{{det.title}}</h2>
         <button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{det.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </div>
       <div class="db">
         <div class="cmc-stack">
           <sc-if value="{{det.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert">{{det.errText}}</div></sc-if>
-          <sc-if value="{{det.hasOk}}" hint-placeholder-val="{{ false }}"><div class="tf-ban ok" role="status">{{det.okText}}</div></sc-if>
-          <div class="tf-meta"><span><b>Tariff ID</b>{{det.code}}</span><span><b>Status</b><span class="{{det.stC}}">{{det.st}}</span></span><span><b>Version</b>{{det.ver}}</span></div>
-          <sc-for list="{{det.secs}}" as="g" hint-placeholder-count="4">
-          <section class="card cm2-sec" aria-label="{{g.t}}">
-            <div class="cm2-sh"><h3>{{g.t}}</h3><p>{{g.sub}}</p></div>
+          <sc-if value="{{det.hasNote}}" hint-placeholder-val="{{ false }}"><div class="tf2-note" role="status">{{det.note}}</div></sc-if>
+          <div class="tf-meta"><span><b>Tariff ID</b>{{det.code}}</span><span><b>Status</b><span class="chip" style="{{det.stSt}}">{{det.st}}</span></span><span><b>Currency</b>{{det.cur}}</span></div>
+
+          <section class="card cm2-sec" aria-labelledby="tf2-s1">
+            <div class="cm2-sh"><h3 id="tf2-s1">A. Local Charge</h3><p>{{det.lcSub}}</p></div>
+            <sc-if value="{{det.pickLc}}" hint-placeholder-val="{{ false }}">
+              <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+                <div class="cm2-f" style="grid-column: span 2"><label class="lbl" for="tf2-off">Office<b class="tx-req" aria-hidden="true">*</b></label><div class="cm2-sel"><select class="select" id="tf2-off" value="{{det.pOff}}" onChange="{{det.onPOff}}"><sc-for list="{{det.offOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+                <div class="cm2-f" style="grid-column: span 2"><label class="lbl" for="tf2-lc">Local Charge<b class="tx-req" aria-hidden="true">*</b></label><div class="cm2-sel"><select class="select" id="tf2-lc" value="{{det.pLc}}" onChange="{{det.onPLc}}" aria-invalid="{{det.pLcBad}}"><sc-for list="{{det.lcOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></div>
+              </div>
+            </sc-if>
+            <sc-if value="{{det.hasLc}}" hint-placeholder-val="{{ true }}">
+              <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{det.lcKv}}" as="k" hint-placeholder-count="4"><div class="cm2-f"><span class="lbl">{{k.k}}</span><div class="rv">{{k.v}}</div></div></sc-for></div>
+            </sc-if>
+          </section>
+
+          <section class="card cm2-sec" aria-labelledby="tf2-s2">
+            <div class="cm2-sh"><h3 id="tf2-s2">B. Validity</h3><p>Only one tariff of a local charge applies on any day.</p></div>
             <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
-              <sc-for list="{{g.fields}}" as="f" hint-placeholder-count="4">
-                    <div class="cm2-f" style="{{f.span}}">
-                      <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if><sc-if value="{{f.auto}}" hint-placeholder-val="{{ false }}"><span class="tf-auto">{{f.autoL}}</span></sc-if></label>
-                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
-                      <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
-                      <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
-                      <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
-                      <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
-                    </div>
-              </sc-for>
+              <div class="cm2-f"><sc-if value="{{det.vRo}}" hint-placeholder-val="{{ false }}"><span class="lbl">Effective From</span><div class="rv">{{det.fromT}}</div></sc-if><sc-if value="{{det.vRw}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="tf2-from">Effective From<b class="tx-req" aria-hidden="true">*</b></label><input type="date" class="input" id="tf2-from" value="{{det.from}}" onInput="{{det.onFrom}}" aria-invalid="{{det.fromBad}}"></sc-if></div>
+              <div class="cm2-f"><sc-if value="{{det.toRo}}" hint-placeholder-val="{{ false }}"><span class="lbl">Effective To</span><div class="rv">{{det.toT}}</div></sc-if><sc-if value="{{det.toRw}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="tf2-to">Effective To</label><input type="date" class="input" id="tf2-to" value="{{det.to}}" onInput="{{det.onTo}}" aria-invalid="{{det.toBad}}"><span class="tf2-h">Optional · leave empty while it applies</span></sc-if></div>
+              <div class="cm2-f" style="grid-column: span 2"><span class="lbl">Other Tariffs of This Local Charge</span><div class="rv">{{det.others}}</div></div>
             </div>
           </section>
-          </sc-for>
-          <section class="card cmc-alias" aria-labelledby="tf-s5">
-            <div class="cm2-alias cmc-at">
-              <div class="cm2-ah tx-ah"><span id="tf-s5">E. Tariff Applicability</span><small>{{det.typeHint}}</small></div>
-              <div class="cm2-atw">
-                <table class="lst tf-at">
-                  <thead><tr><th scope="col">Tariff %</th><th scope="col">Tariff Amount</th><th scope="col">Currency</th><th scope="col">Tariff Basis<b class="tx-req" aria-hidden="true">*</b></th><th scope="col">Basis Charge Codes</th><th scope="col">Effective From<b class="tx-req" aria-hidden="true">*</b></th><th scope="col">Effective To</th><th scope="col">Active</th><th scope="col" class="cm2-ac">Action</th></tr></thead>
-                  <tbody>
-                    <sc-for list="{{det.rows}}" as="a" hint-placeholder-count="2">
-                      <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><tr class="{{a.cls}}"><td class="mono">{{a.pctT}}</td><td class="mono">{{a.amtT}}</td><td>{{a.curT}}</td><td>{{a.basis}}</td><td>{{a.codesT}}</td><td>{{a.fromT}}</td><td>{{a.toT}}</td><td>{{a.actT}}</td><td class="cm2-ac"></td></tr></sc-if>
-                      <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}">
-                      <tr class="{{a.cls}}">
-                        <td><span class="tx-pc"><input class="input input-sm" inputmode="decimal" aria-label="Tariff percentage, row {{a.n}}" value="{{a.pct}}" readonly="{{a.pctRo}}" onInput="{{a.onPct}}" style="{{a.pctSt}}"><i>%</i></span></td>
-                        <td><input class="input input-sm tx-num" inputmode="decimal" aria-label="Tariff amount, row {{a.n}}" value="{{a.amt}}" readonly="{{a.amtRo}}" onInput="{{a.onAmt}}" style="{{a.amtSt}}"></td>
-                        <td><div class="cm2-sel tf-rs"><select class="select select-sm" aria-label="Currency, row {{a.n}}" value="{{a.cur}}" disabled="{{a.curRo}}" onChange="{{a.onCur}}"><sc-for list="{{a.curOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></td>
-                        <td><div class="cm2-sel tf-rs"><select class="select select-sm" aria-label="Tariff basis, row {{a.n}}" value="{{a.basis}}" disabled="{{det.ro}}" onChange="{{a.onBasis}}"><sc-for list="{{a.basisOpts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></td>
-                        <td><sc-if value="{{a.useCodes}}" hint-placeholder-val="{{ true }}"><button type="button" class="tf-codes" onClick="{{a.pick}}" disabled="{{det.ro}}" aria-label="Basis charge codes, row {{a.n}}" style="{{a.codesSt}}"><span>{{a.codes}}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button></sc-if><sc-if value="{{a.noCodes}}" hint-placeholder-val="{{ false }}"><span class="mu">—</span></sc-if></td>
-                        <td><input type="date" class="input input-sm tx-dt" aria-label="Effective from, row {{a.n}}" value="{{a.from}}" readonly="{{det.ro}}" onInput="{{a.onFrom}}"></td>
-                        <td><input type="date" class="input input-sm tx-dt" aria-label="Effective to, row {{a.n}}" value="{{a.to}}" readonly="{{det.ro}}" onInput="{{a.onTo}}"></td>
-                        <td><label class="cm2-ck"><input type="checkbox" class="cbx" aria-label="Active, row {{a.n}}" checked="{{a.act}}" disabled="{{det.ro}}" onChange="{{a.onAct}}"></label></td>
-                        <td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy row {{a.n}}" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib" onClick="{{a.add}}" aria-label="Add row below row {{a.n}}" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button class="cm-ib" onClick="{{a.del}}" aria-label="Remove row {{a.n}}" title="Remove"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg></button></span></sc-if></td>
-                      </tr></sc-if>
-                    </sc-for>
-                    <sc-if value="{{det.noRows}}" hint-placeholder-val="{{ false }}">
-                      <tr><td colspan="8" class="empty" style="text-align: start">—</td><td class="cm2-ac"><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="cm-ib" onClick="{{det.addRow}}" aria-label="Add row" title="Add"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></sc-if></td></tr>
-                    </sc-if>
-                  </tbody>
-                </table>
+
+          <section class="card cm2-sec" aria-labelledby="tf2-s3">
+            <div class="cm2-sh"><h3 id="tf2-s3">C. Calculation</h3><p>{{det.typeHint}}</p></div>
+            <sc-if value="{{det.cRo}}" hint-placeholder-val="{{ false }}">
+              <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))"><sc-for list="{{det.cKv}}" as="k" hint-placeholder-count="3"><div class="cm2-f"><span class="lbl">{{k.k}}</span><div class="rv">{{k.v}}</div></div></sc-for></div>
+            </sc-if>
+            <sc-if value="{{det.cRw}}" hint-placeholder-val="{{ true }}">
+              <div class="cm2-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr))">
+                <div class="cm2-f" style="grid-column: span 2"><span class="lbl" id="tf2-tyl">Tariff Type<b class="tx-req" aria-hidden="true">*</b></span><div class="cm2-yn tf2-seg" role="radiogroup" aria-labelledby="tf2-tyl"><sc-for list="{{det.types}}" as="t" hint-placeholder-count="3"><button type="button" role="radio" aria-checked="{{t.on}}" onClick="{{t.go}}">{{t.l}}</button></sc-for></div></div>
+                <sc-if value="{{det.hasBasis}}" hint-placeholder-val="{{ true }}"><div class="cm2-f" style="grid-column: span 2"><span class="lbl" id="tf2-bl">{{det.basisL}}<b class="tx-req" aria-hidden="true">*</b></span><div class="cm2-yn tf2-seg" role="radiogroup" aria-labelledby="tf2-bl"><sc-for list="{{det.bases}}" as="b" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{b.on}}" onClick="{{b.go}}">{{b.l}}</button></sc-for></div></div></sc-if>
+                <div class="cm2-f"><label class="lbl" for="tf2-val">{{det.valL}}<b class="tx-req" aria-hidden="true">*</b></label><span class="tf2-in"><input class="input mono" id="tf2-val" inputmode="decimal" value="{{det.val}}" onInput="{{det.onVal}}" aria-invalid="{{det.valBad}}"><i>{{det.valU}}</i></span></div>
+                <sc-if value="{{det.hasBChg}}" hint-placeholder-val="{{ false }}"><div class="cm2-f"><label class="lbl" for="tf2-bc">Basis Charge Code<b class="tx-req" aria-hidden="true">*</b></label><div class="cm2-sel"><select class="select" id="tf2-bc" value="{{det.bChg}}" onChange="{{det.onBChg}}" aria-invalid="{{det.bChgBad}}"><sc-for list="{{det.chgOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></div></sc-if>
               </div>
-              <p class="tf-note">Rows with the same scope and charge code cannot have overlapping active date ranges. Editing an active row creates a new version.</p>
-            </div>
+            </sc-if>
+            <div class="tf2-how"><span>How it calculates</span><b>{{det.how}}</b></div>
           </section>
         </div>
       </div>
       <div class="df">
         <span class="tf-audit">{{det.audit}}</span><span style="flex: 1 1 auto"></span>
-        <button class="btn" onClick="{{det.cancel}}">Cancel</button>
-        <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.toEdit}}">Update</button></sc-if>
-        <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><button class="btn" onClick="{{det.draft}}">Save Draft</button><button class="btn" onClick="{{det.validate}}">Validate</button><button class="btn btn-primary" onClick="{{det.submit}}">Submit for Approval</button></sc-if>
+        <button class="btn" onClick="{{det.cancel}}">{{det.cancelL}}</button>
+        <sc-if value="{{det.canDel}}" hint-placeholder-val="{{ false }}"><button class="btn tf2-del" onClick="{{det.del}}">Delete Draft</button></sc-if>
+        <sc-if value="{{det.canCopy}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{det.copy}}">Copy as New</button></sc-if>
+        <sc-if value="{{det.canEdit}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.toEdit}}">Update</button></sc-if>
+        <sc-if value="{{det.canDraft}}" hint-placeholder-val="{{ false }}"><button class="btn" onClick="{{det.saveDraft}}">Save Draft</button></sc-if>
+        <sc-if value="{{det.canSave}}" hint-placeholder-val="{{ false }}"><button class="btn btn-primary" onClick="{{det.save}}">{{det.saveL}}</button></sc-if>
       </div>
     </div>
   </sc-if>
-  <sc-if value="{{rf.on}}" hint-placeholder-val="{{ false }}">
-    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{rf.cancel}}" style="z-index: 205"></button>
-    <div class="dlg wide dim tx-rf" role="dialog" aria-modal="true" aria-labelledby="tx-rt" style="z-index: 210">
-      <div class="dh">
-        <div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-rt">{{rf.title}}</h2><p>{{rf.sub}}</p></div>
-        <button class="btn btn-icon btn-sm x" aria-label="Close" onClick="{{rf.cancel}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-      </div>
-      <div class="db">
-        <sc-if value="{{rf.hasErr}}" hint-placeholder-val="{{ false }}"><div class="banner b-block" role="alert" style="margin-bottom: 14px">{{rf.errText}}</div></sc-if>
-        <div class="tx-cc" style="margin-top: 0; padding-top: 0; border-top: 0">
-          <p class="tx-hint">{{rf.modeHint}}</p>
-          <div class="tx-cg">
-            <sc-for list="{{rf.groups}}" as="g" hint-placeholder-count="3">
-              <div class="tx-g"><label class="tx-gh"><input type="checkbox" class="cbx" checked="{{g.all}}" onChange="{{g.toggle}}"><b>{{g.name}}</b><span class="mono">{{g.n}}</span></label>
-                <div class="tx-gl"><sc-for list="{{g.items}}" as="c" hint-placeholder-count="6"><label class="cm2-ck tx-ci" title="{{c.name}}"><input type="checkbox" class="cbx" checked="{{c.on}}" onChange="{{c.toggle}}"><span class="mono">{{c.code}}</span><span class="tx-cn">{{c.name}}</span></label></sc-for></div>
-              </div>
-            </sc-for>
-          </div>
-        </div>
-      </div>
-      <div class="df">
-        <span style="flex: 1 1 auto; font-size: 12px; color: var(--muted)">{{rf.summary}}</span>
-        <button class="btn" onClick="{{rf.cancel}}">Cancel</button>
-        <button class="btn btn-primary" onClick="{{rf.save}}">Save</button>
-      </div>
-    </div>
-  </sc-if>
-  <sc-if value="{{conf.on}}" hint-placeholder-val="{{ false }}">
-    <button class="scrim" tabindex="-1" aria-label="Close" onClick="{{conf.cancel}}" style="z-index: 215"></button>
-    <div class="dlg dim" role="alertdialog" aria-modal="true" aria-labelledby="tx-ct" style="z-index: 220">
-      <div class="dh"><div style="flex: 1 1 auto; min-width: 0"><h2 id="tx-ct">{{conf.title}}</h2><p>{{conf.sub}}</p></div></div>
-      <div class="db"><p style="margin: 0; font-size: 13px; line-height: 20px">{{conf.text}}</p></div>
-      <div class="df">
-        <button class="btn" onClick="{{conf.cancel}}">Cancel</button>
-        <button class="btn btn-danger" onClick="{{conf.ok}}">Delete</button>
-      </div>
-    </div>
-  </sc-if>
+
   <sc-if value="{{shell.hasToast}}" hint-placeholder-val="{{ false }}">
     <div role="status" class="gtoast" style="position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 520px; min-height: 44px; padding: 0 8px 0 16px; border-radius: 8px; background: var(--ink); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.25); box-sizing: border-box">{{shell.toast}}<button class="btn btn-icon btn-sm" onClick="{{shell.closeToast}}" aria-label="Close" title="Close" style="width: 32px; flex: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
   </sc-if>
 </div>
 </script>
 <script type="text/x-dc" id="logic">
-// Tariff Setup (SCR-MD-05), from the Tariff Management document: scope, classification, charge code mapping,
-// GFS accounting and tariff applicability. Charge codes come from the Charge Master; GFS codes and accounts are illustrative.
-const TF_KEY = 'girs.tariff.v1';
-const CTY = [['SG', 'Singapore'], ['MY', 'Malaysia'], ['IN', 'India'], ['TH', 'Thailand'], ['CN', 'China']];
-const CITY = { SG: ['Singapore'], MY: ['Port Klang', 'Penang'], IN: ['Mumbai', 'Chennai'], TH: ['Laem Chabang', 'Bangkok'], CN: ['Shanghai'] };
-const PORTS = { Singapore: ['SGSIN - Singapore'], 'Port Klang': ['MYPKG - Port Klang'], Penang: ['MYPEN - Penang'], Mumbai: ['INNSA - Nhava Sheva', 'INBOM - Mumbai'], Chennai: ['INMAA - Chennai'], 'Laem Chabang': ['THLCH - Laem Chabang'], Bangkok: ['THBKK - Bangkok'], Shanghai: ['CNSHA - Shanghai'] };
-const CUST = ['SG0001 - SG Exports', 'IN0098 - IN Imports', 'AU00355 - Australia Sea Freight Pty Ltd', 'HK00288 - Hongkong Yu Fa International', 'LK09287 - Salota International (Pvt) Ltd', 'MY00412 - Straits Harbour Logistics (MY)', 'TH00071 - Andaman Bay Traders'];
-const TCAT = ['Admin Fee', 'Documentation Fee', 'Local Charges', 'Surcharge', 'Late Payment / Interest', 'Statutory Levy', 'Bank / Payment Charges', 'Penalty', 'Discount / Incentive'];
-const TTYPE = ['Percentage', 'Fixed Amount', 'Hybrid (higher of)', 'Hybrid (lower of)', 'Per Unit'];
-const BASIS = ['Individual', 'Sum of Specific Charge Codes', 'Sum of Invoice Total before Tax'];
-const CURS = ['SGD', 'USD', 'MYR', 'INR', 'THB', 'CNY'];
-// Charge codes and groups from Charge Master (live: active charges, grouped by Charge Group)
-const CHG = ['Freight', 'D&D', 'Others'].map((g) => [g, GirsMasters.charges().filter((c) => c.grp === g && c.del !== 'Y').map((c) => [c.code, String(c.name || '').toLowerCase().replace(/\b[a-z]/g, (x) => x.toUpperCase()).replace(/\b(Isps|Ams|Ens|B\/l)\b/g, (w) => w.toUpperCase())])]);
-const ALLC = CHG.reduce((a, g) => a.concat(g[1].map((c) => c[0])), []);
-const CNAME = CHG.reduce((o, g) => { g[1].forEach((c) => { o[c[0]] = c[1]; }); return o; }, {});
-// GFS mapping (illustrative): code -> [name, account]
-const GFS = { 'GFS-DOC-01': ['Documentation Fee Revenue', '4105-2000'], 'GFS-BLF-01': ['B/L Amendment Revenue', '4105-2100'], 'GFS-LOC-01': ['Local Charges Revenue', '4110-1000'], 'GFS-SUR-01': ['Surcharge Revenue', '4120-1000'],
-  'GFS-DND-01': ['D&D Revenue', '4130-1000'], 'GFS-MSC-01': ['Miscellaneous Revenue', '4190-1000'], 'GFS-FIL-01': ['Filing Fee Revenue', '4105-2200'] };
-const ROW = GirsMasters.ROW, TF_SEED = GirsMasters.TF_SEED;
-const ctyT = (cc) => { const c = CTY.find((x) => x[0] === cc); return c ? c[0] + ' | ' + c[1] : (cc || '—'); };
-const dmy = (d) => { if (!d) return '—'; const p = String(d).split('-'); if (p.length !== 3) return d; return p[2] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+p[1] - 1] + ' ' + p[0]; };
-const curFrom = (t) => { const r = (t.rows || []).filter((x) => x.act).sort((a, b) => (b.from || '').localeCompare(a.from || ''))[0] || (t.rows || [])[0]; return r ? r.from : ''; };
-const usesPct = (ty) => ty === 'Percentage' || /^Hybrid/.test(ty || '');
-const usesAmt = (ty) => ty === 'Fixed Amount' || ty === 'Per Unit' || /^Hybrid/.test(ty || '');
-const TYPE_HINT = { 'Percentage': 'Percentage: Tariff % × basis amount.', 'Fixed Amount': 'Fixed Amount: a flat tariff amount.', 'Hybrid (higher of)': 'Hybrid (higher of): the larger of % × basis and the amount (a minimum charge).',
-  'Hybrid (lower of)': 'Hybrid (lower of): the smaller of % × basis and the amount (a cap).', 'Per Unit': 'Per Unit: amount × units (per container, TEU, B/L or invoice).' };
-const STC = { Active: 'tf-st ac', 'In-Active': 'tf-st in', Draft: 'tf-st dr', 'Pending Approval': 'tf-st pa' };
-const EMPTY_Q = { cc: '', city: '', port: '', cust: '', cat: '', type: '', chg: '', gfs: '' };
-const SIZES = ['10', '25', '50'];
-const COLS = [['cty', 'Country'], ['city', 'City'], ['port', 'Port'], ['cust', 'Customer'], ['cat', 'Tariff Category'], ['type', 'Tariff Type'], ['chg', 'Tariff Charge Code'], ['chgName', 'Tariff Charge Name'], ['gfs', 'GFS Tariff Code'], ['from', 'Effective From'], ['st', 'Status']];
-const NOW = () => { const d = new Date(); return 'Daniel Tan ' + String(d.getDate()).padStart(2, '0') + '-' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '-' + d.getFullYear() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+// Tariff Setup · every tariff belongs to a local charge (Charge Master → Local charges → Tariffs).
+// A local charge has one tariff per validity period: past, current, upcoming, or a draft being prepared.
+// Tariff type: Percentage (of one charge code or of the invoice amount), Fixed amount, or Per unit (per B/L or per container).
+// Currency comes from the charge (the office's local currency); the tariff doesn't set it.
+const G = window.GirsMasters, TF_KEY = 'girs.tariff.v2';
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dmy = (x) => { if (!x) return ''; const p = String(x).split('-'); return p.length === 3 ? p[2] + ' ' + MON[+p[1] - 1] + ' ' + p[0] : x; };
+const addDays = (iso, n) => { const p = iso.split('-').map(Number), d = new Date(Date.UTC(p[0], p[1] - 1, p[2] + n)); return d.toISOString().slice(0, 10); };
+const money = (v) => Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const TYPES = [['Percentage', 'A percentage of one charge code or of the invoice amount'], ['Fixed Amount', 'The same amount on every invoice'], ['Per Unit', 'A rate for each container or each B/L on the invoice']];
+const BASES = { Percentage: ['Charge Code', 'Invoice Amount'], 'Per Unit': ['Per Container', 'Per B/L'] };
+const ST_STYLE = { Current: 'background: var(--okbg); color: var(--ok)', Upcoming: 'background: var(--tint2); color: var(--accent)', Past: 'background: var(--neutral); color: var(--muted2)', Draft: 'background: var(--warnbg); color: var(--warn)', Inactive: 'background: var(--neutral); color: var(--muted2)' };
+const CATS = [['', 'All'], ['Freight', 'Freight'], ['D&D', 'D&D'], ['Others', 'Others']];
+const USER_OFFICE = 'SG01';
+const SC_EMPTY = (v) => v == null || v === '' || /^(all)$/i.test(String(v).trim());
+const rateT = (t, cur) => t.type === 'Percentage' ? money(t.val) + ' %' : cur + ' ' + money(t.val);
+const basisT = (t) => t.type === 'Percentage' ? (t.basis === 'Charge Code' ? (t.basisChg || '—') + ' amount' : 'Invoice Amount') : t.type === 'Per Unit' ? (t.basis || '—') : 'Per Invoice';
+const howT = (t, cur) => {
+  const v = String(t.val || '').trim(), n = v && !isNaN(+v) ? money(v) : '…';
+  if (t.type === 'Percentage') return n + ' % of ' + (t.basis === 'Invoice Amount' ? 'the invoice amount before tax' : (t.basisChg ? 'the ' + t.basisChg + ' amount on the invoice' : 'the basis charge code amount on the invoice'));
+  if (t.type === 'Per Unit') return cur + ' ' + n + (t.basis === 'Per B/L' ? ' for each B/L on the invoice' : ' × the number of containers on the B/L');
+  return cur + ' ' + n + ' added once to each invoice';
+};
 
-// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
-const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const RV_D = (d) => { const s = String(d || ''); if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return s || '—'; const p = s.split('-'); return p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; };
-const RV_ON = (x) => x === true || x === 'true';
-const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
-const RVF = (f) => {
-  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
-  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
-  let v;
-  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
-  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
-  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
-  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
-  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
-  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
-  else v = val;
-  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
-  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
-  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
-  return r;
-};
-const RVW = (x, seen) => {
-  if (!x || typeof x !== 'object') return x;
-  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
-  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
-  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
-  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
-  return x;
-};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
-    this.state = { D: GirsMasters.tariffs(), q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0, size: '25', cols: COLS.map((c) => c[0]).filter((k) => k !== 'city' && k !== 'chgName'), colsDraft: null, colsQ: '', det: null, rf: null, conf: null };
+    let lc = ''; try { lc = new URLSearchParams(location.search).get('lc') || ''; } catch (e) {}
+    const L = lc && G.localCharges().find((x) => x.id === lc);
+    const q0 = { off: L ? L.off : USER_OFFICE, chg: '', cat: '' };
+    this.state = { T: G.tariffs2(), lcId: L ? lc : '', q: Object.assign({}, q0), qa: Object.assign({}, q0), st: 'all', pg: 0, size: '25', det: null, __scOpen: false };
+    try { document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state.det) this.setState({ det: null }); }); } catch (e) {}
   }
   renderVals() {
-    const s = this.state, D = s.D, set = (o) => this.setState(o);
-    const save = (d, extra) => { try { localStorage.setItem(TF_KEY, JSON.stringify(d)); } catch (e) {} set(Object.assign({ D: d }, extra || {})); };
-    const opt = (arr, blank) => (blank != null ? [{ v: '', l: blank }] : []).concat(arr.map((x) => Array.isArray(x) ? { v: x[0], l: x[1] } : { v: x, l: x }));
-    let fid = 0;
-    const F = (label, val, on, o) => Object.assign({ id: 'tff' + (++fid), label, val: val == null ? '' : val, on: on || (() => {}), span: '', req: false, auto: false, autoL: '', isText: false, isDate: false, isSel: false, isYN: false, ro: false, hasErr: false, err: '', bad: 'false', bst: '', opts: [] }, o || {});
-    const T = (l, v, on, o) => F(l, v, on, Object.assign({ isText: true }, o));
-    const S = (l, v, on, opts, o) => F(l, v, on, Object.assign({ isSel: true, opts }, o));
-    const bad = (f, msg) => Object.assign(f, { hasErr: true, err: msg, bad: 'true', bst: 'border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)' });
-    const chgOpts = CHG.reduce((a, g) => a.concat(g[1].map((c) => [c[0], c[0] + ' - ' + c[1]])), []);
-    const portsOf = (cc, city) => city ? (PORTS[city] || []) : (cc ? [].concat(...(CITY[cc] || []).map((c) => PORTS[c] || [])) : [].concat(...Object.values(PORTS)));
+    const s = this.state, self = this, set = (o) => self.setState(o), today = G.todayISO();
+    const LCS = G.localCharges(), CH = G.charges().filter((c) => c.del !== 'Y'), chOf = (code) => CH.find((c) => c.code === code) || { code, name: code, grp: '' };
+    const lcOf = (id) => LCS.find((l) => l.id === id), offOf = (code) => G.office(code) || { code, name: code, cur: '', cc: '' };
+    const titleCase = (x) => String(x || '').toLowerCase().replace(/\b[a-z]/g, (y) => y.toUpperCase());
+    const save = (T, extra) => { try { localStorage.setItem(TF_KEY, JSON.stringify(T)); } catch (e) {} set(Object.assign({ T }, extra || {})); };
+    const ctxL = s.lcId ? lcOf(s.lcId) : null;
 
-    // ---- Search Criteria
-    const q = s.q, qa = s.qa, setQ = (k) => (e) => set({ q: Object.assign({}, q, { [k]: e.target.value }, k === 'cc' ? { city: '', port: '' } : k === 'city' ? { port: '' } : {}) });
-    const crit = { fields: [
-      S('Country', q.cc, setQ('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'All')),
-      S('City', q.city, setQ('city'), opt(q.cc ? CITY[q.cc] : [].concat(...Object.values(CITY)), 'All')),
-      S('Port', q.port, setQ('port'), opt(portsOf(q.cc, q.city), 'All')),
-      S('Customer', q.cust, setQ('cust'), opt(CUST, 'All')),
-      S('Tariff Category', q.cat, setQ('cat'), opt(TCAT, 'All')),
-      S('Tariff Type', q.type, setQ('type'), opt(TTYPE, 'All')),
-      S('Tariff Charge Code', q.chg, setQ('chg'), opt(chgOpts, 'All')),
-      T('GFS Tariff Code', q.gfs, setQ('gfs'))],
-      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ qa: Object.assign({}, q), pg: 0 }); },
-      clear: () => set({ q: Object.assign({}, EMPTY_Q), qa: Object.assign({}, EMPTY_Q), pg: 0 }) };
-    const has = (a, b) => !b || String(a || '').toLowerCase().indexOf(String(b).toLowerCase()) >= 0;
-    const list = D.filter((t) => (!qa.cc || t.cc === qa.cc) && (!qa.city || t.city === qa.city || !t.city) && (!qa.port || t.port === qa.port || !t.port) && (!qa.cust || t.cust === qa.cust || !t.cust)
-      && (!qa.cat || t.cat === qa.cat) && (!qa.type || t.type === qa.type) && (!qa.chg || t.chg === qa.chg) && has(t.gfs, qa.gfs));
+    // ---- search (Office is required; it covers the office and its sub-offices)
+    const offOpts = G.OFFICES.map((o) => ({ v: o.code, l: o.code + ' · ' + o.name + (o.parent ? '' : ' (incl. sub-offices)') }));
+    const setQ = (k) => (e) => set({ q: Object.assign({}, s.q, { [k]: e.target.value }) });
+    const fields = [
+      { id: 'tf2-qo', span: 'grid-column: span 2', label: 'Office', req: true, val: s.q.off, on: setQ('off'), opts: offOpts, hasHint: false, hint: '' },
+      { id: 'tf2-qc', span: 'grid-column: span 2', label: 'Charge Code', req: false, val: s.q.chg, on: setQ('chg'), opts: [{ v: '', l: 'All' }].concat(CH.map((c) => ({ v: c.code, l: c.code + ' · ' + titleCase(c.name) }))), hasHint: false, hint: '' },
+      { id: 'tf2-qk', span: '', label: 'Charge Category', req: false, val: s.q.cat, on: setQ('cat'), opts: CATS.map(([v, l]) => ({ v, l })), hasHint: false, hint: '' }];
+    const nF = [s.qa.off !== USER_OFFICE ? s.qa.off : '', s.qa.chg, s.qa.cat].filter((x) => !SC_EMPTY(x)).length + 1;
+    const crit = { fields, submit: (e) => { if (e && e.preventDefault) e.preventDefault(); set({ qa: Object.assign({}, s.q), pg: 0, __scOpen: false }); },
+      clear: () => { const q0 = { off: USER_OFFICE, chg: '', cat: '' }; set({ q: q0, qa: Object.assign({}, q0), pg: 0 }); } };
+    const __sc = { open: !!s.__scOpen, ex: s.__scOpen ? 'true' : 'false', toggle: () => set({ __scOpen: !s.__scOpen }), hasN: true, nT: nF + (nF === 1 ? ' filter applied' : ' filters applied'), act: s.__scOpen ? 'Hide search' : 'Show search' };
 
-    // ---- Search Results
-    const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1);
-    const shown = COLS.filter((c) => s.cols.indexOf(c[0]) >= 0);
-    const openDet = (t, ro) => set({ det: { v: JSON.parse(JSON.stringify(t)), ro, tried: false, isNew: false, ok: '' } });
-    const delT = (t) => set({ conf: { title: 'Delete tariff ' + t.code + '?', sub: ctyT(t.cc) + ' · ' + t.chg, text: 'The tariff and its ' + t.rows.length + ' applicability row(s) will be removed. Invoices already issued keep the tariff they were raised with.',
-      ok: () => save(D.filter((x) => x.id !== t.id), { conf: null, det: null, __toast: 'Tariff ' + t.code + ' deleted.' }) } });
-    const cellOf = (t, k) => k === 'st' ? { v: t.status, chip: true, plain: false, chipC: STC[t.status] || 'tf-st dr', c: '' }
-      : { v: ({ cty: ctyT(t.cc), city: t.city || 'All cities', port: t.port || 'All ports', cust: t.cust || 'ALL', cat: t.cat, type: t.type, chg: t.chg, chgName: CNAME[t.chg] || '—', gfs: t.gfs, from: dmy(curFrom(t)) })[k] || '—',
-        chip: false, plain: true, chipC: '', c: k === 'gfs' || k === 'chg' ? 'mono' : '' };
-    const res = { found: list.length + ' Records', empty: !list.length,
-      cols: [{ l: 'Tariff ID', cls: 'c-no' }].concat(shown.map((c) => ({ l: c[1], cls: '' }))).concat([{ l: 'Action', cls: 'c-act' }]),
-      rows: list.slice(pg * size, pg * size + size).map((t) => ({ code: t.code, cls: t.status === 'In-Active' ? 'cm-off' : '', cells: shown.map((c) => cellOf(t, c[0])),
-        view: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, true); }, upd: (e) => { if (e && e.stopPropagation) e.stopPropagation(); openDet(t, false); },
-        del: (e) => { if (e && e.stopPropagation) e.stopPropagation(); delT(t); } })),
-      exportXl: () => set({ __toast: 'Export to Excel prepared: ' + list.length + ' tariff record(s) with the current criteria.' }),
-      p: { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + Math.min(list.length, pg * size + size) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: SIZES, onSize: (e) => set({ size: e.target.value, pg: 0 }),
-        pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
-        first: () => set({ pg: 0 }), prev: () => set({ pg: Math.max(0, pg - 1) }), next: () => set({ pg: Math.min(pages - 1, pg + 1) }), last: () => set({ pg: pages - 1 }) } };
+    // ---- results
+    const scope = G.officeScope(s.qa.off);
+    const base = s.T.filter((t) => { const l = lcOf(t.lc); if (!l) return false; if (ctxL) return t.lc === ctxL.id;
+      const c = chOf(l.chg); return scope.includes(l.off) && (!s.qa.chg || l.chg === s.qa.chg) && (!s.qa.cat || c.grp === s.qa.cat); });
+    const stOf = (t) => G.tariffState(t, today);
+    const ORDER = { Current: 0, Upcoming: 1, Draft: 2, Past: 3, Inactive: 4 };
+    const counts = { all: base.length }; base.forEach((t) => { const k = stOf(t); counts[k] = (counts[k] || 0) + 1; });
+    const list = base.filter((t) => s.st === 'all' || stOf(t) === s.st).sort((a, b) => { const la = lcOf(a.lc), lb = lcOf(b.lc); return la.off.localeCompare(lb.off) || la.chg.localeCompare(lb.chg) || ORDER[stOf(a)] - ORDER[stOf(b)] || String(b.from).localeCompare(String(a.from)); });
+    const size = +s.size, pages = Math.max(1, Math.ceil(list.length / size)), pg = Math.min(s.pg, pages - 1), slice = list.slice(pg * size, pg * size + size);
+    const p = { text: list.length ? 'Showing ' + (pg * size + 1) + '–' + (pg * size + slice.length) + ' of ' + list.length : 'Showing 0 of 0', size: s.size, sizes: ['10', '25', '50'], onSize: (e) => set({ size: e.target.value, pg: 0 }),
+      pos: (pg + 1) + ' / ' + pages, firstDis: pg === 0, prevDis: pg === 0, nextDis: pg >= pages - 1, lastDis: pg >= pages - 1,
+      first: () => set({ pg: 0 }), prev: () => set({ pg: pg - 1 }), next: () => set({ pg: pg + 1 }), last: () => set({ pg: pages - 1 }) };
 
-    // ---- Columns menu
-    const draft = s.colsDraft || s.cols, cq = (s.colsQ || '').toLowerCase();
-    const cl = COLS.filter((c) => !cq || c[1].toLowerCase().indexOf(cq) >= 0);
-    const cols = { open: !!s.colsDraft, openA: s.colsDraft ? 'true' : 'false', n: (s.cols.length + 1) + ' of ' + (COLS.length + 1), dn: (draft.length + 1) + ' of ' + (COLS.length + 1) + ' shown',
-      toggle: () => set({ colsDraft: s.colsDraft ? null : s.cols.slice(), colsQ: '' }), cancel: () => set({ colsDraft: null }), done: () => set({ cols: draft.length ? draft : s.cols, colsDraft: null }),
-      q: s.colsQ, onQ: (e) => set({ colsQ: e.target.value }), hasQ: !!cq, clrQ: () => set({ colsQ: '' }), noQ: !cq, none: !cl.length,
-      all: draft.length === COLS.length, allFlip: (e) => set({ colsDraft: e.target.checked ? COLS.map((c) => c[0]) : [] }),
-      isDef: draft.length === COLS.length, reset: () => set({ colsDraft: COLS.map((c) => c[0]) }),
-      list: [{ label: 'Tariff ID', tip: 'Always shown', on: true, lock: true, flip: () => {} }].filter(() => !cq).concat(cl.map((c) => ({ label: c[1], tip: c[1], on: draft.indexOf(c[0]) >= 0, lock: false,
-        flip: (e) => set({ colsDraft: COLS.map((x) => x[0]).filter((k) => k === c[0] ? e.target.checked : draft.indexOf(k) >= 0) }) }))) };
+    // ---- tariff dialog
+    const openDet = (mode, t, extra) => set({ det: Object.assign({ mode, id: t ? t.id : '', v: t ? JSON.parse(JSON.stringify(t)) : { lc: ctxL ? ctxL.id : '', type: 'Fixed Amount', val: '', basis: '', basisChg: '', from: today, to: '' }, tried: false, pOff: ctxL ? ctxL.off : (s.qa.off || USER_OFFICE) }, extra || {}) });
+    const nextFrom = (lcId) => { const ends = s.T.filter((x) => x.lc === lcId && x.status !== 'Draft').map((x) => x.to || '').filter(Boolean).sort(); const last = ends[ends.length - 1]; return last && last >= today ? addDays(last, 1) : today; };
+    const copyOf = (t) => openDet('new', null, { v: { lc: t.lc, type: t.type, val: t.val, basis: t.basis, basisChg: t.basisChg, from: nextFrom(t.lc), to: '' }, copied: t.code });
+    const rows = slice.map((t) => { const l = lcOf(t.lc), o = offOf(l.off), c = chOf(l.chg), st = stOf(t);
+      return { code: t.code, chg: l.chg, chgN: titleCase(c.name), off: l.off, name: l.name, type: t.type, rate: rateT(t, o.cur), basis: basisT(t), from: dmy(t.from), to: t.to ? dmy(t.to) : '—', st, stSt: ST_STYLE[st], cls: st === 'Past' ? 'tf-off' : '',
+        view: () => openDet('view', t), edit: () => openDet('edit', t), noEdit: st === 'Past', canEdit: st !== 'Past', editT: st === 'Past' ? 'Past tariffs can’t be changed · copy it instead' : 'Edit', copy: () => copyOf(t) }; });
+    const res = { rows, empty: !rows.length, emptyT: ctxL ? 'This local charge has no tariff yet. Use Add Tariff.' : 'No tariff matches these criteria', p,
+      st: [['all', 'All'], ['Current', 'Current'], ['Upcoming', 'Upcoming'], ['Draft', 'Draft'], ['Past', 'Past']].map(([k, l]) => ({ l, n: String(counts[k] || 0), on: s.st === k ? 'true' : 'false', go: () => set({ st: k, pg: 0 }) })) };
 
-    // ---- Create / Update Tariff (full dialog)
     let det = { on: false };
-    const dd = s.det;
-    if (dd) {
-      const ed = dd.v, ro = dd.ro, setD = (o) => set({ det: Object.assign({}, dd, o) }), setE = (o) => setD({ v: Object.assign({}, ed, o), ok: '' });
-      const on = (k) => (e) => setE(Object.assign({ [k]: e.target.value }, k === 'cc' ? { city: '', port: '' } : k === 'city' ? { port: '' } : {}));
-      const P = usesPct(ed.type), A = usesAmt(ed.type);
-      const errs = {}, rowErr = [];
-      if (!ed.cc) errs.cc = 'Select the country';
-      if (!ed.cat) errs.cat = 'Select the tariff category';
-      if (!ed.type) errs.type = 'Select the tariff type';
-      if (!ed.chg) errs.chg = 'Select the charge code';
-      if (!ed.gfs) errs.gfs = 'Select the GFS tariff code';
-      if (!ed.rows.length) rowErr.push('Add at least one applicability row.');
-      ed.rows.forEach((r, i) => {
-        const n = 'Row ' + (i + 1) + ': ';
-        if (P && (r.pct === '' || isNaN(+r.pct))) rowErr.push(n + 'enter the tariff %.');
-        if (A && (r.amt === '' || isNaN(+r.amt))) rowErr.push(n + 'enter the tariff amount.');
-        if (A && !r.cur) rowErr.push(n + 'select the currency.');
-        if (!r.basis) rowErr.push(n + 'select the tariff basis.');
-        if (r.basis === 'Sum of Specific Charge Codes' && !r.codes.length) rowErr.push(n + 'choose the basis charge codes.');
-        if (r.basis === 'Sum of Specific Charge Codes' && ed.chg && r.codes.indexOf(ed.chg) >= 0) rowErr.push(n + ed.chg + ' cannot be in its own basis charge codes.');
-        if (!r.from) rowErr.push(n + 'enter Effective From.'); else if (r.to && r.to < r.from) rowErr.push(n + 'Effective To is before Effective From.');
-      });
-      const act = ed.rows.map((r, i) => [r, i]).filter(([r]) => r.act && r.from);
-      for (let x = 0; x < act.length; x++) for (let y = x + 1; y < act.length; y++) {
-        const [a, i] = act[x], [b, j] = act[y], aTo = a.to || '9999-12-31', bTo = b.to || '9999-12-31';
-        if (a.from <= bTo && b.from <= aTo) rowErr.push('Rows ' + (i + 1) + ' and ' + (j + 1) + ' are both active for overlapping dates.');
-      }
-      const nErr = Object.keys(errs).length + rowErr.length, E = (f, k) => (dd.tried && errs[k] ? bad(f, errs[k]) : f);
-      const RO = { ro }, RQ = { ro, req: !ro }, AUTO = { ro: true, auto: true, autoL: '(auto)', bst: 'background:var(--sub);color:var(--muted2)' };
-      const g = GFS[ed.gfs] || ['', ''];
-      const secs = [
-        { t: 'A. Tariff Scope', sub: 'Where and for whom the tariff applies. Blank City, Port or Customer means all.', fields: [
-          E(S('Country', ed.cc, on('cc'), opt(CTY.map((c) => [c[0], c[0] + ' | ' + c[1]]), 'Select'), RQ), 'cc'),
-          S('City', ed.city, on('city'), opt(ed.cc ? CITY[ed.cc] : [], 'All cities'), RO),
-          S('Port', ed.port, on('port'), opt(portsOf(ed.cc, ed.city), 'All ports'), RO),
-          S('Customer', ed.cust, on('cust'), opt(CUST, 'ALL'), RO)] },
-        { t: 'B. Tariff Classification', sub: 'Tariff Type decides which applicability columns are used.', fields: [
-          E(S('Tariff Category', ed.cat, on('cat'), opt(TCAT, 'Select'), RQ), 'cat'),
-          E(S('Tariff Type', ed.type, on('type'), opt(TTYPE, 'Select'), RQ), 'type')] },
-        { t: 'C. Charge Code Mapping', sub: 'From the Charge Master. Active charge codes only.', fields: [
-          E(S('Tariff Charge Code', ed.chg, on('chg'), opt(chgOpts, 'Select'), RQ), 'chg'),
-          T('Tariff Charge Name', CNAME[ed.chg] || '', null, AUTO)] },
-        { t: 'D. GFS Accounting', sub: 'GFS Tariff Name and Account Code are filled from the GFS mapping.', fields: [
-          E(S('GFS Tariff Code', ed.gfs, on('gfs'), opt(Object.keys(GFS), 'Select'), RQ), 'gfs'),
-          T('GFS Tariff Name', g[0], null, AUTO),
-          T('GFS Tariff Account Code', g[1], null, AUTO)] }];
-      const setR = (i, k, chk) => (e) => setE({ rows: ed.rows.map((r, j) => j === i ? Object.assign({}, r, { [k]: chk ? e.target.checked : e.target.value }, k === 'basis' && e.target.value !== 'Sum of Specific Charge Codes' ? { codes: [] } : {}) : r) });
-      const putRow = (i, r) => setE({ rows: ed.rows.slice(0, i + 1).concat([r]).concat(ed.rows.slice(i + 1)) });
-      const NA = 'background:var(--sub);color:var(--muted)';
-      const commit = (status, msg) => { if (nErr) return setD({ tried: true, ok: '' });
-        const rec = Object.assign({}, ed, { status, ver: dd.isNew ? 1 : (ed.ver || 1) + (status === 'Pending Approval' ? 1 : 0), mod: NOW(), by: ed.by || NOW() });
-        if (!rec.code) rec.code = 'TRF-' + rec.cc + '-' + String(100 + D.length + 1).padStart(6, '0');
-        const d = dd.isNew ? D.concat([rec]) : D.map((t) => t.id === rec.id ? rec : t);
-        save(d, { det: null, __toast: 'Tariff ' + rec.code + msg }); };
-      det = { on: true, ro, rw: !ro, hasCode: false, code: ed.code || 'Assigned on save', name: dd.isNew ? 'Add Tariff' : (ed.cat || 'Tariff') + ' · ' + (ed.chg || '') + (CNAME[ed.chg] ? ' ' + CNAME[ed.chg] : ''), st: ed.status || 'Draft', stC: STC[ed.status || 'Draft'] || 'tf-st dr', ver: String(ed.ver || 1),
-        hasErr: dd.tried && nErr > 0, errText: (Object.keys(errs).length ? 'Fix the highlighted fields. ' : '') + rowErr.join(' '),
-        hasOk: !!dd.ok, okText: dd.ok,
-        typeHint: TYPE_HINT[ed.type] || 'Select a Tariff Type first.',
-        secs, noRows: !ed.rows.length,
-        rows: ed.rows.map((r, i) => { const sc = r.basis === 'Sum of Specific Charge Codes';
-          return { n: String(i + 1), cls: r.act ? '' : 'tf-off', pct: P ? r.pct : '—', amt: A ? r.amt : '—', cur: A ? r.cur : '', from: r.from, to: r.to, act: !!r.act, basis: r.basis,
-            pctT: P && r.pct !== '' ? r.pct + ' %' : '—', amtT: A && r.amt !== '' ? r.amt : '—', curT: A && r.cur ? r.cur : '—', codesT: sc ? (r.codes.length ? r.codes.join(', ') : '—') : '—', fromT: RV_D(r.from), toT: RV_D(r.to), actT: r.act ? 'Yes' : 'No',
-            pctRo: ro || !P, amtRo: ro || !A, curRo: ro || !A, pctSt: P ? '' : NA, amtSt: A ? '' : NA,
-            curOpts: opt(CURS, A ? 'Select' : '—'), basisOpts: opt(BASIS),
-            useCodes: sc, noCodes: !sc, codes: r.codes.length ? r.codes.join(', ') : 'Choose charge codes', codesSt: sc && !r.codes.length && dd.tried ? 'border-color:var(--bad)' : '',
-            pick: () => set({ rf: { i, v: r.codes.slice() } }),
-            onPct: setR(i, 'pct'), onAmt: setR(i, 'amt'), onCur: setR(i, 'cur'), onBasis: setR(i, 'basis'), onFrom: setR(i, 'from'), onTo: setR(i, 'to'), onAct: setR(i, 'act', true),
-            copy: () => putRow(i, Object.assign({}, r, { codes: r.codes.slice() })), add: () => putRow(i, ROW({ cur: r.cur })), del: () => setE({ rows: ed.rows.filter((x, j) => j !== i) }) }; }),
-        addRow: () => setE({ rows: [ROW()] }),
-        audit: dd.isNew ? 'New tariff' : 'Created: ' + (ed.by || '—') + '   ·   Modified: ' + (ed.mod || '—'),
-        toEdit: () => setD({ ro: false }), cancel: () => set({ det: null, rf: null }),
-        draft: () => commit('Draft', ' saved as draft.'),
-        validate: () => setD({ tried: true, ok: nErr ? '' : 'All checks passed: mandatory fields, applicability rows, basis charge codes and date ranges.' }),
-        submit: () => commit('Pending Approval', ' submitted for approval. It is used for invoicing once approved.') };
+    if (s.det) {
+      const D = s.det, V = D.v, isNew = D.mode === 'new', T0 = isNew ? null : s.T.find((x) => x.id === D.id), st0 = T0 ? stOf(T0) : 'Draft';
+      const L = lcOf(V.lc), O = L ? offOf(L.off) : { cur: '', cc: '' }, C = L ? chOf(L.chg) : null, cur = O.cur || '';
+      const full = isNew || (D.mode === 'edit' && (st0 === 'Draft' || st0 === 'Upcoming')), toOnly = D.mode === 'edit' && st0 === 'Current';
+      const setV = (o) => set({ det: Object.assign({}, D, { v: Object.assign({}, V, o) }) });
+      const others = L ? s.T.filter((x) => x.lc === L.id && x.id !== D.id) : [];
+      // checks
+      const num = +String(V.val).replace(/,/g, ''), errs = [];
+      if (!L) errs.push('Select the local charge.');
+      if (!V.from) errs.push('Enter the effective from date.');
+      if (V.to && V.from && V.to < V.from) errs.push('Effective to is before effective from.');
+      if (!(num > 0)) errs.push('Enter a ' + (V.type === 'Percentage' ? 'percentage' : 'rate') + ' above 0.');
+      if (V.type === 'Percentage' && num > 100) errs.push('A percentage can’t be above 100.');
+      if (BASES[V.type] && !V.basis) errs.push('Choose what the tariff applies to.');
+      if (V.type === 'Percentage' && V.basis === 'Charge Code' && !V.basisChg) errs.push('Select the basis charge code.');
+      // overlap with other live tariffs of the same local charge; an open-ended earlier one is ended the day before
+      const live = others.filter((x) => x.status !== 'Draft' && x.status !== 'Inactive'), ov = (a, b) => (a.from || '') <= (b.to || '9999-12-31') && (b.from || '') <= (a.to || '9999-12-31');
+      const clash = V.from ? live.filter((x) => ov(x, V)) : [], autoEnd = clash.filter((x) => !x.to && x.from < V.from), block = clash.filter((x) => !autoEnd.includes(x));
+      const showErr = D.tried && (errs.length || (D.act && block.length));
+      const audit = T0 ? 'Created: ' + (T0.by || '—') + '   ·   Modified: ' + (T0.mod || '—') : (D.copied ? 'New tariff · copied from ' + D.copied : 'New tariff');
+      const stamp = 'Daniel Tan ' + String(new Date().getDate()).padStart(2, '0') + '-' + MON[new Date().getMonth()] + '-' + new Date().getFullYear();
+      const write = (status) => {
+        const errNow = errs.concat(status === 'Active' && block.length ? ['Overlaps ' + block.map((x) => x.code).join(', ') + '. Change the dates.'] : []);
+        if (errNow.length) return set({ det: Object.assign({}, D, { tried: true, act: status === 'Active' }) });
+        let T = s.T.slice(), code = T0 ? T0.code : '';
+        if (!code) { const cc = O.cc || 'XX', n = s.T.filter((x) => String(x.code).indexOf('TRF-' + cc) === 0).map((x) => +String(x.code).slice(6)).reduce((a, b) => Math.max(a, b), 100); code = 'TRF-' + cc + String(n + 1).padStart(6, '0'); }
+        const rec = Object.assign({}, T0 || {}, V, { id: T0 ? T0.id : 't' + Date.now().toString(36), code, status: status || (T0 ? T0.status : 'Draft'), val: String(num.toFixed(2)), basis: BASES[V.type] ? V.basis : '', basisChg: V.type === 'Percentage' && V.basis === 'Charge Code' ? V.basisChg : '', by: T0 ? T0.by : stamp, mod: stamp });
+        if (rec.status === 'Active') autoEnd.forEach((x) => { const i = T.findIndex((y) => y.id === x.id); T[i] = Object.assign({}, x, { to: addDays(V.from, -1), mod: stamp }); });
+        const i = T.findIndex((x) => x.id === rec.id); if (i >= 0) T[i] = rec; else T.push(rec);
+        save(T, { det: null, __toast: 'Tariff ' + code + (rec.status === 'Draft' ? ' saved as draft.' : ' saved.') + (rec.status === 'Active' && autoEnd.length ? ' ' + autoEnd.map((x) => x.code).join(', ') + ' now ends ' + dmy(addDays(V.from, -1)) + '.' : '') });
+      };
+      const lcOpts = LCS.filter((l) => G.officeScope(D.pOff).includes(l.off)).sort((a, b) => a.off.localeCompare(b.off) || a.chg.localeCompare(b.chg)).map((l) => ({ v: l.id, l: l.chg + ' · ' + l.name + ' · ' + l.off }));
+      det = { on: true,
+        code: T0 ? T0.code : 'New', cur: cur || '—', title: L ? L.name + ' · ' + L.off : 'Choose a local charge',
+        lcSub: isNew && !ctxL && !D.copied ? 'Choose the local charge this tariff is for. Local charges are set up in Charge Master.' : 'The local charge this tariff is for, from Charge Master.',
+        typeHint: (TYPES.find((x) => x[0] === V.type) || ['', ''])[1] + '.', sub: L ? L.chg + ' ' + titleCase(C.name) + ' · ' + L.off + ' ' + O.name : 'Choose the local charge this tariff is for',
+        st: isNew ? 'New' : st0, stSt: isNew ? ST_STYLE.Draft : ST_STYLE[st0],
+        hasErr: !!showErr, errText: errs.concat(D.act && block.length ? ['Overlaps ' + block.map((x) => x.code).join(', ') + ' (' + block.map((x) => dmy(x.from) + ' – ' + (x.to ? dmy(x.to) : 'open')).join(', ') + '). Change the dates.'] : []).join(' '),
+        hasNote: (full || toOnly) && autoEnd.length > 0 && !toOnly, note: autoEnd.length ? 'When you activate this tariff, ' + autoEnd.map((x) => x.code + ' (from ' + dmy(x.from) + ')').join(', ') + ' will end on ' + dmy(addDays(V.from || today, -1)) + '.' : '',
+        pickLc: isNew && !ctxL && !D.copied, hasLc: !!L && !(isNew && !ctxL && !D.copied),
+        pOff: D.pOff, offOpts, onPOff: (e) => set({ det: Object.assign({}, D, { pOff: e.target.value, v: Object.assign({}, V, { lc: '' }) }) }), pOffBad: 'false',
+        pLc: V.lc || '', lcOpts: [{ v: '', l: lcOpts.length ? 'Select local charge' : 'No local charge in this office' }].concat(lcOpts), onPLc: (e) => setV({ lc: e.target.value, from: e.target.value ? nextFrom(e.target.value) : V.from }), pLcBad: D.tried && !L ? 'true' : 'false',
+        lcHint: L ? L.rating + ' rating · currency ' + (cur || '—') + ' (from the charge)' : 'Local charges are set up in Charge Master',
+        lcKv: L ? [['Charge', L.chg + ' · ' + titleCase(C.name)], ['Office', L.off + ' · ' + O.name], ['Local Charge Name', L.name], ['Rating', L.rating]].map(([k, v]) => ({ k, v })) : [],
+        vRo: !full, vRw: full, toRo: !(full || toOnly), toRw: full || toOnly, from: V.from || '', to: V.to || '', fromT: dmy(V.from) || '—', toT: V.to ? dmy(V.to) : 'Open (no end date)',
+        onFrom: (e) => setV({ from: e.target.value }), onTo: (e) => setV({ to: e.target.value }), fromBad: D.tried && !V.from ? 'true' : 'false', toBad: D.tried && V.to && V.to < V.from ? 'true' : 'false',
+        others: others.length ? others.sort((a, b) => String(a.from).localeCompare(String(b.from))).map((x) => x.code + ' · ' + stOf(x).toLowerCase() + ' · ' + dmy(x.from) + ' – ' + (x.to ? dmy(x.to) : 'open')).join('\n') : 'None',
+        cRo: !full, cRw: full,
+        cKv: [['Tariff Type', V.type], ['Applies To', basisT(V)], [V.type === 'Percentage' ? 'Percentage' : V.type === 'Per Unit' ? 'Rate per Unit' : 'Amount', V.type === 'Percentage' ? money(V.val) + ' %' : cur + ' ' + money(V.val)]].map(([k, v]) => ({ k, v })),
+        types: TYPES.map(([t, d]) => ({ l: t, d, on: V.type === t ? 'true' : 'false', go: () => setV({ type: t, basis: BASES[t] ? (BASES[t].includes(V.basis) ? V.basis : BASES[t][0]) : '', basisChg: t === 'Percentage' ? V.basisChg : '' }) })),
+        valL: V.type === 'Percentage' ? 'Percentage' : V.type === 'Per Unit' ? 'Rate per Unit' : 'Amount', valU: V.type === 'Percentage' ? '%' : cur, val: V.val, onVal: (e) => setV({ val: e.target.value.replace(/[^\d.]/g, '') }), valBad: D.tried && !(num > 0) ? 'true' : 'false',
+        hasBasis: !!BASES[V.type], basisL: V.type === 'Percentage' ? 'Percentage Of' : 'Charged', bases: (BASES[V.type] || []).map((b) => ({ l: b, on: V.basis === b ? 'true' : 'false', go: () => setV({ basis: b }) })),
+        hasBChg: V.type === 'Percentage' && V.basis === 'Charge Code', bChg: V.basisChg || '', onBChg: (e) => setV({ basisChg: e.target.value }), bChgBad: D.tried && !V.basisChg ? 'true' : 'false',
+        chgOpts: [{ v: '', l: 'Select charge code' }].concat(CH.filter((c) => !L || c.code !== L.chg).map((c) => ({ v: c.code, l: c.code + ' · ' + titleCase(c.name) }))),
+        how: L ? howT(V, cur) : 'Select the local charge first',
+        audit, cancelL: D.mode === 'view' ? 'Close' : 'Cancel',
+        canDel: !isNew && st0 === 'Draft', del: () => save(s.T.filter((x) => x.id !== D.id), { det: null, __toast: 'Draft ' + T0.code + ' deleted.' }),
+        canCopy: D.mode === 'view' && !!T0, copy: () => copyOf(T0),
+        canEdit: D.mode === 'view' && st0 !== 'Past', toEdit: () => set({ det: Object.assign({}, D, { mode: 'edit' }) }),
+        canDraft: isNew || (D.mode === 'edit' && st0 === 'Draft'), saveDraft: () => write('Draft'),
+        canSave: D.mode !== 'view', saveL: (isNew || st0 === 'Draft') && !toOnly ? 'Activate' : 'Save',
+        save: () => write(toOnly ? T0.status : 'Active'),
+        cancel: () => set({ det: null }) };
+      if (toOnly) { det.hasNote = true; det.note = 'This tariff is in use, so only its end date can change. To change the rate, copy it as a new tariff with a later start date.'; }
     }
 
-    // ---- Basis charge codes picker
-    let rf = { on: false };
-    if (s.rf && dd) {
-      const ed = dd.v, pick = s.rf.v, setV = (v) => set({ rf: Object.assign({}, s.rf, { v }) });
-      const tog = (codes, onOff) => { const k = pick.filter((c) => codes.indexOf(c) < 0).concat(onOff ? codes : []); setV(ALLC.filter((c) => k.indexOf(c) >= 0 && c !== ed.chg)); };
-      rf = { on: true, title: 'Basis Charge Codes · row ' + (s.rf.i + 1), sub: 'The tariff is calculated on the sum of the charge codes you tick.', hasErr: false, errText: '',
-        modeHint: ed.chg ? ed.chg + ' is this tariff’s own charge code, so it cannot be part of its basis.' : 'Tick the charge codes to add up.',
-        groups: CHG.map(([gname, items]) => { const codes = items.map((c) => c[0]).filter((c) => c !== ed.chg), n = codes.filter((c) => pick.indexOf(c) >= 0).length;
-          return { name: gname, n: n + ' / ' + codes.length, all: !!codes.length && n === codes.length, toggle: (e) => tog(codes, e.target.checked),
-            items: items.filter((c) => c[0] !== ed.chg).map(([code, name]) => ({ code, name, on: pick.indexOf(code) >= 0, toggle: (e) => tog([code], e.target.checked) })) }; }),
-        summary: pick.length ? 'Selected: ' + pick.join(', ') : 'Nothing selected', cancel: () => set({ rf: null }),
-        save: () => set({ rf: null, det: Object.assign({}, dd, { ok: '', v: Object.assign({}, ed, { rows: ed.rows.map((r, j) => j === s.rf.i ? Object.assign({}, r, { codes: pick.slice() }) : r) }) }) }) };
-    }
-
-    return { crit, res, cols, det, rf,
-      conf: s.conf ? Object.assign({ on: true, cancel: () => set({ conf: null }) }, s.conf) : { on: false, title: '', sub: '', text: '', ok: () => {}, cancel: () => {} },
-      create: () => set({ det: { isNew: true, ro: false, tried: false, ok: '', v: { id: 'f' + Date.now(), code: '', cc: '', city: '', port: '', cust: '', cat: '', type: '', chg: '', gfs: '', status: 'Draft', ver: 1, rows: [ROW()], by: '', mod: '' } } }) };
+    const ctx = ctxL ? { on: true, off: false, clear: () => { try { history.replaceState(null, '', 'tariff-setup.html'); } catch (e) {} set({ lcId: '', q: Object.assign({}, s.q, { off: ctxL.off }), qa: Object.assign({}, s.qa, { off: ctxL.off }), pg: 0 }); },
+      kv: [['Charge', ctxL.chg + ' · ' + titleCase(chOf(ctxL.chg).name), 'mono'], ['Office', ctxL.off + ' · ' + offOf(ctxL.off).name, ''], ['Local Charge Name', ctxL.name, ''], ['Rating', ctxL.rating, ''], ['Currency', offOf(ctxL.off).cur || '—', '']].map(([k, v, c]) => ({ k, v, c })) } : { on: false, off: true, kv: [], clear: () => {} };
+    return { crit, __sc, res, det, ctx, createL: 'Add Tariff', create: () => openDet('new', null) };
   }
 }
 
-
-{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

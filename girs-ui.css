@@ -197,7 +197,32 @@ button.ov{display:block;margin:0;padding:0;border:0;cursor:default;appearance:no
 .ivw-tc ol{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:40px;font-size:12px;line-height:17px;color:var(--muted2)}
 .ivw-tc li{break-inside:avoid;margin-bottom:4px}
 /* Read-only value (label view): label above, plain value text, divider below; "—" when empty. Used for every read-only field. */
-.rv{display:block;min-height:20px;padding:4px 0 9px;font-size:14px;line-height:20px;font-weight:400;color:var(--ink);border-bottom:1px solid var(--line2);word-break:break-word;white-space:pre-line}
+.rv{display:block;min-height:36px;box-sizing:border-box;padding:8px 0 7px;font-size:14px;line-height:20px;font-weight:400;color:var(--ink);border-bottom:1px solid var(--line2);word-break:break-word;white-space:pre-line}
 .rv.mono{font-family:'IBM Plex Mono',monospace}
 .rv-h{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--muted)}
 td .rv{border-bottom:0;padding:0;min-height:0}
+/* Collapsible search panel: a one-line bar by default; opens on demand and closes after Search */
+.sc-head{gap:10px}
+.sc-head .card-title{flex:1 1 auto;min-width:0}
+.sc-tog{all:unset;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font:inherit;color:inherit;border-radius:4px}
+.sc-tog svg{color:var(--muted)}
+.sc-tog:focus-visible,.sc-act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sc-n{background:var(--tint2);color:var(--accent)}
+.sc-act .sc-ch{transition:transform .15s}
+.sc-act[aria-expanded="true"] .sc-ch{transform:rotate(180deg)}
+.sc-head:last-child{border-bottom:0}
+/* Searchable dropdown list for long selects (girs-ui.js) */
+.gss{position:fixed;z-index:400;display:flex;flex-direction:column;max-height:340px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(16,24,40,.14);overflow:hidden;font-size:13px}
+.gss-q{position:relative;flex:none;padding:8px;border-bottom:1px solid var(--line2)}
+.gss-q svg{position:absolute;left:18px;top:50%;margin-top:-7px;color:var(--muted)}
+.gss-q input{width:100%;height:32px;box-sizing:border-box;padding:0 10px 0 30px;border:1px solid var(--bd);border-radius:6px;font:inherit;color:var(--ink);background:var(--surface);outline:none}
+.gss-q input:focus{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gss-l{overflow:auto;padding:4px 0}
+.gss-o{padding:7px 12px;cursor:pointer;color:var(--ink);line-height:18px}
+.gss-o.hi{background:var(--hover)}
+.gss-o.on{color:var(--accent);font-weight:600}
+.gss-e{padding:10px 12px;color:var(--muted)}
+
+/* Small controls for toolbars and inline table editing: all 32px tall (buttons, inputs, selects, segmented controls) */
+.input.input-sm{height:32px}
+.seg.seg-sm button{height:28px}
