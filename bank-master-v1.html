@@ -180,7 +180,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
 .kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
 .kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
-.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 0 1px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:14px;line-height:20px;box-sizing:border-box;word-break:break-word}
 .kf .kh{font-size:12px;color:var(--muted)}
 .kf .ke{font-size:12px;color:var(--bad);font-weight:500}
 .kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -800,7 +800,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isMulti}}" hint-placeholder-val="{{ false }}">
@@ -863,7 +863,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isMulti}}" hint-placeholder-val="{{ false }}">
@@ -1089,6 +1089,34 @@ const bmColsLoad = () => { try { const v = JSON.parse(localStorage.getItem('girs
 const bmColsSave = (arr) => { const v = BM_COLS.map((c) => c[0]).filter((k) => arr.includes(k)); try { localStorage.setItem('girs.bm.cols2', JSON.stringify(v)); } catch (e) {} return v; };
 
 // Version 1 — Country workspace: pick a country, set the account for each purpose per currency, see its accounts.
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -1178,6 +1206,7 @@ class GirsPage extends DCLogic {
   }
 }
 
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

@@ -196,3 +196,8 @@ button.ov{display:block;margin:0;padding:0;border:0;cursor:default;appearance:no
 .ivw-tc{margin-top:24px}
 .ivw-tc ol{margin:8px 0 0;padding-inline-start:18px;columns:2;column-gap:40px;font-size:12px;line-height:17px;color:var(--muted2)}
 .ivw-tc li{break-inside:avoid;margin-bottom:4px}
+/* Read-only value (label view): label above, plain value text, divider below; "—" when empty. Used for every read-only field. */
+.rv{display:block;min-height:20px;padding:4px 0 9px;font-size:14px;line-height:20px;font-weight:400;color:var(--ink);border-bottom:1px solid var(--line2);word-break:break-word;white-space:pre-line}
+.rv.mono{font-family:'IBM Plex Mono',monospace}
+.rv-h{display:block;margin-top:4px;font-size:12px;line-height:16px;color:var(--muted)}
+td .rv{border-bottom:0;padding:0;min-height:0}

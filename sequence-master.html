@@ -180,7 +180,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
 .kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
 .kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
-.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 0 1px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:14px;line-height:20px;box-sizing:border-box;word-break:break-word}
 .kf .kh{font-size:12px;color:var(--muted)}
 .kf .ke{font-size:12px;color:var(--bad);font-weight:500}
 .kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -422,6 +422,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .tx-rf{width:min(1040px,calc(100vw - 48px))}
 .tx-rf .db{padding:16px 20px}
 .btn-danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn-danger:hover{filter:brightness(.92)}
+.sq-incv{display:flex;align-items:center;min-height:24px}
 </style>
 <link rel="stylesheet" href="girs-ui.css">
 </helmet>
@@ -735,7 +736,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="8">
                     <div class="cm2-f" style="{{f.span}}">
                       <label class="lbl" for="{{f.id}}">{{f.label}}</label>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                     </div>
               </sc-for>
@@ -796,7 +797,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{g.fields}}" as="f" hint-placeholder-count="4">
                     <div class="cm2-f" style="{{f.span}}">
                       <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if><sc-if value="{{f.auto}}" hint-placeholder-val="{{ false }}"><span class="tf-auto">{{f.autoL}}</span></sc-if></label>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                       <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -814,7 +815,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{fmt.fields}}" as="f" hint-placeholder-count="4">
                     <div class="cm2-f" style="{{f.span}}">
                       <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if><sc-if value="{{f.auto}}" hint-placeholder-val="{{ false }}"><span class="tf-auto">{{f.autoL}}</span></sc-if></label>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                       <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -831,10 +832,10 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                   <sc-for list="{{fmt.parts}}" as="c" hint-placeholder-count="8">
                     <li class="sq-c {{c.cls}}">
                       <span class="sq-n mono" aria-hidden="true">{{c.n}}</span>
-                      <label class="cm2-ck sq-inc"><input type="checkbox" class="cbx" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}" aria-label="Include {{c.label}}"><span>{{c.label}}</span></label>
+                      <sc-if value="{{c.vw}}" hint-placeholder-val="{{ false }}"><span class="sq-inc sq-incv">{{c.label}}</span></sc-if><sc-if value="{{c.ed}}" hint-placeholder-val="{{ true }}"><label class="cm2-ck sq-inc"><input type="checkbox" class="cbx" checked="{{c.on}}" disabled="{{c.lock}}" onChange="{{c.flip}}" aria-label="Include {{c.label}}"><span>{{c.label}}</span></label></sc-if>
                       <span class="sq-tok mono">{{c.tok}}</span>
                       <span class="sq-cn">{{c.note}}</span>
-                      <span class="sq-mv"><button type="button" class="cm-ib" aria-label="Move {{c.label}} up" title="Move up" disabled="{{c.upDis}}" onClick="{{c.up}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button type="button" class="cm-ib" aria-label="Move {{c.label}} down" title="Move down" disabled="{{c.dnDis}}" onClick="{{c.dn}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span>
+                      <sc-if value="{{c.ed}}" hint-placeholder-val="{{ true }}"><span class="sq-mv"><button type="button" class="cm-ib" aria-label="Move {{c.label}} up" title="Move up" disabled="{{c.upDis}}" onClick="{{c.up}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg></button><button type="button" class="cm-ib" aria-label="Move {{c.label}} down" title="Move down" disabled="{{c.dnDis}}" onClick="{{c.dn}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button></span></sc-if>
                     </li>
                   </sc-for>
                 </ol>
@@ -857,7 +858,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{g.fields}}" as="f" hint-placeholder-count="4">
                     <div class="cm2-f" style="{{f.span}}">
                       <label class="lbl" for="{{f.id}}">{{f.label}}<sc-if value="{{f.req}}" hint-placeholder-val="{{ false }}"><b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></sc-if><sc-if value="{{f.auto}}" hint-placeholder-val="{{ false }}"><span class="tf-auto">{{f.autoL}}</span></sc-if></label>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input {{f.cls}}" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" inputmode="{{f.im}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"></sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" disabled="{{f.ro}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}" style="{{f.bst}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                       <sc-if value="{{f.isYN}}" hint-placeholder-val="{{ false }}"><div class="cm2-yn" role="radiogroup" aria-label="{{f.label}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{o.on}}" disabled="{{f.ro}}" onClick="{{o.pick}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -946,6 +947,34 @@ const COLS = [['desc', 'Sequence Description'], ['doc', 'Document Type'], ['cty'
 const NOW = () => { const d = new Date(); return 'Daniel Tan ' + String(d.getDate()).padStart(2, '0') + '-' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + '-' + d.getFullYear() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
 const sqLoad = () => { try { const v = JSON.parse(localStorage.getItem(SQ_KEY) || 'null'); if (Array.isArray(v) && v.length) return v; } catch (e) {} return SQ_SEED; };
 
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -1058,9 +1087,9 @@ class GirsPage extends DCLogic {
       // number parts
       const order = ed.order, mv = (i, d) => { const o = order.slice(); const j = i + d; if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; setE({ order: o }); };
       const parts = order.map((k, i) => { const lab = PARTS.find((p) => p[0] === k)[1], tok = tokOf(ed, k), isAll = (k === 'port' || k === 'off') && ed[k] === 'ALL';
-        return { n: String(i + 1), label: lab, tok: tok || (isAll ? 'ALL' : '—'), on: !!ed.inc[k] && !!tok, lock: ro || !tok, note: isAll ? 'Left out (ALL)' : !tok ? 'Not set' : ed.inc[k] ? '' : 'Left out',
+        return { vw: ro, ed: !ro, n: String(i + 1), label: lab, tok: tok || (isAll ? 'ALL' : '—'), on: !!ed.inc[k] && !!tok, lock: ro || !tok, note: isAll ? 'Left out (ALL)' : !tok ? 'Not set' : ed.inc[k] ? '' : 'Left out',
           cls: ed.inc[k] && tok ? '' : 'off', upDis: ro || i === 0, dnDis: ro || i === order.length - 1, up: () => mv(i, -1), dn: () => mv(i, 1),
-          flip: (e) => setE({ inc: Object.assign({}, ed.inc, { [k]: e.target.checked }) }) }; }).concat([{ n: String(order.length + 1), label: 'Sequence Number', tok: String(next >= 1 ? next : 1).padStart(Math.max(1, Math.min(12, digits || 1)), '0'), on: true, lock: true, note: 'Always last', cls: 'seq', upDis: true, dnDis: true, up: () => {}, dn: () => {}, flip: () => {} }]);
+          flip: (e) => setE({ inc: Object.assign({}, ed.inc, { [k]: e.target.checked }) }) }; }).concat([{ vw: ro, ed: !ro, n: String(order.length + 1), label: 'Sequence Number', tok: String(next >= 1 ? next : 1).padStart(Math.max(1, Math.min(12, digits || 1)), '0'), on: true, lock: true, note: 'Always last', cls: 'seq', upDis: true, dnDis: true, up: () => {}, dn: () => {}, flip: () => {} }]);
       const nOn = parts.filter((p) => p.on).length;
       const lim = LIMITS.filter((l) => l.all || l.cg === ed.cg);
       const left = next <= cap ? cap - next + 1 : 0;
@@ -1103,6 +1132,7 @@ class GirsPage extends DCLogic {
 
 
 
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

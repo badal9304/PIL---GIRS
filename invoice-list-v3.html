@@ -1051,7 +1051,7 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
                   <sc-if value="{{gen.hasForm}}" hint-placeholder-val="{{ false }}"><div class="g2"><sc-for list="{{gen.fields}}" as="x" hint-placeholder-count="3"><label class="fld" style="{{x.span}}">{{x.label}}<sc-if value="{{x.hasHint}}" hint-placeholder-val="{{ false }}"> <span class="hint">{{x.hint}}</span></sc-if>
                     <sc-if value="{{x.isInput}}" hint-placeholder-val="{{ true }}"><input class="input {{x.cls}}" value="{{x.val}}" onInput="{{x.on}}"></sc-if>
                     <sc-if value="{{x.isSelect}}" hint-placeholder-val="{{ false }}"><div style="position: relative"><select class="select" value="{{x.val}}" onChange="{{x.on}}"><sc-if value="{{x.hasPh}}" hint-placeholder-val="{{ false }}"><option value="">{{x.ph}}</option></sc-if><sc-for list="{{x.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.label}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position: absolute; inset-inline-end: 10px; top: 50%; margin-top: -8px; pointer-events: none; color: var(--muted)"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
-                    <sc-if value="{{x.isText}}" hint-placeholder-val="{{ false }}"><textarea class="input" style="height: 72px; padding-top: 8px; resize: vertical" value="{{x.val}}" onInput="{{x.on}}"></textarea></sc-if>
+                    <sc-if value="{{x.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{x.dv}}</div></sc-if><sc-if value="{{x.isText}}" hint-placeholder-val="{{ false }}"><textarea class="input" style="height: 72px; padding-top: 8px; resize: vertical" value="{{x.val}}" onInput="{{x.on}}"></textarea></sc-if>
                     <sc-if value="{{x.hasErr}}" hint-placeholder-val="{{ false }}"><span class="err">{{x.err}}</span></sc-if></label></sc-for></div></sc-if>
                   <sc-if value="{{gen.hasNote}}" hint-placeholder-val="{{ false }}"><div class="banner {{gen.noteCls}}">{{gen.note}}</div></sc-if>
                   <sc-if value="{{gen.hasTbl}}" hint-placeholder-val="{{ false }}"><span class="l" style="font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted)">{{gen.tblTitle}}</span><table class="at ctab"><thead><tr><sc-for list="{{gen.cols}}" as="c" hint-placeholder-count="4"><th class="{{c.cls}}">{{c.v}}</th></sc-for></tr></thead><tbody><sc-for list="{{gen.rows}}" as="r" hint-placeholder-count="3"><tr><sc-for list="{{r.cells}}" as="c" hint-placeholder-count="4"><td class="{{c.cls}}" style="{{r.st}}">{{c.v}}</td></sc-for></tr></sc-for></tbody></table></sc-if>
@@ -1088,7 +1088,7 @@ html.embed .groot .ov,html.embed .groot .dlg,html.embed .groot .mback,html.embed
                   <table class="cn-lt cn-pt cf-lt {{cnv.fullCls}}"><thead><tr><th scope="col"><span class="sr">Select</span></th><th scope="col">Charge</th><th scope="col">Currency</th><th scope="col" class="num">Invoice amount</th><th scope="col" class="num">Credit amount</th><th scope="col">Tax</th><th scope="col" class="num">Tax reversed</th><th scope="col" class="num">Credit total</th></tr></thead>
                     <tbody><sc-for list="{{cnv.lines}}" as="l" hint-placeholder-count="3"><tr class="{{l.cls}}">
                       <td><button type="button" class="cn-cb" role="checkbox" aria-checked="{{l.on}}" disabled="{{l.dis}}" onClick="{{l.toggle}}" aria-label="Credit {{l.code}}"></button></td><td><b class="mono">{{l.code}}</b><span class="cn-cn">{{l.name}}</span></td><td class="mono">{{l.cur}}</td><td class="num mono">{{l.inv}}</td>
-                      <td class="num"><input class="input mono cn-amt" inputmode="decimal" value="{{l.val}}" disabled="{{l.ro}}" onInput="{{l.onAmt}}" aria-label="Credit amount for {{l.code}}"><sc-if value="{{l.bad}}" hint-placeholder-val="{{ false }}"><span class="err cn-le">{{l.badT}}</span></sc-if></td><td class="mono mu">{{l.tax}}</td><td class="num mono">{{l.taxRev}}</td><td class="num mono">{{l.lineTot}}</td></tr></sc-for></tbody>
+                      <td class="num"><sc-if value="{{l.ro}}" hint-placeholder-val="{{ false }}"><span class="mono">{{l.valT}}</span></sc-if><sc-if value="{{l.rw}}" hint-placeholder-val="{{ true }}"><input class="input mono cn-amt" inputmode="decimal" value="{{l.val}}" onInput="{{l.onAmt}}" aria-label="Credit amount for {{l.code}}"></sc-if><sc-if value="{{l.bad}}" hint-placeholder-val="{{ false }}"><span class="err cn-le">{{l.badT}}</span></sc-if></td><td class="mono mu">{{l.tax}}</td><td class="num mono">{{l.taxRev}}</td><td class="num mono">{{l.lineTot}}</td></tr></sc-for></tbody>
                     <tfoot><sc-for list="{{cnv.ftots}}" as="t" hint-placeholder-count="1"><tr><td></td><td colspan="2"><b>Total</b> <span class="mu">· {{t.cur}}</span></td><td class="num mono">{{t.inv}}</td><td class="num mono"><b>{{t.cr}}</b></td><td></td><td class="num mono">{{t.tax}}</td><td class="num mono cn-gt">{{t.tot}}</td></tr></sc-for></tfoot></table>
                   <sc-if value="{{cnv.linesErr}}" hint-placeholder-val="{{ false }}"><span class="err cn-e">{{cnv.linesErrT}}</span></sc-if>
                   <sc-if value="{{cnv.repl}}" hint-placeholder-val="{{ false }}"><p class="cn-note">{{cnv.replT}}</p></sc-if>
@@ -1382,6 +1382,34 @@ function ivRdyEff(r, ed) {
   return o;
 }
 
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -2058,7 +2086,7 @@ class GirsPage extends DCLogic {
         const RC = R[f.reason] || null, needRef = RC && RC[0] === 'ref', needFile = RC && RC[0] === 'file';
         const lines = di.lines.map((l, n) => { const r0 = rem(n), on = full ? r0 > 0 : !!sel[n], c = credit(n), rate = TR[l[4]] || 0, bad = !full && on && (!(c > 0) || c > r0 + 0.001);
           return { n: String(n + 1), code: l[0], name: IV_CHG[l[0]] || l[0], cur: l[2], inv: ivFmt(l[1]), prev: prevL[n] ? ivFmt(prevL[n]) : '—', remT: ivFmt(r0), tax: l[4] + ' · ' + rate + '%', roe: l[3] === '—' ? '—' : l[3],
-            on: on ? 'true' : 'false', dis: full || r0 <= 0 ? 'true' : '', none: r0 <= 0, val: full ? ivFmt(r0) : (on ? (amt[n] == null ? ivFmt(r0) : String(amt[n])) : ''), ro: full || !on ? 'true' : '',
+            on: on ? 'true' : 'false', dis: full || r0 <= 0 ? 'true' : '', none: r0 <= 0, val: full ? ivFmt(r0) : (on ? (amt[n] == null ? ivFmt(r0) : String(amt[n])) : ''), ro: full || !on ? 'true' : '', rw: !(full || !on), valT: full ? ivFmt(r0) : '—',
             taxRev: on && c > 0 && !bad ? ivFmt(c * rate / 100) : '—', lineTot: on && c > 0 && !bad ? ivFmt(c + c * rate / 100) : '—', bal: ivFmt(Math.max(0, r0 - (on && c > 0 && !bad ? c : 0))), cls: (on ? 'cn-on' : '') + (bad ? ' cn-bad' : '') + (r0 <= 0 ? ' cn-done' : ''), bad, badT: !(c > 0) ? 'Enter an amount' : 'Max ' + ivFmt(r0),
             toggle: () => { if (full || r0 <= 0) return; const ns = Object.assign({}, sel, { [n]: !sel[n] }); self.setF({ sel: ns, linesErr: false }); },
             onAmt: (e) => self.setF({ amt: Object.assign({}, amt, { [n]: e.target.value }), linesErr: false }) }; });
@@ -2213,6 +2241,7 @@ class GirsPage extends DCLogic {
   }
 }
 
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

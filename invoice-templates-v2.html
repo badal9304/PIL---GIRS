@@ -180,7 +180,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
 .kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
 .kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
-.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 0 1px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:14px;line-height:20px;box-sizing:border-box;word-break:break-word}
 .kf .kh{font-size:12px;color:var(--muted)}
 .kf .ke{font-size:12px;color:var(--bad);font-weight:500}
 .kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -1021,7 +1021,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="7">
                 <div class="cm2-f">
                   <label class="lbl" for="{{f.id}}">{{f.label}}</label>
-                  <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" placeholder="{{f.ph}}"></sc-if>
+                  <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false" placeholder="{{f.ph}}"></sc-if>
                   <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                 </div>
               </sc-for>
@@ -1161,7 +1161,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                         </sc-for>
                       </div>
                     </sc-if>
-                    <sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
+                    <sc-if value="{{s.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{s.dv}}</div></sc-if><sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
                     <sc-if value="{{s.rw}}" hint-placeholder-val="{{ false }}"><div class="it-addsec"><button onClick="{{s.addAfter}}" aria-label="Add a section after {{s.title}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button></div></sc-if>
                   </div>
                 </sc-for>
@@ -1178,7 +1178,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                 <sc-for list="{{b.props}}" as="p" hint-placeholder-count="8">
                   <div class="it-p {{p.cls}}">
                     <sc-if value="{{p.isHead}}" hint-placeholder-val="{{ false }}"><span class="it-phd">{{p.l}}</span></sc-if>
-                    <sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
+                    <sc-if value="{{p.isRv}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{p.l}}</span><div class="rv">{{p.dv}}</div></sc-if><sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
                     <sc-if value="{{p.isArea}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><textarea class="input" id="{{p.id}}" rows="5" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></textarea></sc-if>
                     <sc-if value="{{p.isSel}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><div class="cm2-sel"><select class="select" id="{{p.id}}" value="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                     <sc-if value="{{p.isSeg}}" hint-placeholder-val="{{ false }}"><span class="lbl" id="{{p.id}}">{{p.l}}</span><div class="seg it-pseg" role="radiogroup" aria-labelledby="{{p.id}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" disabled="{{p.ro}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -1231,7 +1231,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                     <sc-if value="{{s.gearOpen}}" hint-placeholder-val="{{ false }}"><div class="it-osx">                <sc-for list="{{s.props}}" as="p" hint-placeholder-count="8">
                   <div class="it-p {{p.cls}}">
                     <sc-if value="{{p.isHead}}" hint-placeholder-val="{{ false }}"><span class="it-phd">{{p.l}}</span></sc-if>
-                    <sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
+                    <sc-if value="{{p.isRv}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{p.l}}</span><div class="rv">{{p.dv}}</div></sc-if><sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
                     <sc-if value="{{p.isArea}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><textarea class="input" id="{{p.id}}" rows="5" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></textarea></sc-if>
                     <sc-if value="{{p.isSel}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><div class="cm2-sel"><select class="select" id="{{p.id}}" value="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                     <sc-if value="{{p.isSeg}}" hint-placeholder-val="{{ false }}"><span class="lbl" id="{{p.id}}">{{p.l}}</span><div class="seg it-pseg" role="radiogroup" aria-labelledby="{{p.id}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" disabled="{{p.ro}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -1261,7 +1261,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                             <sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div class="it-orx" onClick="{{r.stop}}">                <sc-for list="{{r.props}}" as="p" hint-placeholder-count="8">
                   <div class="it-p {{p.cls}}">
                     <sc-if value="{{p.isHead}}" hint-placeholder-val="{{ false }}"><span class="it-phd">{{p.l}}</span></sc-if>
-                    <sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
+                    <sc-if value="{{p.isRv}}" hint-placeholder-val="{{ false }}"><span class="lbl">{{p.l}}</span><div class="rv">{{p.dv}}</div></sc-if><sc-if value="{{p.isText}}" hint-placeholder-val="{{ true }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><input class="input" id="{{p.id}}" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></sc-if>
                     <sc-if value="{{p.isArea}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><textarea class="input" id="{{p.id}}" rows="5" value="{{p.v}}" onInput="{{p.on}}" readonly="{{p.ro}}"></textarea></sc-if>
                     <sc-if value="{{p.isSel}}" hint-placeholder-val="{{ false }}"><label class="lbl" for="{{p.id}}">{{p.l}}</label><div class="cm2-sel"><select class="select" id="{{p.id}}" value="{{p.v}}" onChange="{{p.on}}" disabled="{{p.ro}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
                     <sc-if value="{{p.isSeg}}" hint-placeholder-val="{{ false }}"><span class="lbl" id="{{p.id}}">{{p.l}}</span><div class="seg it-pseg" role="radiogroup" aria-labelledby="{{p.id}}"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" disabled="{{p.ro}}">{{o.l}}</button></sc-for></div></sc-if>
@@ -1333,7 +1333,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                         </sc-for>
                       </div>
                     </sc-if>
-                    <sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
+                    <sc-if value="{{s.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{s.dv}}</div></sc-if><sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
                     <sc-if value="{{s.rw}}" hint-placeholder-val="{{ false }}"><div class="it-addsec"><button onClick="{{s.addAfter}}" aria-label="Add a section after {{s.title}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button></div></sc-if>
                   </div>
                 </sc-for>
@@ -1374,7 +1374,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
           <sc-for list="{{nw.fields}}" as="f" hint-placeholder-count="5">
             <div class="cm2-f {{f.cls}}">
               <label class="lbl" for="{{f.id}}">{{f.label}}<b class="tx-req" aria-hidden="true">*</b><span class="sr">(mandatory)</span></label>
-              <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}"></sc-if>
+              <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" aria-invalid="{{f.bad}}"></sc-if>
               <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}" aria-invalid="{{f.bad}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
               <sc-if value="{{f.hasErr}}" hint-placeholder-val="{{ false }}"><span class="tx-err">{{f.err}}</span></sc-if>
             </div>
@@ -1425,7 +1425,7 @@ input[type=checkbox].it-sw:checked{background:var(--accent);background-image:non
                         </sc-for>
                       </div>
                     </sc-if>
-                    <sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
+                    <sc-if value="{{s.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{s.dv}}</div></sc-if><sc-if value="{{s.isText}}" hint-placeholder-val="{{ false }}"><div class="it-text" data-sbody="{{s.id}}">{{s.text}}</div></sc-if>
                     <sc-if value="{{s.rw}}" hint-placeholder-val="{{ false }}"><div class="it-addsec"><button onClick="{{s.addAfter}}" aria-label="Add a section after {{s.title}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add section</button></div></sc-if>
                   </div>
                 </sc-for>
@@ -1775,6 +1775,34 @@ const IT_DATA = { sample: { l: 'Design data', n: 0, v: {} },
     pay_usd: 'USD Forty-eight thousand nine hundred six and cents forty only', cntr_qty: '6 × 40HC, 2 × 20GP', cntr_no: 'PCIU 845210-3, PCIU 845227-9, PCIU 845233-1, PCIU 845249-6, PCIU 845255-0, PCIU 845261-4, PCIU 210044-7, PCIU 210051-2' } } };
 let IT_DS = null;
 
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -2233,6 +2261,7 @@ class GirsPage extends DCLogic {
   }
 }
 
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];

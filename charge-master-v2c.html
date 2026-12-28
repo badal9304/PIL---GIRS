@@ -180,7 +180,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .kf .kl b{color:var(--bad);font-weight:600;margin-inline-start:2px}
 .kf .input,.kf .select{width:100%;padding-inline-start:12px;background:var(--surface)}
 .kf textarea.input{height:auto;min-height:72px;padding:8px 12px;resize:vertical;line-height:20px}
-.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 12px;border-radius:6px;background:var(--sub);border:1px dashed var(--bd);color:var(--muted2);font-size:13px;box-sizing:border-box}
+.kf .kro{min-height:36px;display:flex;align-items:center;padding:0 0 1px;border-radius:0;background:none;border:0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:14px;line-height:20px;box-sizing:border-box;word-break:break-word}
 .kf .kh{font-size:12px;color:var(--muted)}
 .kf .ke{font-size:12px;color:var(--bad);font-weight:500}
 .kf.bad .input,.kf.bad .select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
@@ -668,7 +668,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="10">
                 <div class="cm2-f">
                   <label class="lbl" for="{{f.id}}">{{f.label}}</label>
-                  <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                  <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                     <input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                   </sc-if>
                   <sc-if value="{{f.isMulti}}" hint-placeholder-val="{{ false }}">
@@ -750,7 +750,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}">
@@ -796,7 +796,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                      <sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}">
@@ -837,14 +837,14 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                         <tbody>
                           <sc-for list="{{det.alias}}" as="a" hint-placeholder-count="1">
                             <tr>
-                              <td><div class="cm2-pk"><input id="{{a.cId}}" class="input input-sm cm2-pkb cm2-pkc-w" role="combobox" aria-autocomplete="list" aria-label="{{a.cLbl}}" aria-expanded="{{a.cExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.cAd}}" autocomplete="off" placeholder="{{a.cPh}}" value="{{a.cVal}}" disabled="{{det.ro}}" title="{{a.cTip}}" onFocus="{{a.cFocus}}" onInput="{{a.cInput}}" onKeyDown="{{a.cKey}}" onBlur="{{a.cBlur}}"></div></td>
+                              <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><td>{{a.cTxt}}</td><td>{{a.pTxt}}</td><td>{{a.nTxt}}</td><td class="cm2-ac"></td></sc-if><sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><td><div class="cm2-pk"><input id="{{a.cId}}" class="input input-sm cm2-pkb cm2-pkc-w" role="combobox" aria-autocomplete="list" aria-label="{{a.cLbl}}" aria-expanded="{{a.cExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.cAd}}" autocomplete="off" placeholder="{{a.cPh}}" value="{{a.cVal}}" disabled="{{det.ro}}" title="{{a.cTip}}" onFocus="{{a.cFocus}}" onInput="{{a.cInput}}" onKeyDown="{{a.cKey}}" onBlur="{{a.cBlur}}"></div></td>
                               <td><div class="cm2-pk"><input id="{{a.pId}}" class="input input-sm cm2-pkb cm2-pkp-w" role="combobox" aria-autocomplete="list" aria-label="{{a.pLbl}}" aria-expanded="{{a.pExp}}" aria-controls="cm2-al-lb" aria-activedescendant="{{a.pAd}}" autocomplete="off" placeholder="{{a.pPh}}" value="{{a.pVal}}" disabled="{{a.pDis}}" title="{{a.pTip}}" onFocus="{{a.pFocus}}" onInput="{{a.pInput}}" onKeyDown="{{a.pKey}}" onBlur="{{a.pBlur}}"></div></td>
                               <td><input class="input input-sm cm2-ni" aria-label="{{a.nLbl}}" value="{{a.name}}" readonly="{{det.ro}}" onInput="{{a.onN}}"></td>
                               <td class="cm2-ac">
                                 <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}">
                                   <span class="cm-acts"><button class="cm-ib" onClick="{{a.copy}}" aria-label="Copy alias" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg></button><button class="cm-ib d" onClick="{{a.del}}" aria-label="Delete alias" title="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path><path d="M10 11v6M14 11v6"></path></svg></button></span>
                                 </sc-if>
-                              </td>
+                              </td></sc-if>
                             </tr>
                           </sc-for>
                           <sc-if value="{{det.noAlias}}" hint-placeholder-val="{{ false }}">
@@ -855,7 +855,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                     </div>
                   </div>
                   <sc-if value="{{apk.open}}" hint-placeholder-val="{{ false }}"><div class="hdd-p cm2-pkp" style="{{apk.pos}}"><ul class="hdd-l" id="cm2-al-lb" role="listbox" aria-label="{{apk.title}}"><sc-for list="{{apk.items}}" as="o" hint-placeholder-count="6"><li id="{{o.id}}" class="{{o.cls}}" role="option" aria-selected="{{o.on}}" onMouseDown="{{o.pick}}"><span>{{o.label}}</span><span class="hdd-c">{{o.sub}}</span></li></sc-for></ul><sc-if value="{{apk.none}}" hint-placeholder-val="{{ false }}"><div class="hdd-e">{{apk.noneT}}</div></sc-if></div></sc-if>
-                  <label class="cm2-ck cm2-man"><input type="checkbox" class="cbx" checked="{{det.manual}}" disabled="{{det.ro}}" onChange="{{det.flipManual}}"><span>Manual Addition Allowed</span></label>
+                  <sc-if value="{{det.ro}}" hint-placeholder-val="{{ false }}"><div style="max-width: 260px; padding: 12px 16px 16px"><span class="lbl">Manual Addition Allowed</span><div class="rv">{{det.manualT}}</div></div></sc-if>
+                  <sc-if value="{{det.rw}}" hint-placeholder-val="{{ true }}"><label class="cm2-ck cm2-man"><input type="checkbox" class="cbx" checked="{{det.manual}}" onChange="{{det.flipManual}}"><span>Manual Addition Allowed</span></label></sc-if>
                 
             </section>
           </div>
@@ -920,6 +921,34 @@ const CM_CRIT = [
   ['pay', 'Payment Term', 'sel', Object.keys(CM_PAY)], ['rep', 'Rep. Charge', 'text'], ['own', 'Ownership', 'sel', CM_OWN], ['gl', 'Account (G/L)', 'text'], ['auto', 'Auto Rating Flag', 'sel', ['Y', 'N']]
 ];
 
+// Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
+const RV_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const RV_ON = (x) => x === true || x === 'true';
+const RV_KEYS = ['isText', 'isSel', 'isYN', 'isDate', 'isChecks', 'isArea', 'isNum', 'isSeg', 'isTog', 'isChk'];
+const RVF = (f) => {
+  if (!f || f.isRv || !(f.ro === true || f.ro === 'true') || !RV_KEYS.some((k) => k in f)) return f;
+  const o = Array.isArray(f.opts) ? f.opts : [], val = f.val !== undefined ? f.val : f.v;
+  let v;
+  if (f.isChecks) v = o.filter((x) => RV_ON(x.on)).map((x) => x.l || x.t || x.label).join(', ');
+  else if (f.isChk) v = val === true || val === 'true' ? 'Yes' : 'No';
+  else if (f.isTog) v = RV_ON(f.v !== undefined ? f.v : f.val) ? 'On' : 'Off';
+  else if (f.isYN || f.isSeg) v = f.isYN && ('isY' in f || 'isN' in f) ? (RV_ON(f.isY) ? 'Y' : RV_ON(f.isN) ? 'N' : '') : ((o.find((x) => RV_ON(x.on)) || {}).l || val);
+  else if (f.isSel) { const m = o.find((x) => String(x.v) === String(val)); v = m ? (m.l || m.t || m.label || m.v) : val; }
+  else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
+  else v = val;
+  const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
+  RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
+  return r;
+};
+const RVW = (x, seen) => {
+  if (!x || typeof x !== 'object') return x;
+  seen = seen || new WeakSet(); if (seen.has(x)) return x; seen.add(x);
+  if (Array.isArray(x)) { for (let i = 0; i < x.length; i++) x[i] = RVW(RVF(x[i]), seen); return x; }
+  const pr = Object.getPrototypeOf(x); if (pr !== Object.prototype && pr !== null) return x;
+  for (const k of Object.keys(x)) { const v = x[k]; if (v && typeof v === 'object') x[k] = RVW(RVF(v), seen); }
+  return x;
+};
 class GirsPage extends DCLogic {
   constructor(p) {
     super(p);
@@ -1089,18 +1118,19 @@ class GirsPage extends DCLogic {
           pick: (e) => { if (e && e.preventDefault) e.preventDefault(); choose(k.i, k.f, o); } })) };
     })();
     const det = {
-      code: d.code, name: d.name, ro: aliasRo, rw: !aliasRo, fro: true,
+      code: d.code, name: d.name, ro: aliasRo, rw: !aliasRo, fro: true, manualT: d.manual ? 'Yes' : 'No',
       main: [0].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '', cols: 'grid-template-columns: repeat(6, minmax(0, 1fr))',
-        fields: secs[i].map((f) => Object.assign({}, f, { span: f.id === 'cm2-d-name' ? 'grid-column: span 2' : '' })) })),
+        fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-name' ? 'grid-column: span 2' : '' }))) })),
       side: [1, 2, 3, 4].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '',
         cols: i === 2 ? 'grid-template-columns: repeat(4, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))',
-        fields: secs[i].map((f) => Object.assign({}, f, { span: f.id === 'cm2-d-rd' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' })) })),
+        fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-rd' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' }))) })),
       alias: d.alias.map((a, i) => {
         const cRec = CTRYS.find((c) => c[0] === a[0]);
         const pRec = cRec && cRec[2].find((p) => p[0].slice(2) === a[1]);
         const isC = !!s.apk && s.apk.i === i && s.apk.f === 'c', isP = !!s.apk && s.apk.i === i && s.apk.f === 'p', fc = fieldFor(i, 'c'), fp = fieldFor(i, 'p');
         return {
           country: a[0], port: a[1], name: a[2],
+          cTxt: cRec ? cRec[0] + ' · ' + cRec[1] : (a[0] || '—'), pTxt: pRec ? a[1] + ' · ' + pRec[1] : (a[1] || (a[0] ? 'All ports' : '—')), nTxt: a[2] || '—',
           cId: 'cm2-al-c' + i, pId: 'cm2-al-p' + i,
           cLbl: 'Country, alias ' + (i + 1), pLbl: 'Port, alias ' + (i + 1), nLbl: 'Rep.Charge (Alias Name), alias ' + (i + 1),
           cPh: aliasRo ? '' : 'Type country', pPh: aliasRo ? '' : (a[0] ? 'Type port or leave for all' : 'Select country first'),
@@ -1137,6 +1167,7 @@ class GirsPage extends DCLogic {
   }
 }
 
+{ const _rv0 = GirsPage.prototype.renderVals; GirsPage.prototype.renderVals = function () { return RVW(_rv0.apply(this, arguments)); }; }
 const USER_NAME = 'Daniel Tan', USER_INITIALS = 'DT';
 const GIRS_LANGS = [['en', 'English', 'English'], ['zh', '中文（简体）', 'Chinese (Simplified)'], ['ar', 'العربية', 'Arabic'], ['es', 'Español', 'Spanish']];
 const LOGINS = [{ role: 'Billing Executive', agency: 'Singapore · SIN', code: 'SIN' }, { role: 'Team Lead', agency: 'Malaysia · PKG', code: 'PKG' }];
