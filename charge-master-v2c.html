@@ -637,6 +637,15 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                     <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
                   </div>
                 </div>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h11v2"></path><path d="M8.5 5v14"></path><path d="M6.5 19h4"></path><path d="M14 13v-1.5h7V13"></path><path d="M17.5 11.5V19"></path><path d="M16 19h3"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Text size</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Text size">
+                    <button role="radio" aria-checked="{{shell.tsS}}" onClick="{{shell.setTsS}}" aria-label="Small" title="Small" style="font-size: 11px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsM}}" onClick="{{shell.setTsM}}" aria-label="Default" title="Default" style="font-size: 13px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsL}}" onClick="{{shell.setTsL}}" aria-label="Large" title="Large" style="font-size: 16px">A</button>
+                  </div>
+                </div>
                 <div class="menu-sep"></div>
                 <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
@@ -685,7 +694,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="10">
                 <div class="cm2-f">
                   <label class="lbl" for="{{f.id}}">{{f.label}}</label>
-                  <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                  <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv {{f.rvc}}">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                     <input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                   </sc-if>
                   <sc-if value="{{f.isMulti}}" hint-placeholder-val="{{ false }}">
@@ -767,7 +776,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv {{f.rvc}}">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}">
@@ -813,7 +822,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                           <span class="cm2-i" tabindex="0" role="img" aria-label="{{f.help}}" title="{{f.help}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg></span>
                         </sc-if>
                       </div>
-                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
+                                            <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv {{f.rvc}}">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}">
                         <input class="input" id="{{f.id}}" value="{{f.val}}" readonly="{{f.ro}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false">
                       </sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}">
@@ -896,6 +905,8 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 </div>
 </script>
 <script type="text/x-dc" id="logic">
+const GTK = () => { try { return ({ s: 0.9, l: 1.15 })[localStorage.getItem('girs.ts')] || 1; } catch (e) { return 1; } };
+const GTS = (v) => { let c = 'm'; try { c = localStorage.getItem('girs.ts') || 'm'; } catch (e) {} return c === v ? 'true' : 'false'; };
 // Charge Master (revamp) — built from PIL_Invoicing_WFMST_PA_Charge_Master sheet.
 // OFT values are the sheet's example; the other charges are sample data in the same format.
 const CM_GRP = ['Freight', 'D&D', 'Others'];
@@ -904,7 +915,7 @@ const CM_TYPE = { TF: 'Trunk Freight', SC: 'Surcharge', OC: 'Origin Charge', DC:
 const CM_APPLY = { 1: 'Per B/L', 2: 'Ocean Root', 3: 'Per Container', 4: 'Origin Port', 5: 'Destination Port' };
 const CM_PAY = { O: 'By OFT Team', P: 'Prepaid', C: 'Collect' };
 const CM_REV = ['1', '2', '3'];
-const CM_OWN = ['TRD', 'LOC', 'EQM', 'DOC'];
+const CM_OWN = ['LMS', 'Local (GIRS)'];
 const CM_SVC = [['', 'Blank / Not Provided'], ['Y', 'Y'], ['N', 'N']];
 const CM_RD = [['cy', 'CY'], ['cfs', 'CFS'], ['door', 'Door'], ['tackle', 'Tackle'], ['na', 'Not Applicable']];
 // Description / Purpose column of the sheet (shown as field help)
@@ -915,7 +926,8 @@ const CM_HELP = {
   type: 'Classifies the charge according to its business type/category and supports charge-processing rules and reporting.',
   app: 'Defines the basis or method by which the charge is applicable during charge calculation and processing.',
   rep: 'Identifies the representative or parent charge code used for grouping, mapping or standardized charge treatment.',
-  own: 'Identifies the business function or organizational ownership responsible for maintaining or governing the charge.',
+  own: 'Where the charge is maintained: LMS (comes from LMS) or Local (GIRS, set up in GIRS).',
+  rep: 'Code used to group this charge in reports.',
   rev: 'Classifies the charge by revenue type to support financial treatment, revenue recognition, accounting and reporting.',
   gl: 'Specifies the General Ledger account to which the financial value associated with the charge is mapped or posted.',
   pay: 'Defines the payment-term classification applicable to the charge and supports payment/billing treatment.',
@@ -933,14 +945,14 @@ const CM_SECS = [
 ];
 const CM_SEED = GirsMasters.CM_SEED, CM_ALIAS = GirsMasters.CM_ALIAS, cmBuild = GirsMasters.cmBuild;
 // Table columns the user can show or hide (Charge Code and Action are always shown)
-const CM_COLS = [['name', 'Charge Name'], ['type', 'Charge Type'], ['grp', 'Charge Group'], ['rev', 'Charge Rev Type'], ['app', 'Charge Applying Type'], ['pay', 'Payment Term'], ['rep', 'Rep. Charge'], ['own', 'Ownership'], ['gl', 'Account (G/L)'], ['auto', 'Auto Rating Flag']];
+const CM_COLS = [['name', 'Charge Name'], ['type', 'Charge Type'], ['grp', 'Charge Group'], ['rep', 'Reporting Code'], ['own', 'Ownership'], ['gl', 'Account (G/L)']];
 const CM_COLS_DEF = CM_COLS.map((c) => c[0]);
 const cmColsLoad = () => { try { const v = JSON.parse(localStorage.getItem('girs.cm.cols') || 'null'); if (Array.isArray(v)) return v.filter((k) => CM_COLS.some((c) => c[0] === k)); } catch (e) {} return CM_COLS_DEF.slice(); };
 const cmColsSave = (arr) => { const v = CM_COLS.map((c) => c[0]).filter((k) => arr.includes(k)); try { localStorage.setItem('girs.cm.cols', JSON.stringify(v)); } catch (e) {} return v; };
 const CM_DESC = { type: CM_TYPE, app: CM_APPLY, pay: CM_PAY };
 const CM_CRIT = [
-  ['code', 'Charge Code', 'pick'], ['name', 'Charge Name', 'pick'], ['type', 'Charge Type', 'sel', Object.keys(CM_TYPE)], ['grp', 'Charge Group', 'sel', CM_GRP], ['rev', 'Charge Rev Type', 'sel', CM_REV], ['app', 'Charge Applying Type', 'sel', Object.keys(CM_APPLY)],
-  ['pay', 'Payment Term', 'sel', Object.keys(CM_PAY)], ['rep', 'Rep. Charge', 'text'], ['own', 'Ownership', 'sel', CM_OWN], ['gl', 'Account (G/L)', 'text'], ['auto', 'Auto Rating Flag', 'sel', ['Y', 'N']]
+  ['code', 'Charge Code', 'pick'], ['name', 'Charge Name', 'pick'], ['type', 'Charge Type', 'sel', Object.keys(CM_TYPE)], ['grp', 'Charge Group', 'sel', CM_GRP],
+  ['rep', 'Reporting Code', 'text'], ['own', 'Ownership', 'sel', CM_OWN], ['gl', 'Account (G/L)', 'text']
 ];
 
 // Read-only fields render in label view (label above, plain value, divider; "—" when empty) instead of a locked input.
@@ -959,6 +971,8 @@ const RVF = (f) => {
   else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
   else v = val;
   const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  r.rvc = '';
+  if (/^(active|is active|active status)$/i.test(String(r.label || '').trim()) && /^(y|yes|n|no|true|false)$/i.test(r.dv)) { const on = /^(y|yes|true)$/i.test(r.dv); r.dv = on ? 'Active' : 'Inactive'; r.rvc = on ? 'rv-on' : 'rv-off'; }
   if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
   RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
   return r;
@@ -1070,8 +1084,8 @@ class GirsPage extends DCLogic {
       empty: !list.length, p: pgr,
       exportXl: () => {
         const esc = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        const head = ['Charge Code', 'Charge Name', 'Charge Type', 'Charge Group', 'Charge Rev Type', 'Charge Applying Type', 'Payment Term', 'Rep. Charge', 'Ownership', 'Account (G/L)', 'Auto Rating Flag'];
-        const body = list.map((r) => [r.code, r.name, CM_TYPE[r.type] || r.type, r.grp, r.rev, CM_APPLY[r.app] || r.app, CM_PAY[r.pay] || r.pay, r.rep, r.own, r.gl, r.auto]);
+        const head = ['Charge Code', 'Charge Name', 'Charge Type', 'Charge Group', 'Reporting Code', 'Ownership', 'Account (G/L)'];
+        const body = list.map((r) => [r.code, r.name, CM_TYPE[r.type] || r.type, r.grp, r.rep, r.own, r.gl]);
         const html = '<html><head><meta charset="utf-8"></head><body><table border="1"><tr>' + head.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr>' + body.map((b) => '<tr>' + b.map((v) => '<td style="mso-number-format:\'\\@\'">' + esc(v) + '</td>').join('') + '</tr>').join('') + '</table></body></html>';
         try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([html], { type: 'application/vnd.ms-excel' })); a.download = 'Charge-Master.xls'; document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
         self.setState({ __toast: 'Exported ' + list.length + (list.length === 1 ? ' charge' : ' charges') + ' to Excel.' });
@@ -1095,13 +1109,13 @@ class GirsPage extends DCLogic {
     const setAlias = (a) => put({ alias: a });
     const blankAlias = ['', '', ''];
     const secs = [
-      [txt('code', 'Charge Code', { ro: true }), txt('name', 'Charge Name', { span: 'grid-column: span 2' }), sel('type', 'Charge Type', coded(CM_TYPE)), sel('grp', 'Charge Group', plain(CM_GRP)), sel('app', 'Charge Applying Type', coded(CM_APPLY)), sel('own', 'Ownership', plain(CM_OWN))],
-      [sel('rev', 'Charge Rev Type', plain(CM_REV)), txt('gl', 'Account (G/L)')],
-      [sel('pay', 'Payment Term', coded(CM_PAY)), sel('svc', 'Applying Service Mode Flag', CM_SVC.map(([v, l]) => ({ v, l }))),
+      [txt('code', 'Charge Code', { ro: true }), txt('name', 'Charge Name', { span: 'grid-column: span 2' }), sel('type', 'Charge Type', coded(CM_TYPE)), sel('grp', 'Charge Group', plain(CM_GRP)), sel('own', 'Ownership', plain(CM_OWN))],
+      [txt('rep', 'Reporting Code'), txt('gl', 'Account (G/L)')],
+      [sel('svc', 'Applying Service Mode Flag', CM_SVC.map(([v, l]) => ({ v, l }))),
         { id: 'cm2-d-rd', lid: 'cm2-l-rd', label: 'Apply on R/D Term', help: '', isChecks: true, ro, span: 'grid-column: span 2',
           opts: CM_RD.map(([k, l]) => ({ l, on: !!d.rd[k], flip: () => put({ rd: Object.assign({}, d.rd, { [k]: !d.rd[k] }) }) })) },
         yn('local', 'Local Charge Flag'), txt('office', 'Local Charge Office'), yn('vvd1', 'VVD Level Flag 1'), yn('vvd2', 'VVD Level Flag 2')],
-      [yn('auto', 'Auto Rating Flag'), txt('seq', 'Display Seq. on B/L', { inputmode: 'numeric' })],
+      [txt('seq', 'Display Seq. on B/L', { inputmode: 'numeric', span: 'grid-column: 1 / -1' })],
       [yn('del', 'Delete Flag')]
     ];
     const layout = [['grid-column: 1 / -1', 'grid-template-columns: repeat(6, minmax(0, 1fr))'], ['', 'grid-template-columns: repeat(2, minmax(0, 1fr))'], ['grid-column: span 2', 'grid-template-columns: repeat(4, minmax(0, 1fr))'],
@@ -1196,7 +1210,7 @@ class GirsPage extends DCLogic {
         fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-name' ? 'grid-column: span 2' : '' }))) })),
       side: [1, 2, 3, 4].map((i) => ({ hid: 'cm2-s' + i, title: CM_SECS[i][0], sub: CM_SECS[i][1], alias: false, span: '',
         cols: i === 2 ? 'grid-template-columns: repeat(4, minmax(0, 1fr))' : 'grid-template-columns: repeat(2, minmax(0, 1fr))',
-        fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-rd' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' }))) })),
+        fields: secs[i].map((f) => RVF(Object.assign({}, f, { span: f.id === 'cm2-d-rd' || f.id === 'cm2-d-seq' ? 'grid-column: 1 / -1' : (f.id === 'cm2-d-pay' || f.id === 'cm2-d-svc') ? 'grid-column: span 2' : '' }))) })),
       manual: d.manual, flipManual: () => put({ manual: !d.manual }),
       cancel: () => self.setState({ tab: 'search', draft: null }),
       save: () => {
@@ -1227,7 +1241,7 @@ class Component extends GirsPage {
     try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
     let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
     const narrow = false;
-    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920) * GTK(); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
     const f0 = fit();
     try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
     try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
@@ -1258,6 +1272,7 @@ class Component extends GirsPage {
       subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
       lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
       lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      tsS: GTS('s'), tsM: GTS('m'), tsL: GTS('l'), setTsS: () => { if (window.GirsTextSize) window.GirsTextSize.set('s'); this.setState({ __ts: 's' }); }, setTsM: () => { if (window.GirsTextSize) window.GirsTextSize.set('m'); this.setState({ __ts: 'm' }); }, setTsL: () => { if (window.GirsTextSize) window.GirsTextSize.set('l'); this.setState({ __ts: 'l' }); },
       setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
       setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
       hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },

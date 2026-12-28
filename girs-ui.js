@@ -3,6 +3,19 @@
    labels, side menu, inputs and selects), hovering or focusing it shows the full text in a tooltip.
    Elements that already carry their own title keep it.
    Icon buttons (.cm-ib, .btn-icon): hovering or focusing shows a chip with the action name (its title or aria-label). */
+/* Text size (user menu → Text size): Small / Default / Large, remembered in localStorage 'girs.ts'.
+   Each page fits its 1920px design to the window with a zoom on .groot; the text size multiplies that zoom. */
+(function () {
+  'use strict';
+  var Z = { s: 0.9, m: 1, l: 1.15 };
+  function read() { try { var v = localStorage.getItem('girs.ts'); return Z[v] ? v : 'm'; } catch (e) { return 'm'; } }
+  window.GirsTextSize = {
+    get: read,
+    k: function () { return Z[read()] || 1; },
+    set: function (v) { if (!Z[v]) return; try { localStorage.setItem('girs.ts', v); } catch (e) {} try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  };
+})();
+
 (function () {
   'use strict';
   var tip = null, timer = 0, cur = null, canvas = null;
@@ -284,10 +297,13 @@
   function outside(e) { if (pop && !pop.contains(e.target) && e.target !== cur) close(false); }
   function place() {
     if (!pop || !cur) return;
-    var r = cur.getBoundingClientRect(), h = Math.min(340, window.innerHeight - 24), up = r.bottom + h > window.innerHeight && r.top > h;
-    pop.style.left = Math.max(8, Math.min(r.left, window.innerWidth - Math.max(r.width, 260) - 8)) + 'px';
-    pop.style.width = Math.max(r.width, 260) + 'px';
-    pop.style.top = (up ? r.top - 4 : r.bottom + 4) + 'px';
+    // The page zoom (fit to window × text size) lives on .groot; the popover sits outside it, so it gets the same zoom
+    var g = cur.closest('.groot'), k = g ? (parseFloat(getComputedStyle(g).zoom) || 1) : 1;
+    pop.style.zoom = k === 1 ? '' : String(k);
+    var r = cur.getBoundingClientRect(), W = window.innerWidth, H = window.innerHeight, h = Math.min(340 * k, H - 24), up = r.bottom + h > H && r.top > h, w = Math.max(r.width, 260 * k);
+    pop.style.left = Math.max(8, Math.min(r.left, W - w - 8)) / k + 'px';
+    pop.style.width = w / k + 'px';
+    pop.style.top = (up ? r.top - 4 : r.bottom + 4) / k + 'px';
     pop.style.transform = up ? 'translateY(-100%)' : '';
   }
   function render() {
@@ -327,7 +343,7 @@
     var lbl = el.getAttribute('aria-label') || (el.id && document.querySelector('label[for="' + el.id + '"]') || {}).textContent || 'option';
     pop.innerHTML = '<div class="gss-q"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input type="search" autocomplete="off" spellcheck="false"></div><div class="gss-l" role="listbox"></div>';
     q = pop.querySelector('input'); list = pop.querySelector('.gss-l');
-    q.placeholder = 'Search ' + String(lbl).trim().toLowerCase();
+    q.placeholder = 'Search ' + String(lbl).trim().split(/\s+/).map(function (w) { return /^[A-Z0-9/.&-]{2,}$/.test(w) ? w : w.toLowerCase(); }).join(' ');
     q.setAttribute('aria-label', 'Search ' + String(lbl).trim()); q.setAttribute('role', 'combobox'); q.setAttribute('aria-expanded', 'true');
     list.setAttribute('aria-label', String(lbl).trim());
     hi = Math.max(0, Array.prototype.findIndex.call(el.options, function (o) { return o.value === el.value; }));

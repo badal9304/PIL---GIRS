@@ -730,6 +730,15 @@ th.num .th-s{justify-content:flex-end;width:100%}
                     <button role="radio" aria-checked="{{shell.darkOn}}" onClick="{{shell.setDark}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>Dark</span></button>
                   </div>
                 </div>
+                <div class="mi ap-row" role="none">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h11v2"></path><path d="M8.5 5v14"></path><path d="M6.5 19h4"></path><path d="M14 13v-1.5h7V13"></path><path d="M17.5 11.5V19"></path><path d="M16 19h3"></path></svg>
+                  <span class="mi-txt"><span class="mi-lbl">Text size</span></span>
+                  <div class="ap-seg" role="radiogroup" aria-label="Text size">
+                    <button role="radio" aria-checked="{{shell.tsS}}" onClick="{{shell.setTsS}}" aria-label="Small" title="Small" style="font-size: 11px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsM}}" onClick="{{shell.setTsM}}" aria-label="Default" title="Default" style="font-size: 13px">A</button>
+                    <button role="radio" aria-checked="{{shell.tsL}}" onClick="{{shell.setTsL}}" aria-label="Large" title="Large" style="font-size: 16px">A</button>
+                  </div>
+                </div>
                 <div class="menu-sep"></div>
                 <button class="mi mi-danger" role="menuitem" onClick="{{shell.signOut}}">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 17l-5-5 5-5"></path><path d="M5 12h11"></path></svg>
@@ -771,7 +780,7 @@ th.num .th-s{justify-content:flex-end;width:100%}
               <sc-for list="{{crit.fields}}" as="f" hint-placeholder-count="16">
                     <div class="cm2-f" style="{{f.span}}">
                       <label class="lbl" for="{{f.id}}">{{f.label}}</label>
-                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
+                      <sc-if value="{{f.isRv}}" hint-placeholder-val="{{ false }}"><div class="rv {{f.rvc}}">{{f.dv}}</div></sc-if><sc-if value="{{f.isText}}" hint-placeholder-val="{{ true }}"><input class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}" autocomplete="off" spellcheck="false"></sc-if>
                       <sc-if value="{{f.isDate}}" hint-placeholder-val="{{ false }}"><input type="date" class="input" id="{{f.id}}" value="{{f.val}}" onInput="{{f.on}}"></sc-if>
                       <sc-if value="{{f.isMul}}" hint-placeholder-val="{{ false }}"><div class="fq"><button type="button" class="select cw-msb" id="{{f.id}}" aria-haspopup="dialog" aria-expanded="{{f.openA}}" onClick="{{f.toggle}}"><span class="cw-mst">{{f.txt}}</span><sc-if value="{{f.hasN}}" hint-placeholder-val="{{ false }}"><span class="count on">{{f.n}}</span></sc-if><svg class="cw-msc" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{f.open}}" hint-placeholder-val="{{ false }}"><button type="button" class="mback" tabindex="-1" aria-label="Close {{f.label}}" onClick="{{f.close}}"></button><div class="msel-p cw-msp" role="dialog" aria-label="{{f.label}}"><sc-if value="{{f.hasS}}" hint-placeholder-val="{{ false }}"><div class="cols-s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input cols-q" placeholder="Search {{f.lc}}" aria-label="Search {{f.lc}}" value="{{f.q}}" onInput="{{f.onQ}}"></div></sc-if><sc-if value="{{f.noQ}}" hint-placeholder-val="{{ true }}"><label class="msel-o"><input type="checkbox" checked="{{f.all}}" onChange="{{f.allFlip}}"><span style="font-weight: 600">Select all</span></label></sc-if><div class="cols-l"><sc-for list="{{f.mopts}}" as="o" hint-placeholder-count="4"><label class="msel-o"><input type="checkbox" checked="{{o.on}}" onChange="{{o.flip}}"><span class="{{o.cls}}">{{o.l}}</span></label></sc-for><sc-if value="{{f.none}}" hint-placeholder-val="{{ false }}"><div class="mu" style="padding: 16px; font-size: 13px; text-align: center">No match</div></sc-if></div><div class="msel-f"><button type="button" class="btn btn-sm" onClick="{{f.clr}}" disabled="{{f.noSel}}">Clear</button><button type="button" class="btn btn-sm btn-primary" onClick="{{f.close}}">Done</button></div></div></sc-if></div></sc-if>
                       <sc-if value="{{f.isSel}}" hint-placeholder-val="{{ false }}"><div class="cm2-sel"><select class="select" id="{{f.id}}" value="{{f.val}}" onChange="{{f.on}}"><sc-for list="{{f.opts}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}">{{o.l}}</option></sc-for></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></div></sc-if>
@@ -839,6 +848,8 @@ th.num .th-s{justify-content:flex-end;width:100%}
 </div>
 </script>
 <script type="text/x-dc" id="logic">
+const GTK = () => { try { return ({ s: 0.9, l: 1.15 })[localStorage.getItem('girs.ts')] || 1; } catch (e) { return 1; } };
+const GTS = (v) => { let c = 'm'; try { c = localStorage.getItem('girs.ts') || 'm'; } catch (e) {} return c === v ? 'true' : 'false'; };
 // Govt. Portal Submissions (China) — every GTIMS submission batch created from the Chargeline Workbench, with the GTIMS
 // processing status and the Golden Tax (e-invoice) result kept separate. Rejected / partially rejected batches open in Resolve.
 const CW_KEY = 'girs.gps.na', CW_COLS_KEY = 'girs.gps.cols', CW_ORD_KEY = 'girs.gps.colorder';
@@ -873,6 +884,8 @@ const RVF = (f) => {
   else if (f.isDate && /^\d{4}-\d{2}-\d{2}$/.test(String(val || ''))) { const p = String(val).split('-'); v = p[2] + ' ' + RV_MON[+p[1] - 1] + ' ' + p[0]; }
   else v = val;
   const r = Object.assign({}, f, { isRv: true, dv: v == null || String(v).trim() === '' ? '—' : String(v) });
+  r.rvc = '';
+  if (/^(active|is active|active status)$/i.test(String(r.label || '').trim()) && /^(y|yes|n|no|true|false)$/i.test(r.dv)) { const on = /^(y|yes|true)$/i.test(r.dv); r.dv = on ? 'Active' : 'Inactive'; r.rvc = on ? 'rv-on' : 'rv-off'; }
   if (/^optional$/i.test(String(r.hint || ''))) { r.hint = ''; r.hasHint = false; }
   RV_KEYS.forEach((k) => { if (k in r) r[k] = false; });
   return r;
@@ -1033,7 +1046,7 @@ class Component extends GirsPage {
     try { sb = localStorage.getItem('girs.sb') === '1'; th = localStorage.getItem('girs.th') || 'light'; hub = localStorage.getItem('girs.hub') || 'SIN'; lang = localStorage.getItem('girs.lang') || 'en'; ent = localStorage.getItem('girs.ent') || 'PIL'; } catch (e) {}
     let lg = 0; try { lg = +(localStorage.getItem('girs.lg') || 0); } catch (e) {}
     const narrow = false;
-    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
+    const fit = () => { try { const z = Math.max(0.1, window.innerWidth / 1920) * GTK(); return { z, h: window.innerHeight / z }; } catch (e) { return { z: 1, h: 1080 }; } };
     const f0 = fit();
     try { window.addEventListener('resize', () => { const f = fit(); this.setState({ __z: f.z, __vh: f.h }); }); } catch (e) {}
     try { setTimeout(() => { const el = document.querySelector('[data-found="true"]'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 450); } catch (e) {}
@@ -1064,6 +1077,7 @@ class Component extends GirsPage {
       subSt: c ? 'top:' + (s.__flyT || 0) + 'px;max-height:calc(100vh - ' + ((s.__flyT || 0) + 16) + 'px)' : '',
       lightOn: s.__th === 'dark' ? 'false' : 'true', darkOn: s.__th === 'dark' ? 'true' : 'false',
       lightBg: s.__th === 'dark' ? 'transparent;color:var(--muted)' : 'var(--surface);color:var(--accent);box-shadow:0 1px 2px rgba(0,0,0,.12)', darkBg: s.__th === 'dark' ? 'var(--tint);color:var(--accent2)' : 'transparent;color:var(--muted)',
+      tsS: GTS('s'), tsM: GTS('m'), tsL: GTS('l'), setTsS: () => { if (window.GirsTextSize) window.GirsTextSize.set('s'); this.setState({ __ts: 's' }); }, setTsM: () => { if (window.GirsTextSize) window.GirsTextSize.set('m'); this.setState({ __ts: 'm' }); }, setTsL: () => { if (window.GirsTextSize) window.GirsTextSize.set('l'); this.setState({ __ts: 'l' }); },
       setLight: () => { save('girs.th', 'light'); this.setState({ __th: 'light' }); },
       setDark: () => { save('girs.th', 'dark'); this.setState({ __th: 'dark' }); },
       hub: s.__hub, setHub: (e) => { save('girs.hub', e.target.value); this.setState({ __hub: e.target.value }); },

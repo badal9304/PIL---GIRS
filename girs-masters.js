@@ -37,8 +37,10 @@ const CM_SEED = [
   ['MSC', 'MISCELLANEOUS CHARGE', 'MS', '3', '1', 'P', 'MSC', 'TRD', '419999', 'N']
 ];
 const CM_ALIAS = { OFT: [['CN', 'SHA', 'China Ocean Freight']], BAF: [['CN', 'SHA', 'China Bunker Surcharge']], THO: [['SG', 'SIN', 'Terminal Handling Charge']], DOC: [['IN', 'NSA', 'Documentation Charges']] };
+// Ownership is LMS (comes from LMS) or Local (GIRS). Older sample codes: LOC → Local (GIRS), the rest → LMS.
+const cmOwn = (v) => v === 'Local (GIRS)' || v === 'LOC' ? 'Local (GIRS)' : 'LMS';
 const cmBuild = () => CM_SEED.map((r, i) => ({
-  code: r[0], name: r[1], type: r[2], grp: cmGrp(r[2]), rev: r[3], app: r[4], pay: r[5], rep: r[6], own: r[7], gl: r[8], auto: r[9],
+  code: r[0], name: r[1], type: r[2], grp: cmGrp(r[2]), rev: r[3], app: r[4], pay: r[5], rep: r[6], own: cmOwn(r[7]), gl: r[8], auto: r[9],
   alias: (CM_ALIAS[r[0]] || []).map((a) => a.slice()), manual: CM_MANUAL.includes(r[0]), svc: '',
   rd: r[2] === 'OC' || r[2] === 'DC' || r[2] === 'DT' ? { cy: true, cfs: true, door: false, tackle: false, na: false } : { cy: true, cfs: true, door: true, tackle: true, na: true },
   local: r[7] === 'LOC' ? 'Y' : 'N', office: r[7] === 'LOC' ? 'SIN' : 'N/AP', vvd1: r[7] === 'TRD' ? 'Y' : 'N', vvd2: r[7] === 'TRD' ? 'Y' : 'N',
@@ -134,7 +136,7 @@ const todayISO = () => { const d = new Date(); return [d.getFullYear(), String(d
 // where a tariff stands today: Draft, Upcoming, Current or Past
 const tariffState = (t, today) => { today = today || todayISO(); if (t.status === 'Draft') return 'Draft'; if (t.status === 'Inactive') return 'Inactive'; if (t.from && t.from > today) return 'Upcoming'; if (t.to && t.to < today) return 'Past'; return 'Current'; };
 
-const charges = () => merge(load('girs.cm2'), cmBuild(), 'code').map((r) => r.grp ? r : Object.assign({}, r, { grp: cmGrp(r.type) }));
+const charges = () => merge(load('girs.cm2'), cmBuild(), 'code').map((r) => Object.assign({}, r, { grp: r.grp || cmGrp(r.type), own: cmOwn(r.own) }));
 const tariffs = () => merge(load('girs.tariff.v1'), TF_SEED, 'id');
 // the current tariff of a charge in a country (the branch office for the port first, then any office in the country); fixed amount or per unit only
 const tariffFor = (cc, code, port) => {
@@ -145,5 +147,5 @@ const tariffFor = (cc, code, port) => {
 };
 // local name of a charge for a country / port (Charge Master · Local charges)
 const aliasFor = (c, cc, port3) => { const L = localCharges().filter((l) => l.chg === c.code && office(l.off) && office(l.off).cc === cc); const a = L.find((l) => office(l.off).port === port3) || L.find((l) => !office(l.off).parent) || L[0]; return a ? a.name : ''; };
-window.GirsMasters = { CM_SEED, CM_ALIAS, CM_MANUAL, cmBuild, cmGrp, ROW, TF_SEED, charges, tariffs, tariffFor, aliasFor, OFFICES, office, officeScope, LC_SEED, localCharges, TF2_SEED, tariffs2, tariffState, todayISO };
+window.GirsMasters = { cmOwn, CM_SEED, CM_ALIAS, CM_MANUAL, cmBuild, cmGrp, ROW, TF_SEED, charges, tariffs, tariffFor, aliasFor, OFFICES, office, officeScope, LC_SEED, localCharges, TF2_SEED, tariffs2, tariffState, todayISO };
 })();
