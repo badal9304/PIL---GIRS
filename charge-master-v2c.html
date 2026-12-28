@@ -295,7 +295,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .cmc-alias{padding:0;overflow:hidden}
 .cmc-alias .cmc-at{margin:0;border:0;border-radius:0}
 .cmc-alias .cm2-ah{padding:14px 16px;font-size:14px}
-.cmc-alias .cm2-man{margin:0;padding:12px 16px;border-top:1px solid var(--line2);display:flex}
+.cmc-alias .cm2-man{margin:0;padding:12px 16px;border-top:1px solid var(--line2);display:flex}.lc-foot .cm2-man{padding:0;border-top:0}.lc-tbl td.empty{display:table-cell;padding:24px 16px;color:var(--muted)}
 
 /* View/Update popup */
 
@@ -872,7 +872,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
                         <td class="lc-ac"><span class="cm-acts"><button class="btn btn-sm" onClick="{{r.cancel}}">Cancel</button><button class="btn btn-sm btn-primary" onClick="{{r.save}}">Save</button></span></td>
                       </tr></sc-if>
                     </sc-for>
-                    <sc-if value="{{lc.none}}" hint-placeholder-val="{{ false }}"><tr><td colspan="5" class="empty" style="text-align: start">{{lc.noneT}}</td></tr></sc-if>
+                    <sc-if value="{{lc.none}}" hint-placeholder-val="{{ false }}"><tr><td colSpan="5" class="empty" style="text-align: start">{{lc.noneT}}</td></tr></sc-if>
                   </tbody>
                 </table>
               </div>
