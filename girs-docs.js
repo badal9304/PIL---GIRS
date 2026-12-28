@@ -402,11 +402,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   // Carrier the invoice is issued on behalf of (header entity switch: PIL / MELL / MSC)
   var ENT_NAME = { PIL: 'Pacific International Lines Pte Ltd', MELL: 'Mariana Express Lines Pte Ltd', MSC: 'Malaysia Shipping Corporation Sdn Bhd' };
-  // Header = the on-behalf entity's corporate office from Company Master (saved edits win over these defaults)
+  // Header = the on-behalf entity's corporate office from Office Master (saved edits win over these defaults)
   var ENT_HQ = { PIL: ['SG01', 'PACIFIC INTERNATIONAL LINES PTE LTD', '128 Beach Road, #15-01,Guoco Midtown, Singapore 189773', '+65 6123 4567', 'P051101234A'],
     MELL: ['SG05', 'MARIANA EXPRESS LINES PTE LTD', '140 Robinson Road, #12-01, Crown @ Robinson, Singapore 068907', '+65 6234 5600', '199801234M'],
     MSC: ['MY01', 'MALAYSIA SHIPPING CORPORATION SDN BHD', 'Level 18, Menara Sample, Jalan Sultan Ismail, 50250 Kuala Lumpur, Malaysia', '+60 3-2345 6700', 'C 2345678901'] };
-  // Header = the issuing branch office of the on-behalf entity, from Company Master (saved edits win over these defaults).
+  // Header = the issuing branch office of the on-behalf entity, from Office Master (saved edits win over these defaults).
   // Branch = the entity's branch at the invoice's port; when none matches, its first branch office.
   var ENT_BR = {
     PIL: [['Tanjong Pagar', '7 Keppel Road, #02-11, Tanjong Pagar Complex, Singapore 089053', '+65 6123 4501', 'tanjongpagar@pil.com', 'P051101234A'],
@@ -423,7 +423,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ['Tanjung Pelepas', 'Suite 2-05, Wisma PTP, 81560 Gelang Patah, Johor, Malaysia', '+60 7-5041 6703', 'tanjungpelepas@mscorp.example.com', 'C 2345678901'],
       ['Kuching', 'Lot 88, Jalan Pending, 93450 Kuching, Sarawak, Malaysia', '+60 82-333 704', 'kuching@mscorp.example.com', 'C 2345678901'],
       ['Kota Kinabalu', 'Block B, Lot 6, Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah, Malaysia', '+60 88-213 705', 'kotakinabalu@mscorp.example.com', 'C 2345678901']] };
-  // Header = issuing office in the invoice's country. Singapore uses the entity's branch offices from Company Master;
+  // Header = issuing office in the invoice's country. Singapore uses the entity's branch offices from Office Master;
   // other countries use that country's PIL office (MY, IN, TH).
   function entHq(ent, inv, C, cc) {
     var d = ENT_HQ[ent] || ENT_HQ.PIL, c = null;
@@ -433,7 +433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var here = String(PORT[(inv || {}).port] || '').toLowerCase();
     var brs = c && c.br && c.br.length ? c.br.filter(function (b) { return b.act !== 'N'; }).map(function (b) { return [b.port, b.addr, b.tel, b.email, b.tax]; }) : (ENT_BR[ent] || ENT_BR.PIL);
     var b = brs.filter(function (x) { return here && String(x[0] || '').toLowerCase() === here; })[0] || brs[(hsh((inv || {}).no) >> 7) % (brs.length || 1)]; // sample: issuing branch varies by invoice
-    // review 22-Dec (Company Master): the invoice shows the Company Alias Name; the company name when no alias is set
+    // review 22-Dec (Office Master): the invoice shows the Company Alias Name; the company name when no alias is set
     var name = String((c && (c.alias || c.name)) || d[1]).toUpperCase();
     if (!b) { out = [name, (c && c.addr) || d[2], 'Tel: ' + ((c && c.tel) || d[3]) + ' · Tax Registration No. ' + ((c && c.tax) || d[4])]; out.branch = '—'; return out; }
     out = [name, b[1], 'Tel: ' + b[2] + (b[3] ? ' · ' + b[3] : '') + ' · Tax Registration No. ' + (b[4] || (c && c.tax) || d[4])]; out.branch = b[0]; return out;
