@@ -10,3 +10,6 @@ div.seg[role] button:disabled,.cm2-yn button:disabled{cursor:default;opacity:.55
 /* small variant */
 div.seg.sm[role],div.seg.seg-sm[role]{height:30px;padding:2px}
 div.seg.sm[role] button,div.seg.seg-sm[role] button{min-width:0;padding:0 10px;font-size:12px;border-radius:5px}
+/* In a card header bar the switch sits centred, like the title beside it: 8px above and below (52px inside the 1px bottom line) */
+.card-head>div.seg[role]:not(.it-fseg):not(.it-pseg):not(.it-seg),.card-head>.cm2-yn{align-self:center}
+.card-head:has(>div.seg[role]){min-height:53px}
