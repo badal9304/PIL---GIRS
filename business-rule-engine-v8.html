@@ -726,7 +726,9 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
 .v6-tp h3{margin:0 0 6px;font-size:12px;font-weight:600;color:var(--muted)}.v6-tp ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .v6-tp li{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;background:var(--sub);font-size:13px}.tp-ok b{color:var(--ok)}.tp-off b{color:var(--muted);font-weight:500}
 /* dialog */
-.v6-dlg{width:min(560px,calc(100vw - 48px));overflow:visible}.v6-dlg[data-wide=true]{width:min(760px,calc(100vw - 48px))}
+.v6-dlg{width:min(560px,calc(100vw - 48px));overflow:visible}
+/* girs-ui.css loads later and clips .dlg; let an open list in the dialog show in full */
+.dlg.v6-dlg:has(.dd-p){overflow:visible}.v6-dlg[data-wide=true]{width:min(760px,calc(100vw - 48px))}
 .v6-dh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}.v6-dh > div{flex:1}.v6-dh h2{margin:0;font-size:17px;font-weight:600}.v6-dh p{margin:3px 0 0;font-size:12.5px}
 .v6-db{padding:16px 20px;display:flex;flex-direction:column;gap:14px}.v6-db:empty{display:none}
 .v6-rv{max-height:min(62vh,560px);overflow:auto}
