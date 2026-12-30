@@ -129,6 +129,7 @@ tr[data-found=true] td{animation:gfound 2.8s ease-out 1}
 .sect:last-child{border-bottom:0}
 .sect h3{margin:0 0 16px;font-size:16px;font-weight:600}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}
+.cols:has(>.row){grid-template-columns:repeat(4,minmax(0,1fr))}.cols>.row{padding:16px 0}.cols>.row:nth-child(-n+4){padding-top:0}.cols>.row.last{border-bottom:0}.row .v{overflow-wrap:anywhere}
 .col{display:flex;flex-direction:column}
 .sech{margin:0 0 4px;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .row{display:flex;flex-direction:column;gap:4px;padding:12px 0;border-bottom:1px solid var(--line2)}
@@ -619,9 +620,7 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
               <div role="tabpanel" style="flex: 1 1 auto; overflow: auto; padding: 24px 28px">
                 <sc-if value="{{tab1}}" hint-placeholder-val="{{ true }}">
                   <div class="cols">
-                    <sc-for list="{{cols}}" as="col" hint-placeholder-count="3">
-                      <div class="col"><sc-for list="{{col}}" as="r" hint-placeholder-count="5"><div class="row"><span class="l">{{r.l}}</span><span class="{{r.c}}">{{r.v}}</span></div></sc-for></div>
-                    </sc-for>
+                    <sc-for list="{{cols}}" as="r" hint-placeholder-count="7"><div class="{{r.rc}}"><span class="l">{{r.l}}</span><span class="{{r.c}}">{{r.v}}</span></div></sc-for>
                   </div>
                 </sc-if>
                 <sc-if value="{{tab2}}" hint-placeholder-val="{{ false }}">
@@ -1209,12 +1208,11 @@ class GirsPage extends DCLogic {
     const tabs = T.map(([key, label, count]) => { const on = tab === key; return { label, count, on: on ? 'true' : 'false', fg: on ? 'var(--accent)' : 'var(--muted)', line: on ? 'var(--accent)' : 'transparent', pick: () => set({ tab: key }) }; });
 
     const row = (l, v, mono) => ({ l, v: dash(v), c: 'v' + (mono ? ' mono' : '') });
-    const cols = [
-      // only what the header doesn't already show (name, code, principal, type, role, location, AR / invoicing office, status, finance code, tax no.)
-      [row('Office Address', R.addr)].concat(isBr ? [row('Linked Corporate Office', corp.code + ' · ' + corp.name)] : []),
-      [row('Mobile', R.mob), row('Telephone', R.tel), row('e-mail', R.email)],
-      [row('PAN', R.pan, true), row('GSTIN', R.gstin, true), row('Business Unit (BU)', R.ar ? R.bu : '', true)]
-    ];
+    // only what the header doesn't already show (name, code, principal, type, role, location, AR / invoicing office, status, finance code, tax no.)
+    // two rows of four: contact details, then tax / BU, so each row and its divider line up across the columns
+    const cols = [row('Office Address', R.addr), row('Mobile', R.mob), row('Telephone', R.tel), row('e-mail', R.email), row('PAN', R.pan, true), row('GSTIN', R.gstin, true), row('Business Unit (BU)', R.ar ? R.bu : '', true)]
+      .concat(isBr ? [row('Linked Corporate Office', corp.code + ' · ' + corp.name)] : [])
+      .map((r, i, all) => Object.assign(r, { rc: 'row' + (i >= Math.floor((all.length - 1) / 4) * 4 ? ' last' : '') }));
 
     const aliasKey = R.code, editing = s.aEd === aliasKey;
     const saveAlias = () => {
