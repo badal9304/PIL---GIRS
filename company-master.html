@@ -552,7 +552,6 @@ table:not(.ktbl):not(.rt) tr:has(> td > div[style*="flex-direction: column"]) > 
             <h1 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 22px">Office Master</h1>
           </div>
           <div class="gright" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-inline-start: auto">
-          <button class="btn btn-primary" onClick="{{create}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add Office</button>
           </div>
         </div>
       </div>
@@ -1100,7 +1099,7 @@ class GirsPage extends DCLogic {
         F('cls', 'Classified As', { t: 'radio', opts: ['Corporate Office', 'Branch Office'].map((x) => ({ t: x, on: V.cls === x ? 'true' : 'false', pick: () => setV({ cls: x, link: x === 'Branch Office' ? V.link || corp.code : '' }) })) }),
         F('link', 'Linked Corporate Office (For Branch Office)', { t: 'sel', opts: corpOpts, dis: !br0 }),
         F('ent', 'Principal', { t: 'sel', opts: [{ v: '', t: 'Select principal' }].concat(CO_ENT.map((x) => ({ v: x, t: x }))) })
-      ].concat(br0 ? [F('port', 'Port')] : [F('loc', 'Location'), hierF()]);
+      ].concat(br0 ? [F('port', 'Port')] : [F('loc', 'Location')]);
       const nErr = Object.keys(errs).length;
       const title = mode === 'edit' ? 'Update office · ' + k.orig : mode === 'copy' ? 'Copy office' : br0 && mode === 'new-br' ? 'Add branch office' : 'Add office';
       form = { on: true, title, sub: mode === 'copy' ? 'From ' + k.orig : mode === 'edit' ? V.name : 'Office Master', fields,
@@ -1212,7 +1211,7 @@ class GirsPage extends DCLogic {
     const row = (l, v, mono) => ({ l, v: dash(v), c: 'v' + (mono ? ' mono' : '') });
     const cols = [
       // only what the header doesn't already show (name, code, principal, type, role, location, AR / invoicing office, status, finance code, tax no.)
-      [row('Office Address', R.addr), row('Office Hierarchy (this country)', corp.hier)].concat(isBr ? [row('Linked Corporate Office', corp.code + ' · ' + corp.name)] : []),
+      [row('Office Address', R.addr)].concat(isBr ? [row('Linked Corporate Office', corp.code + ' · ' + corp.name)] : []),
       [row('Mobile', R.mob), row('Telephone', R.tel), row('e-mail', R.email)],
       [row('PAN', R.pan, true), row('GSTIN', R.gstin, true), row('Business Unit (BU)', R.ar ? R.bu : '', true)]
     ];
